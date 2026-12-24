@@ -1,0 +1,58 @@
+# Time of Death
+
+Two detectives. One victim nobody will name. Find the hour.
+
+![The two detectives in the childhood room](docs/images/childhood_room.jpg)
+
+A cheerful Photographer and a quiet Archivist are asked for one thing: a time of death. Take
+photos, look closer, stop time to find what hides in the movement, and connect the evidence on
+the deduction board. Four rooms, three suspects, two endings, drawn in coloured pencil.
+
+![Questioning a suspect in the office](docs/images/office.jpg)
+
+A short story game made with Godot 4.7 (GL Compatibility renderer, no add-ons).
+Which scene to open for which wish, and the house rules: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The order of events in the game: [docs/GAME_FLOW.md](docs/GAME_FLOW.md).
+Sounds and fonts: [CREDITS.md](CREDITS.md).
+
+## Open, run, test, export
+
+`godot` stands for the Godot 4.7 program.
+
+- **Open:** import `project.godot` in the project manager, then open `game/main.tscn`.
+  The very first time, Godot reports that the theme cannot be loaded; that is over once the
+  import has finished.
+- **Run:** press F5, or `godot --path .`
+- **Test:** `godot --headless --path . res://tests/run_tests.tscn`
+  runs everything in about 15 seconds. The exit code is 0 when all is well and 1 when something
+  failed. Add names to run only some: `-- save story`. A new file `tests/<name>_test.gd` with a
+  function `run(check)` is found by itself. On a fresh copy run
+  `godot --headless --path . --import` first.
+- **Play the real scenes automatically:** `godot --path . res://tests/playthrough_real.tscn`
+  It takes about a minute, needs a window, saves pictures in `user://playthrough` and lists
+  all errors.
+- **Try real clicks and keys at any window size:**
+  `godot --path . --resolution 812x375 res://tests/manual/real_input.tscn`
+  It reports what is missing or covered; pictures go to `user://real_input`. The other scenes in `tests/manual/` show every character
+  pose, room and panel.
+- **Export:** *Project > Export*, add a preset for your platform, put `tests/*` in the exclude
+  filter, and export into `export/` (ignored by git).
+
+The player's progress and settings are kept in `user://`; only `game/game_state.gd` touches them.
+
+## Change something
+
+**A line of dialogue.** Find it in `story/data/` and change `text`. `mood` picks the face; the
+moods a speaker has are the files `portrait_<speaker>_<mood>` in `assets/art/portraits`.
+Tips and prompts are there as well. Words on fixed buttons, such as "Next", are in `ui/`.
+
+**A chapter.** Copy a chapter file in `story/data/` and give every photo a new id. Make its room in
+`stage/rooms/` and give the spots there the same ids. Add the file name to `CHAPTER_FILES` in
+`story/story_library.gd`; the last chapter in that list is where the story ends. Add a mood for the
+music to the list of the `Music` node in `audio/music.tscn`, and the clock's hour to `report.json`.
+
+**Everything else** (rooms, characters, animations, sounds, colours) is changed in the editor:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says which scene to open.
+
+Run the tests afterwards: they notice missing drawings, unknown photo ids, spots outside the
+room, lines that are never said, files that nothing uses, and broken house rules.

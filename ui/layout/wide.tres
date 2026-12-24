@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ScreenLayout" format=3]
+
+[ext_resource type="Script" path="res://ui/layout/screen_layout.gd" id="1_layout"]
+[ext_resource type="PackedScene" path="res://ui/pages/wide_page.tscn" id="2_page"]
+
+[resource]
+script = ExtResource("1_layout")
+page = ExtResource("2_page")

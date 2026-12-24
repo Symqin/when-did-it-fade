@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/parts/photo_card.tscn" id="1_card"]
+
+[node name="PhotoCell" type="AspectRatioContainer"]
+custom_minimum_size = Vector2(0, 280)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 1.04
+
+[node name="PhotoCard" parent="." instance=ExtResource("1_card")]
+unique_name_in_owner = true
+layout_mode = 2

@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/props/kite.gd" id="kite"]
+[ext_resource type="Texture2D" path="res://assets/art/props/kite_body.webp" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/kite_ribbon.webp" id="ribbon"]
+[ext_resource type="Texture2D" path="res://assets/art/props/soft_line.webp" id="line"]
+
+[sub_resource type="Animation" id="drift_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drift:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drift:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="drift"]
+resource_name = "drift"
+length = 18
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drift:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4, 3.6, 4.8, 6, 7.2, 8.4, 9.6, 10.8, 12, 13.2, 14.4, 15.6, 16.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0, 0.0), Vector2(8.4, 6.7), Vector2(7.2, 4.1), Vector2(5.3, -4.1), Vector2(-0.1, -6.7), Vector2(-9.5, -0.0), Vector2(-8.6, 6.7), Vector2(-1.9, 4.1), Vector2(1.9, -4.1), Vector2(8.6, -6.7), Vector2(9.5, -0.0), Vector2(0.1, 6.7), Vector2(-5.3, 4.1), Vector2(-7.2, -4.1), Vector2(-8.4, -6.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drift:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.55, 5.35, 10.45, 14.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.119, -0.085, 0.113, -0.135]
+}
+
+[sub_resource type="Animation" id="flutter_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drift/Flyer/Body:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5509, 0.55)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drift/Flyer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="flutter"]
+resource_name = "flutter"
+length = 8.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Drift/Flyer/Body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.7, 2, 3.35, 4.7, 6.1, 7.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5623, 0.5449), Vector2(0.5380, 0.5557), Vector2(0.5623, 0.5449), Vector2(0.5424, 0.5538), Vector2(0.5578, 0.5469), Vector2(0.5424, 0.5538)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Drift/Flyer:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.85, 2.15, 3.5, 4.85, 6.25, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.025, -0.029, 0.025, -0.019, 0.015, -0.019]
+}
+
+[sub_resource type="AnimationLibrary" id="drift_library"]
+_data = {
+&"RESET": SubResource("drift_reset"),
+&"drift": SubResource("drift")
+}
+
+[sub_resource type="AnimationLibrary" id="flutter_library"]
+_data = {
+&"RESET": SubResource("flutter_reset"),
+&"flutter": SubResource("flutter")
+}
+
+[node name="Kite" type="Node2D" node_paths=PackedStringArray("string_end")]
+use_parent_material = true
+script = ExtResource("kite")
+string_end = NodePath("StringEnd")
+
+[node name="String" type="Line2D" parent="."]
+unique_name_in_owner = true
+use_parent_material = true
+points = PackedVector2Array(0, 0, 0.24, 9.31, 0.2, 18.47, -0.12, 27.47, -0.68, 36.33, -1.46, 45.04, -2.46, 53.61, -3.64, 62.03, -5, 70.33, -6.5, 78.49, -8.14, 86.52, -9.88, 94.42, -11.72, 102.2, -13.62, 109.86, -15.58, 117.41, -17.57, 124.84, -19.57, 132.16, -21.57, 139.37, -23.54, 146.48, -25.46, 153.49, -27.32, 160.41, -29.09, 167.23, -30.76, 173.96, -32.3, 180.6)
+width = 3.0
+default_color = Color(0.164706, 0.137255, 0.168627, 0.7)
+joint_mode = 2
+texture = ExtResource("line")
+texture_mode = 2
+texture_filter = 4
+
+[node name="Drift" type="Node2D" parent="."]
+unique_name_in_owner = true
+use_parent_material = true
+
+[node name="Flyer" type="Node2D" parent="Drift"]
+unique_name_in_owner = true
+use_parent_material = true
+
+[node name="Tail" type="Line2D" parent="Drift/Flyer"]
+unique_name_in_owner = true
+use_parent_material = true
+points = PackedVector2Array(0, 59, 0, 63.4, 0, 67.8, 0, 72.2, 0, 76.6, 0, 81, 0, 85.4, 0, 89.8, 0, 94.2, 0, 98.6, 0, 103, 0, 107.4, 0, 111.8, 0, 116.2, 0, 120.6, 0, 125, 0, 129.4, 0, 133.8, 0, 138.2, 0, 142.6, 0, 147, 0, 151.4, 0, 155.8, 0, 160.2)
+width = 5.6
+default_color = Color(0.164706, 0.137255, 0.168627, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+texture = ExtResource("line")
+texture_mode = 2
+texture_filter = 4
+
+[node name="Ribbons" type="Node2D" parent="Drift/Flyer"]
+unique_name_in_owner = true
+use_parent_material = true
+
+[node name="TopRibbon" type="Sprite2D" parent="Drift/Flyer/Ribbons"]
+use_parent_material = true
+position = Vector2(0, 87.3)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("ribbon")
+
+[node name="MiddleRibbon" type="Sprite2D" parent="Drift/Flyer/Ribbons"]
+use_parent_material = true
+position = Vector2(0, 114.6)
+scale = Vector2(0.225, 0.225)
+texture = ExtResource("ribbon")
+
+[node name="BottomRibbon" type="Sprite2D" parent="Drift/Flyer/Ribbons"]
+use_parent_material = true
+position = Vector2(0, 142)
+scale = Vector2(0.195, 0.195)
+texture = ExtResource("ribbon")
+
+[node name="Body" type="Sprite2D" parent="Drift/Flyer"]
+use_parent_material = true
+scale = Vector2(0.5509, 0.55)
+texture = ExtResource("body")
+
+[node name="StringEnd" type="Marker2D" parent="."]
+position = Vector2(-32.3, 180.6)
+
+[node name="DriftAnimation" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("drift_library")
+autoplay = &"drift"
+
+[node name="FlutterAnimation" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("flutter_library")
+autoplay = &"flutter"

@@ -1,0 +1,57 @@
+class_name Robot
+extends RefCounted
+## Finds things in the running game the way a player does: buttons by their words, things in
+## the room by what they are. It knows nothing about places or the size of the window.
+
+var _main: Node
+
+
+func _init(main: Node) -> void:
+	_main = main
+
+
+func stage() -> StageView:
+	return _main.find_children("*", "StageView", true, false)[0]
+
+
+## Finds a button by its own words or by those of a label on it.
+func find_button(text: String) -> BaseButton:
+	for button: BaseButton in _main.find_children("*", "BaseButton", true, false):
+		if button.is_visible_in_tree() and not button.disabled and _words_on(button) == text:
+			return button
+	return null
+
+
+## The node in the room that stands for this spot, or null when it cannot be pressed now.
+func find_spot(spot_id: StringName) -> SpotButton:
+	for button: SpotButton in stage().find_children("*", "SpotButton", true, false):
+		if button.is_visible_in_tree() and button.id == spot_id:
+			return button
+	return null
+
+
+func is_text_visible(text: String) -> bool:
+	for control: Control in _main.find_children("*", "Control", true, false):
+		if control.is_visible_in_tree() and control.get(&"text") == text:
+			return true
+	return false
+
+
+## Presses without a mouse, so nothing can be in the way.
+func press(button: BaseButton) -> void:
+	if button.toggle_mode:
+		button.button_pressed = not button.button_pressed
+	button.pressed.emit()
+
+
+## The middle of a control in the window.
+func middle_of(control: Control) -> Vector2:
+	var on_canvas := control.get_global_transform_with_canvas() * (control.size / 2.0)
+	return control.get_viewport().get_final_transform() * on_canvas
+
+
+func _words_on(button: BaseButton) -> String:
+	if button is Button and (button as Button).text != "":
+		return (button as Button).text
+	var labels := button.find_children("*", "Label", true, false)
+	return (labels[0] as Label).text if not labels.is_empty() else ""

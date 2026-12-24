@@ -1,0 +1,74 @@
+class_name WalkCourse
+extends RefCounted
+## Carries a character along the floor: starting, gliding, stopping and turning around.
+
+signal arrived
+
+## Close and slow enough to count as arrived, in room units and room units per second.
+const ARRIVAL_DISTANCE := 2.5
+const ARRIVAL_SPEED := 16.0
+## The character slows down when the target is nearer than top speed divided by this.
+const BRAKING := 5.0
+## How many times per second a turn would fit, from one side to the other and back.
+const TURN_SPEED := 9.0
+
+var x := 0.0
+var velocity := 0.0
+## 0 standing, 1 walking.
+var amount := 0.0
+## From -1 (looks left) to 1 (looks right); in between the figure turns like paper.
+var turn := 1.0
+
+var _top_speed: float
+var _target_x := 0.0
+var _is_under_way := false
+
+
+func _init(top_speed: float) -> void:
+	_top_speed = top_speed
+
+
+func place_at(new_x: float, facing: int) -> void:
+	x = new_x
+	turn = float(facing)
+	_target_x = new_x
+	velocity = 0.0
+	amount = 0.0
+
+
+func head_for(new_x: float) -> void:
+	_target_x = new_x
+	_is_under_way = true
+
+
+func is_near(some_x: float) -> bool:
+	return absf(some_x - x) < ARRIVAL_DISTANCE and absf(velocity) < ARRIVAL_SPEED
+
+
+## Ends the order to walk, whether or not the place was reached.
+func finish() -> void:
+	if _is_under_way:
+		_is_under_way = false
+		arrived.emit()
+
+
+func advance(delta: float, facing: int) -> void:
+	var wanted := clampf((_target_x - x) * BRAKING, -_top_speed, _top_speed)
+	velocity += (wanted - velocity) * _part(delta, 8.0)
+	x += velocity * delta
+	var walking := clampf(absf(velocity) / _top_speed * 1.5, 0.0, 1.0)
+	amount += (walking - amount) * _part(delta, 11.0)
+	turn = move_toward(turn, float(facing), delta * TURN_SPEED)
+	if _is_under_way and is_near(_target_x):
+		finish()
+
+
+## Horizontal size of the paper figure: 1 or -1 seen in full, smaller during a turn.
+func paper_width() -> float:
+	var side := -1.0 if turn < 0.0 else 1.0
+	return side * maxf(0.16, sin(absf(turn) * PI / 2.0))
+
+
+## The part of the remaining way to go in this frame; the same at any frame rate.
+func _part(delta: float, speed: float) -> float:
+	return 1.0 - exp(-delta * speed)

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/portraits/speaker_face.gd" id="1_face"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_tired.webp" id="2_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_think.webp" id="3_think"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_shock.webp" id="4_shock"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_cry.webp" id="5_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_soft.webp" id="6_soft"]
+
+[node name="ArchivistFace" type="AspectRatioContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 0.95
+script = ExtResource("1_face")
+moods = Dictionary[StringName, Texture2D]({
+&"tired": ExtResource("2_tired"),
+&"think": ExtResource("3_think"),
+&"shock": ExtResource("4_shock"),
+&"cry": ExtResource("5_cry"),
+&"soft": ExtResource("6_soft")
+})
+
+[node name="View" type="Control" parent="."]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Drawing" type="TextureRect" parent="View"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.08772
+anchor_top = -0.23333
+anchor_right = 1.05263
+anchor_bottom = 1.01667
+mouse_filter = 2
+texture = ExtResource("2_tired")
+expand_mode = 1

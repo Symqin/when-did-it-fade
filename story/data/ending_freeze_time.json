@@ -1,0 +1,22 @@
+{
+	"wall_color": "#c9c0b0",
+	"decision": [
+		{ "who": "photographer", "mood": "happy", "text": "Or! We could just not. We could go back to the train." },
+		{ "who": "archivist", "mood": "tired", "text": "...If you like." }
+	],
+	"card_first_room_again": { "title": "Childhood room", "subtitle": "Chapter 1, again" },
+	"first_room_again": [
+		{ "who": "photographer", "mood": "excited", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
+		{ "who": "archivist", "mood": "tired", "text": "Someone died. We were asked for the hour." },
+		{ "who": "photographer", "mood": "happy", "text": "Was it always this pale in here?" },
+		{ "who": "archivist", "mood": "tired", "text": "It is fine. Take your photo." }
+	],
+	"card_case_reopened": { "title": "Case reopened", "subtitle": "" },
+	"menu": {
+		"text": "Ending: Freeze time. The case starts over, with a little less colour.",
+		"options": [
+			{ "value": "again", "text": "Investigate again", "primary": true },
+			{ "value": "back", "text": "Go back to the report" }
+		]
+	}
+}

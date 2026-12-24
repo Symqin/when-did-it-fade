@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/soft_line.webp" id="line"]
+
+[node name="PencilStroke" type="Line2D"]
+use_parent_material = true
+points = PackedVector2Array(140, 90, 150, 97, 162, 88)
+width = 8.0
+default_color = Color(0.85098, 0.25098, 0.184314, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+texture = ExtResource("line")
+texture_mode = 2
+texture_filter = 4

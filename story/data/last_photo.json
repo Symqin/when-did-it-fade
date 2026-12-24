@@ -1,0 +1,30 @@
+{
+	"room": "room_present",
+	"before": [
+		{ "who": "photographer", "mood": "happy", "text": "So! No killer. No hour. One very full camera." },
+		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
+		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
+		{ "who": "archivist", "mood": "tired", "text": "You have never taken one of me." }
+	],
+	"take_photo": {
+		"id": "us",
+		"label": "The Archivist",
+		"prompt": "Take her photo."
+	},
+	"developing": [
+		{ "who": "photographer", "mood": "happy", "text": "Got it! Here it comes. Shake, shake, shake." }
+	],
+	"photo_title": "The last photo",
+	"photo_button": "Put it down",
+	"after": [
+		{ "who": "photographer", "mood": "shock", "text": "It is broken. There is only one person in it." },
+		{ "who": "archivist", "mood": "tired", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "think", "text": "Which one of us is that?" },
+		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
+		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },
+		{ "who": "archivist", "mood": "tired", "text": "Since the train." },
+		{ "who": "photographer", "mood": "tired", "text": "You could have said." },
+		{ "who": "archivist", "mood": "cry", "text": "You were laughing. I did not want to be the one who stopped it." },
+		{ "who": "photographer", "mood": "tired", "text": "...The form still needs an hour." }
+	]
+}

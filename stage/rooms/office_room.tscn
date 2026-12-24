@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="backdrop"]
+
+[node name="OfficeRoom" instance=ExtResource("base")]
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Kite" parent="Window" index="1"]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(51, 27)
+scale = Vector2(0.1, 0.1)
+
+[node name="ChildShadow" parent="." index="2"]
+position = Vector2(243, 308)
+scale = Vector2(0.29, 0.29)
+
+[node name="Cal" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 74
+offset_top = 76
+offset_right = 152
+offset_bottom = 146
+id = &"cal"
+
+[node name="Target" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 176
+offset_top = 86
+offset_right = 290
+offset_bottom = 136
+id = &"target"
+
+[node name="Bin" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 384
+offset_top = 296
+offset_right = 438
+offset_bottom = 392
+id = &"bin"
+
+[node name="Clock3" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 320
+offset_top = 68
+offset_right = 366
+offset_bottom = 114
+id = &"clock3"
+
+[node name="Win" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 482
+offset_top = 62
+offset_right = 560
+offset_bottom = 172
+id = &"win"
+
+[node name="ShadowOffice" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 247.06
+offset_top = 306.84
+offset_right = 283.02
+offset_bottom = 384.56
+id = &"shadow_office"

@@ -1,0 +1,65 @@
+class_name ReportForm
+extends OverlayScreen
+## The report with one empty box: the hour. Hours that were ruled out are crossed out.
+
+## One of the hours, BLANK or FREEZE.
+signal answered(answer: StringName)
+
+const BLANK := &"blank"
+const FREEZE := &"freeze"
+const FIELD := &"ReportField"
+## For a name that stands above its value and not beside it.
+const FIELD_ABOVE := &"ReportFieldAbove"
+
+@export var stamp_scene: PackedScene
+@export var crossed_hour_scene: PackedScene
+
+@onready var _fields: GridContainer = %Fields
+@onready var _hours: HFlowContainer = %Hours
+@onready var _leave_empty: Button = %LeaveEmpty
+@onready var _instruction: Label = %Instruction
+@onready var _freeze: Button = %Freeze
+
+
+func _ready() -> void:
+	_leave_empty.pressed.connect(answered.emit.bind(BLANK))
+	_freeze.pressed.connect(answered.emit.bind(FREEZE))
+
+
+func apply_layout(layout: ScreenLayout) -> void:
+	_fields.columns = 1 if layout.is_stacked else 2
+	for cell: Control in _fields.get_children():
+		if cell.theme_type_variation in [FIELD, FIELD_ABOVE]:
+			cell.theme_type_variation = FIELD_ABOVE if layout.is_stacked else FIELD
+
+
+func fill(hours: Array[String], ruled_out: Array[String]) -> void:
+	for child in _hours.get_children():
+		if child != _leave_empty:
+			_hours.remove_child(child)
+			child.queue_free()
+	for hour in hours:
+		_hours.add_child(_create_crossed(hour) if hour in ruled_out else _create_stamp(hour))
+	_hours.move_child(_leave_empty, -1)
+	_instruction.visible = ruled_out.is_empty()
+
+
+func first_focus() -> Control:
+	for child in _hours.get_children():
+		if child is Button:
+			return child
+	return null
+
+
+func _create_stamp(hour: String) -> Button:
+	var stamp := stamp_scene.instantiate()
+	stamp.theme_type_variation = &"StampButton"
+	stamp.text = hour
+	stamp.pressed.connect(answered.emit.bind(StringName(hour)))
+	return stamp
+
+
+func _create_crossed(hour: String) -> Label:
+	var label: Label = crossed_hour_scene.instantiate()
+	label.text = hour
+	return label

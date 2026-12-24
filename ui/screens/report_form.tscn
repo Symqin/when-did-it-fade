@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/report_form.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="3_button"]
+[ext_resource type="PackedScene" path="res://ui/parts/crossed_hour.tscn" id="4_crossed"]
+
+[node name="ReportForm" type="PanelContainer"]
+theme_type_variation = &"BarePanel"
+script = ExtResource("1_script")
+stamp_scene = ExtResource("3_button")
+crossed_hour_scene = ExtResource("4_crossed")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Margins" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+theme_type_variation = &"SheetMargins"
+size_flags_horizontal = 3
+size_flags_vertical = 6
+
+[node name="Rows" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Sheet" type="PanelContainer" parent="Scroll/Margins/Rows"]
+layout_mode = 2
+theme_type_variation = &"PaperPanel"
+
+[node name="Padding" type="MarginContainer" parent="Scroll/Margins/Rows/Sheet"]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Lines" type="VBoxContainer" parent="Scroll/Margins/Rows/Sheet/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Heading" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+layout_mode = 2
+theme_type_variation = &"SheetHeading"
+text = "Report"
+
+[node name="Fields" type="GridContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="VictimField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+text = "Victim"
+
+[node name="VictimValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"ReportValue"
+text = "A child, about seven"
+
+[node name="ComparerField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+text = "The Comparer"
+
+[node name="ComparerValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"ReportValue"
+text = "Not guilty"
+
+[node name="RealistField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+text = "The Realist"
+
+[node name="RealistValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"ReportValue"
+text = "Not guilty"
+
+[node name="SuccessField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+text = "The Success"
+
+[node name="SuccessValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"ReportValue"
+text = "Not guilty"
+
+[node name="TimeField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+text = "Time of death"
+
+[node name="TimeValue" type="PanelContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="Hours" type="HFlowContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields/TimeValue"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="LeaveEmpty" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields/TimeValue/Hours" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StampButton"
+text = "Leave it empty"
+
+[node name="Instruction" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose an hour."
+
+[node name="Below" type="HBoxContainer" parent="Scroll/Margins/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Freeze" parent="Scroll/Margins/Rows/Below" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Freeze time"
+
+[node name="FreezeNote" type="Label" parent="Scroll/Margins/Rows/Below"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Stop here, and keep her laughing."
+autowrap_mode = 3

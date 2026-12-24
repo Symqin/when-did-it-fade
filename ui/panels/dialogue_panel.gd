@@ -1,0 +1,54 @@
+class_name DialoguePanel
+extends BoxContainer
+## One spoken line: a taped portrait, a name tag, the words on ruled paper, and Next.
+##
+## A row has propagate_maximum_size off: each part would otherwise get the width of the whole row.
+
+signal next_pressed
+
+const APPEAR_SECONDS := 0.28
+const NAMES: Dictionary[StringName, String] = {
+	DialogueLine.PHOTOGRAPHER: "The Photographer",
+	DialogueLine.ARCHIVIST: "The Archivist",
+	DialogueLine.DETECTIVE: "The Detective",
+}
+const DEFAULT_TAG := &"NameTag"
+const TAGS: Dictionary[StringName, StringName] = {
+	DialogueLine.PHOTOGRAPHER: &"NameTagPhotographer",
+	DialogueLine.ARCHIVIST: &"NameTagArchivist",
+}
+
+@onready var _head: BoxContainer = %Head
+@onready var _portrait_paper: PanelContainer = %PortraitPaper
+@onready var _portrait: Portrait = %Portrait
+@onready var _name_tag: Label = %NameTag
+@onready var _line: Label = %Line
+@onready var _next: Button = %Next
+
+
+func _ready() -> void:
+	_next.pressed.connect(next_pressed.emit)
+
+
+## Wide: portrait, words and Next in a row, the name below the portrait.
+## Stacked: all below each other, the name beside the portrait.
+func apply_layout(layout: ScreenLayout) -> void:
+	vertical = layout.is_stacked
+	_head.vertical = not layout.is_stacked
+	_portrait_paper.custom_minimum_size = layout.portrait_size
+	_line.custom_minimum_size.y = layout.words_min_height
+
+
+## suspect is needed only when the suspect speaks.
+func show_line(line: DialogueLine, suspect: Suspect) -> void:
+	if line.speaker == DialogueLine.SUSPECT:
+		_name_tag.text = suspect.name
+		_portrait.show_face(suspect.id)
+	else:
+		_name_tag.text = NAMES[line.speaker]
+		_portrait.show_face(line.speaker, line.mood)
+	_name_tag.theme_type_variation = TAGS.get(line.speaker, DEFAULT_TAG)
+	_line.text = line.text
+	Motion.fade_in(_portrait, APPEAR_SECONDS)
+	Motion.fade_in(_line, APPEAR_SECONDS)
+	KeyboardFocus.give(_next)

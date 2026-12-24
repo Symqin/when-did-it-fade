@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/suspects/suspect_figure.gd" id="1_nwb24"]
+[ext_resource type="Texture2D" path="res://stage/look/soft_shadow.tres" id="2_ex3yv"]
+[ext_resource type="Texture2D" path="res://stage/look/contact_shadow.tres" id="3_sei71"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k7ws4"]
+animation = &"enter"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_3t6mn"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m2b61"]
+animation = &"habit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wtef6"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q2xnj"]
+animation = &"loose_parts"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2vin1"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1ke61"]
+animation = &"talk"
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_3k8ow"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_u1skg"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_ewjmm"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_jjt0g"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2pc8e"]
+nodes/output/position = Vector2(1540, 0)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_wtef6")
+nodes/Idle/position = Vector2(0, 0)
+nodes/LooseParts/node = SubResource("AnimationNodeAnimation_q2xnj")
+nodes/LooseParts/position = Vector2(220, 200)
+nodes/Habit/node = SubResource("AnimationNodeAnimation_m2b61")
+nodes/Habit/position = Vector2(440, 200)
+nodes/Talk/node = SubResource("AnimationNodeAnimation_1ke61")
+nodes/Talk/position = Vector2(660, 200)
+nodes/Enter/node = SubResource("AnimationNodeAnimation_k7ws4")
+nodes/Enter/position = Vector2(880, 200)
+nodes/WithLooseParts/node = SubResource("AnimationNodeAdd2_jjt0g")
+nodes/WithLooseParts/position = Vector2(220, 0)
+nodes/WithHabit/node = SubResource("AnimationNodeAdd2_ewjmm")
+nodes/WithHabit/position = Vector2(440, 0)
+nodes/Start/node = SubResource("AnimationNodeTimeSeek_2vin1")
+nodes/Start/position = Vector2(660, 0)
+nodes/Talking/node = SubResource("AnimationNodeAdd2_3k8ow")
+nodes/Talking/position = Vector2(880, 0)
+nodes/Entrance/node = SubResource("AnimationNodeOneShot_3t6mn")
+nodes/Entrance/position = Vector2(1100, 0)
+nodes/Time/node = SubResource("AnimationNodeTimeScale_u1skg")
+nodes/Time/position = Vector2(1320, 0)
+node_connections = [&"output", 0, &"Time", &"WithLooseParts", 0, &"Idle", &"WithLooseParts", 1, &"LooseParts", &"WithHabit", 0, &"WithLooseParts", &"WithHabit", 1, &"Habit", &"Start", 0, &"WithHabit", &"Talking", 0, &"Start", &"Talking", 1, &"Talk", &"Entrance", 0, &"Talking", &"Entrance", 1, &"Enter", &"Time", 0, &"Entrance"]
+
+[node name="SuspectFigure" type="Node2D" unique_id=1194212516]
+use_parent_material = true
+script = ExtResource("1_nwb24")
+
+[node name="Figure" type="Node2D" parent="." unique_id=365362552]
+use_parent_material = true
+
+[node name="SoftShadow" type="Sprite2D" parent="Figure" unique_id=1970390924]
+modulate = Color(1, 1, 1, 0.85)
+use_parent_material = true
+position = Vector2(20, 3.4)
+rotation = 0.059928153
+scale = Vector2(0.939186, 0.115625)
+skew = -0.05992818
+texture = ExtResource("2_ex3yv")
+
+[node name="LeftFootShadow" type="Sprite2D" parent="Figure" unique_id=1426412172]
+use_parent_material = true
+position = Vector2(-20, 0.4)
+scale = Vector2(0.3125, 0.0421875)
+texture = ExtResource("3_sei71")
+
+[node name="RightFootShadow" type="Sprite2D" parent="Figure" unique_id=524145514]
+use_parent_material = true
+position = Vector2(20, 0.4)
+scale = Vector2(0.3125, 0.0421875)
+texture = ExtResource("3_sei71")
+
+[node name="Body" type="Polygon2D" parent="Figure" unique_id=2070224921]
+use_parent_material = true
+
+[node name="Skeleton" type="Skeleton2D" parent="Figure" unique_id=840731909]
+use_parent_material = true
+
+[node name="Ground" type="Bone2D" parent="Figure/Skeleton" unique_id=1713388220]
+use_parent_material = true
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 4.48
+bone_angle = -90.0
+
+[node name="Legs" type="Bone2D" parent="Figure/Skeleton/Ground" unique_id=130757883]
+use_parent_material = true
+position = Vector2(0, -4.48)
+rest = Transform2D(1, 0, 0, 1, 0, -4.48)
+auto_calculate_length_and_angle = false
+length = 54.32
+bone_angle = -90.0
+
+[node name="Waist" type="Bone2D" parent="Figure/Skeleton/Ground/Legs" unique_id=1760096571]
+use_parent_material = true
+position = Vector2(0, -54.32)
+rest = Transform2D(1, 0, 0, 1, 0, -54.32)
+auto_calculate_length_and_angle = false
+length = 54.32
+bone_angle = -90.0
+
+[node name="Chest" type="Bone2D" parent="Figure/Skeleton/Ground/Legs/Waist" unique_id=1921988933]
+use_parent_material = true
+position = Vector2(0, -54.32)
+rest = Transform2D(1, 0, 0, 1, 0, -54.32)
+auto_calculate_length_and_angle = false
+length = 54.88
+bone_angle = -90.0
+
+[node name="Head" type="Bone2D" parent="Figure/Skeleton/Ground/Legs/Waist/Chest" unique_id=1336814712]
+use_parent_material = true
+position = Vector2(0, -54.879997)
+rest = Transform2D(1, 0, 0, 1, 0, -54.879997)
+auto_calculate_length_and_angle = false
+length = 44.8
+bone_angle = -90.0
+
+[node name="Picture" type="Sprite2D" parent="Figure/Skeleton/Ground/Legs/Waist/Chest/Head" unique_id=518952756]
+use_parent_material = true
+position = Vector2(0, -43.12)
+scale = Vector2(0.2281, 0.2281)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1352036488]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=528047862]
+unique_name_in_owner = true
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_2pc8e")
+anim_player = NodePath("../AnimationPlayer")
+parameters/WithLooseParts/add_amount = 1.0
+parameters/WithHabit/add_amount = 1.0
+parameters/Start/seek_request = -1.0
+parameters/Talking/add_amount = 0.0
+parameters/Entrance/active = false
+parameters/Entrance/internal_active = false
+parameters/Entrance/request = 0
+parameters/Time/scale = 1.0

@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://audio/sound.gd" id="sound"]
+[ext_resource type="PackedScene" path="res://audio/music.tscn" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/camera_shutter.ogg" id="camera_shutter"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.ogg" id="ui_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_select.ogg" id="ui_select"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/page_turn.ogg" id="page_turn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/paper_open.ogg" id="paper_open"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/paper_place.ogg" id="paper_place"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/answer_right.ogg" id="answer_right"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/answer_wrong.ogg" id="answer_wrong"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/curtain.ogg" id="curtain"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pencil_stroke.ogg" id="pencil_stroke"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pin.ogg" id="pin"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_1.ogg" id="footstep_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_2.ogg" id="footstep_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_3.ogg" id="footstep_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_4.ogg" id="footstep_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_1.ogg" id="footstep_soft_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_2.ogg" id="footstep_soft_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_3.ogg" id="footstep_soft_3"]
+
+[sub_resource type="AudioStreamRandomizer" id="Click"]
+random_pitch = 1.04
+streams_count = 1
+stream_0/stream = ExtResource("ui_click")
+
+[sub_resource type="AudioStreamRandomizer" id="Select"]
+random_pitch = 1.03
+streams_count = 1
+stream_0/stream = ExtResource("ui_select")
+
+[sub_resource type="AudioStreamRandomizer" id="Page"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("page_turn")
+
+[sub_resource type="AudioStreamRandomizer" id="PaperPlace"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("paper_place")
+
+[sub_resource type="AudioStreamRandomizer" id="Pencil"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("pencil_stroke")
+
+[sub_resource type="AudioStreamRandomizer" id="Steps"]
+random_pitch = 1.08
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("footstep_1")
+stream_1/stream = ExtResource("footstep_2")
+stream_2/stream = ExtResource("footstep_3")
+stream_3/stream = ExtResource("footstep_4")
+
+[sub_resource type="AudioStreamRandomizer" id="SoftSteps"]
+random_pitch = 1.08
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("footstep_soft_1")
+stream_1/stream = ExtResource("footstep_soft_2")
+stream_2/stream = ExtResource("footstep_soft_3")
+
+[node name="Sound" type="Node" node_paths=PackedStringArray("effect_players", "footstep_players")]
+script = ExtResource("sound")
+effect_players = {
+0: NodePath("Effects/Shutter"),
+1: NodePath("Effects/Click"),
+2: NodePath("Effects/Select"),
+3: NodePath("Effects/Page"),
+4: NodePath("Effects/PaperOpen"),
+5: NodePath("Effects/PaperPlace"),
+6: NodePath("Effects/Right"),
+7: NodePath("Effects/Wrong"),
+8: NodePath("Effects/Curtain"),
+9: NodePath("Effects/Pencil"),
+10: NodePath("Effects/Pin")
+}
+footstep_players = {
+&"archivist": NodePath("Footsteps/SoftSteps"),
+&"photographer": NodePath("Footsteps/Steps"),
+&"woman": NodePath("Footsteps/SoftSteps")
+}
+
+[node name="Music" parent="." instance=ExtResource("music")]
+unique_name_in_owner = true
+
+[node name="Effects" type="Node" parent="."]
+
+[node name="Shutter" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("camera_shutter")
+volume_db = -12.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Click" type="AudioStreamPlayer" parent="Effects"]
+stream = SubResource("Click")
+volume_db = -3.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Select" type="AudioStreamPlayer" parent="Effects"]
+stream = SubResource("Select")
+volume_db = -13.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Page" type="AudioStreamPlayer" parent="Effects"]
+stream = SubResource("Page")
+volume_db = -2.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="PaperOpen" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("paper_open")
+volume_db = -11.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="PaperPlace" type="AudioStreamPlayer" parent="Effects"]
+stream = SubResource("PaperPlace")
+volume_db = -15.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Right" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("answer_right")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Wrong" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("answer_wrong")
+volume_db = -13.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Curtain" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("curtain")
+volume_db = -5.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Pencil" type="AudioStreamPlayer" parent="Effects"]
+stream = SubResource("Pencil")
+volume_db = -16.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Pin" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("pin")
+volume_db = -11.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Footsteps" type="Node" parent="."]
+
+[node name="Steps" type="AudioStreamPlayer" parent="Footsteps"]
+stream = SubResource("Steps")
+volume_db = -13.0
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="SoftSteps" type="AudioStreamPlayer" parent="Footsteps"]
+stream = SubResource("SoftSteps")
+volume_db = -6.0
+max_polyphony = 4
+bus = &"Effects"

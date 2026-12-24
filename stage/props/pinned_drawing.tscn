@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/props/pinned_drawing.gd" id="script"]
+[ext_resource type="PackedScene" path="res://stage/props/pencil_stroke.tscn" id="stroke"]
+[ext_resource type="Texture2D" path="res://assets/art/props/drawing_empty_face.webp" id="drawing"]
+[ext_resource type="Texture2D" path="res://assets/art/props/red_pin.webp" id="pin"]
+
+[sub_resource type="Animation" id="reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="arrive"]
+resource_name = "arrive"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"RESET": SubResource("reset"),
+&"arrive": SubResource("arrive")
+}
+
+[node name="PinnedDrawing" type="Node2D"]
+use_parent_material = true
+script = ExtResource("script")
+pencil_stroke = ExtResource("stroke")
+
+[node name="WallShadow" type="Polygon2D" parent="."]
+use_parent_material = true
+color = Color(0.141176, 0.101961, 0.188235, 0.38)
+polygon = PackedVector2Array(10, 12, 306, 8, 311, 219, 16, 221)
+
+[node name="Drawing" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(-4, -4)
+scale = Vector2(0.42019, 0.42085)
+texture = ExtResource("drawing")
+centered = false
+
+[node name="Strokes" type="Node2D" parent="."]
+unique_name_in_owner = true
+use_parent_material = true
+
+[node name="Pin" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(150, 10)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("pin")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

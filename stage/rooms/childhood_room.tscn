@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_childhood.webp" id="backdrop"]
+
+[node name="ChildhoodRoom" instance=ExtResource("base")]
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Kite" parent="Window" index="1"]
+position = Vector2(35, 55)
+scale = Vector2(0.62, 0.62)
+
+[node name="ChildShadow" parent="." index="2"]
+position = Vector2(452, 250)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bear" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 122
+offset_top = 228
+offset_right = 156
+offset_bottom = 272
+id = &"bear"
+
+[node name="Drawing" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 80
+offset_top = 72
+offset_right = 134
+offset_bottom = 118
+id = &"drawing"
+
+[node name="Kite" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 478
+offset_top = 62
+offset_right = 556
+offset_bottom = 184
+id = &"kite"
+
+[node name="Clock1" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 156
+offset_top = 130
+offset_right = 200
+offset_bottom = 174
+id = &"clock1"
+
+[node name="Marks" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 582
+offset_top = 196
+offset_right = 628
+offset_bottom = 292
+id = &"marks"
+
+[node name="ShadowChildhoodRoom" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 459
+offset_top = 248
+offset_right = 521
+offset_bottom = 382
+id = &"shadow_childhood_room"

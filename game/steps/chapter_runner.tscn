@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/steps/chapter_runner.gd" id="chapter_runner_gd"]
+[ext_resource type="PackedScene" path="res://game/steps/investigation.tscn" id="investigation_tscn"]
+[ext_resource type="PackedScene" path="res://game/places/door.tscn" id="door_tscn"]
+[ext_resource type="PackedScene" path="res://game/places/first_places.tscn" id="first_places_tscn"]
+[ext_resource type="Script" path="res://game/places/standing_places.gd" id="standing_places_gd"]
+[ext_resource type="Script" path="res://game/places/standing_place.gd" id="standing_place_gd"]
+
+[node name="ChapterRunner" type="Node"]
+script = ExtResource("chapter_runner_gd")
+investigation_scene = ExtResource("investigation_tscn")
+
+[node name="Door" parent="." instance=ExtResource("door_tscn")]
+unique_name_in_owner = true
+
+[node name="FirstPlaces" parent="." instance=ExtResource("first_places_tscn")]
+unique_name_in_owner = true
+
+[node name="QuestioningPlaces" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("standing_places_gd")
+
+[node name="Photographer" type="Marker2D" parent="QuestioningPlaces"]
+position = Vector2(196, 386)
+gizmo_extents = 24.0
+script = ExtResource("standing_place_gd")
+actor_id = "photographer"
+
+[node name="Archivist" type="Marker2D" parent="QuestioningPlaces"]
+position = Vector2(104, 386)
+gizmo_extents = 24.0
+script = ExtResource("standing_place_gd")
+actor_id = "archivist"

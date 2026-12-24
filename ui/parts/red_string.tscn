@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/parts/red_string.gd" id="1_script"]
+
+[node name="RedString" type="Line2D"]
+points = PackedVector2Array(0, 0, 90, 32, 190, 42, 290, 32, 380, 0)
+width = 5.0
+default_color = Color(0.7529412, 0.18431373, 0.12156863, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("1_script")

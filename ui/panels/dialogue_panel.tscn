@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/panels/dialogue_panel.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/portraits/portrait.tscn" id="2_portrait"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="4_button"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/tape.svg" id="5_tape"]
+
+[node name="DialoguePanel" type="BoxContainer"]
+propagate_maximum_size = false
+theme_type_variation = &"DialogueParts"
+script = ExtResource("1_script")
+
+[node name="Head" type="BoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+vertical = true
+
+[node name="PortraitPaper" type="PanelContainer" parent="Head"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 147)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_rotation = -0.035
+theme_type_variation = &"PortraitPaper"
+
+[node name="Portrait" parent="Head/PortraitPaper" instance=ExtResource("2_portrait")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TapeHolder" type="Control" parent="Head/PortraitPaper"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Tape" type="TextureRect" parent="Head/PortraitPaper/TapeHolder"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = -0.17
+anchor_right = 0.83
+anchor_bottom = 0.09
+offset_transform_enabled = true
+offset_transform_rotation = -0.052
+mouse_filter = 2
+texture = ExtResource("5_tape")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameTag" type="Label" parent="Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"NameTag"
+text = "The Detective"
+
+[node name="Line" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 94)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"RuledText"
+text = "Oh. There it is."
+autowrap_mode = 3
+
+[node name="Next" parent="." instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 84)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PrimaryButton"
+text = "Next"
+sound = 3

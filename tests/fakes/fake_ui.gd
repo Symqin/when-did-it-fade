@@ -1,0 +1,131 @@
+class_name FakeUi
+extends GameUi
+## An interface that answers by itself and remembers what it was asked.
+## It is never part of the scene tree.
+
+signal investigation_shown(status: InvestigationStatus)
+signal prompt_shown
+## The game asked for more choices than the test has prepared. It waits forever from here on.
+signal choices_used_up
+signal never_answered
+
+## Answers for the menus and for the report form, in the order in which they are needed.
+var choices: Array[StringName] = []
+var report_answers: Array[StringName] = []
+
+var said: Array[String] = []
+var cards: Array[String] = []
+var last_status: InvestigationStatus
+var shown_photo_count := 0
+var shown_hours: Array[String] = []
+var shown_heading: String
+## Things a player could not have answered.
+var problems: Array[String] = []
+
+
+func mount_stage(_stage: Control) -> void:
+	pass
+
+
+func set_heading(text: String) -> void:
+	shown_heading = text
+
+
+func set_wall_color(_color: Color) -> void:
+	pass
+
+
+func set_freeze_visible(_is_visible: bool) -> void:
+	pass
+
+
+func set_freeze_pressed(_is_pressed: bool) -> void:
+	pass
+
+
+func set_case_file_visible(_is_visible: bool) -> void:
+	pass
+
+
+func set_sound_on(_is_on: bool) -> void:
+	pass
+
+
+func say(lines: Array[DialogueLine], suspect: Suspect = null) -> void:
+	for line in lines:
+		if line.speaker == DialogueLine.SUSPECT and suspect == null:
+			problems.append("nobody there to say: " + line.text)
+		said.append(line.text)
+		line_started.emit(line)
+		await _next_frame()
+	dialogue_finished.emit()
+
+
+func show_investigation(status: InvestigationStatus) -> void:
+	last_status = status
+	investigation_shown.emit(status)
+
+
+func show_prompt(text: String) -> void:
+	said.append(text)
+	prompt_shown.emit()
+
+
+func choose(_text: String, options: Array[MenuOption]) -> StringName:
+	await _next_frame()
+	if choices.is_empty():
+		choices_used_up.emit()
+		await never_answered
+	var choice: StringName = choices.pop_front()
+	if not options.any(func(option: MenuOption) -> bool: return option.value == choice):
+		problems.append("no button for '%s'" % choice)
+	return choice
+
+
+func hide_panel() -> void:
+	pass
+
+
+func title_card(
+		title: String, _subtitle: String, seconds: float,
+		while_covered := Callable()) -> void:
+	cards.append(title)
+	if while_covered.is_valid():
+		while_covered.call()
+	await (Engine.get_main_loop() as SceneTree).create_timer(seconds).timeout
+
+
+func ask_board(question: BoardQuestion, photos: Array[Photo]) -> void:
+	for id in question.answer:
+		if not photos.any(func(photo: Photo) -> bool: return photo.id == id):
+			problems.append("photo '%s' is missing on the board" % id)
+	await _next_frame()
+
+
+func show_case_file(photos: Array[Photo], hours: Array[String]) -> void:
+	shown_photo_count = photos.size()
+	shown_hours = hours
+	await _next_frame()
+
+
+func show_photo(_title: String, photo: Photo, _button_text: String) -> void:
+	if photo == null or photo.kind != Photo.Kind.LAST:
+		problems.append("the last photo is not the last photo")
+	await _next_frame()
+
+
+func ask_report(hours: Array[String], ruled_out: Array[String]) -> StringName:
+	await _next_frame()
+	var answer: StringName = report_answers.pop_front()
+	if String(answer) in ruled_out or (":" in answer and String(answer) not in hours):
+		problems.append("the hour '%s' cannot be chosen" % answer)
+	return answer
+
+
+func draw_face() -> Array[PackedVector2Array]:
+	await _next_frame()
+	return [PackedVector2Array([Vector2(140, 90), Vector2(170, 90)])]
+
+
+func _next_frame() -> void:
+	await (Engine.get_main_loop() as SceneTree).process_frame

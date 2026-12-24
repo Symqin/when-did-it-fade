@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/photo_board.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/screens/three_parts.gd" id="2_parts"]
+[ext_resource type="PackedScene" path="res://ui/parts/photo_grid.tscn" id="4_grid"]
+[ext_resource type="PackedScene" path="res://ui/parts/red_string.tscn" id="5_string"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="6_button"]
+
+[node name="PhotoBoard" type="PanelContainer"]
+theme_type_variation = &"CorkPanel"
+script = ExtResource("1_script")
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Parts" type="BoxContainer" parent="Padding" node_paths=PackedStringArray("head", "middle", "foot")]
+layout_mode = 2
+theme_type_variation = &"ScreenParts"
+vertical = true
+script = ExtResource("2_parts")
+head = NodePath("Head")
+middle = NodePath("Scroll")
+foot = NodePath("Foot")
+
+[node name="Head" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+alignment = 1
+
+[node name="Title" type="Label" parent="Padding/Parts/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_rotation = -0.0105
+theme_type_variation = &"HeadingTag"
+text = "Deduction board"
+
+[node name="Question" type="Label" parent="Padding/Parts/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"QuestionSlip"
+text = "Which photo?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Padding/Parts"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Pinned" type="MarginContainer" parent="Padding/Parts/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 12
+
+[node name="PhotoGrid" parent="Padding/Parts/Scroll/Pinned" instance=ExtResource("4_grid")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StringPlace" type="Control" parent="Padding/Parts/Scroll/Pinned"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RedString" parent="Padding/Parts/Scroll/Pinned/StringPlace" instance=ExtResource("5_string")]
+unique_name_in_owner = true
+points = PackedVector2Array()
+
+[node name="Foot" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+alignment = 1
+
+[node name="Reply" type="Label" parent="Padding/Parts/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ReplySlip"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Answer" parent="Padding/Parts/Foot" instance=ExtResource("6_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Use this photo"
+plays_sound = false

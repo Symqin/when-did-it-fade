@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://audio/music.gd" id="1_music"]
+[ext_resource type="Resource" path="res://audio/moods/chapter_1_childhood.tres" id="2_childhood"]
+[ext_resource type="Resource" path="res://audio/moods/chapter_2_classroom.tres" id="3_classroom"]
+[ext_resource type="Resource" path="res://audio/moods/chapter_3_office.tres" id="4_office"]
+[ext_resource type="Resource" path="res://audio/moods/chapter_4_present.tres" id="5_present"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/forget_me_not.ogg" id="6_melody"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/clock_ticking.ogg" id="7_ticking"]
+[ext_resource type="Script" path="res://audio/music_mood.gd" id="8_mood"]
+
+[node name="Music" type="Node"]
+script = ExtResource("1_music")
+moods = Array[ExtResource("8_mood")]([ExtResource("2_childhood"), ExtResource("3_classroom"), ExtResource("4_office"), ExtResource("5_present")])
+
+[node name="Melody" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+editor_description = "Its volume and the filter of the bus follow the moods of the chapters, see the Music node."
+stream = ExtResource("6_melody")
+volume_db = -9.0
+autoplay = true
+bus = &"Music"
+playback_type = 1
+
+[node name="Ticking" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+editor_description = "The clock that runs again after the case is closed."
+stream = ExtResource("7_ticking")
+volume_db = -9.0
+bus = &"Effects"
+playback_type = 1

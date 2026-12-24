@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/main.gd" id="main_gd"]
+[ext_resource type="PackedScene" path="res://ui/game_ui.tscn" id="game_ui_tscn"]
+[ext_resource type="PackedScene" path="res://stage/stage_view.tscn" id="stage_view_tscn"]
+[ext_resource type="PackedScene" path="res://game/director.tscn" id="director_tscn"]
+
+[node name="Main" type="Node"]
+script = ExtResource("main_gd")
+
+[node name="GameUi" parent="." instance=ExtResource("game_ui_tscn")]
+
+[node name="StageView" parent="." instance=ExtResource("stage_view_tscn")]
+editor_description = "When the game starts, the interface takes the picture into its own page. The place here is only for the editor."
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 168.0
+offset_right = -168.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Director" parent="." instance=ExtResource("director_tscn")]

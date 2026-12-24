@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/pages/page_shape.gd" id="1_shape"]
+[ext_resource type="Script" path="res://ui/pages/picture_slot.gd" id="2_picture"]
+[ext_resource type="Script" path="res://ui/pages/width_limit.gd" id="3_limit"]
+
+[sub_resource type="PlaceholderTexture2D" id="picture_shape"]
+size = Vector2(1600, 1000)
+
+[node name="TallPage" type="Control" node_paths=PackedStringArray("picture_slot", "heading_slot", "buttons_slot", "panel_slot", "strip_slot")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_shape")
+picture_slot = NodePath("Column/PictureSlot")
+heading_slot = NodePath("Column/HeadingSlot")
+buttons_slot = NodePath("Column/ButtonsSlot")
+panel_slot = NodePath("Column/PaperSlot")
+strip_slot = NodePath("Column/PaperSlot")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 10.0
+offset_bottom = -10.0
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="HeadingSlot" type="MarginContainer" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+
+[node name="ButtonsSlot" type="MarginContainer" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="PictureSlot" type="TextureRect" parent="Column"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("picture_shape")
+expand_mode = 5
+script = ExtResource("2_picture")
+
+[node name="PaperSlot" type="MarginContainer" parent="Column"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+script = ExtResource("3_limit")

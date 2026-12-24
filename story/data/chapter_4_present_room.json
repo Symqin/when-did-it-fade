@@ -1,0 +1,84 @@
+{
+	"id": "present_room",
+	"title": "Chapter 4: Present room",
+	"room": "room_present",
+	"wall_color": "#a4a4ab",
+	"intro": [
+		{ "who": "photographer", "mood": "think", "text": "Oh. I do not like this one. Can we do the train room again?" },
+		{ "who": "archivist", "mood": "tired", "text": "The height marks stop at seven. You told me you had never been in this room." },
+		{ "who": "photographer", "mood": "excited", "text": "I said that? Funny! Let me get the camera." }
+	],
+	"spots": [
+		{
+			"id": "wallb",
+			"label": "Pinned board",
+			"photographer": "Somebody was already on this case! With string and everything!",
+			"archivist": "The string is knotted the way I knot it."
+		},
+		{
+			"id": "bed",
+			"label": "Bed",
+			"photographer": "Nice bed! Very... used.",
+			"archivist": "It is still warm."
+		},
+		{
+			"id": "box",
+			"label": "Cardboard box",
+			"photographer": "It is sir! Hello, sir! Why are you in a box?",
+			"archivist": "The tape has been opened and closed many times."
+		},
+		{
+			"id": "marks4",
+			"label": "Height marks",
+			"photographer": "Four, five, six, seven. Same as... a lot of walls, probably.",
+			"archivist": "The seven has a small tail. I know who writes it like that."
+		},
+		{
+			"id": "notes",
+			"label": "Papers on the floor",
+			"photographer": "Case notes! Terrible handwriting. Like mine, ha.",
+			"archivist": "They are all the same report. The last line is always empty."
+		}
+	],
+	"shadow": {
+		"id": "shadow_present_room",
+		"label": "One shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "shock", "text": "Wait. That is where we are standing." },
+			{ "who": "photographer", "mood": "think", "text": "Where are our shadows?" },
+			{ "who": "archivist", "mood": "tired", "text": "Keep the photo." }
+		]
+	},
+	"board": [
+		{
+			"question": "We have been in this room before. Which two photos prove it?",
+			"answer": [
+				"box",
+				"marks4"
+			],
+			"nudge": "A witness with a worn ear, and four numbers.",
+			"after": [
+				{ "who": "photographer", "mood": "think", "text": "Same bear. Same wall. They just... moved it all here." },
+				{ "who": "archivist", "mood": "tired", "text": "Nobody moved anything. Look at the window." }
+			]
+		},
+		{
+			"question": "Somebody opened this case long before we knocked. Which two photos are in the same hand?",
+			"answer": [
+				"wallb",
+				"notes"
+			],
+			"nudge": "A question on the wall, and an answer never filled in.",
+			"after": [
+				{ "who": "photographer", "mood": "shock", "text": "That is your handwriting." },
+				{ "who": "archivist", "mood": "tired", "text": "Yes." },
+				{ "who": "photographer", "mood": "think", "text": "That is my handwriting." },
+				{ "who": "archivist", "mood": "tired", "text": "Yes." }
+			]
+		}
+	],
+	"suspects": [],
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "text": "Six photos. Sit down with me for this." }
+	]
+}

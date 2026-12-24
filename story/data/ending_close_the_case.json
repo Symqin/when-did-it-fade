@@ -1,0 +1,36 @@
+{
+	"room": "room_present",
+	"heading": "Time of Death",
+	"wall_color": "#c9564a",
+	"decision": [
+		{ "who": "photographer", "mood": "cry", "text": "If we file it, do I have to go?" },
+		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
+		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
+		{ "who": "archivist", "mood": "soft", "text": "Will you frown a little?" }
+	],
+	"curtain": {
+		"id": "curtain",
+		"label": "Curtain",
+		"prompt": "The curtain is still half closed."
+	},
+	"curtain_open": [
+		{ "who": "detective", "mood": "soft", "text": "Oh. There it is." }
+	],
+	"pencil": {
+		"id": "pencil",
+		"label": "Red pencil",
+		"prompt": "Something rolled out from behind the curtain."
+	},
+	"floor_drawing": {
+		"id": "floor_drawing",
+		"label": "Crayon drawing",
+		"prompt": "The drawing is on the floor. The face is still crossed out."
+	},
+	"card_none_recorded": { "title": "Time of death: none recorded", "subtitle": "" },
+	"menu": {
+		"text": "Ending: Close the case. Thank you for playing.",
+		"options": [
+			{ "value": "play_again", "text": "Play again", "primary": true }
+		]
+	}
+}

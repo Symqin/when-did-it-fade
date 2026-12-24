@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/photo_view.gd" id="view"]
+[ext_resource type="Script" path="res://stage/cropped_sprite.gd" id="cropped"]
+[ext_resource type="Material" path="res://stage/look/grey_photo.tres" id="grey"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_childhood.webp" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/art/props/curtain_shut.webp" id="curtain"]
+[ext_resource type="Texture2D" path="res://assets/art/props/kite.webp" id="kite"]
+[ext_resource type="Texture2D" path="res://assets/art/props/child_shadow.webp" id="child_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/detective_snapshot.webp" id="detective"]
+
+[node name="PhotoView" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 230.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("view")
+grey_material = ExtResource("grey")
+
+[node name="Picture" type="Node2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.359375, 0.359375)
+
+[node name="Backdrop" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+use_parent_material = true
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("backdrop")
+centered = false
+script = ExtResource("cropped")
+
+[node name="Curtain" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(376, 32)
+scale = Vector2(0.31304, 0.3127)
+texture = ExtResource("curtain")
+centered = false
+script = ExtResource("cropped")
+
+[node name="Kite" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(518, 112)
+scale = Vector2(0.5509, 0.55)
+texture = ExtResource("kite")
+centered = false
+offset = Vector2(-83.5, -120)
+script = ExtResource("cropped")
+
+[node name="ChildShadow" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+use_parent_material = true
+position = Vector2(226, 125)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("child_shadow")
+centered = false
+offset = Vector2(-12, -8)
+script = ExtResource("cropped")
+
+[node name="Detective" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(278, 160)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("detective")
+centered = false
+script = ExtResource("cropped")

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/portraits/speaker_face.gd" id="1_face"]
+[ext_resource type="Texture2D" path="res://assets/art/props/trophy_body.webp" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/trophy_head.webp" id="3_head"]
+
+[node name="TrophyFace" type="AspectRatioContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.05882
+script = ExtResource("1_face")
+
+[node name="View" type="Control" parent="."]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="TextureRect" parent="View"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.12222
+anchor_top = 0.74118
+anchor_right = 1.12222
+anchor_bottom = 2.8
+mouse_filter = 2
+texture = ExtResource("2_body")
+expand_mode = 1
+
+[node name="Head" type="TextureRect" parent="View"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1.07059
+mouse_filter = 2
+texture = ExtResource("3_head")
+expand_mode = 1

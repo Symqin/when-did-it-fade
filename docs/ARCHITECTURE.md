@@ -1,0 +1,102 @@
+# How the game is put together
+
+Everything you see or hear is a scene. Open it in the editor, look at it, drag it, retime it.
+Scripts only say how things behave.
+
+## The scene tree of the game
+
+```
+Main                     game/main.tscn          open this one to see the whole game
+├─ GameUi                ui/game_ui.tscn         heading, dialogue, menus, boards, cards
+├─ StageView             stage/stage_view.tscn   the picture; GameUi takes it into its page
+│  ├─ a Room             stage/rooms/*.tscn      backdrop, kite or curtain, things to press
+│  ├─ the Actors         stage/characters/*.tscn photographer, archivist, woman
+│  └─ a SuspectFigure    stage/suspects/*.tscn   mirror, clockman, trophy
+└─ Director              game/director.tscn      the order of events
+   ├─ Detectives, DialogueActing, CaseFileOpener
+   └─ the step that is running                   game/steps/, see GAME_FLOW.md
+
+Sound (autoload)         audio/sound.tscn        one player for each sound, and the Music
+GameState (autoload)     game/game_state.gd      progress and settings
+```
+
+`game` knows all other folders. `stage` and `ui` never know each other or `game`; they report
+with signals. `story` holds the words (JSON files and the small classes for them), `assets` the
+drawings, sounds and fonts, `tests` the checks.
+
+## I want to change ...
+
+| Wish | Open |
+| --- | --- |
+| words, tips, questions, answers | `story/data/*.json` |
+| where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
+| how a character looks or moves | `stage/characters/<name>.tscn` |
+| how a suspect looks or enters | `stage/suspects/<name>.tscn` |
+| the kite, the pinned drawing | `stage/props/*.tscn` |
+| where people stand at the door, on arrival, for the last photo | `game/places/*.tscn` |
+| where people stand while a suspect is questioned | `game/steps/chapter_runner.tscn` |
+| where the woman walks at the end, and the waits | `game/steps/close_ending.tscn` |
+| distances and camera timing of the detectives | `Detectives` in `game/director.tscn` |
+| a sound: file, volume, pitch | `audio/sound.tscn` |
+| how the music sounds in a chapter | `audio/moods/*.tres` |
+| colours, fonts, buttons | `ui/theme/` |
+| a panel or a screen | `ui/panels/`, `ui/screens/` |
+| the order of events | `game/director.gd`, then the step it runs |
+
+Positions on the stage are in room units: a room is 640 x 400 and people stand at y 386.
+Numbers you can tune are in the Inspector; hold the mouse over a name to read what it does.
+
+## How to ...
+
+**Retime an animation.** Open the scene, select its AnimationPlayer, choose the animation in
+the Animation panel at the bottom, and drag the keys. Press the play button there to look.
+
+**Move a thing that can be pressed.** Open the room scene, select the spot and drag or stretch
+it. The photo of it follows. Its `id` must be the one in the story file.
+
+**Add a room.** Right-click the base room scene in `stage/rooms/`, choose *New Inherited Scene*,
+set the backdrop and place the spots. Then add the chapter, see the README.
+
+**Add a character.** Duplicate the character scene that is most like the new one and swap the
+pictures. The root must stay an `Actor` with its origin on the floor between the feet. Add the
+scene to `Cast` in `stage/stage_view.tscn`, a player for the steps to `audio/sound.tscn`, and body language to
+`game/dialogue_acting.gd`.
+
+**Add a mood.** Add the face to the character scene and to the portrait of the speaker, then use
+its name as `mood` in the story files.
+
+**Change a sound.** Open `audio/sound.tscn`, select the player and drop another file on
+*Stream*. Several files in an `AudioStreamRandomizer` are played in turn at random; *Random
+Pitch* and *Random Volume* keep repetitions from sounding the same.
+
+**Add a sound.** Add a name at the end of `Effect` in `audio/sound.gd` and a player below
+`Effects`, then connect the two in *Effect Players* of the root node. Credit the file in
+`CREDITS.md`.
+
+**Move somebody in a scene of the story.** Open the step in `game/steps/` and drag the marker.
+The room behind the markers is only there to help in the editor.
+
+## House rules
+
+`tests/project_rules_test.gd` checks those marked with ✔.
+
+- **A thing in the game is a scene**; a script holds behaviour. ✔ No node is made with `.new()`
+  and nothing is painted with `_draw` in `stage/` and `ui/`. The exceptions are listed in that
+  test, each with its reason.
+  ([Scenes versus scripts](https://docs.godotengine.org/en/4.7/tutorials/best_practices/scenes_versus_scripts.html))
+- **A step or helper without anything to place or tune stays a script.** `TitleMenu` and `Report`
+  are plain logic, so they have no scene.
+- **A scene works by itself.** It never reaches up or sideways: its owner calls its functions,
+  and it answers with signals. Inside a scene use `%UniqueName`.
+  ([Scene organization](https://docs.godotengine.org/en/4.7/tutorials/best_practices/scene_organization.html))
+- **Files lie beside what they belong to**, in `snake_case`; ✔ nodes are in `PascalCase`, and
+  ✔ no drawing, sound or script is left over.
+  ([Project organization](https://docs.godotengine.org/en/4.7/tutorials/best_practices/project_organization.html))
+- **Characters are cutouts**: pictures on a skeleton, moved by an AnimationPlayer with few keys.
+  ([Cutout animation](https://docs.godotengine.org/en/4.7/tutorials/animation/cutout_animation.html))
+- **What moves by itself on the stage has `set_time_rate`**, because time can freeze. Nothing
+  there reads the clock in another way.
+- ✔ Every script starts with a `##` line, is typed and stays under 250 lines. It does one job.
+- Whole words for names. A comment explains *why*; the code explains *what*.
+- No text of the story in code. Styles come from the one Theme.
+- A script that waits (`await`) belongs to a node; freeing the node ends the script.

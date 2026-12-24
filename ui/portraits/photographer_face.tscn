@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/portraits/speaker_face.gd" id="1_face"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_happy.webp" id="2_happy"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_excited.webp" id="3_excited"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_shock.webp" id="4_shock"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_tired.webp" id="5_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_think.webp" id="6_think"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_cry.webp" id="7_cry"]
+
+[node name="PhotographerFace" type="AspectRatioContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 0.89041
+script = ExtResource("1_face")
+moods = Dictionary[StringName, Texture2D]({
+&"happy": ExtResource("2_happy"),
+&"excited": ExtResource("3_excited"),
+&"shock": ExtResource("4_shock"),
+&"tired": ExtResource("5_tired"),
+&"think": ExtResource("6_think"),
+&"cry": ExtResource("7_cry")
+})
+
+[node name="View" type="Control" parent="."]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Drawing" type="TextureRect" parent="View"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = -0.00685
+anchor_right = 1
+anchor_bottom = 1.02055
+mouse_filter = 2
+texture = ExtResource("2_happy")
+expand_mode = 1

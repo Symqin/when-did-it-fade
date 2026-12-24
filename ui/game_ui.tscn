@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/panels/bar_buttons.tscn" id="bar_buttons"]
+[ext_resource type="PackedScene" path="res://ui/panels/dialogue_panel.tscn" id="dialogue"]
+[ext_resource type="PackedScene" path="res://ui/panels/investigation_panel.tscn" id="investigation"]
+[ext_resource type="PackedScene" path="res://ui/panels/menu_panel.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://ui/panels/title_card.tscn" id="title_card"]
+[ext_resource type="PackedScene" path="res://ui/screens/photo_board.tscn" id="board"]
+[ext_resource type="PackedScene" path="res://ui/screens/case_file.tscn" id="case_file"]
+[ext_resource type="PackedScene" path="res://ui/screens/photo_screen.tscn" id="photo"]
+[ext_resource type="PackedScene" path="res://ui/screens/report_form.tscn" id="report"]
+[ext_resource type="PackedScene" path="res://ui/screens/sketch_screen.tscn" id="sketch"]
+[ext_resource type="PackedScene" path="res://ui/parts/wall_paper.tscn" id="wall"]
+[ext_resource type="Theme" path="res://ui/theme/paper_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/game_ui.gd" id="script"]
+[ext_resource type="Script" path="res://ui/page.gd" id="page"]
+[ext_resource type="Script" path="res://ui/parts/paper_sheet.gd" id="paper_sheet"]
+[ext_resource type="Script" path="res://ui/pages/width_limit.gd" id="limit"]
+[ext_resource type="PackedScene" path="res://ui/pages/wide_page.tscn" id="wide_page"]
+[ext_resource type="Script" path="res://ui/screens/overlay_host.gd" id="overlay_host"]
+[ext_resource type="Script" path="res://ui/support/content_scale.gd" id="content_scale"]
+[ext_resource type="Script" path="res://ui/support/window_frame.gd" id="window_frame"]
+[ext_resource type="Script" path="res://ui/support/keyboard_focus.gd" id="keyboard_focus"]
+
+[node name="GameUi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="ContentScale" type="Node" parent="."]
+script = ExtResource("content_scale")
+
+[node name="WindowFrame" type="Node" parent="."]
+script = ExtResource("window_frame")
+
+[node name="KeyboardFocus" type="Node" parent="."]
+script = ExtResource("keyboard_focus")
+
+[node name="Wall" parent="." instance=ExtResource("wall")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Screen" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Page" type="Control" parent="Screen" node_paths=PackedStringArray("shape", "heading", "buttons", "panel", "strip")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("page")
+shape = NodePath("WidePage")
+heading = NodePath("WidePage/HeadingSlot/Heading")
+buttons = NodePath("WidePage/ButtonsSlot/BarButtons")
+panel = NodePath("WidePage/PanelSlot/Panel")
+strip = NodePath("WidePage/Column/StripRoom/StripSlot/Strip")
+
+[node name="PictureFrame" type="ColorRect" parent="Screen/Page"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 168.0
+offset_right = 1752.0
+offset_bottom = 990.0
+color = Color(0.18039216, 0.1764706, 0.2, 1)
+
+[node name="Picture" type="Control" parent="Screen/Page/PictureFrame"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleCard" parent="Screen/Page/PictureFrame" instance=ExtResource("title_card")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Outline" type="PanelContainer" parent="Screen/Page/PictureFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"PictureOutline"
+
+[node name="WidePage" parent="Screen/Page" instance=ExtResource("wide_page")]
+layout_mode = 1
+
+[node name="Strip" type="PanelContainer" parent="Screen/Page/WidePage/Column/StripRoom/StripSlot" node_paths=PackedStringArray("parts")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperPanel"
+script = ExtResource("paper_sheet")
+parts = [NodePath("Padding/InvestigationPanel"), NodePath("Padding/PressPrompt"), NodePath("Padding/ActionButtons")]
+
+[node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/Column/StripRoom/StripSlot/Strip"]
+layout_mode = 2
+theme_type_variation = &"StripPadding"
+
+[node name="InvestigationPanel" parent="Screen/Page/WidePage/Column/StripRoom/StripSlot/Strip/Padding" instance=ExtResource("investigation")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PressPrompt" type="Label" parent="Screen/Page/WidePage/Column/StripRoom/StripSlot/Strip/Padding"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"Prompt"
+text = "The curtain is closed."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionButtons" parent="Screen/Page/WidePage/Column/StripRoom/StripSlot/Strip/Padding" instance=ExtResource("menu")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Screen/Page/WidePage/HeadingSlot" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_rotation = -0.0105
+theme_type_variation = &"HeadingTag"
+text = "Time of Death"
+
+[node name="BarButtons" parent="Screen/Page/WidePage/ButtonsSlot" index="0" instance=ExtResource("bar_buttons")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/Page/WidePage/PanelSlot" index="0" node_paths=PackedStringArray("parts")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperPanel"
+script = ExtResource("paper_sheet")
+parts = [NodePath("Padding/DialoguePanel"), NodePath("Padding/MenuPanel")]
+
+[node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/PanelSlot/Panel"]
+layout_mode = 2
+theme_type_variation = &"PanelPadding"
+
+[node name="DialoguePanel" parent="Screen/Page/WidePage/PanelSlot/Panel/Padding" instance=ExtResource("dialogue")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MenuPanel" parent="Screen/Page/WidePage/PanelSlot/Panel/Padding" instance=ExtResource("menu")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OverlayHost" type="Control" parent="Screen" node_paths=PackedStringArray("page")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("overlay_host")
+page = NodePath("../Page")
+
+[node name="Wall" parent="Screen/OverlayHost" instance=ExtResource("wall")]
+layout_mode = 1
+
+[node name="Margins" type="MarginContainer" parent="Screen/OverlayHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenMargins"
+script = ExtResource("limit")
+widest = 2100.0
+
+[node name="PhotoBoard" parent="Screen/OverlayHost/Margins" instance=ExtResource("board")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CaseFile" parent="Screen/OverlayHost/Margins" instance=ExtResource("case_file")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PhotoScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("photo")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ReportForm" parent="Screen/OverlayHost/Margins" instance=ExtResource("report")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SketchScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("sketch")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[editable path="Screen/Page/WidePage"]

@@ -1,0 +1,18 @@
+[gd_resource type="NoiseTexture2D" format=3]
+
+[sub_resource type="Gradient" id="grain_strength"]
+offsets = PackedFloat32Array(0.4, 1)
+colors = PackedColorArray(0.24, 0.2, 0.18, 0, 0.24, 0.2, 0.18, 0.16)
+
+[sub_resource type="FastNoiseLite" id="grain_noise"]
+seed = 4
+frequency = 0.35
+fractal_octaves = 2
+
+[resource]
+width = 220
+height = 220
+generate_mipmaps = false
+noise = SubResource("grain_noise")
+color_ramp = SubResource("grain_strength")
+seamless = true

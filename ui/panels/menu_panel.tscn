@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/panels/menu_panel.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="2_button"]
+
+[node name="MenuPanel" type="VBoxContainer"]
+theme_override_constants/separation = 22
+alignment = 1
+script = ExtResource("1_script")
+button_scene = ExtResource("2_button")
+
+[node name="Prompt" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Prompt"
+text = "Find the hour."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Options" type="HFlowContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Options"
+alignment = 1

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/manual/suspects_and_props.gd" id="script"]
+[ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="mirror"]
+[ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="clockman"]
+[ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="trophy"]
+[ext_resource type="PackedScene" path="res://stage/props/kite.tscn" id="kite"]
+[ext_resource type="PackedScene" path="res://stage/props/pinned_drawing.tscn" id="drawing"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_childhood.webp" id="room_childhood"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_classroom.webp" id="room_classroom"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="room_office"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present"]
+
+[node name="SuspectsAndProps" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Keys" type="Label" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 36.0
+text = "E  enter      T  talk      F  freeze time"
+
+[node name="Windows" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(20, 50)
+scale = Vector2(1.9, 1.9)
+
+[node name="Childhood" type="Sprite2D" parent="Windows"]
+clip_children = 2
+position = Vector2(0, 0)
+scale = Vector2(0.31250, 0.31250)
+texture = ExtResource("room_childhood")
+centered = false
+region_enabled = true
+region_rect = Rect2(1536, 160, 268.8, 576)
+
+[node name="StringEnd" type="Marker2D" parent="Windows/Childhood"]
+position = Vector2(57.6, 556.8)
+
+[node name="Kite" parent="Windows/Childhood" node_paths=PackedStringArray("string_end") instance=ExtResource("kite")]
+modulate = Color(1, 1, 1, 1)
+position = Vector2(121.6, 198.4)
+scale = Vector2(1.984, 1.984)
+string_end = NodePath("../StringEnd")
+
+[node name="Classroom" type="Sprite2D" parent="Windows"]
+clip_children = 2
+position = Vector2(92, 0)
+scale = Vector2(0.31250, 0.31250)
+texture = ExtResource("room_classroom")
+centered = false
+region_enabled = true
+region_rect = Rect2(1536, 160, 268.8, 576)
+
+[node name="StringEnd" type="Marker2D" parent="Windows/Classroom"]
+position = Vector2(57.6, 556.8)
+
+[node name="Kite" parent="Windows/Classroom" node_paths=PackedStringArray("string_end") instance=ExtResource("kite")]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(134.4, 185.6)
+scale = Vector2(1.088, 1.088)
+string_end = NodePath("../StringEnd")
+
+[node name="Office" type="Sprite2D" parent="Windows"]
+clip_children = 2
+position = Vector2(184, 0)
+scale = Vector2(0.31250, 0.31250)
+texture = ExtResource("room_office")
+centered = false
+region_enabled = true
+region_rect = Rect2(1536, 160, 268.8, 576)
+
+[node name="StringEnd" type="Marker2D" parent="Windows/Office"]
+position = Vector2(57.6, 556.8)
+
+[node name="Kite" parent="Windows/Office" node_paths=PackedStringArray("string_end") instance=ExtResource("kite")]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(172.8, 108.8)
+scale = Vector2(0.32, 0.32)
+string_end = NodePath("../StringEnd")
+
+[node name="Present" type="Sprite2D" parent="Windows"]
+clip_children = 2
+position = Vector2(276, 0)
+scale = Vector2(0.31250, 0.31250)
+texture = ExtResource("room_present")
+centered = false
+region_enabled = true
+region_rect = Rect2(1536, 160, 268.8, 576)
+
+[node name="StringEnd" type="Marker2D" parent="Windows/Present"]
+position = Vector2(57.6, 556.8)
+
+[node name="Kite" parent="Windows/Present" node_paths=PackedStringArray("string_end") instance=ExtResource("kite")]
+modulate = Color(1, 1, 1, 1)
+position = Vector2(160, 172.8)
+scale = Vector2(0.512, 0.512)
+string_end = NodePath("../StringEnd")
+
+[node name="PinnedDrawing" parent="." instance=ExtResource("drawing")]
+unique_name_in_owner = true
+position = Vector2(740, 90)
+rotation = -0.041888
+scale = Vector2(0.75, 0.75)
+
+[node name="Suspects" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 830)
+scale = Vector2(1.6, 1.6)
+
+[node name="Mirror" parent="Suspects" instance=ExtResource("mirror")]
+position = Vector2(105, 0)
+
+[node name="Clockman" parent="Suspects" instance=ExtResource("clockman")]
+position = Vector2(310, 0)
+
+[node name="Trophy" parent="Suspects" instance=ExtResource("trophy")]
+position = Vector2(515, 0)

@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_classroom.webp" id="backdrop"]
+
+[node name="ClassroomRoom" instance=ExtResource("base")]
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Kite" parent="Window" index="1"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(39, 51)
+scale = Vector2(0.34, 0.34)
+
+[node name="ChildShadow" parent="." index="2"]
+position = Vector2(168, 268)
+scale = Vector2(0.42, 0.42)
+
+[node name="Rank" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 94
+offset_top = 160
+offset_right = 162
+offset_bottom = 190
+id = &"rank"
+
+[node name="Chart" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 210
+offset_top = 98
+offset_right = 310
+offset_bottom = 182
+id = &"chart"
+
+[node name="Desk" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 184
+offset_top = 290
+offset_right = 246
+offset_bottom = 318
+id = &"desk"
+
+[node name="Bag" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 556
+offset_top = 306
+offset_right = 618
+offset_bottom = 382
+id = &"bag"
+
+[node name="Clock2" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 184
+offset_top = 10
+offset_right = 230
+offset_bottom = 56
+id = &"clock2"
+
+[node name="ShadowClassroom" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 173.88
+offset_top = 266.32
+offset_right = 225.96
+offset_bottom = 378.88
+id = &"shadow_classroom"

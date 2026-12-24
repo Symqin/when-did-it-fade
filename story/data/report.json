@@ -1,0 +1,37 @@
+{
+	"hours": [
+		{
+			"time": "3:00",
+			"why_not": [
+				{ "who": "photographer", "mood": "think", "text": "At three she was laughing. I have the photo. It cannot be three." }
+			]
+		},
+		{
+			"time": "10:07",
+			"why_not": [
+				{ "who": "archivist", "mood": "think", "text": "At 10:07 she was seventeenth. She still drew a kite. No." }
+			]
+		},
+		{
+			"time": "6:46",
+			"why_not": [
+				{ "who": "archivist", "mood": "think", "text": "At 6:46 she looked out of the window. The dead do not do that." }
+			]
+		}
+	],
+	"left_empty_at_once": [
+		{ "who": "photographer", "mood": "tired", "text": "Empty? We had three hours to choose from." },
+		{ "who": "archivist", "mood": "soft", "text": "She was there at every one of them." }
+	],
+	"left_empty_after_an_hour": [
+		{ "who": "photographer", "mood": "tired", "text": "You cannot file it like that. There is nothing in the box." },
+		{ "who": "archivist", "mood": "soft", "text": "That is what we found." }
+	],
+	"decision": {
+		"text": "The pen is waiting.",
+		"options": [
+			{ "value": "freeze", "text": "Freeze time" },
+			{ "value": "close", "text": "Close the case", "primary": true }
+		]
+	}
+}

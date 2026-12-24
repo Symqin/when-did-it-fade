@@ -1,0 +1,92 @@
+class_name StoryLibrary
+extends RefCounted
+## The whole story, read from the files in story/data.
+
+const FOLDER := "res://story/data/"
+## The chapters in the order in which they are played.
+const CHAPTER_FILES: Array[String] = [
+	"chapter_1_childhood_room.json",
+	"chapter_2_classroom.json",
+	"chapter_3_office.json",
+	"chapter_4_present_room.json",
+]
+
+var chapters: Array[Chapter] = []
+var title: TitleText
+var investigation: InvestigationText
+var last_photo: LastPhotoText
+var report: ReportText
+var freeze_ending: FreezeEndingText
+var close_ending: CloseEndingText
+var animation_viewer: AnimationViewerText
+
+
+static func load_all() -> StoryLibrary:
+	var story := StoryLibrary.new()
+	for file_name in CHAPTER_FILES:
+		story.chapters.append(Chapter.from_dict(_read(file_name)))
+	story.title = TitleText.from_dict(_read("title.json"))
+	story.investigation = InvestigationText.from_dict(_read("investigation.json"))
+	story.last_photo = LastPhotoText.from_dict(_read("last_photo.json"))
+	story.report = ReportText.from_dict(_read("report.json"))
+	story.freeze_ending = FreezeEndingText.from_dict(_read("ending_freeze_time.json"))
+	story.close_ending = CloseEndingText.from_dict(_read("ending_close_the_case.json"))
+	story.animation_viewer = AnimationViewerText.from_dict(_read("animation_viewer.json"))
+	if OS.is_debug_build():
+		for problem in StoryValidator.find_problems(story):
+			push_error("Story: " + problem)
+	return story
+
+
+## The photo with this id, or null when no chapter asks for it.
+func find_photo(photo_id: StringName) -> Photo:
+	if photo_id == last_photo.take_photo.spot.id:
+		return Photo.of_the_last(last_photo.room)
+	for chapter in chapters:
+		if chapter.shadow.id == photo_id:
+			return Photo.of_shadow(chapter)
+		var spot := chapter.find_spot(photo_id)
+		if spot != null:
+			return Photo.of_spot(chapter, spot)
+	return null
+
+
+func find_photos(photo_ids: Array[StringName]) -> Array[Photo]:
+	var photos: Array[Photo] = []
+	for photo_id in photo_ids:
+		var photo := find_photo(photo_id)
+		if photo != null:
+			photos.append(photo)
+	return photos
+
+
+## Every photo there is, the last one included.
+func all_photo_ids() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for chapter in chapters:
+		ids.append_array(chapter.photo_ids())
+	ids.append(last_photo.take_photo.spot.id)
+	return ids
+
+
+## The hours on the clocks that have been photographed.
+func hours_on(photo_ids: Array[StringName]) -> Array[String]:
+	var hours: Array[String] = []
+	for chapter in chapters:
+		if chapter.clock_time != "" and chapter.clock_spot in photo_ids:
+			hours.append(chapter.clock_time)
+	return hours
+
+
+func last_chapter() -> Chapter:
+	return chapters.back()
+
+
+static func _read(file_name: String) -> Dictionary:
+	var parser := JSON.new()
+	var error := parser.parse(FileAccess.get_file_as_string(FOLDER + file_name))
+	if error != OK or parser.data is not Dictionary:
+		push_error("Story: %s, line %d: %s" % [
+				file_name, parser.get_error_line(), parser.get_error_message()])
+		return {}
+	return parser.data

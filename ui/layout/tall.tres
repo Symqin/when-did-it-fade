@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ScreenLayout" format=3]
+
+[ext_resource type="Script" path="res://ui/layout/screen_layout.gd" id="1_layout"]
+[ext_resource type="PackedScene" path="res://ui/pages/tall_page.tscn" id="2_page"]
+[ext_resource type="Theme" path="res://ui/layout/tall_theme.tres" id="3_theme"]
+
+[resource]
+script = ExtResource("1_layout")
+page = ExtResource("2_page")
+theme = ExtResource("3_theme")
+is_stacked = true
+words_min_height = 141.0
+portrait_size = Vector2(190, 200)
+detective_face = Vector2(64, 76)
+option_width = 440.0
+bare_option_width = 220.0
+has_side_column = false
+most_columns = 2
+photo_min_height = 200.0

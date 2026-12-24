@@ -1,0 +1,51 @@
+class_name SuspectFigure
+extends Node2D
+## Somebody who is questioned. The origin is on the floor, between the feet.
+##
+## How they stand, sway, talk and come in is made in the scenes: pictures, bones and the
+## animations idle, loose_parts, habit, talk and enter, which the AnimationTree adds up.
+
+signal entered
+
+## How quickly the body joins in when talking starts, and rests when it stops.
+@export_range(1.0, 20.0, 0.5) var talk_easing := 6.0
+## Everybody starts at another moment of their idle animations, up to this many seconds.
+@export_range(0.0, 60.0, 1.0, "suffix:s") var latest_start := 40.0
+
+var is_talking := false
+
+var _time_rate := 1.0
+var _talk_amount := 0.0
+
+@onready var _animations: AnimationTree = %AnimationTree
+
+
+func _ready() -> void:
+	_animations.active = true
+	_animations.animation_finished.connect(_on_animation_finished)
+	_animations.set(&"parameters/Start/seek_request", randf() * latest_start)
+
+
+func _process(delta: float) -> void:
+	var wanted := 1.0 if is_talking else 0.0
+	_talk_amount = lerpf(wanted, _talk_amount, exp(-delta * _time_rate * talk_easing))
+	_animations.set(&"parameters/Talking/add_amount", _talk_amount)
+
+
+## Comes in from the side; entered follows when the figure has arrived.
+func enter() -> void:
+	_animations.set(
+			&"parameters/Entrance/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	# Without this the figure would stand at its place for one frame.
+	_animations.advance(0.0)
+
+
+## 1 is normal speed, 0 stands still.
+func set_time_rate(rate: float) -> void:
+	_time_rate = rate
+	_animations.set(&"parameters/Time/scale", rate)
+
+
+func _on_animation_finished(animation: StringName) -> void:
+	if animation == &"enter":
+		entered.emit()

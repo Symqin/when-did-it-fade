@@ -1,0 +1,351 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/stage_view.gd" id="stage"]
+[ext_resource type="Script" path="res://stage/cast.gd" id="cast"]
+[ext_resource type="Script" path="res://stage/look/stage_look.gd" id="look_script"]
+[ext_resource type="Script" path="res://stage/rooms/spot_layer.gd" id="spot_layer"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/title.webp" id="title"]
+[ext_resource type="Shader" path="res://stage/look/pale_veil.gdshader" id="pale_veil"]
+[ext_resource type="Shader" path="res://stage/look/picture_look.gdshader" id="picture_look"]
+[ext_resource type="PackedScene" path="res://stage/characters/photographer.tscn" id="photographer"]
+[ext_resource type="PackedScene" path="res://stage/characters/archivist.tscn" id="archivist"]
+[ext_resource type="PackedScene" path="res://stage/characters/woman.tscn" id="woman"]
+[ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="mirror"]
+[ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="clockman"]
+[ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="trophy"]
+
+[sub_resource type="ShaderMaterial" id="paleness"]
+resource_local_to_scene = true
+shader = ExtResource("pale_veil")
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="colors"]
+resource_local_to_scene = true
+shader = ExtResource("picture_look")
+shader_parameter/saturation = 1.0
+shader_parameter/contrast = 1.0
+shader_parameter/brightness = 1.0
+
+[sub_resource type="Animation" id="normal"]
+resource_name = "normal"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/saturation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shape/Frame/Picture/Veil:material:shader_parameter/strength")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="faded"]
+resource_name = "faded"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/saturation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shape/Frame/Picture/Veil:material:shader_parameter/strength")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="frozen"]
+resource_name = "frozen"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/saturation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.85]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shape/Frame/Picture/Look:material:shader_parameter/brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.08]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shape/Frame/Picture/Veil:material:shader_parameter/strength")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.75]
+}
+
+[sub_resource type="AnimationLibrary" id="look_library"]
+_data = {
+&"normal": SubResource("normal"),
+&"faded": SubResource("faded"),
+&"frozen": SubResource("frozen")
+}
+
+[sub_resource type="Animation" id="flash_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Frame/Flash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="flash"]
+resource_name = "flash"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape/Frame/Flash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="flash_library"]
+_data = {
+&"RESET": SubResource("flash_reset"),
+&"flash": SubResource("flash")
+}
+
+[node name="StageView" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1264.0
+offset_bottom = 790.0
+script = ExtResource("stage")
+suspect_scenes = Dictionary[StringName, PackedScene]({
+&"mirror": ExtResource("mirror"),
+&"clockman": ExtResource("clockman"),
+&"trophy": ExtResource("trophy")
+})
+
+[node name="Shape" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+ratio = 1.6
+
+[node name="Frame" type="Control" parent="Shape"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Picture" type="Control" parent="Shape/Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="Title" type="TextureRect" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 636.0
+offset_bottom = 399.0
+mouse_filter = 2
+texture = ExtResource("title")
+expand_mode = 1
+
+[node name="RoomPlace" type="Control" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="RoomCopy" type="BackBufferCopy" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+visible = false
+copy_mode = 2
+
+[node name="People" type="Node2D" parent="Shape/Frame/Picture"]
+
+[node name="SuspectPlace" type="Node2D" parent="Shape/Frame/Picture/People"]
+unique_name_in_owner = true
+
+[node name="Cast" type="Node2D" parent="Shape/Frame/Picture/People"]
+unique_name_in_owner = true
+position = Vector2(0, 386)
+script = ExtResource("cast")
+character_scenes = Dictionary[StringName, PackedScene]({
+&"photographer": ExtResource("photographer"),
+&"archivist": ExtResource("archivist"),
+&"woman": ExtResource("woman")
+})
+
+[node name="Veil" type="ColorRect" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("paleness")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="PictureCopy" type="BackBufferCopy" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+visible = false
+copy_mode = 2
+
+[node name="Look" type="ColorRect" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("colors")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="SpotPlace" type="Control" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("spot_layer")
+
+[node name="Flash" type="ColorRect" parent="Shape/Frame"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="LookPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("look_script")
+libraries/ = SubResource("look_library")
+playback_default_blend_time = 0.6
+
+[node name="FlashPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("flash_library")

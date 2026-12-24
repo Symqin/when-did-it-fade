@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/steps/freeze_ending.gd" id="freeze_ending_gd"]
+[ext_resource type="PackedScene" path="res://game/places/door.tscn" id="door_tscn"]
+[ext_resource type="PackedScene" path="res://game/places/first_places.tscn" id="first_places_tscn"]
+[ext_resource type="PackedScene" path="res://game/places/last_photo_places.tscn" id="last_photo_places_tscn"]
+
+[node name="FreezeEnding" type="Node"]
+script = ExtResource("freeze_ending_gd")
+
+[node name="Door" parent="." instance=ExtResource("door_tscn")]
+unique_name_in_owner = true
+
+[node name="FirstPlaces" parent="." instance=ExtResource("first_places_tscn")]
+unique_name_in_owner = true
+
+[node name="LastPhotoPlaces" parent="." instance=ExtResource("last_photo_places_tscn")]
+unique_name_in_owner = true
+visible = false
+editor_description = "In another room than the rest, therefore hidden. Edit it in its own scene."

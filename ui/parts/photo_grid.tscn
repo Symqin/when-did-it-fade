@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/parts/photo_grid.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/photo_cell.tscn" id="2_cell"]
+
+[node name="PhotoGrid" type="GridContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+theme_type_variation = &"PhotoRows"
+columns = 4
+script = ExtResource("1_script")
+cell_scene = ExtResource("2_cell")

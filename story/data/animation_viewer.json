@@ -1,0 +1,15 @@
+{
+	"heading": "Animations",
+	"actions": [
+		{ "value": "walk", "text": "Walk" },
+		{ "value": "stand", "text": "Stand" },
+		{ "value": "aim", "text": "Take a photo" },
+		{ "value": "think", "text": "Think" },
+		{ "value": "surprise", "text": "Surprise" },
+		{ "value": "sad", "text": "Sad" },
+		{ "value": "talk", "text": "Talk" }
+	],
+	"slow_motion": "Slow motion",
+	"normal_speed": "Normal speed",
+	"back": "Back"
+}

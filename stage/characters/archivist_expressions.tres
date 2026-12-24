@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Expressions" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_soft.webp" id="1_i0jrm"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_think.webp" id="2_h0hwu"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_tired.webp" id="3_hkx50"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_cry.webp" id="4_imipv"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_shock.webp" id="5_427ud"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_soft.webp" id="6_aeh4y"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_think.webp" id="7_lungj"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_tired.webp" id="8_dcj8q"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_cry.webp" id="9_34uoo"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_shock.webp" id="10_62y8y"]
+[ext_resource type="Script" path="res://stage/characters/expressions.gd" id="11_l3gqm"]
+
+[resource]
+script = ExtResource("11_l3gqm")
+eyes = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("4_imipv"),
+&"shock": ExtResource("5_427ud"),
+&"soft": ExtResource("1_i0jrm"),
+&"think": ExtResource("2_h0hwu"),
+&"tired": ExtResource("3_hkx50")
+})
+mouths = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("9_34uoo"),
+&"shock": ExtResource("10_62y8y"),
+&"soft": ExtResource("6_aeh4y"),
+&"think": ExtResource("7_lungj"),
+&"tired": ExtResource("8_dcj8q")
+})

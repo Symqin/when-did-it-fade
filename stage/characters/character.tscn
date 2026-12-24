@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/actor.gd" id="1_a3hfj"]
+[ext_resource type="Texture2D" path="res://stage/rig/soft_shadow.tres" id="2_3issp"]
+[ext_resource type="Script" path="res://stage/rig/ground_shadow.gd" id="3_rg0h3"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="4_fbmbn"]
+[ext_resource type="Script" path="res://stage/rig/lifted_step.gd" id="5_3k5ti"]
+[ext_resource type="Script" path="res://stage/characters/face.gd" id="6_l4mvk"]
+
+[sub_resource type="Animation" id="Animation_7wiep"]
+length = 0.2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Figure/Drawing/Head/Eyes:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.1), Vector2(1, 0.1), Vector2(1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Face")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.07),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_mood"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_he4sm"]
+_data = {
+&"blink": SubResource("Animation_7wiep")
+}
+
+[node name="Character" type="Node2D" unique_id=1138645435]
+use_parent_material = true
+script = ExtResource("1_a3hfj")
+
+[node name="Shadows" type="Node2D" parent="." unique_id=1991979443]
+use_parent_material = true
+
+[node name="BodyShadow" type="Sprite2D" parent="Shadows" unique_id=927075862 node_paths=PackedStringArray("caster")]
+process_priority = 10
+modulate = Color(1, 1, 1, 0.8)
+use_parent_material = true
+position = Vector2(15, 3.2)
+rotation = 0.07304057
+scale = Vector2(0.6423376, 0.1)
+skew = -0.073040605
+texture = ExtResource("2_3issp")
+script = ExtResource("3_rg0h3")
+caster = NodePath("../../Figure/Skeleton/Body/Pelvis")
+beside = 15.0
+
+[node name="FootShadowLeft" type="Sprite2D" parent="Shadows" unique_id=601751919 node_paths=PackedStringArray("caster")]
+process_priority = 10
+use_parent_material = true
+position = Vector2(0, 0.5)
+scale = Vector2(0.2421875, 0.0421875)
+texture = ExtResource("4_fbmbn")
+script = ExtResource("3_rg0h3")
+caster = NodePath("../../Figure/Targets/FootLeft/Step/Sole")
+gone_at = 6.0
+
+[node name="FootShadowRight" type="Sprite2D" parent="Shadows" unique_id=1192146979 node_paths=PackedStringArray("caster")]
+process_priority = 10
+use_parent_material = true
+position = Vector2(0, 0.5)
+scale = Vector2(0.2421875, 0.0421875)
+texture = ExtResource("4_fbmbn")
+script = ExtResource("3_rg0h3")
+caster = NodePath("../../Figure/Targets/FootRight/Step/Sole")
+gone_at = 6.0
+
+[node name="Figure" type="Node2D" parent="." unique_id=762186847]
+unique_name_in_owner = true
+use_parent_material = true
+scale = Vector2(0.28, 0.28)
+
+[node name="Drawing" type="Node2D" parent="Figure" unique_id=106891173]
+use_parent_material = true
+
+[node name="Head" type="Node2D" parent="Figure/Drawing" unique_id=1630640913]
+use_parent_material = true
+
+[node name="Skin" type="Sprite2D" parent="Figure/Drawing/Head" unique_id=172378170]
+use_parent_material = true
+
+[node name="Eyes" type="Node2D" parent="Figure/Drawing/Head" unique_id=1562348713]
+use_parent_material = true
+position = Vector2(0, 6)
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Head/Eyes" unique_id=1898511904]
+use_parent_material = true
+
+[node name="Mouth" type="Node2D" parent="Figure/Drawing" unique_id=448068416]
+use_parent_material = true
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
+use_parent_material = true
+
+[node name="Targets" type="Node2D" parent="Figure" unique_id=984938933]
+use_parent_material = true
+
+[node name="FootLeft" type="Marker2D" parent="Figure/Targets" unique_id=934603748]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(-30, -20)
+gizmo_extents = 14.0
+
+[node name="Step" type="Marker2D" parent="Figure/Targets/FootLeft" unique_id=719776374]
+use_parent_material = true
+script = ExtResource("5_3k5ti")
+
+[node name="Ankle" type="Marker2D" parent="Figure/Targets/FootLeft/Step" unique_id=897773031]
+use_parent_material = true
+position = Vector2(0, -36)
+gizmo_extents = 14.0
+
+[node name="Sole" type="Marker2D" parent="Figure/Targets/FootLeft/Step" unique_id=473482893]
+use_parent_material = true
+position = Vector2(18, 20)
+gizmo_extents = 14.0
+
+[node name="FootRight" type="Marker2D" parent="Figure/Targets" unique_id=350301138]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(30, -20)
+gizmo_extents = 14.0
+
+[node name="Step" type="Marker2D" parent="Figure/Targets/FootRight" unique_id=1176682147]
+use_parent_material = true
+script = ExtResource("5_3k5ti")
+
+[node name="Ankle" type="Marker2D" parent="Figure/Targets/FootRight/Step" unique_id=278610593]
+use_parent_material = true
+position = Vector2(0, -36)
+gizmo_extents = 14.0
+
+[node name="Sole" type="Marker2D" parent="Figure/Targets/FootRight/Step" unique_id=1896851437]
+use_parent_material = true
+position = Vector2(18, 20)
+gizmo_extents = 14.0
+
+[node name="Skeleton" type="Skeleton2D" parent="Figure" unique_id=1386355491]
+use_parent_material = true
+
+[node name="Body" type="Bone2D" parent="Figure/Skeleton" unique_id=544960437]
+use_parent_material = true
+position = Vector2(0, -264)
+rest = Transform2D(1, 0, 0, 1, 0, -264)
+auto_calculate_length_and_angle = false
+length = 40.0
+bone_angle = 0.0
+
+[node name="Pelvis" type="Bone2D" parent="Figure/Skeleton/Body" unique_id=354653983]
+use_parent_material = true
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 30.0
+bone_angle = 0.0
+
+[node name="Chest" type="Bone2D" parent="Figure/Skeleton/Body/Pelvis" unique_id=1745307239]
+use_parent_material = true
+position = Vector2(0, -80)
+rest = Transform2D(1, 0, 0, 1, 0, -80)
+auto_calculate_length_and_angle = false
+length = 100.0
+bone_angle = 0.0
+
+[node name="Neck" type="Bone2D" parent="Figure/Skeleton/Body/Pelvis/Chest" unique_id=2084736576]
+use_parent_material = true
+position = Vector2(0, -150)
+rest = Transform2D(1, 0, 0, 1, 0, -150)
+auto_calculate_length_and_angle = false
+length = 40.0
+bone_angle = 0.0
+
+[node name="Head" type="Bone2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck" unique_id=1405059389]
+use_parent_material = true
+position = Vector2(0, -70)
+rest = Transform2D(1, 0, 0, 1, 0, -70)
+auto_calculate_length_and_angle = false
+length = 80.0
+bone_angle = 0.0
+
+[node name="MovesHead" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck/Head" unique_id=2112767130]
+use_parent_material = true
+remote_path = NodePath("../../../../../../../Drawing/Head")
+
+[node name="MovesMouth" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck/Head" unique_id=1216080428]
+use_parent_material = true
+remote_path = NodePath("../../../../../../../Drawing/Mouth")
+
+[node name="Reaches" type="Node" parent="Figure" unique_id=1768470281]
+
+[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "mouth")]
+unique_name_in_owner = true
+script = ExtResource("6_l4mvk")
+eyes = NodePath("../Figure/Drawing/Head/Eyes/Picture")
+mouth = NodePath("../Figure/Drawing/Mouth/Picture")
+
+[node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_he4sm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266699444]
+unique_name_in_owner = true
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=313483891]
+unique_name_in_owner = true
+callback_mode_process = 2
+anim_player = NodePath("../AnimationPlayer")

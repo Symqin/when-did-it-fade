@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/pages/page_shape.gd" id="1_shape"]
+[ext_resource type="Script" path="res://ui/pages/picture_slot.gd" id="2_picture"]
+[ext_resource type="Script" path="res://ui/pages/width_limit.gd" id="3_limit"]
+
+[node name="WidePage" type="Control" node_paths=PackedStringArray("picture_slot", "heading_slot", "buttons_slot", "panel_slot", "strip_slot", "strip_room")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_shape")
+picture_slot = NodePath("Column/PictureFit/PictureSlot")
+heading_slot = NodePath("HeadingSlot")
+buttons_slot = NodePath("ButtonsSlot")
+panel_slot = NodePath("PanelSlot")
+strip_slot = NodePath("Column/StripRoom/StripSlot")
+strip_room = NodePath("Column/StripRoom")
+is_heading_over_picture = true
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PictureFit" type="AspectRatioContainer" parent="Column"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 1.6
+
+[node name="PictureSlot" type="Control" parent="Column/PictureFit"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_picture")
+
+[node name="StripRoom" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StripSlot" type="MarginContainer" parent="Column/StripRoom"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 3
+script = ExtResource("3_limit")
+widest = 1584.0
+
+[node name="HeadingSlot" type="MarginContainer" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 20.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="ButtonsSlot" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 18.0
+offset_right = -14.0
+offset_bottom = 18.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="PanelSlot" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 22
+script = ExtResource("3_limit")
+widest = 1332.0

@@ -1,0 +1,85 @@
+{
+	"id": "childhood_room",
+	"title": "Chapter 1: Childhood room",
+	"room": "room_childhood",
+	"wall_color": "#f2c98a",
+	"clock": {
+		"spot": "clock1",
+		"time": "3:00"
+	},
+	"intro": [
+		{ "who": "photographer", "mood": "excited", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
+		{ "who": "archivist", "mood": "tired", "text": "Someone died. We were asked for the hour." },
+		{ "who": "photographer", "mood": "happy", "text": "Right, right. Who was it?" },
+		{ "who": "archivist", "mood": "tired", "text": "The form does not say." },
+		{ "who": "photographer", "mood": "happy", "text": "A mystery victim! I take the photos, you do the frowning. Deal?" }
+	],
+	"spots": [
+		{
+			"id": "bear",
+			"label": "Bear",
+			"photographer": "Smile, sir! ...He is a professional. Look at that face.",
+			"archivist": "One ear is worn flat. She slept on that side."
+		},
+		{
+			"id": "drawing",
+			"label": "Crayon drawing",
+			"photographer": "A person, holding a kite! Museum quality.",
+			"archivist": "She pressed so hard that the paper is dented."
+		},
+		{
+			"id": "kite",
+			"label": "Kite in the window",
+			"photographer": "It is right outside! Somebody must be holding the string.",
+			"archivist": "I followed the string down. It ends inside this room."
+		},
+		{
+			"id": "clock1",
+			"label": "Wall clock",
+			"photographer": "Three on the dot. Snack time!",
+			"archivist": "It is not ticking. I have never heard it tick."
+		},
+		{
+			"id": "marks",
+			"label": "Height marks",
+			"photographer": "Four, five, six, seven! She was shooting up!",
+			"archivist": "There is plenty of wall above seven."
+		}
+	],
+	"shadow": {
+		"id": "shadow_childhood_room",
+		"label": "Small shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "shock", "text": "Did you see that? A tiny ghost!" },
+			{ "who": "archivist", "mood": "think", "text": "Ghosts come after. She is not after." }
+		]
+	},
+	"board": [
+		{
+			"question": "We need an hour for the form. Which photo gives us one?",
+			"answer": [
+				"clock1"
+			],
+			"nudge": "Something in here with hands, and no pulse.",
+			"after": [
+				{ "who": "archivist", "mood": "tired", "text": "Three o'clock. I will write it in pencil." }
+			]
+		},
+		{
+			"question": "This room belonged to somebody who loved one thing more than the rest. Which two photos agree on it?",
+			"answer": [
+				"drawing",
+				"kite"
+			],
+			"nudge": "One is on the wall. One is in the sky.",
+			"after": [
+				{ "who": "photographer", "mood": "happy", "text": "She drew it and then she got one. Best day ever!" },
+				{ "who": "archivist", "mood": "tired", "text": "Or the other way round. Next room." }
+			]
+		}
+	],
+	"suspects": [],
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "text": "That is all of them. Give me the photos." }
+	]
+}

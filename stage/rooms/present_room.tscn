@@ -1,0 +1,423 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="backdrop"]
+[ext_resource type="Script" path="res://stage/rooms/present_room.gd" id="present"]
+[ext_resource type="Shader" path="res://stage/rooms/daylight.gdshader" id="daylight_shader"]
+[ext_resource type="PackedScene" path="res://stage/props/pinned_drawing.tscn" id="pinned_drawing"]
+[ext_resource type="Texture2D" path="res://assets/art/props/curtain_daylight.webp" id="daylight"]
+[ext_resource type="Texture2D" path="res://assets/art/props/curtain_shut.webp" id="curtain_shut"]
+[ext_resource type="Texture2D" path="res://assets/art/props/curtain_tied.webp" id="curtain_tied"]
+[ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="floor_drawing"]
+[ext_resource type="Texture2D" path="res://assets/art/props/red_pencil.webp" id="pencil"]
+
+[sub_resource type="ShaderMaterial" id="growing_light"]
+resource_local_to_scene = true
+shader = ExtResource("daylight_shader")
+shader_parameter/center = Vector2(155.6, 574.7)
+shader_parameter/radius = 1081.0
+shader_parameter/full_until = 0.62
+shader_parameter/growth = 0.08
+
+[sub_resource type="Animation" id="curtain_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CurtainShut:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CurtainShut:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CurtainTied:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CurtainTied:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Daylight:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Daylight:material:shader_parameter/growth")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.08]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Window/Kite:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="open"]
+resource_name = "open"
+length = 3.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CurtainShut:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.55, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CurtainShut:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.9, 1.3),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CurtainTied:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Vector2(1.8, 1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CurtainTied:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.9),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Daylight:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 1.9),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Daylight:material:shader_parameter/growth")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 3.3),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [0.08, 1]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Window/Kite:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"curtain_opened"],
+"method": &"emit_signal"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="curtain_library"]
+_data = {
+&"RESET": SubResource("curtain_reset"),
+&"open": SubResource("open")
+}
+
+[sub_resource type="Animation" id="pencil_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pencil:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(408, 366)]
+}
+
+[sub_resource type="Animation" id="roll_in"]
+resource_name = "roll_in"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pencil:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(0.3333333333333333, 1),
+"update": 0,
+"values": [Vector2(478, 360), Vector2(408, 366)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"pencil_arrived"],
+"method": &"emit_signal"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="pencil_library"]
+_data = {
+&"RESET": SubResource("pencil_reset"),
+&"roll_in": SubResource("roll_in")
+}
+
+[node name="PresentRoom" instance=ExtResource("base")]
+script = ExtResource("present")
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Daylight" type="Sprite2D" parent="." index="1"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("growing_light")
+position = Vector2(96, 399.46)
+rotation = -1.5707964
+scale = Vector2(0.70336, 0.70284)
+texture = ExtResource("daylight")
+centered = false
+
+[node name="CurtainShut" type="Node2D" parent="." index="2"]
+position = Vector2(384, 0)
+
+[node name="Cloth" type="Sprite2D" parent="CurtainShut" index="0"]
+position = Vector2(-8, 32)
+scale = Vector2(0.31304, 0.3127)
+texture = ExtResource("curtain_shut")
+centered = false
+
+[node name="CurtainTied" type="Node2D" parent="." index="3"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(384, 0)
+
+[node name="Cloth" type="Sprite2D" parent="CurtainTied" index="0"]
+position = Vector2(-8.166, 31.917)
+scale = Vector2(0.42421, 0.42412)
+texture = ExtResource("curtain_tied")
+centered = false
+
+[node name="FloorDrawing" type="Sprite2D" parent="." index="4"]
+unique_name_in_owner = true
+position = Vector2(285, 361)
+rotation = -0.07983
+scale = Vector2(0.105383, 0.073287)
+skew = 0.76354
+texture = ExtResource("floor_drawing")
+centered = false
+offset = Vector2(-9.52, -9.5)
+
+[node name="PinnedDrawing" parent="." index="5" instance=ExtResource("pinned_drawing")]
+unique_name_in_owner = true
+position = Vector2(177, 94)
+rotation = -0.041888
+scale = Vector2(0.27, 0.27)
+
+[node name="Pencil" type="Sprite2D" parent="." index="6"]
+unique_name_in_owner = true
+position = Vector2(408, 366)
+scale = Vector2(0.17279, 0.17222)
+texture = ExtResource("pencil")
+centered = false
+offset = Vector2(-14.35, -36)
+
+[node name="Kite" parent="Window" index="1"]
+position = Vector2(47, 47)
+scale = Vector2(0.16, 0.16)
+
+[node name="ChildShadow" parent="." index="8"]
+position = Vector2(276, 176)
+scale = Vector2(0.8, 0.8)
+
+[node name="Wallb" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 96
+offset_top = 50
+offset_right = 330
+offset_bottom = 204
+id = &"wallb"
+
+[node name="Bed" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 28
+offset_top = 312
+offset_right = 256
+offset_bottom = 370
+id = &"bed"
+
+[node name="Box" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 500
+offset_top = 284
+offset_right = 592
+offset_bottom = 372
+id = &"box"
+
+[node name="Marks4" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 582
+offset_top = 130
+offset_right = 628
+offset_bottom = 280
+id = &"marks4"
+
+[node name="Notes" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 296
+offset_top = 348
+offset_right = 374
+offset_bottom = 398
+id = &"notes"
+
+[node name="ShadowPresentRoom" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 287.2
+offset_top = 172.8
+offset_right = 386.4
+offset_bottom = 386.8
+id = &"shadow_present_room"
+
+[node name="Us" parent="Spots" index="6" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 284
+offset_top = 178
+offset_right = 376
+offset_bottom = 386
+id = &"us"
+
+[node name="Curtain" parent="Spots" index="7" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 384
+offset_top = 40
+offset_right = 442
+offset_bottom = 216
+id = &"curtain"
+
+[node name="Pencil" parent="Spots" index="8" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 400
+offset_top = 354
+offset_right = 452
+offset_bottom = 378
+id = &"pencil"
+
+[node name="FloorDrawing" parent="Spots" index="9" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 262
+offset_top = 352
+offset_right = 360
+offset_bottom = 392
+id = &"floor_drawing"
+
+[node name="CurtainPlayer" type="AnimationPlayer" parent="." index="12"]
+unique_name_in_owner = true
+libraries/ = SubResource("curtain_library")
+
+[node name="PencilPlayer" type="AnimationPlayer" parent="." index="13"]
+unique_name_in_owner = true
+libraries/ = SubResource("pencil_library")
