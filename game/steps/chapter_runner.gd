@@ -87,6 +87,7 @@ func _investigate() -> void:
 
 
 func _prepare_room() -> void:
+	await stage.load_room(_chapter.room)
 	GameState.chapter_index = chapter_index
 	GameState.save_progress()
 	set_surroundings(_chapter.title, _chapter.wall_color)

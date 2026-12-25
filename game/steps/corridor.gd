@@ -45,6 +45,7 @@ func _let_photographer_go() -> void:
 
 func _show_corridor() -> void:
 	var corridors := story.corridors
+	await stage.load_room(corridors.room)
 	set_surroundings(corridors.heading, corridors.wall_color)
 	stage.show_room(corridors.room)
 	stage.show_corridor_progress(chapter_index + 1)

@@ -294,4 +294,6 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
+[connection signal="scene_changed" from="Screen/Page/PictureFrame/TitleCard" to="Screen/Page" method="_on_title_card_scene_changed"]
+
 [editable path="Screen/Page/WidePage"]

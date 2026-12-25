@@ -77,7 +77,6 @@ func _play_case() -> void:
 
 
 func _play_until_the_report() -> void:
-	ui.set_bar_visible(true)
 	for index in range(GameState.chapter_index, story.chapters.size()):
 		await _play_chapter(index)
 	if not GameState.is_finished(LastPhoto.FINISHED):

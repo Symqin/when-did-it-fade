@@ -24,7 +24,10 @@ var _tween: Tween
 ## Without the strip, as on the title screen, the picture takes the whole height, and the
 ## heading makes way for the title that is painted in the picture.
 func set_strip_room(is_needed: bool, is_soft := true) -> void:
-	heading_slot.visible = is_needed
+	if not is_needed or not is_soft:
+		heading_slot.visible = is_needed
+	elif not heading_slot.visible:
+		Motion.fade_in(heading_slot, ROOM_SECONDS)
 	if not strip_room:
 		return
 	if _tween:

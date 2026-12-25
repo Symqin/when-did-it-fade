@@ -44,6 +44,13 @@ func set_strip_room(is_needed: bool) -> void:
 	shape.set_strip_room(is_needed)
 
 
+## The case begins: while the card hides the picture, the heading and the buttons come.
+func _on_title_card_scene_changed() -> void:
+	set_strip_room(true)
+	if not buttons.visible:
+		Motion.fade_in(buttons, PageShape.ROOM_SECONDS)
+
+
 func _place_picture() -> void:
 	_picture.position = shape.picture_slot.global_position - global_position
 	_picture.size = shape.picture_slot.size

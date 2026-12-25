@@ -25,6 +25,10 @@ func show_title() -> void:
 	events.append("title")
 
 
+func load_room(_room: StringName) -> void:
+	pass
+
+
 func show_room(p_room: StringName) -> void:
 	shown_room = p_room
 	shown_spots.clear()

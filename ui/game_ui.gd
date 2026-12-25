@@ -159,7 +159,6 @@ func hide_panel() -> void:
 func title_card(
 		title: String, subtitle: String, seconds: float,
 		while_covered := Callable()) -> void:
-	_page.set_strip_room(true)
 	await _title_card.present(title, subtitle, seconds, while_covered)
 
 

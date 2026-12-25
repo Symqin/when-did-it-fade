@@ -38,6 +38,8 @@ var _is_frozen := false
 var _suspect: SuspectFigure
 ## Null while the title is shown.
 var _room: Room
+## Loaded, but not shown yet. Without this it would be forgotten at once.
+var _next_room: PackedScene
 
 @onready var _frame: Control = %Frame
 @onready var _picture: Control = %Picture
@@ -87,11 +89,21 @@ func show_title() -> void:
 	room_shown.emit(&"")
 
 
+## Await it before showing a room, while the picture is hidden: everything else keeps moving.
+func load_room(room: StringName) -> void:
+	var path := RoomPlan.SCENES[room]
+	ResourceLoader.load_threaded_request(path)
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	_next_room = ResourceLoader.load_threaded_get(path)
+
+
 ## Shows a room and resets everything in it, also frozen time. Characters stay.
 func show_room(room: StringName) -> void:
 	_leave_room()
 	_title.hide()
 	_room = (load(RoomPlan.SCENES[room]) as PackedScene).instantiate()
+	_next_room = null
 	_room_place.add_child(_room)
 	_room.set_time_rate(_time_rate)
 	_people.material = _room.light_on_people
