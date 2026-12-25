@@ -80,6 +80,6 @@ func _options(has_saved_case: bool) -> Array[MenuOption]:
 		options.append(MenuOption.new(text.load_case, LOAD_CASE))
 	options.append(MenuOption.new(text.settings, SETTINGS))
 	options.append(MenuOption.new(text.watch_animations, WATCH_ANIMATIONS))
-	if not (OS.has_feature("web") or OS.has_feature("mobile")):
+	if not OS.has_feature("web"):
 		options.append(MenuOption.new(text.quit, QUIT))
 	return options

@@ -57,6 +57,9 @@ func apply_layout(layout: ScreenLayout) -> void:
 	_name_tag.reparent(_head if is_narrow else _tag_holder, false)
 	_name_tag.position = TAG_POSITION
 	_name_tag.custom_minimum_size.x = 0.0 if layout.is_sideways else TAG_WIDTH
+	# Beside the picture the tag takes the room that is left, so it never sticks out of the paper.
+	_name_tag.size_flags_horizontal = (Control.SIZE_EXPAND_FILL if layout.is_sideways
+			else Control.SIZE_FILL)
 	_portrait_paper.custom_minimum_size = layout.portrait_size
 	_portrait_paper.offset_transform_scale = Vector2.ONE * layout.portrait_zoom
 	_line.custom_minimum_size.y = layout.words_min_height

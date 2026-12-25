@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3]
 
 [ext_resource type="Script" path="res://ui/theme/ruled_box.gd" id="1_ruled"]
+[ext_resource type="Script" path="res://ui/theme/ink_box.gd" id="2_tag"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/photo_fill.svg" id="3_fill"]
 
 [sub_resource type="StyleBox" id="ruled_card"]
 content_margin_left = 6.0
@@ -19,6 +21,36 @@ content_margin_bottom = 0.0
 script = ExtResource("1_ruled")
 line_height = 42.0
 
+[sub_resource type="StyleBox" id="name_tag"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+script = ExtResource("2_tag")
+fill = ExtResource("3_fill")
+fill_color = Color(0.91764706, 0.8509804, 0.6509804, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="name_tag_bfdac8"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+script = ExtResource("2_tag")
+fill = ExtResource("3_fill")
+fill_color = Color(0.7490196, 0.85490197, 0.78431374, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="name_tag_c6d8e8"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+script = ExtResource("2_tag")
+fill = ExtResource("3_fill")
+fill_color = Color(0.7764706, 0.84705883, 0.9098039, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
 [resource]
 BarButton/base_type = &"Button"
 BarButton/font_sizes/font_size = 27
@@ -31,11 +63,14 @@ DialogueParts/constants/separation = 22
 HeadingTag/base_type = &"Label"
 HeadingTag/font_sizes/font_size = 32
 NameTag/base_type = &"Label"
-NameTag/font_sizes/font_size = 26
+NameTag/font_sizes/font_size = 24
+NameTag/styles/normal = SubResource("name_tag")
 NameTagArchivist/base_type = &"NameTag"
-NameTagArchivist/font_sizes/font_size = 26
+NameTagArchivist/font_sizes/font_size = 24
+NameTagArchivist/styles/normal = SubResource("name_tag_bfdac8")
 NameTagPhotographer/base_type = &"NameTag"
-NameTagPhotographer/font_sizes/font_size = 26
+NameTagPhotographer/font_sizes/font_size = 24
+NameTagPhotographer/styles/normal = SubResource("name_tag_c6d8e8")
 Options/base_type = &"HFlowContainer"
 Options/constants/v_separation = 10
 MenuPadding/base_type = &"PanelPadding"
