@@ -3,6 +3,8 @@ extends Node
 ## Gives the focus to controls, and shows its ring only to players who use the keyboard.
 
 static var _uses_keyboard := false
+## Asked for the focus while a screen lay over it.
+static var _waiting: Control
 
 
 func _input(event: InputEvent) -> void:
@@ -15,8 +17,20 @@ func _input(event: InputEvent) -> void:
 
 
 static func give(control: Control) -> void:
-	if control and control.is_visible_in_tree():
-		control.grab_focus(not _uses_keyboard)
+	if not control or not control.is_visible_in_tree():
+		return
+	if control.get_focus_mode_with_override() == Control.FOCUS_NONE:
+		_waiting = control
+		return
+	control.grab_focus(not _uses_keyboard)
+
+
+## After a screen was closed: to what waited for the focus, or back to before.
+static func give_back(before: Control) -> void:
+	var control := _waiting if is_instance_valid(_waiting) else before
+	_waiting = null
+	if is_instance_valid(control):
+		give(control)
 
 
 ## The control may have received its focus while the mouse was in use.

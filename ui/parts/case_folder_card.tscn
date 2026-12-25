@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/parts/case_folder_card.gd" id="script"]
+[ext_resource type="Script" path="res://ui/parts/filled_button.gd" id="filled"]
+[ext_resource type="PackedScene" path="res://stage/photo_view.tscn" id="view"]
+
+[node name="CaseFolderCard" type="Button"]
+custom_minimum_size = Vector2(0, 150)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"CaseFolder"
+script = ExtResource("script")
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 16
+script = ExtResource("filled")
+
+[node name="Row" type="BoxContainer" parent="Margins"]
+unique_name_in_owner = true
+alignment = 1
+propagate_maximum_size = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="PhotoPaper" type="PanelContainer" parent="Margins/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 131)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_rotation = -0.03
+mouse_filter = 2
+theme_type_variation = &"SmallPortraitPaper"
+
+[node name="PhotoView" parent="Margins/Row/PhotoPaper" instance=ExtResource("view")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Words" type="VBoxContainer" parent="Margins/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Margins/Row/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetectiveName"
+text = "Case 1"
+horizontal_alignment = 1
+
+[node name="Room" type="Label" parent="Margins/Row/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Chapter 6: Office"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Details" type="Label" parent="Margins/Row/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "36 photos, saved 24 Dec, 14:05"
+horizontal_alignment = 1
+autowrap_mode = 3

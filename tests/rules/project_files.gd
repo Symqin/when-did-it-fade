@@ -17,7 +17,8 @@ func _init() -> void:
 	for path in _paths:
 		if path.get_extension() in TEXT_TYPES:
 			_texts[path] = FileAccess.get_file_as_string(path)
-	_texts["res://project.godot"] = FileAccess.get_file_as_string("res://project.godot")
+	for settings: String in ["res://project.godot", "res://export_presets.cfg"]:
+		_texts[settings] = FileAccess.get_file_as_string(settings)
 
 
 ## All files of these types, for example ["tscn"], in one folder or in the whole project.

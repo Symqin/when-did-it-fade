@@ -8,78 +8,142 @@
 		"time": "3:00"
 	},
 	"intro": [
-		{ "who": "photographer", "mood": "excited", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
-		{ "who": "archivist", "mood": "tired", "text": "Someone died. We were asked for the hour." },
-		{ "who": "photographer", "mood": "happy", "text": "Right, right. Who was it?" },
-		{ "who": "archivist", "mood": "tired", "text": "The form does not say." },
-		{ "who": "photographer", "mood": "happy", "text": "A mystery victim! I take the photos, you do the frowning. Deal?" }
+		{ "who": "photographer", "mood": "excited", "reaction": "hey", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone is missing. We have to find out what time they were last seen." },
+		{ "who": "photographer", "mood": "happy", "reaction": "okay", "text": "Right, right. Who is it?" },
+		{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "The form does not give a name." },
+		{ "who": "photographer", "mood": "think", "text": "Then who sent us the form?" },
+		{ "who": "archivist", "mood": "tired", "text": "It does not say that either." },
+		{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A mystery! I take the photos, you do the frowning. Deal?" },
+		{ "who": "photographer", "mood": "happy", "text": "Oops, you're in the shot. I'll go around you." },
+		{ "who": "archivist", "mood": "tired", "text": "I am used to it." }
 	],
 	"spots": [
 		{
 			"id": "bear",
 			"label": "Bear",
-			"photographer": "Smile, sir! ...He is a professional. Look at that face.",
-			"archivist": "One ear is worn flat. She slept on that side."
+			"photographer": "Smile, sir! ...He's a professional. Look at that face.",
+			"archivist": "One ear is worn flat. She always slept on that side."
 		},
 		{
 			"id": "drawing",
 			"label": "Crayon drawing",
-			"photographer": "A person, holding a kite! Museum quality.",
-			"archivist": "She pressed so hard that the paper is dented."
+			"photographer": "Five people! Four are hiding, and one is covering her eyes. Museum quality.",
+			"archivist": "The seeker is drawn the largest. The child pressed so hard that the paper is dented."
 		},
 		{
-			"id": "kite",
-			"label": "Kite in the window",
-			"photographer": "It is right outside! Somebody must be holding the string.",
-			"archivist": "I followed the string down. It ends inside this room."
+			"id": "friends",
+			"label": "Children outside",
+			"photographer": "Look! Skipping rope! ...Do you think they'd let me have a go?",
+			"archivist": "Only four children are playing. One place is still free, for a fifth."
 		},
 		{
 			"id": "clock1",
 			"label": "Wall clock",
 			"photographer": "Three on the dot. Snack time!",
-			"archivist": "It is not ticking. I have never heard it tick."
+			"archivist": "The clock has stopped at three. There is dust on its hands."
 		},
 		{
 			"id": "marks",
 			"label": "Height marks",
 			"photographer": "Four, five, six, seven! She was shooting up!",
-			"archivist": "There is plenty of wall above seven."
+			"archivist": "The marks stop at seven. Nobody measured her after that."
+		},
+		{
+			"id": "train",
+			"label": "Toy train",
+			"photographer": "All aboard! Next stop: under the bed!",
+			"archivist": "One wheel came off and was glued back on, many times."
 		}
 	],
 	"shadow": {
 		"id": "shadow_childhood_room",
-		"label": "Small shadow",
+		"label": "Small captain",
 		"lines": [
-			{ "who": "photographer", "mood": "shock", "text": "Did you see that? A tiny ghost!" },
-			{ "who": "archivist", "mood": "think", "text": "Ghosts come after. She is not after." }
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "She saw us! And now she's hiding again!" },
+			{ "who": "archivist", "mood": "think", "text": "People who hide want to be found." }
 		]
 	},
+	"game": {
+		"tip": "She is playing hide and seek. Press her hiding place.",
+		"wrong": [
+			{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "Found you! ...Oh. Nobody here." },
+			{ "who": "archivist", "mood": "think", "text": "I can hear giggling. It is not coming from there." },
+			{ "who": "photographer", "mood": "think", "text": "She's good. She's really good. Look for her paper hat!" }
+		],
+		"steps": [
+			{
+				"id": "peek_sill",
+				"label": "Paper hat at the window",
+				"lines": [
+					{ "who": "photographer", "mood": "excited", "reaction": "gasp", "text": "There! At the window! ...Oh, she's quick." }
+				]
+			},
+			{
+				"id": "peek_wave",
+				"label": "Paper hat in the waves",
+				"lines": [
+					{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "Behind the wave! There's a sea in here! Why didn't you say?" },
+					{ "who": "archivist", "mood": "think", "text": "I only see a floor." }
+				]
+			},
+			{
+				"id": "peek_ship",
+				"label": "Paper hat in the ship",
+				"lines": [
+					{ "who": "photographer", "mood": "excited", "text": "It's a SHIP! And that's the captain!" },
+					{ "who": "archivist", "mood": "soft", "text": "It is a cardboard box. The bottom is worn thin. She must have played in it a lot." }
+				]
+			}
+		]
+	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "text": "That is all of them. Give me the photos." }
+	],
 	"board": [
 		{
-			"question": "We need an hour for the form. Which photo gives us one?",
-			"answer": [
-				"clock1"
-			],
-			"nudge": "Something in here with hands, and no pulse.",
+			"id": "question_0",
+			"question": "Which photo shows what time it was in this room?",
+			"answer": ["clock1"],
+			"nudge": "Look for something that tells the time.",
+			"second_nudge": "It is the clock on the wall.",
 			"after": [
-				{ "who": "archivist", "mood": "tired", "text": "Three o'clock. I will write it in pencil." }
+				{ "who": "archivist", "mood": "think", "text": "Three o'clock. I will write it in pencil, in case it is wrong." }
 			]
 		},
 		{
-			"question": "This room belonged to somebody who loved one thing more than the rest. Which two photos agree on it?",
-			"answer": [
-				"drawing",
-				"kite"
+			"id": "question_1",
+			"kind": "choice",
+			"question": "One child is missing from the game outside. Which note shows that?",
+			"options": [
+				{
+					"note": "bear",
+					"reply": { "who": "archivist", "mood": "think", "text": "That note is about how she slept, not about who is missing." }
+				},
+				{ "note": "friends", "is_right": true },
+				{
+					"note": "clock1",
+					"reply": { "who": "photographer", "mood": "happy", "text": "That one is about the time. We want to know who isn't here!" }
+				}
 			],
-			"nudge": "One is on the wall. One is in the sky.",
+			"nudge": "Count the children outside. One place is still free.",
 			"after": [
-				{ "who": "photographer", "mood": "happy", "text": "She drew it and then she got one. Best day ever!" },
-				{ "who": "archivist", "mood": "tired", "text": "Or the other way round. Next room." }
+				{ "who": "photographer", "mood": "think", "text": "So where is the fifth child?" },
+				{ "who": "archivist", "mood": "think", "text": "That is what the form should have asked." }
+			]
+		},
+		{
+			"id": "question_2",
+			"question": "Two photos show the game she loved most. Which two?",
+			"answer": ["drawing", "shadow_childhood_room"],
+			"nudge": "One is a drawing on the wall. The other only appears when you press Freeze time.",
+			"second_nudge": "The crayon drawing, and the small captain.",
+			"after": [
+				{ "who": "photographer", "mood": "excited", "text": "Hide and seek! She's still playing! That's not missing, that's winning!" },
+				{ "who": "archivist", "mood": "tired", "text": "Then somebody should be looking for her." },
+				{ "who": "photographer", "mood": "happy", "text": "Then we should hurry!" }
 			]
 		}
 	],
-	"suspects": [],
-	"photos_done": [
-		{ "who": "archivist", "mood": "tired", "text": "That is all of them. Give me the photos." }
-	]
+	"suspects": []
 }

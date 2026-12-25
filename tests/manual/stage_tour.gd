@@ -1,17 +1,17 @@
 extends Control
 ## Plays everything the stage can do. Run the scene, resize the window, press things.
 ##
-## Keys 1 to 4 choose a room, 5 the title, 6 to 8 a suspect. F freezes time, C fades the
-## colours, H gives a hint, L plays the last scene. A click on the floor makes them walk.
+## Keys 1 to 7 choose a room, 0 the title, 8 the next suspect, 9 the next corridor. F freezes
+## time, C fades the colours, H gives a hint, L plays the last scene. A click on the floor makes them walk.
 
-const ROOM_FILES: Array[String] = [
-	"chapter_1_childhood_room", "chapter_2_classroom", "chapter_3_office",
-	"chapter_4_present_room"]
 const PHOTO_VIEW: PackedScene = preload("res://stage/photo_view.tscn")
-const SUSPECTS: Array[StringName] = [&"mirror", &"clockman", &"trophy"]
+const SUSPECTS: Array[StringName] = [
+	&"careful", &"mirror", &"applause", &"later", &"clockman", &"trophy"]
 
 var chapter: Chapter
 var is_frozen := false
+var suspect_index := -1
+var corridor_number := 0
 var is_faded := false
 
 @onready var stage: StageView = $StageView
@@ -28,27 +28,32 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo():
 		return
 	var key := (event as InputEventKey).keycode
-	if key >= KEY_1 and key <= KEY_4:
+	if key >= KEY_1 and key <= KEY_7:
 		enter_room(key - KEY_1)
-	elif key >= KEY_6 and key <= KEY_8:
-		stage.show_suspect(SUSPECTS[key - KEY_6])
-		stage.set_suspect_talking(true)
 	match key:
-		KEY_5:
+		KEY_0:
 			stage.show_title()
+		KEY_8:
+			suspect_index = (suspect_index + 1) % SUSPECTS.size()
+			stage.show_suspect(SUSPECTS[suspect_index])
+			stage.set_suspect_talking(true)
+		KEY_9:
+			corridor_number = corridor_number % 6 + 1
+			stage.show_room(&"room_corridor")
+			stage.show_corridor_progress(corridor_number)
 		KEY_F:
 			toggle_frozen()
 		KEY_C:
 			is_faded = not is_faded
 			stage.set_faded(is_faded)
 		KEY_H:
-			stage.hint_spots()
+			stage.glimpse_spots()
 		KEY_L:
 			play_last_scene()
 
 
 func enter_room(index: int) -> void:
-	var file := "res://story/data/%s.json" % ROOM_FILES[index]
+	var file := StoryLibrary.FOLDER + StoryLibrary.CHAPTER_FILES[index]
 	chapter = Chapter.from_dict(JSON.parse_string(FileAccess.get_file_as_string(file)))
 	is_frozen = false
 	stage.show_room(chapter.room)
@@ -60,7 +65,7 @@ func enter_room(index: int) -> void:
 func toggle_frozen() -> void:
 	is_frozen = not is_frozen
 	stage.set_frozen(is_frozen)
-	stage.show_shadow(chapter.shadow if is_frozen else null)
+	stage.show_shadow(chapter.shadow if is_frozen else null, 9)
 	var shadow_spots: Array[Spot] = [chapter.shadow.as_spot()]
 	stage.show_spots(shadow_spots if is_frozen else chapter.spots)
 
@@ -73,13 +78,13 @@ func play_last_scene() -> void:
 	await woman.walk_to(366.0)
 	woman.pose = Actor.Pose.REACH
 	await get_tree().create_timer(0.52).timeout
-	await stage.open_curtain()
+	await stage.act(&"open_curtain")
 	woman.pose = Actor.Pose.NONE
-	await stage.roll_pencil_in()
+	await stage.act(&"roll_pencil_in")
 	await woman.walk_to(396.0)
 	if not stage.actor(Actor.WOMAN):
 		return # Another room was chosen meanwhile.
-	stage.remove_pencil()
+	stage.act(&"take_pencil")
 	var smile := PackedVector2Array([Vector2(140, 90), Vector2(150, 97), Vector2(162, 88)])
 	stage.pin_drawing([smile])
 	await woman.walk_to(356.0)

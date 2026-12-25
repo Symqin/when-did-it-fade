@@ -29,10 +29,10 @@ func perform() -> StringName:
 			break
 		if choice == CHANGE_SPEED:
 			_is_slow = not _is_slow
-			stage.set_time_scale(slow_motion_speed if _is_slow else 1.0)
+			stage.time_scale = slow_motion_speed if _is_slow else 1.0
 		else:
 			_show(choice)
-	stage.set_time_scale(1.0)
+	stage.time_scale = 1.0
 	return DONE
 
 
@@ -50,5 +50,7 @@ func _options(text: AnimationViewerText) -> Array[MenuOption]:
 	var options := text.actions.duplicate()
 	var speed_text := text.normal_speed if _is_slow else text.slow_motion
 	options.append(MenuOption.new(speed_text, CHANGE_SPEED))
-	options.append(MenuOption.new(text.back, BACK, true))
+	var back := MenuOption.new(text.back, BACK, true)
+	back.is_way_back = true
+	options.append(back)
 	return options

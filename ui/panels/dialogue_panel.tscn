@@ -12,20 +12,19 @@ script = ExtResource("1_script")
 
 [node name="Head" type="BoxContainer" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
-alignment = 1
-vertical = true
 
 [node name="PortraitPaper" type="PanelContainer" parent="Head"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 147)
+custom_minimum_size = Vector2(92, 97)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
+offset_transform_scale = Vector2(1.6, 1.6)
 offset_transform_rotation = -0.035
+offset_transform_pivot_ratio = Vector2(0.15, 0.95)
 theme_type_variation = &"PortraitPaper"
 
 [node name="Portrait" parent="Head/PortraitPaper" instance=ExtResource("2_portrait")]
@@ -50,15 +49,29 @@ texture = ExtResource("5_tape")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameTag" type="Label" parent="Head"]
+[node name="Words" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="TagHolder" type="Control" parent="Words"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameTag" type="Label" parent="Words/TagHolder"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_type_variation = &"NameTag"
+custom_minimum_size = Vector2(264, 0)
 text = "The Detective"
+horizontal_alignment = 1
 
-[node name="Line" type="Label" parent="."]
+[node name="Line" type="Label" parent="Words"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 94)
 layout_mode = 2
@@ -68,11 +81,29 @@ theme_type_variation = &"RuledText"
 text = "Oh. There it is."
 autowrap_mode = 3
 
-[node name="Next" parent="." instance=ExtResource("4_button")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 84)
+[node name="Buttons" type="HBoxContainer" parent="."]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Back" parent="Buttons" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Read the last line again"
+text = "Back"
+sound = 3
+
+[node name="Next" parent="Buttons" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
 text = "Next"
 sound = 3
+
+[node name="TooSoon" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.25
+one_shot = true

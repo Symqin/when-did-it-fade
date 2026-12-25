@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/parts/order_card.gd" id="script"]
+[ext_resource type="PackedScene" path="res://stage/photo_view.tscn" id="view"]
+[ext_resource type="Script" path="res://ui/parts/filled_button.gd" id="filled"]
+
+[node name="OrderCard" type="Button"]
+custom_minimum_size = Vector2(0, 82)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SlipButton"
+script = ExtResource("script")
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+script = ExtResource("filled")
+
+[node name="Content" type="VBoxContainer" parent="Margins"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="Window" type="AspectRatioContainer" parent="Margins/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+mouse_filter = 2
+ratio = 1.15
+
+[node name="PhotoView" parent="Margins/Content/Window" instance=ExtResource("view")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Caption" type="HBoxContainer" parent="Margins/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Number" type="Label" parent="Margins/Content/Caption"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CardNumber"
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Words" type="Label" parent="Margins/Content/Caption"]
+size_flags_horizontal = 3
+unique_name_in_owner = true
+layout_mode = 2
+text = "later"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 34
+autowrap_mode = 3

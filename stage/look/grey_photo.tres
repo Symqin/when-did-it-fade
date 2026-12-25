@@ -1,9 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3]
-
-[ext_resource type="Shader" path="res://stage/look/color_grade.gdshader" id="color_grade"]
-
-[resource]
-shader = ExtResource("color_grade")
-shader_parameter/saturation = 0.0
-shader_parameter/contrast = 1.0
-shader_parameter/brightness = 1.0

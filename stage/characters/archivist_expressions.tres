@@ -10,6 +10,14 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_tired.webp" id="8_dcj8q"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_cry.webp" id="9_34uoo"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_shock.webp" id="10_62y8y"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_talk_cry.webp" id="talk_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_talk_shock.webp" id="talk_shock"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_talk_soft.webp" id="talk_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_talk_think.webp" id="talk_think"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_mouth_talk_tired.webp" id="talk_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_cry_peak.webp" id="peak_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_closed.webp" id="closed"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_eyes_closed_cry.webp" id="closed_cry"]
 [ext_resource type="Script" path="res://stage/characters/expressions.gd" id="11_l3gqm"]
 
 [resource]
@@ -21,10 +29,27 @@ eyes = Dictionary[StringName, Texture2D]({
 &"think": ExtResource("2_h0hwu"),
 &"tired": ExtResource("3_hkx50")
 })
+peak_eyes = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("peak_cry")
+})
+closed_eyes = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("closed_cry"),
+&"shock": ExtResource("closed"),
+&"soft": ExtResource("closed"),
+&"think": ExtResource("closed"),
+&"tired": ExtResource("closed")
+})
 mouths = Dictionary[StringName, Texture2D]({
 &"cry": ExtResource("9_34uoo"),
 &"shock": ExtResource("10_62y8y"),
 &"soft": ExtResource("6_aeh4y"),
 &"think": ExtResource("7_lungj"),
 &"tired": ExtResource("8_dcj8q")
+})
+talking_mouths = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("talk_cry"),
+&"shock": ExtResource("talk_shock"),
+&"soft": ExtResource("talk_soft"),
+&"think": ExtResource("talk_think"),
+&"tired": ExtResource("talk_tired")
 })

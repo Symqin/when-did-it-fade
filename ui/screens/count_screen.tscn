@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/count_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="button"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_1.webp" id="chalk_1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_2.webp" id="chalk_2"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_3.webp" id="chalk_3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_4.webp" id="chalk_4"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_5.webp" id="chalk_5"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_6.webp" id="chalk_6"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_7.webp" id="chalk_7"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_8.webp" id="chalk_8"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_9.webp" id="chalk_9"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chalk_10.webp" id="chalk_10"]
+
+[sub_resource type="StyleBoxFlat" id="dark_wall"]
+expand_margin_left = 80.0
+expand_margin_top = 80.0
+expand_margin_right = 80.0
+expand_margin_bottom = 80.0
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.11, 0.09, 0.14, 1)
+
+[sub_resource type="Animation" id="count_to_seven"]
+resource_name = "count_to_seven"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Numbers/First/Number1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Middle/Numbers/First/Number2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Middle/Numbers/First/Number3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Middle/Numbers/First/Number4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Middle/Numbers/First/Number5:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.2, 3.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Middle/Numbers/Second/Number6:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.9, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Middle/Numbers/Second/Number7:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.6, 4.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Middle/Numbers/Second/Number8:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Middle/Numbers/Second/Number9:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Middle/Numbers/Second/Number10:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Middle/Next:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 5.4, 6.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="count_8"]
+resource_name = "count_8"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Numbers/Second/Number8:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="count_9"]
+resource_name = "count_9"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Numbers/Second/Number9:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="count_10"]
+resource_name = "count_10"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Numbers/Second/Number10:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="counting"]
+_data = {
+&"count_10": SubResource("count_10"),
+&"count_8": SubResource("count_8"),
+&"count_9": SubResource("count_9"),
+&"count_to_seven": SubResource("count_to_seven")
+}
+
+[node name="CountScreen" type="PanelContainer"]
+theme_override_styles/panel = SubResource("dark_wall")
+script = ExtResource("script")
+has_opening_sound = false
+
+[node name="Middle" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 34
+
+[node name="Numbers" type="VBoxContainer" parent="Middle"]
+editor_description = "The chalk numbers of all rooms, on the wall in front of her eyes."
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="First" type="HBoxContainer" parent="Middle/Numbers"]
+layout_mode = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Number1" type="TextureRect" parent="Middle/Numbers/First"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number2" type="TextureRect" parent="Middle/Numbers/First"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number3" type="TextureRect" parent="Middle/Numbers/First"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number4" type="TextureRect" parent="Middle/Numbers/First"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number5" type="TextureRect" parent="Middle/Numbers/First"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="HBoxContainer" parent="Middle/Numbers"]
+layout_mode = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Number6" type="TextureRect" parent="Middle/Numbers/Second"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number7" type="TextureRect" parent="Middle/Numbers/Second"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number8" type="TextureRect" parent="Middle/Numbers/Second"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number9" type="TextureRect" parent="Middle/Numbers/Second"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(84, 122)
+layout_mode = 2
+texture = ExtResource("chalk_9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number10" type="TextureRect" parent="Middle/Numbers/Second"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(118, 122)
+layout_mode = 2
+texture = ExtResource("chalk_10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Next" parent="Middle" instance=ExtResource("button")]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+disabled = true
+text = ""
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("counting")

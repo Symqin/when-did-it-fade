@@ -30,6 +30,14 @@ func find_spot(spot_id: StringName) -> SpotButton:
 	return null
 
 
+## The card that stands for one of the things that are put in order.
+func find_order_card(id: StringName) -> OrderCard:
+	for card: OrderCard in _main.find_children("*", "OrderCard", true, false):
+		if card.is_visible_in_tree() and card.id == id:
+			return card
+	return null
+
+
 func is_text_visible(text: String) -> bool:
 	for control: Control in _main.find_children("*", "Control", true, false):
 		if control.is_visible_in_tree() and control.get(&"text") == text:
@@ -44,6 +52,15 @@ func press(button: BaseButton) -> void:
 	button.pressed.emit()
 
 
+## Like a key, but whatever key the action has.
+static func press_action(action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
 ## The middle of a control in the window.
 func middle_of(control: Control) -> Vector2:
 	var on_canvas := control.get_global_transform_with_canvas() * (control.size / 2.0)
@@ -55,3 +72,11 @@ func _words_on(button: BaseButton) -> String:
 		return (button as Button).text
 	var labels := button.find_children("*", "Label", true, false)
 	return (labels[0] as Label).text if not labels.is_empty() else ""
+
+
+## Presses the first button for as long as it is there. True when the second one has come.
+func press_through(text: String, next_text: String) -> bool:
+	var button := find_button(text)
+	if button != null:
+		press(button)
+	return find_button(next_text) != null

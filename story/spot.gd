@@ -8,6 +8,11 @@ var label: String
 var area: Rect2
 var photographer_line: String
 var archivist_line: String
+## Said by both when either of them looks, in place of the two lines above.
+var lines: Array[DialogueLine] = []
+## What the photo shows when it is not simply this part of the room.
+## The file of a drawing, or empty.
+var closeup_path: String
 
 
 static func from_dict(data: Dictionary, plan: RoomPlan) -> Spot:
@@ -17,4 +22,6 @@ static func from_dict(data: Dictionary, plan: RoomPlan) -> Spot:
 	spot.area = plan.area_of(spot.id)
 	spot.photographer_line = data.get("photographer", "")
 	spot.archivist_line = data.get("archivist", "")
+	spot.lines = DialogueLine.list_from(data.get("lines", []))
+	spot.closeup_path = plan.closeups.get(spot.id, "")
 	return spot

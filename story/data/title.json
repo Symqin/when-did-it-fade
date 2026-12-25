@@ -1,9 +1,20 @@
 {
-	"heading": "Time of Death",
+	"heading": "When Did It Fade",
 	"wall_color": "#a3c6ce",
-	"prompt": "Two detectives. One victim nobody will name. Find the hour.",
-	"continue": "Continue: %s",
-	"open_first_case": "Open the case",
-	"open_new_case": "New case",
-	"watch_animations": "Watch the animations"
+	"prompt": "Two detectives. One missing person nobody will name. Find the hour.",
+	"continue": "Continue",
+	"new_case": "New case",
+	"load_case": "Load a case",
+	"settings": "Settings",
+	"watch_animations": "Sketchbook",
+	"quit": "Quit",
+	"load_question": "Which case do you want to open?",
+	"replace_question": "Every folder is full. Which case makes room for a new one?",
+	"start_over": {
+		"text": "Case %d will be gone for good.",
+		"options": [
+			{ "value": "keep", "text": "Keep it", "primary": true, "way_back": true },
+			{ "value": "start_over", "text": "Replace it" }
+		]
+	}
 }

@@ -33,9 +33,15 @@ func withdraw() -> void:
 		spot.withdraw()
 
 
-func hint() -> void:
+func hint(ids: Array[StringName]) -> void:
 	for spot in _spots:
-		spot.hint()
+		if spot.id in ids:
+			spot.hint(false)
+
+
+func glimpse() -> void:
+	for spot in _spots:
+		spot.hint(true)
 
 
 func clear() -> void:

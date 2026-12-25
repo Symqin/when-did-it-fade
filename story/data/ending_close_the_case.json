@@ -1,12 +1,30 @@
 {
 	"room": "room_present",
-	"heading": "Time of Death",
-	"wall_color": "#c9564a",
+	"heading": "When Did It Fade",
+	"wall_color": "#f2c98a",
 	"decision": [
-		{ "who": "photographer", "mood": "cry", "text": "If we file it, do I have to go?" },
+		{ "who": "photographer", "mood": "soft", "text": "And the child? What do we write about her?" },
+		{ "who": "archivist", "mood": "soft", "text": "Not guilty." },
+		{ "who": "photographer", "mood": "soft", "text": "And the one who stopped counting?" },
+		{ "who": "archivist", "mood": "cry", "text": "...Not guilty." },
+		{ "who": "photographer", "mood": "cry", "text": "If we close the case, do I have to go?" },
 		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
-		{ "who": "archivist", "mood": "soft", "text": "Will you frown a little?" }
+		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "Will you frown a little?" }
+	],
+	"wardrobe": {
+		"id": "wardrobe",
+		"label": "Wardrobe",
+		"prompt": "The room is dark. There is a line of light under the wardrobe."
+	},
+	"count": {
+		"numbers": ["Eight", "Nine", "Ten"],
+		"ready": "Ready or not, here I come!"
+	},
+	"found": [
+		{ "who": "child", "mood": "soft", "text": "You took ages." },
+		{ "who": "detective", "mood": "soft", "text": "I lost count." },
+		{ "who": "child", "mood": "soft", "text": "It's ten. It's always ten." }
 	],
 	"curtain": {
 		"id": "curtain",
@@ -14,7 +32,7 @@
 		"prompt": "The curtain is still half closed."
 	},
 	"curtain_open": [
-		{ "who": "detective", "mood": "soft", "text": "Oh. There it is." }
+		{ "who": "detective", "mood": "soft", "reaction": "small_laugh", "text": "Oh. There it is." }
 	],
 	"pencil": {
 		"id": "pencil",
@@ -23,14 +41,37 @@
 	},
 	"floor_drawing": {
 		"id": "floor_drawing",
-		"label": "Crayon drawing",
+		"label": "Folded drawing",
 		"prompt": "The drawing is on the floor. The face is still crossed out."
 	},
-	"card_none_recorded": { "title": "Time of death: none recorded", "subtitle": "" },
-	"menu": {
-		"text": "Ending: Close the case. Thank you for playing.",
-		"options": [
-			{ "value": "play_again", "text": "Play again", "primary": true }
-		]
+	"phone": {
+		"contact": "M.",
+		"invitation": "One short on Sunday! You're still it!!",
+		"last_answer": "later",
+		"first_try": "Later",
+		"message": "Sorry I took so long. Am I still it?",
+		"message_after_cheering": "Ready or not! Am I still it?",
+		"send": "Send",
+		"sent": "Sent",
+		"reply": "You took ages. You're STILL it!!"
+	},
+	"card_none_recorded": { "title": "Last seen at: none recorded", "subtitle": "" },
+	"page": {
+		"heading": "Report",
+		"stamp": "Case closed",
+		"fields": {
+			"Missing": "Found",
+			"Last seen at": "None recorded",
+			"Suspects": "Six, not guilty",
+			"The child": "Not guilty",
+			"Last seen by": "Me"
+		},
+		"menu": {
+			"text": "Thank you for playing.",
+			"options": [
+				{ "value": "title", "text": "Back to the title", "primary": true },
+				{ "value": "report", "text": "Back to the report" }
+			]
+		}
 	}
 }

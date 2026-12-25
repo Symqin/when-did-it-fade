@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_shock.webp" id="4_shock"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_cry.webp" id="5_cry"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_soft.webp" id="6_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_archivist_cry_peak.webp" id="peak_cry"]
 
 [node name="ArchivistFace" type="AspectRatioContainer"]
 anchors_preset = 15
@@ -22,6 +23,9 @@ moods = Dictionary[StringName, Texture2D]({
 &"shock": ExtResource("4_shock"),
 &"cry": ExtResource("5_cry"),
 &"soft": ExtResource("6_soft")
+})
+peaks = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("peak_cry")
 })
 
 [node name="View" type="Control" parent="."]

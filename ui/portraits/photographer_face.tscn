@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_tired.webp" id="5_tired"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_think.webp" id="6_think"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_cry.webp" id="7_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_soft.webp" id="8_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_excited_peak.webp" id="peak_excited"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_photographer_happy_peak.webp" id="peak_happy"]
 
 [node name="PhotographerFace" type="AspectRatioContainer"]
 anchors_preset = 15
@@ -23,7 +26,12 @@ moods = Dictionary[StringName, Texture2D]({
 &"shock": ExtResource("4_shock"),
 &"tired": ExtResource("5_tired"),
 &"think": ExtResource("6_think"),
-&"cry": ExtResource("7_cry")
+&"cry": ExtResource("7_cry"),
+&"soft": ExtResource("8_soft")
+})
+peaks = Dictionary[StringName, Texture2D]({
+&"excited": ExtResource("peak_excited"),
+&"happy": ExtResource("peak_happy")
 })
 
 [node name="View" type="Control" parent="."]

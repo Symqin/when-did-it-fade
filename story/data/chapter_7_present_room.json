@@ -1,0 +1,185 @@
+{
+	"id": "present_room",
+	"title": "Chapter 7: Present room",
+	"room": "room_present",
+	"wall_color": "#a4a4ab",
+	"photographer_mood": "happy",
+	"intro": [
+		{ "who": "photographer", "mood": "think", "text": "Oh. I don't like this one. Can we do the room with the little train again?" },
+		{ "who": "archivist", "mood": "think", "text": "You told me you had never seen this one in your life." },
+		{ "who": "photographer", "mood": "excited", "text": "I said that? Funny! Let me get the camera." }
+	],
+	"intro_again": [
+		{ "who": "photographer", "mood": "think", "text": "This one is always last." },
+		{ "who": "archivist", "mood": "soft", "text": "You remember it now." },
+		{ "who": "photographer", "mood": "soft", "text": "I remember that I didn't want to come in." }
+	],
+	"spots": [
+		{
+			"id": "wallb",
+			"label": "Pinned board",
+			"photographer": "Somebody was already on this case. With string and everything!",
+			"archivist": "The string is knotted the way I knot it."
+		},
+		{
+			"id": "bed",
+			"label": "Bed",
+			"photographer": "Nice bed! Very... used.",
+			"archivist": "It is still warm."
+		},
+		{
+			"id": "box",
+			"label": "Cardboard box",
+			"photographer": "It's sir! Hello, sir! Why are you in a box?",
+			"archivist": "Somebody has opened and closed this box many times."
+		},
+		{
+			"id": "marks4",
+			"label": "Height marks",
+			"photographer": "Four, five, six, seven. Same as... a lot of walls, probably.",
+			"archivist": "The seven has a small tail. I know who writes it like that."
+		},
+		{
+			"id": "notes",
+			"label": "Papers on the floor",
+			"photographer": "Case notes! Terrible handwriting. Like mine, ha.",
+			"archivist": "They are all the same report. The last line is always empty."
+		}
+	],
+	"shadow": {
+		"id": "shadow_present_room",
+		"label": "Light under the wardrobe",
+		"lines": [
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "There's a light on. In the wardrobe." },
+			{ "who": "photographer", "mood": "think", "text": "Wardrobes don't have lights." },
+			{ "who": "archivist", "mood": "soft", "text": "No. They do not." },
+			{ "who": "archivist", "mood": "soft", "text": "Keep the photo." }
+		]
+	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "soft", "text": "Six photos. One left in the camera. Sit down with me for this." }
+	],
+	"board": [
+		{
+			"id": "question_0",
+			"question": "The same toy bear is in two rooms. Which two photos show it?",
+			"photos": ["bed", "bear", "marks4", "train", "box", "drawing"],
+			"answer": ["bear", "box"],
+			"nudge": "One is from the first room. In the other, the bear is packed away.",
+			"second_nudge": "The bear in the first room, and the cardboard box in this one.",
+			"after": [
+				{ "who": "photographer", "mood": "think", "text": "Same bear. Same ear. Somebody just... moved it all here." },
+				{ "who": "archivist", "mood": "think", "text": "Nobody moved anything. Look at the window." }
+			]
+		},
+		{
+			"id": "question_1",
+			"kind": "order",
+			"question": "These four windows are all in the same place. Put them in order, from the earliest to the latest.",
+			"windows": ["win", "friends", "far_friend", "window2"],
+			"answer": ["friends", "window2", "far_friend", "win"],
+			"nudge": "Look at who is outside. In the beginning everybody came out to play.",
+			"second_nudge": "Count the children. First comes the window with the most.",
+			"after": [
+				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. Four, two, one, none." },
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "They didn't disappear, silly! They grew up." }
+			]
+		},
+		{
+			"id": "question_waiting",
+			"kind": "choice",
+			"question": "The girl in yellow is in both windows, and M. kept writing: \"You're still it!!\" What was M. waiting for?",
+			"photos": ["friends", "far_friend"],
+			"options": [
+				{
+					"text": "For a train",
+					"reply": { "who": "archivist", "mood": "think", "text": "She is standing outside. The trains stop in here." }
+				},
+				{
+					"text": "For the rain to stop",
+					"reply": { "who": "photographer", "mood": "happy", "text": "It isn't raining! She's waving!" }
+				},
+				{ "text": "For somebody to find her", "is_right": true },
+				{
+					"text": "For her turn",
+					"reply": { "who": "archivist", "mood": "think", "text": "It is not her turn. She says so: \"You're still it.\"" }
+				}
+			],
+			"nudge": "\"It\" is the one who counts. What do the others do?",
+			"second_nudge": "The others hide, until somebody finds them.",
+			"after": [
+				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
+				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. At seven she remembered that there was a test, and she went home." },
+				{ "who": "photographer", "mood": "think", "text": "...Did she tell the others?" },
+				{ "who": "archivist", "mood": "tired", "text": "No." },
+				{ "who": "archivist", "mood": "soft", "text": "Three of them gave up and went home. M. stayed hidden until the street lamps came on." },
+				{ "who": "photographer", "mood": "soft", "text": "She must have thought it was the best hiding place in the world." }
+			]
+		},
+		{
+			"id": "question_2",
+			"kind": "choice",
+			"question": "Somebody worked on this case before us. Which note shows who?",
+			"options": [
+				{
+					"note": "bed",
+					"reply": { "who": "archivist", "mood": "think", "text": "That means somebody was just here. It does not say who." }
+				},
+				{ "note": "wallb", "is_right": true },
+				{
+					"note": "box",
+					"reply": { "who": "photographer", "mood": "soft", "text": "So somebody misses the bear. But it doesn't say who!" }
+				},
+				{
+					"note": "notes",
+					"reply": { "who": "archivist", "mood": "think", "text": "Somebody wrote the same report again and again. It does not say who." }
+				}
+			],
+			"nudge": "One of the notes is about me.",
+			"after_again": [
+				{ "who": "photographer", "mood": "soft", "text": "Your knot. My seven." },
+				{ "who": "archivist", "mood": "soft", "text": "Yes. Still." }
+			],
+			"after": [
+				{ "who": "photographer", "mood": "shock", "text": "That's your knot." },
+				{ "who": "archivist", "mood": "soft", "text": "And the reports on the floor are in my handwriting. Read the last page." },
+				{ "who": "photographer", "mood": "think", "text": "...This one's mine. That's my seven. It's got the little tail." },
+				{ "who": "archivist", "mood": "soft", "text": "The last line is still empty." },
+				{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "So nobody else sent us the form. We sent it to ourselves." },
+				{ "who": "archivist", "mood": "soft", "text": "We keep looking for her. Somebody has to." }
+			]
+		},
+		{
+			"id": "question_3",
+			"kind": "choice",
+			"question": "The form has one more box: \"Last seen by\". Who was in every room, but was cut out of the photo?",
+			"nudge": "In the classroom, the corner of a cape got into a photo.",
+			"options": [
+				{
+					"text": "The Careful",
+					"reply": { "who": "archivist", "mood": "think", "text": "That umbrella never left the kitchen." }
+				},
+				{ "text": "The one who takes the notes", "is_right": true },
+				{
+					"text": "M.",
+					"reply": { "who": "photographer", "mood": "soft", "text": "M. wasn't in the office. I wish she had been." }
+				},
+				{
+					"text": "The one who takes the photos",
+					"reply": { "who": "photographer", "mood": "think", "text": "Not me! I'm the one who cut the photo." }
+				}
+			],
+			"after_again": [
+				{ "who": "photographer", "mood": "tired", "text": "The witness. Again." },
+				{ "who": "archivist", "mood": "soft", "text": "I have not moved." }
+			],
+			"after": [
+				{ "who": "photographer", "mood": "think", "text": "You were in every room. You knew which side she slept on. You knew the knot in the string." },
+				{ "who": "archivist", "mood": "tired", "text": "Yes." },
+				{ "who": "photographer", "mood": "shock", "text": "Then you're a suspect! You're number seven!" },
+				{ "who": "archivist", "mood": "soft", "text": "No. I am the witness. That is harder." }
+			]
+		}
+	],
+	"suspects": []
+}

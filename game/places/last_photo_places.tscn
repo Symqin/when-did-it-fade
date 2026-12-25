@@ -16,7 +16,7 @@ centered = false
 script = ExtResource("room_guide_gd")
 
 [node name="Photographer" type="Marker2D" parent="."]
-position = Vector2(200, 386)
+position = Vector2(134, 386)
 gizmo_extents = 24.0
 script = ExtResource("standing_place_gd")
 actor_id = "photographer"

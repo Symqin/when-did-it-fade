@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/panels/main_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/menu_entry.tscn" id="2_entry"]
+
+[node name="MainMenu" type="VBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("1_script")
+entry_scene = ExtResource("2_entry")
+
+[node name="Prompt" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Two detectives. One missing person nobody will name. Find the hour."
+autowrap_mode = 3
+
+[node name="Entries" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Note" type="Label" parent="Entries"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+text = "Chapter 6: Office"
+autowrap_mode = 3

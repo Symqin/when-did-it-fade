@@ -1,59 +1,39 @@
 class_name PhotoBoard
-extends OverlayScreen
-## The cork board: the player answers a question by choosing one photo or connecting two.
-
-## The right photos were chosen.
-signal solved
+extends QuestionBoard
+## The player answers a PhotoQuestion by choosing one photo or connecting two.
 
 const USE_TEXT := "Use this photo"
 const CONNECT_TEXT := "Connect these two"
-const REPLY := "The Archivist: %s"
-const WRONG_REPLY := "No. Look again."
 const HALF_RIGHT_REPLY := "Half of that is right."
 
-var _question: BoardQuestion
+var _question: PhotoQuestion
 ## Ids in the order they were chosen.
 var _chosen: Array[StringName] = []
-var _miss_count := 0
-var _keeps_reply_place := true
 
-@onready var _title: Label = %Title
-@onready var _question_slip: Label = %Question
-@onready var _scroll: ScrollContainer = %Scroll
 @onready var _grid: PhotoGrid = %PhotoGrid
 @onready var _string: RedString = %RedString
-@onready var _reply: Label = %Reply
 @onready var _answer: Button = %Answer
 
 
 func _ready() -> void:
+	super()
 	_grid.sort_children.connect(_tie_string, CONNECT_DEFERRED)
 	_answer.pressed.connect(_check_answer)
-
-
-func apply_layout(layout: ScreenLayout) -> void:
-	_keeps_reply_place = not layout.is_stacked
-	_show_reply(_reply.text)
-
-
-func fill(question: BoardQuestion, photos: Array[Photo]) -> void:
-	_question = question
-	_miss_count = 0
-	_title.text = question.title
-	_question_slip.text = question.question
-	_show_reply("")
-	_answer.text = USE_TEXT if question.answer.size() == 1 else CONNECT_TEXT
-	_grid.show_photos(photos, true)
-	for card in _grid.cards():
-		card.pressed.connect(_choose.bind(card.photo.id))
-	_scroll.scroll_vertical = 0
-	_chosen.clear()
-	_show_chosen()
 
 
 func first_focus() -> Control:
 	var cards := _grid.cards()
 	return cards[0] if not cards.is_empty() else null
+
+
+func _lay_out(photos: Array[Photo]) -> void:
+	_question = _asked
+	_answer.text = USE_TEXT if _question.answer.size() == 1 else CONNECT_TEXT
+	_grid.show_photos(photos, true)
+	for card in _grid.cards():
+		card.pressed.connect(_choose.bind(card.photo.id))
+	_chosen.clear()
+	_show_chosen()
 
 
 ## A photo too many takes the place of the one that was chosen first.
@@ -88,22 +68,6 @@ func _tie_string() -> void:
 
 func _check_answer() -> void:
 	if _question.is_solved_by(_chosen):
-		Sound.play(Sound.Effect.RIGHT)
-		solved.emit()
-		return
-	Sound.play(Sound.Effect.WRONG)
-	_miss_count += 1
-	_show_reply(REPLY % _reply_to_mistake())
-
-
-## Its place stays free where the photos would otherwise change their size.
-func _show_reply(text: String) -> void:
-	_reply.text = text
-	_reply.visible = _keeps_reply_place or not text.is_empty()
-	_reply.modulate.a = 0.0 if text.is_empty() else 1.0
-
-
-func _reply_to_mistake() -> String:
-	if _miss_count > 1:
-		return _question.nudge
-	return HALF_RIGHT_REPLY if _question.is_half_right(_chosen) else WRONG_REPLY
+		_accept()
+	else:
+		_reject(HALF_RIGHT_REPLY if _question.is_half_right(_chosen) else WRONG_REPLY)

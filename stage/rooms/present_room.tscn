@@ -11,6 +11,24 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/curtain_tied.webp" id="curtain_tied"]
 [ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="floor_drawing"]
 [ext_resource type="Texture2D" path="res://assets/art/props/red_pencil.webp" id="pencil"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_umbrella.webp" id="umbrella"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_camera.webp" id="camera"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="Shader" path="res://stage/props/cloth.gdshader" id="cloth_shader"]
+[ext_resource type="Script" path="res://stage/props/cloth.gd" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wardrobe_open.webp" id="wardrobe_open"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wardrobe_light.webp" id="wardrobe_light"]
+[ext_resource type="Texture2D" path="res://assets/art/props/child_in_wardrobe.webp" id="child_in_wardrobe"]
+[ext_resource type="PackedScene" path="res://stage/rooms/wardrobe_view.tscn" id="wardrobe_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_wardrobe.webp" id="closeup_wardrobe"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(0.77, 0.75, 0.87, 1)
+shader_parameter/shade = Color(0.57, 0.53, 0.71, 1)
+shader_parameter/exposure = 1.02
 
 [sub_resource type="ShaderMaterial" id="growing_light"]
 resource_local_to_scene = true
@@ -98,10 +116,34 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Window/Kite:modulate")
+tracks/6/path = NodePath(".:light_on_people:shader_parameter/light")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.77, 0.75, 0.87, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:light_on_people:shader_parameter/shade")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.57, 0.53, 0.71, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Wardrobe/Child:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -183,31 +225,55 @@ tracks/5/keys = {
 "update": 0,
 "values": [0.08, 1]
 }
-tracks/6/type = "value"
+tracks/6/type = "method"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Window/Kite:modulate")
+tracks/6/path = NodePath(".")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/7/type = "method"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath(".")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
 "times": PackedFloat32Array(1.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [&"curtain_opened"],
 "method": &"emit_signal"
 }]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:light_on_people:shader_parameter/light")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.3, 2.6),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(0.77, 0.75, 0.87, 1), Color(1, 0.94, 0.85, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:light_on_people:shader_parameter/shade")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.3, 2.6),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(0.57, 0.53, 0.71, 1), Color(0.92, 0.77, 0.75, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Wardrobe/Child:modulate")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="curtain_library"]
@@ -268,8 +334,140 @@ _data = {
 &"roll_in": SubResource("roll_in")
 }
 
-[node name="PresentRoom" instance=ExtResource("base")]
+[sub_resource type="ShaderMaterial" id="curtain_shut"]
+resource_local_to_scene = true
+shader = ExtResource("cloth_shader")
+shader_parameter/sway = 0.028
+shader_parameter/billow = 0.0
+shader_parameter/waves = 1.0
+
+[sub_resource type="ShaderMaterial" id="curtain_tied"]
+resource_local_to_scene = true
+shader = ExtResource("cloth_shader")
+shader_parameter/sway = 0.012
+shader_parameter/billow = 0.0
+shader_parameter/waves = 1.0
+
+[sub_resource type="Gradient" id="glow"]
+colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
+
+[sub_resource type="GradientTexture2D" id="glow_picture"]
+gradient = SubResource("glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="light"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="twinkle"]
+_data = [Vector2(0, 0), 0.0, 4.0, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="put_out_light"]
+resource_name = "put_out_light"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftBehind/WardrobeLight:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="open_wardrobe"]
+resource_name = "open_wardrobe"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wardrobe:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wardrobe/LeftDoor:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.312, 0.312), Vector2(0.303, 0.312), Vector2(0.0, 0.312)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wardrobe/RightDoor:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.312, 0.312), Vector2(0.303, 0.312), Vector2(0.0, 0.312)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wardrobe/LeftDoorOpen:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0, 0.312), Vector2(0.0, 0.312), Vector2(0.328, 0.312), Vector2(0.312, 0.312)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wardrobe/RightDoorOpen:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0, 0.312), Vector2(0.0, 0.312), Vector2(0.328, 0.312), Vector2(0.312, 0.312)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wardrobe/Glow:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="wardrobe_library"]
+_data = {
+&"open": SubResource("open_wardrobe"),
+&"put_out_light": SubResource("put_out_light")
+}
+
+[node name="PresentRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
 script = ExtResource("present")
+light_on_people = SubResource("light_on_people")
+child_view = NodePath("WardrobeView")
 
 [node name="Backdrop" parent="." index="0"]
 texture = ExtResource("backdrop")
@@ -287,20 +485,24 @@ centered = false
 position = Vector2(384, 0)
 
 [node name="Cloth" type="Sprite2D" parent="CurtainShut" index="0"]
+material = SubResource("curtain_shut")
 position = Vector2(-8, 32)
 scale = Vector2(0.31304, 0.3127)
 texture = ExtResource("curtain_shut")
 centered = false
+script = ExtResource("cloth")
 
 [node name="CurtainTied" type="Node2D" parent="." index="3"]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(384, 0)
 
 [node name="Cloth" type="Sprite2D" parent="CurtainTied" index="0"]
+material = SubResource("curtain_tied")
 position = Vector2(-8.166, 31.917)
 scale = Vector2(0.42421, 0.42412)
 texture = ExtResource("curtain_tied")
 centered = false
+script = ExtResource("cloth")
 
 [node name="FloorDrawing" type="Sprite2D" parent="." index="4"]
 unique_name_in_owner = true
@@ -314,7 +516,7 @@ offset = Vector2(-9.52, -9.5)
 
 [node name="PinnedDrawing" parent="." index="5" instance=ExtResource("pinned_drawing")]
 unique_name_in_owner = true
-position = Vector2(177, 94)
+position = Vector2(144.5, 94)
 rotation = -0.041888
 scale = Vector2(0.27, 0.27)
 
@@ -326,23 +528,137 @@ texture = ExtResource("pencil")
 centered = false
 offset = Vector2(-14.35, -36)
 
-[node name="Kite" parent="Window" index="1"]
-position = Vector2(47, 47)
-scale = Vector2(0.16, 0.16)
+[node name="LeftBehind" type="Node2D" parent="."]
+unique_name_in_owner = true
+editor_description = "The umbrella leans on the wall and the camera lies on the bed, once she is alone."
 
-[node name="ChildShadow" parent="." index="8"]
-position = Vector2(276, 176)
-scale = Vector2(0.8, 0.8)
+[node name="Umbrella" type="Sprite2D" parent="LeftBehind"]
+unique_name_in_owner = true
+material = SubResource("light_on_people")
+position = Vector2(433, 274)
+rotation = 0.2
+scale = Vector2(0.2088, 0.2074)
+texture = ExtResource("umbrella")
 
-[node name="Wallb" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="OnTheWall" type="Sprite2D" parent="LeftBehind/Umbrella"]
+self_modulate = Color(0.16, 0.11, 0.19, 0.22)
+show_behind_parent = true
+position = Vector2(34, 6)
+rotation = -0.07
+texture = ExtResource("umbrella")
+
+[node name="OnTheFloor" type="Sprite2D" parent="LeftBehind/Umbrella"]
+show_behind_parent = true
+position = Vector2(8, 272)
+rotation = -0.2
+scale = Vector2(0.95, 0.17)
+texture = ExtResource("contact_shadow")
+
+[node name="Camera" type="Sprite2D" parent="LeftBehind"]
+material = SubResource("light_on_people")
+position = Vector2(134, 321)
+rotation = -0.06
+scale = Vector2(0.2078, 0.2084)
+texture = ExtResource("camera")
+
+[node name="WardrobeLight" type="Sprite2D" parent="LeftBehind"]
+unique_name_in_owner = true
+position = Vector2(343.5, 298)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("wardrobe_light")
+centered = false
+offset = Vector2(-150, -30)
+
+[node name="Wardrobe" type="Node2D" parent="."]
+visible = false
+editor_description = "The wardrobe when its doors open, over the shut one in the backdrop."
+
+[node name="Inside" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(308.125, 95.625)
+scale = Vector2(0.312, 0.312)
+texture = ExtResource("wardrobe_open")
+centered = false
+offset = Vector2(0, 0)
+region_enabled = true
+region_rect = Rect2(126, 56, 226, 624)
+
+[node name="Glow" type="Sprite2D" parent="Wardrobe"]
+material = SubResource("light")
+position = Vector2(343.5, 205)
+scale = Vector2(3, 3)
+texture = SubResource("glow_picture")
+
+[node name="Child" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(343.5, 287)
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("child_in_wardrobe")
+centered = false
+offset = Vector2(-149, -409)
+
+[node name="LeftDoor" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(308.438, 95.938)
+scale = Vector2(0.312, 0.312)
+texture = ExtResource("backdrop")
+centered = false
+offset = Vector2(0, 0)
+region_enabled = true
+region_rect = Rect2(987, 307, 110, 617)
+
+[node name="RightDoor" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(378.438, 95.938)
+scale = Vector2(0.312, 0.312)
+texture = ExtResource("backdrop")
+centered = false
+offset = Vector2(-110, 0)
+region_enabled = true
+region_rect = Rect2(1101, 307, 110, 617)
+
+[node name="LeftDoorOpen" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(308.438, 85.0)
+scale = Vector2(0.312, 0.312)
+texture = ExtResource("wardrobe_open")
+centered = false
+offset = Vector2(-89, 0)
+region_enabled = true
+region_rect = Rect2(38, 22, 89, 700)
+
+[node name="RightDoorOpen" type="Sprite2D" parent="Wardrobe"]
+position = Vector2(378.438, 85.0)
+scale = Vector2(0.312, 0.312)
+texture = ExtResource("wardrobe_open")
+centered = false
+offset = Vector2(0, 0)
+region_enabled = true
+region_rect = Rect2(351, 22, 89, 700)
+
+[node name="WardrobeView" parent="." index="7" instance=ExtResource("wardrobe_view")]
+
+[node name="Wardrobe" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
-offset_left = 96
+offset_left = 303
+offset_top = 88
+offset_right = 384
+offset_bottom = 302
+id = &"wardrobe"
+
+[node name="ShadowPresentRoom" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 303
+offset_top = 88
+offset_right = 384
+offset_bottom = 302
+id = &"shadow_present_room"
+closeup = ExtResource("closeup_wardrobe")
+
+[node name="Wallb" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 63
 offset_top = 50
-offset_right = 330
+offset_right = 298
 offset_bottom = 204
 id = &"wallb"
 
-[node name="Bed" parent="Spots" index="1" instance=ExtResource("spot")]
+[node name="Bed" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 28
 offset_top = 312
@@ -350,7 +666,7 @@ offset_right = 256
 offset_bottom = 370
 id = &"bed"
 
-[node name="Box" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="Box" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 500
 offset_top = 284
@@ -358,7 +674,7 @@ offset_right = 592
 offset_bottom = 372
 id = &"box"
 
-[node name="Marks4" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="Marks4" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 582
 offset_top = 130
@@ -366,7 +682,7 @@ offset_right = 628
 offset_bottom = 280
 id = &"marks4"
 
-[node name="Notes" parent="Spots" index="4" instance=ExtResource("spot")]
+[node name="Notes" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 296
 offset_top = 348
@@ -374,15 +690,7 @@ offset_right = 374
 offset_bottom = 398
 id = &"notes"
 
-[node name="ShadowPresentRoom" parent="Spots" index="5" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 287.2
-offset_top = 172.8
-offset_right = 386.4
-offset_bottom = 386.8
-id = &"shadow_present_room"
-
-[node name="Us" parent="Spots" index="6" instance=ExtResource("spot")]
+[node name="Us" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 284
 offset_top = 178
@@ -390,7 +698,7 @@ offset_right = 376
 offset_bottom = 386
 id = &"us"
 
-[node name="Curtain" parent="Spots" index="7" instance=ExtResource("spot")]
+[node name="Curtain" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 384
 offset_top = 40
@@ -398,7 +706,7 @@ offset_right = 442
 offset_bottom = 216
 id = &"curtain"
 
-[node name="Pencil" parent="Spots" index="8" instance=ExtResource("spot")]
+[node name="Pencil" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 400
 offset_top = 354
@@ -406,7 +714,7 @@ offset_right = 452
 offset_bottom = 378
 id = &"pencil"
 
-[node name="FloorDrawing" parent="Spots" index="9" instance=ExtResource("spot")]
+[node name="FloorDrawing" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 262
 offset_top = 352
@@ -414,10 +722,22 @@ offset_right = 360
 offset_bottom = 392
 id = &"floor_drawing"
 
-[node name="CurtainPlayer" type="AnimationPlayer" parent="." index="12"]
+[node name="CameraLeft" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 106
+offset_top = 296
+offset_right = 164
+offset_bottom = 344
+id = &"camera_left"
+
+[node name="CurtainPlayer" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true
 libraries/ = SubResource("curtain_library")
 
-[node name="PencilPlayer" type="AnimationPlayer" parent="." index="13"]
+[node name="PencilPlayer" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true
 libraries/ = SubResource("pencil_library")
+
+[node name="WardrobePlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("wardrobe_library")

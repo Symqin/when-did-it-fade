@@ -2,11 +2,20 @@
 	"tips": {
 		"first_room": "You are the Photographer. Tap anything interesting to photograph it.",
 		"photographer": "Tap anything interesting to photograph it.",
-		"archivist": "Tap anything interesting for her opinion. She does not take photos.",
+		"archivist": "Tap anything interesting. She writes down what she notices.",
+		"alone": "She has the camera now. Tap anything interesting.",
 		"after_a_look": "Switch detectives to hear another side of the same thing.",
 		"shadow_missing": "One photo is missing, and it is not in the room. Try Freeze time.",
-		"frozen": "Nothing moves. Look for what was hiding in the movement.",
-		"needs_photographer": "The marked things still need a photo. Switch to the Photographer."
+		"shadow_missing_later": "One photo is missing. Somebody only appears when you press Freeze time.",
+		"frozen": "Time has stopped. Only she still moves.",
+		"frozen_later": "Time has stopped.",
+		"noted": "She wrote that down. It is in the case file.",
+		"noted_as_well": "That is in the case file too. The notes we still need are about other things.",
+		"nothing_noted": "She looked at it for a while, and wrote nothing down.",
+		"worth_noting": "She would like to write something about the marked things.",
+		"notes_missing": "The photos are complete. Now let the Archivist look closer.",
+		"needs_photographer": "Her notes are complete. The Photographer still needs a photo or two.",
+		"complete": "Every photo and every note we need. Stay and look around, or call it done."
 	},
 	"archivist_leaves_shadow": [
 		{ "who": "archivist", "mood": "tired", "text": "I would rather you took this one." }

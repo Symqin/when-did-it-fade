@@ -1,0 +1,507 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/cutscenes/cutscene.gd" id="cutscene"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_hall.webp" id="room_hall"]
+[ext_resource type="PackedScene" path="res://stage/characters/girl.tscn" id="girl"]
+[ext_resource type="Texture2D" path="res://assets/art/props/viewfinder.webp" id="viewfinder"]
+[ext_resource type="Texture2D" path="res://assets/art/props/instant_photo.webp" id="instant_photo"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_secret_smile.webp" id="closeup_secret_smile"]
+[ext_resource type="FontFile" path="res://assets/fonts/gaegu_bold.ttf" id="gaegu_bold"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_laugh_2.ogg" id="photographer_laugh_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/camera_shutter.ogg" id="camera_shutter"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/page_turn.ogg" id="page_turn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_2.ogg" id="footstep_soft_2"]
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 12.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.55, 12.05, 12.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("View:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.4, 3.4, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.35, 2.35), Vector2(2.4, 2.4), Vector2(2.75, 2.75), Vector2(2.85, 2.85)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("View:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.4, 3.5, 4.4, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(322, 215), Vector2(318, 218), Vector2(326, 216), Vector2(412, 252), Vector2(417, 247), Vector2(413, 252)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("View:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8, 3.2, 4.4, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008, -0.008, 0.005, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Viewfinder:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(1.5, 2.4),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(330, 640), Vector2(320, 200)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Viewfinder:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(1.5, 2.4),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.09, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("View/Stage/Girl/Actor:facing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1, 1]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("View/Stage/Girl/Actor:pose")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 3]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("View/Stage/Girl/Actor")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [&"think"],
+"method": &"set_mood"
+}, {
+"args": [&"shock"],
+"method": &"set_mood"
+}, {
+"args": [&"soft"],
+"method": &"set_mood"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("View/Stage/Girl/Actor")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [2.4],
+"method": &"speak"
+}]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Flash:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(5.25, 5.3, 5.5, 6.4),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Dark:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(5.3, 5.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Photo:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 5.35, 12.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Photo/Front:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 9.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Photo/Back:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 9.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Photo/Front/Picture:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(6, 8.3),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Photo:rotation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(5.3, 9.95, 12.6),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [0.05, -0.02, 0.015]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Photo:scale")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(5.3, 9.6, 9.95, 10.3, 12.6),
+"transitions": PackedFloat32Array(1, 2, 0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0.54, 0.54), Vector2(0.57, 0.57), Vector2(0, 0.585), Vector2(0.575, 0.575), Vector2(0.59, 0.59)]
+}
+tracks/18/type = "method"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Laugh")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(3.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/19/type = "method"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Shutter")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(5.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/20/type = "method"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Turn")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(9.65),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/21/type = "method"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Steps")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.3, 0.8, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Cover:modulate")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.55, 1.1, 11.5, 12.05),
+"transitions": PackedFloat32Array(1, -2, 1, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("View:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.55, 12.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Viewfinder:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = false
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.55, 12.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Dark:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = false
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.55, 12.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Flash:visible")
+tracks/26/interp = 1
+tracks/26/loop_wrap = false
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.55, 12.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="Snapshot" type="Control" groups=["cutscenes"]]
+clip_contents = true
+custom_minimum_size = Vector2(640, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("cutscene")
+
+[node name="View" type="Node2D" parent="."]
+position = Vector2(320, 215)
+scale = Vector2(2.35, 2.35)
+
+[node name="Stage" type="Node2D" parent="View"]
+position = Vector2(-146, -186)
+modulate = Color(0.72, 0.62, 0.84, 1)
+
+[node name="Backdrop" type="Sprite2D" parent="View/Stage"]
+position = Vector2(0, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("room_hall")
+centered = false
+
+[node name="Girl" type="Node2D" parent="View/Stage"]
+position = Vector2(106, 266)
+scale = Vector2(0.82, 0.82)
+
+[node name="Actor" parent="View/Stage/Girl" instance=ExtResource("girl")]
+
+[node name="Viewfinder" type="Sprite2D" parent="."]
+position = Vector2(320, 640)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("viewfinder")
+
+[node name="Dark" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.18, 0.176, 0.2, 1)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Photo" type="Node2D" parent="."]
+position = Vector2(320, 205)
+scale = Vector2(0.56, 0.56)
+visible = false
+
+[node name="Front" type="Node2D" parent="Photo"]
+
+[node name="Paper" type="Sprite2D" parent="Photo/Front"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("instant_photo")
+
+[node name="Picture" type="Sprite2D" parent="Photo/Front"]
+position = Vector2(0, -57)
+scale = Vector2(0.699, 0.699)
+texture = ExtResource("closeup_secret_smile")
+region_enabled = true
+region_rect = Rect2(43, 10, 632, 600)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Back" type="Node2D" parent="Photo"]
+visible = false
+
+[node name="Paper" type="Sprite2D" parent="Photo/Back"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("instant_photo")
+
+[node name="Blank" type="Polygon2D" parent="Photo/Back"]
+color = Color(0.99, 0.97, 0.93, 1)
+polygon = PackedVector2Array(-228, -276, 228, -276, 228, 174, -228, 174)
+
+[node name="Name" type="Label" parent="Photo/Back"]
+layout_mode = 0
+offset_left = -150.0
+offset_top = -110.0
+offset_right = 150.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.247, 0.31, 0.5, 1)
+theme_override_fonts/font = ExtResource("gaegu_bold")
+theme_override_font_sizes/font_size = 190
+text = "M."
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(1, 1, 0.96, 1)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Laugh" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("photographer_laugh_2")
+volume_db = -5.0
+pitch_scale = 1.12
+bus = &"Voices"
+
+[node name="Shutter" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("camera_shutter")
+volume_db = 0.0
+pitch_scale = 1.0
+bus = &"Effects"
+
+[node name="Turn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("page_turn")
+volume_db = -3.0
+pitch_scale = 1.0
+bus = &"Effects"
+
+[node name="Steps" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("footstep_soft_2")
+volume_db = -9.0
+pitch_scale = 1.0
+bus = &"Effects"
+
+[node name="Cover" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.18, 0.176, 0.2, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

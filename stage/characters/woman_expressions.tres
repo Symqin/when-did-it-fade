@@ -10,6 +10,14 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_tired.webp" id="8_83270"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_cry.webp" id="9_d8j0y"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_shock.webp" id="10_4ppkd"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_cry.webp" id="talk_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_shock.webp" id="talk_shock"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_soft.webp" id="talk_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_think.webp" id="talk_think"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_tired.webp" id="talk_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_soft_peak.webp" id="peak_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_closed.webp" id="closed"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_closed_cry.webp" id="closed_cry"]
 [ext_resource type="Script" path="res://stage/characters/expressions.gd" id="11_mevp0"]
 
 [resource]
@@ -21,10 +29,27 @@ eyes = Dictionary[StringName, Texture2D]({
 &"think": ExtResource("2_76qeh"),
 &"tired": ExtResource("3_2xko0")
 })
+peak_eyes = Dictionary[StringName, Texture2D]({
+&"soft": ExtResource("peak_soft")
+})
+closed_eyes = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("closed_cry"),
+&"shock": ExtResource("closed"),
+&"soft": ExtResource("closed"),
+&"think": ExtResource("closed"),
+&"tired": ExtResource("closed")
+})
 mouths = Dictionary[StringName, Texture2D]({
 &"cry": ExtResource("9_d8j0y"),
 &"shock": ExtResource("10_4ppkd"),
 &"soft": ExtResource("6_6o8f0"),
 &"think": ExtResource("7_fo53m"),
 &"tired": ExtResource("8_83270")
+})
+talking_mouths = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("talk_cry"),
+&"shock": ExtResource("talk_shock"),
+&"soft": ExtResource("talk_soft"),
+&"think": ExtResource("talk_think"),
+&"tired": ExtResource("talk_tired")
 })

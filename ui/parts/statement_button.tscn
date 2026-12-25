@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/box_empty.svg" id="box"]
+
+[node name="StatementButton" instance=ExtResource("base")]
+custom_minimum_size = Vector2(0, 104)
+size_flags_horizontal = 3
+theme_type_variation = &"StatementLine"
+text = "She was fine."
+icon = ExtResource("box")
+alignment = 0
+autowrap_mode = 3
+plays_sound = false

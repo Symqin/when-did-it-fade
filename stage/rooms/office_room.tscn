@@ -3,22 +3,61 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="backdrop"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="PackedScene" path="res://stage/rooms/files_view.tscn" id="files_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_skipping.webp" id="closeup_skipping"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_pavement.webp" id="closeup_pavement"]
 
-[node name="OfficeRoom" instance=ExtResource("base")]
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(0.86, 0.9, 0.95, 1)
+shader_parameter/shade = Color(0.67, 0.72, 0.85, 1)
+shader_parameter/exposure = 1.06
 
-[node name="Backdrop" parent="." index="0"]
+[node name="OfficeRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
+light_on_people = SubResource("light_on_people")
+child_view = NodePath("FilesView")
+
+[node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="Kite" parent="Window" index="1"]
-modulate = Color(1, 1, 1, 0.8)
-position = Vector2(51, 27)
-scale = Vector2(0.1, 0.1)
+[node name="FilesView" parent="." index="1" instance=ExtResource("files_view")]
 
-[node name="ChildShadow" parent="." index="2"]
-position = Vector2(243, 308)
-scale = Vector2(0.29, 0.29)
+[node name="PaperFile" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 54
+offset_top = 210
+offset_right = 132
+offset_bottom = 294
+id = &"file_paper"
 
-[node name="Cal" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="ScreenFile" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 138
+offset_top = 202
+offset_right = 234
+offset_bottom = 276
+id = &"file_screen"
+
+[node name="FloorFile" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 338
+offset_top = 310
+offset_right = 472
+offset_bottom = 384
+id = &"file_floor"
+
+[node name="ShadowOffice" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 388
+offset_top = 230
+offset_right = 474
+offset_bottom = 364
+id = &"shadow_office"
+closeup = ExtResource("closeup_skipping")
+
+[node name="Cal" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 74
 offset_top = 76
@@ -26,7 +65,7 @@ offset_right = 152
 offset_bottom = 146
 id = &"cal"
 
-[node name="Target" parent="Spots" index="1" instance=ExtResource("spot")]
+[node name="Target" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 176
 offset_top = 86
@@ -34,7 +73,7 @@ offset_right = 290
 offset_bottom = 136
 id = &"target"
 
-[node name="Bin" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="Bin" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 384
 offset_top = 296
@@ -42,7 +81,7 @@ offset_right = 438
 offset_bottom = 392
 id = &"bin"
 
-[node name="Clock3" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="Clock3" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 320
 offset_top = 68
@@ -50,18 +89,16 @@ offset_right = 366
 offset_bottom = 114
 id = &"clock3"
 
-[node name="Win" parent="Spots" index="4" instance=ExtResource("spot")]
+[node name="Win" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 482
 offset_top = 62
 offset_right = 560
-offset_bottom = 172
+offset_bottom = 222.0
 id = &"win"
+closeup = ExtResource("closeup_pavement")
 
-[node name="ShadowOffice" parent="Spots" index="5" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 247.06
-offset_top = 306.84
-offset_right = 283.02
-offset_bottom = 384.56
-id = &"shadow_office"
+[node name="SecondHand" parent="."]
+visible = true
+position = Vector2(341.9, 90.3)
+scale = Vector2(0.95, 0.95)

@@ -8,6 +8,7 @@ extends Control
 @export var buttons: Control
 @export var panel: Control
 @export var strip: Control
+@export var menu: Control
 
 var _has_strip_room := false
 
@@ -30,6 +31,7 @@ func change_shape(scene: PackedScene) -> void:
 	buttons.reparent(shape.buttons_slot, false)
 	strip.reparent(shape.strip_slot, false)
 	panel.reparent(shape.panel_slot, false)
+	menu.reparent(shape.menu_slot, false)
 	remove_child(old_shape)
 	old_shape.queue_free()
 	shape.picture_slot.place_changed.connect(_place_picture)

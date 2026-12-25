@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" path="res://stage/rooms/spot_button.gd" id="spot"]
 [ext_resource type="Theme" path="res://stage/rooms/spot_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://stage/rooms/pencil_frame.gdshader" id="pencil"]
+
+[sub_resource type="ShaderMaterial" id="thin_line"]
+shader = ExtResource("pencil")
+shader_parameter/margin = 8.0
+
+[sub_resource type="ShaderMaterial" id="thick_line"]
+shader = ExtResource("pencil")
+shader_parameter/width = 4.6
+shader_parameter/margin = 8.0
+shader_parameter/paper = 0.85
 
 [sub_resource type="Animation" id="mark_reset"]
 resource_name = "RESET"
@@ -97,13 +108,43 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
+[sub_resource type="Animation" id="glimpse"]
+resource_name = "glimpse"
+length = 1.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HintFrame:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.2, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HintFrame/Pulse:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="hint_library"]
 _data = {
 &"RESET": SubResource("hint_reset"),
+&"glimpse": SubResource("glimpse"),
 &"hint": SubResource("hint")
 }
 
 [node name="SpotButton" type="Button"]
+material = SubResource("thick_line")
 custom_minimum_size = Vector2(10, 10)
 offset_right = 50.0
 offset_bottom = 50.0
@@ -112,6 +153,7 @@ theme = ExtResource("theme")
 script = ExtResource("spot")
 
 [node name="Frame" type="Panel" parent="."]
+material = SubResource("thin_line")
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -121,6 +163,7 @@ mouse_filter = 2
 theme_type_variation = &"SpotFrame"
 
 [node name="HintFrame" type="Panel" parent="."]
+material = SubResource("thin_line")
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -130,13 +173,44 @@ mouse_filter = 2
 theme_type_variation = &"SpotFrame"
 
 [node name="Pulse" type="Panel" parent="HintFrame"]
+material = SubResource("thick_line")
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_type_variation = &"SpotPulse"
+theme_type_variation = &"SpotFrame"
+
+[node name="MarkCorner" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="DoneMark" type="Node2D" parent="MarkCorner"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-7, 7)
+
+[node name="Paper" type="Line2D" parent="MarkCorner/DoneMark"]
+points = PackedVector2Array(-3.6, 0.2, -1, 3, 4, -3.4)
+width = 4.6
+default_color = Color(1, 0.99, 0.95, 0.95)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Pencil" type="Line2D" parent="MarkCorner/DoneMark"]
+points = PackedVector2Array(-3.6, 0.2, -1, 3, 4, -3.4)
+width = 1.9
+default_color = Color(0.18, 0.176, 0.2, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
 
 [node name="IdLabel" type="Label" parent="."]
 unique_name_in_owner = true

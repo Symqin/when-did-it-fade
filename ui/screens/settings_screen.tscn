@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/settings_screen.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="2_button"]
+
+[node name="SettingsScreen" type="PanelContainer"]
+auto_translate_mode = 2
+theme_type_variation = &"BarePanel"
+script = ExtResource("1_script")
+closes_with_escape = true
+lies_over_others = true
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Margins" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_type_variation = &"SheetMargins"
+
+[node name="Sheet" type="PanelContainer" parent="Scroll/Margins"]
+layout_mode = 2
+theme_type_variation = &"PaperPanel"
+
+[node name="Padding" type="MarginContainer" parent="Scroll/Margins/Sheet"]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Lines" type="VBoxContainer" parent="Scroll/Margins/Sheet/Padding"]
+layout_mode = 2
+theme_type_variation = &"SheetLines"
+
+[node name="Heading" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines"]
+layout_mode = 2
+theme_type_variation = &"SheetHeading"
+text = "Settings"
+
+[node name="Fields" type="GridContainer" parent="Scroll/Margins/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="LanguageField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Language"
+
+[node name="LanguageCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="Language" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/LanguageCell" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "English"
+
+[node name="SoundSwitchField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Sound"
+
+[node name="SoundSwitchCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="SoundSwitch" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/SoundSwitchCell" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+toggle_mode = true
+text = "Off"
+
+[node name="MusicVolumeField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Music"
+
+[node name="MusicVolumeCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="MusicVolume" type="HSlider" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/MusicVolumeCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="EffectsVolumeField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Effects"
+
+[node name="EffectsVolumeCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="EffectsVolume" type="HSlider" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/EffectsVolumeCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="VoicesVolumeField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Voices"
+
+[node name="VoicesVolumeCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="VoicesVolume" type="HSlider" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/VoicesVolumeCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="FullScreenField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Full screen"
+
+[node name="FullScreenCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="FullScreen" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/FullScreenCell" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+toggle_mode = true
+text = "Off"
+
+[node name="LessMotionField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Less movement"
+
+[node name="LessMotionCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="LessMotion" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/LessMotionCell" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+toggle_mode = true
+text = "Off"
+
+[node name="SavedNote" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Your case is saved after every step."
+autowrap_mode = 3
+
+[node name="Buttons" type="HFlowContainer" parent="Scroll/Margins/Sheet/Padding/Lines"]
+layout_mode = 2
+theme_type_variation = &"Options"
+
+[node name="Done" parent="Scroll/Margins/Sheet/Padding/Lines/Buttons" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Done"
+
+[node name="LeaveCase" parent="Scroll/Margins/Sheet/Padding/Lines/Buttons" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back to the title"
+
+[node name="Credits" parent="Scroll/Margins/Sheet/Padding/Lines/Buttons" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Credits"

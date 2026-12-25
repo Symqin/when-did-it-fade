@@ -8,6 +8,8 @@
 [node name="CaseFile" type="PanelContainer"]
 theme_type_variation = &"FilePanel"
 script = ExtResource("1_script")
+lies_over_others = true
+gives_way = true
 closes_with_escape = true
 
 [node name="Padding" type="MarginContainer" parent="."]
@@ -20,7 +22,7 @@ theme_type_variation = &"ScreenParts"
 vertical = true
 script = ExtResource("2_parts")
 head = NodePath("Head")
-middle = NodePath("Scroll")
+middle = NodePath("Middle")
 foot = NodePath("Foot")
 
 [node name="Head" type="VBoxContainer" parent="Padding/Parts"]
@@ -41,26 +43,23 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"QuestionSlip"
-text = "Victim: not stated."
+text = "Missing: not stated."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="NoPhotos" type="Label" parent="Padding/Parts/Head"]
-unique_name_in_owner = true
+[node name="Middle" type="MarginContainer" parent="Padding/Parts"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_type_variation = &"QuestionSlip"
-text = "No photos yet."
-autowrap_mode = 3
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="Scroll" type="ScrollContainer" parent="Padding/Parts"]
+[node name="Scroll" type="ScrollContainer" parent="Padding/Parts/Middle"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Pinned" type="MarginContainer" parent="Padding/Parts/Scroll"]
+[node name="Pinned" type="MarginContainer" parent="Padding/Parts/Middle/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -69,14 +68,67 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 12
 
-[node name="PhotoGrid" parent="Padding/Parts/Scroll/Pinned" instance=ExtResource("3_grid")]
+[node name="Rows" type="VBoxContainer" parent="Padding/Parts/Middle/Scroll/Pinned"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 26
+
+[node name="PhotoGrid" parent="Padding/Parts/Middle/Scroll/Pinned/Rows" instance=ExtResource("3_grid")]
 unique_name_in_owner = true
 layout_mode = 2
+names_rooms = true
+narrowest_photo = 150.0
+size_flags_vertical = 3
+
+[node name="NoPhotos" type="Label" parent="Padding/Parts/Middle/Scroll/Pinned"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"QuestionSlip"
+text = "No photos yet."
+
+[node name="NotePage" type="ScrollContainer" parent="Padding/Parts/Middle"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Margins" type="MarginContainer" parent="Padding/Parts/Middle/NotePage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 12
+
+[node name="Notes" type="Label" parent="Padding/Parts/Middle/NotePage/Margins"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuestionSlip"
+text = "Kitchen"
+autowrap_mode = 3
+
+[node name="LargePhoto" parent="Padding/Parts/Middle" instance=ExtResource("3_grid")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+names_rooms = true
 
 [node name="Foot" type="VBoxContainer" parent="Padding/Parts"]
 layout_mode = 2
 theme_type_variation = &"ScreenHead"
 alignment = 1
+
+[node name="Turn" parent="Padding/Parts/Foot" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Notes"
+sound = 5
 
 [node name="Close" parent="Padding/Parts/Foot" instance=ExtResource("4_button")]
 unique_name_in_owner = true

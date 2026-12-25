@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="4_fbmbn"]
 [ext_resource type="Script" path="res://stage/rig/lifted_step.gd" id="5_3k5ti"]
 [ext_resource type="Script" path="res://stage/characters/face.gd" id="6_l4mvk"]
+[ext_resource type="AnimationLibrary" path="res://stage/characters/speaking.tres" id="speaking"]
 
 [sub_resource type="Animation" id="Animation_7wiep"]
 length = 0.2
@@ -17,10 +18,10 @@ tracks/0/path = NodePath("Figure/Drawing/Head/Eyes:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.18),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.04, 0.05, 0.12, 0.13, 0.19),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1, 0.1), Vector2(1, 0.1), Vector2(1, 1)]
+"values": [Vector2(1, 1), Vector2(1, 0.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.5), Vector2(1, 1)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -29,9 +30,12 @@ tracks/1/path = NodePath("Face")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.07),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.045, 0.125),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [],
+"method": &"close_eyes"
+}, {
 "args": [],
 "method": &"show_mood"
 }]
@@ -66,7 +70,7 @@ beside = 15.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_fbmbn")
 script = ExtResource("3_rg0h3")
 caster = NodePath("../../Figure/Targets/FootLeft/Step/Sole")
@@ -76,7 +80,7 @@ gone_at = 6.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_fbmbn")
 script = ExtResource("3_rg0h3")
 caster = NodePath("../../Figure/Targets/FootRight/Step/Sole")
@@ -104,6 +108,9 @@ position = Vector2(0, 6)
 use_parent_material = true
 
 [node name="Mouth" type="Node2D" parent="Figure/Drawing" unique_id=448068416]
+use_parent_material = true
+
+[node name="Brows" type="Sprite2D" parent="Figure/Drawing/Mouth"]
 use_parent_material = true
 
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
@@ -204,15 +211,19 @@ remote_path = NodePath("../../../../../../../Drawing/Mouth")
 
 [node name="Reaches" type="Node" parent="Figure" unique_id=1768470281]
 
-[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "mouth")]
+[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "brows", "mouth")]
 unique_name_in_owner = true
 script = ExtResource("6_l4mvk")
 eyes = NodePath("../Figure/Drawing/Head/Eyes/Picture")
+brows = NodePath("../Figure/Drawing/Mouth/Brows")
 mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 
 [node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_he4sm")
+
+[node name="Speaking" type="AnimationPlayer" parent="Face"]
+libraries/ = ExtResource("speaking")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266699444]
 unique_name_in_owner = true

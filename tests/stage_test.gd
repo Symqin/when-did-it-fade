@@ -24,6 +24,8 @@ func run(check: Check) -> void:
 	await _test_suspect_wait_ends_when_hidden()
 	await _test_planted_feet_do_not_slide()
 	await _test_postures_and_time()
+	await _test_mouth_moves_while_speaking()
+	await _test_new_feeling_has_a_peak()
 	await _test_presses()
 
 	_stage.queue_free()
@@ -139,6 +141,38 @@ func _test_postures_and_time() -> void:
 	_stage.set_frozen(false)
 	await photographer.walk_to(260.0)
 	_check(absf(photographer.position.x - 260.0) < 3.0, "and the walk goes on afterwards")
+
+
+func _test_mouth_moves_while_speaking() -> void:
+	_stage.cast({Actor.WOMAN: 300.0})
+	var woman := _stage.actor(Actor.WOMAN)
+	var mouth: Sprite2D = woman.get_node("Figure/Drawing/Mouth/Picture")
+	var closed := mouth.texture
+	woman.speak(0.4)
+	await _seconds(0.05)
+	_check(mouth.texture != closed, "the mouth moves while somebody speaks")
+	var brows: Sprite2D = woman.get_node("Figure/Drawing/Mouth/Brows")
+	var brows_before := brows.transform
+	(woman.get_node("%Face") as Face).mouth_opening = 0.6
+	_check(brows.transform == brows_before, "the brows stay while the mouth closes halfway")
+	await _seconds(0.6)
+	_check(mouth.texture == closed, "and rests when the line is said")
+
+
+func _test_new_feeling_has_a_peak() -> void:
+	_stage.cast({Actor.PHOTOGRAPHER: 300.0})
+	var photographer := _stage.actor(Actor.PHOTOGRAPHER)
+	var face: Face = photographer.get_node("Face")
+	face.peak_seconds = 0.4
+	photographer.set_mood(&"excited")
+	await _seconds(0.2)
+	var peak := face.expressions.peak_eyes[&"excited"]
+	_check(face.eyes.texture == peak, "a new feeling is strongest at first")
+	await _seconds(0.6)
+	_check(face.eyes.texture == face.expressions.eyes[&"excited"], "then the eyes open again")
+	photographer.set_mood(&"excited")
+	await _seconds(0.2)
+	_check(face.eyes.texture != peak, "the same feeling has no second peak")
 
 
 func _test_presses() -> void:

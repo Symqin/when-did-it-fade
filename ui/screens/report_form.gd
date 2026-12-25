@@ -15,6 +15,8 @@ const FIELD_ABOVE := &"ReportFieldAbove"
 @export var crossed_hour_scene: PackedScene
 
 @onready var _fields: GridContainer = %Fields
+@onready var _time_row: BoxContainer = %TimeRow
+@onready var _time_field: Label = %TimeField
 @onready var _hours: HFlowContainer = %Hours
 @onready var _leave_empty: Button = %LeaveEmpty
 @onready var _instruction: Label = %Instruction
@@ -27,10 +29,10 @@ func _ready() -> void:
 
 
 func apply_layout(layout: ScreenLayout) -> void:
-	_fields.columns = 1 if layout.is_stacked else 2
-	for cell: Control in _fields.get_children():
-		if cell.theme_type_variation in [FIELD, FIELD_ABOVE]:
-			cell.theme_type_variation = FIELD_ABOVE if layout.is_stacked else FIELD
+	# A name and its value; a phone held sideways has room for two pairs.
+	_fields.columns = 4 if layout.is_sideways else 2
+	_time_row.vertical = layout.is_stacked
+	_time_field.theme_type_variation = FIELD_ABOVE if layout.is_stacked else FIELD
 
 
 func fill(hours: Array[String], ruled_out: Array[String]) -> void:

@@ -9,6 +9,8 @@ const CHOSEN_CAPTION := &"PhotoCaptionChosen"
 @export var chosen_pin: Texture2D
 
 var photo: Photo
+## In the case file, where photos of all rooms lie together.
+var names_the_room := false
 
 @onready var _view: PhotoView = %PhotoView
 @onready var _caption: Label = %Caption
@@ -19,6 +21,11 @@ func _ready() -> void:
 	toggled.connect(_show_choice)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and photo != null:
+		_write_caption()
+
+
 func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
 	photo = new_photo
 	disabled = not can_be_chosen
@@ -26,14 +33,25 @@ func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS if can_be_chosen else Control.MOUSE_FILTER_IGNORE
 	mouse_default_cursor_shape = (
 			Control.CURSOR_POINTING_HAND if can_be_chosen else Control.CURSOR_ARROW)
-	accessibility_name = photo.label
 	_view.photo = photo
-	_caption.text = photo.label
+	_write_caption()
+
+
+func _write_caption() -> void:
+	accessibility_name = tr(photo.label)
+	_caption.text = tr(photo.label)
+	if names_the_room:
+		_caption.text += "\n" + photo.room_title
 
 
 func set_chosen(is_chosen: bool) -> void:
 	set_pressed_no_signal(is_chosen)
 	_show_choice(is_chosen)
+
+
+## The height that the name needs beyond its first line.
+func extra_name_height() -> float:
+	return (_caption.get_line_count() - 1) * _caption.get_line_height()
 
 
 ## Where a string is tied, in the coordinates of the canvas.

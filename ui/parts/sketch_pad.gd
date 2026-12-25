@@ -33,16 +33,27 @@ func _ready() -> void:
 
 
 func clear() -> void:
-	_show_strokes([])
+	show_strokes([])
 
 
 func undo() -> void:
-	_show_strokes(strokes.slice(0, -1))
+	show_strokes(strokes.slice(0, -1))
 
 
 func draw_small_smile() -> void:
 	Sound.play(Sound.Effect.PENCIL)
-	_show_strokes([LEFT_EYE, RIGHT_EYE, MOUTH])
+	show_strokes([LEFT_EYE, RIGHT_EYE, MOUTH])
+
+
+func show_strokes(new_strokes: Array[PackedVector2Array]) -> void:
+	_is_drawing = false
+	strokes.clear()
+	for line in _lines.get_children():
+		_lines.remove_child(line)
+		line.queue_free()
+	for stroke in new_strokes:
+		_add_stroke(stroke)
+	strokes_changed.emit()
 
 
 func _on_paper_input(event: InputEvent) -> void:
@@ -57,17 +68,6 @@ func _on_paper_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _is_drawing:
 		_continue_stroke(_to_units(event.position))
 		_paper.accept_event()
-
-
-func _show_strokes(new_strokes: Array[PackedVector2Array]) -> void:
-	_is_drawing = false
-	strokes.clear()
-	for line in _lines.get_children():
-		_lines.remove_child(line)
-		line.queue_free()
-	for stroke in new_strokes:
-		_add_stroke(stroke)
-	strokes_changed.emit()
 
 
 func _add_stroke(points: PackedVector2Array) -> void:

@@ -9,9 +9,9 @@ Scripts only say how things behave.
 Main                     game/main.tscn          open this one to see the whole game
 ├─ GameUi                ui/game_ui.tscn         heading, dialogue, menus, boards, cards
 ├─ StageView             stage/stage_view.tscn   the picture; GameUi takes it into its page
-│  ├─ a Room             stage/rooms/*.tscn      backdrop, kite or curtain, things to press
+│  ├─ a Room             stage/rooms/*.tscn      backdrop, curtain, things to press
 │  ├─ the Actors         stage/characters/*.tscn photographer, archivist, woman
-│  └─ a SuspectFigure    stage/suspects/*.tscn   mirror, clockman, trophy
+│  └─ a SuspectFigure    stage/suspects/*.tscn   careful, mirror, applause, later, clockman, trophy
 └─ Director              game/director.tscn      the order of events
    ├─ Detectives, DialogueActing, CaseFileOpener
    └─ the step that is running                   game/steps/, see GAME_FLOW.md
@@ -29,19 +29,50 @@ drawings, sounds and fonts, `tests` the checks.
 | Wish | Open |
 | --- | --- |
 | words, tips, questions, answers | `story/data/*.json` |
+| the case in another language (the menu stays English) | `story/translations/dialogue.<locale>.po`, named in `PlayerSettings.LANGUAGES` |
 | where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
 | how a character looks or moves | `stage/characters/<name>.tscn` |
-| how a suspect looks or enters | `stage/suspects/<name>.tscn` |
-| the kite, the pinned drawing | `stage/props/*.tscn` |
+| how pale people turn at a hint | `stage/look/stage_look.gd` |
+| the shadow under the child | Shadow in `stage/rooms/*_view.tscn`, moved by the steps of her game |
+| the credits | `assets/credits.txt`; the licences of fonts and engine are added by `credits_screen.gd` |
+| the icon of the game | `assets/art/icon/`, named in `project.godot` and `export_presets.cfg` |
+| how a suspect looks | `stage/suspects/<name>.tscn` |
+| the eyes when a feeling has just come up | `peak_eyes` in `*_expressions.tres`, `peaks` in `ui/portraits/*_face.tscn` |
+| how mouths move while talking | `stage/characters/speaking.tres`, pictures in `*_expressions.tres` |
+| the eyes in the middle of a blink | `closed_eyes` in `*_expressions.tres` |
+| how fast a posture is taken | `_POSTURE_SECONDS` in `stage/actor.gd` |
+| the hands of a suspect | animations `rest` and `talk` of the node Hands in `stage/suspects/*.tscn` |
+| where the detectives stop in a room | PlacesByRoom in `game/steps/chapter_runner.tscn` |
+| the second hand and the dust | SecondHand and Dust in `stage/rooms/*_room.tscn` |
+| how a suspect comes in and leaves | `stage/suspects/ways/<name>_ways.tres` |
+| the pencil line around things to press | `stage/rooms/pencil_frame.gdshader`, colours in `spot_theme.tres` |
+| rain, curtains, dust | `window_rain.tscn`, `cloth.gdshader`, `floating_bits.gd` in `stage/props` |
+| the weight when somebody stops walking | the animation `stop` of the character |
+| the pinned drawing, the friends outside the windows | `stage/props/*.tscn` |
+| what the child sees while time is frozen, and her game | `stage/rooms/*_view.tscn`: `start` and `step_1`, `step_2` ... in GamePlayer; the words are `"game"` in the chapter file |
 | where people stand at the door, on arrival, for the last photo | `game/places/*.tscn` |
+| the corridor: doors, light and shadows after each chapter | `progress` in `stage/rooms/corridor_room.tscn` |
+| where people stand in the corridor | `game/steps/corridor.tscn` |
+| how the message on the phone is typed | `ui/screens/phone_screen.tscn` |
 | where people stand while a suspect is questioned | `game/steps/chapter_runner.tscn` |
 | where the woman walks at the end, and the waits | `game/steps/close_ending.tscn` |
+| where the Archivist walks when she is alone | `game/steps/file_ending.tscn` |
+| the scenes without words | `stage/cutscenes/*.tscn`, animation `play` |
+| the girl in them | `stage/characters/girl.tscn`, the woman's scene with other proportions and another jumper; `play` sets her `pose`, `facing` and mood |
 | distances and camera timing of the detectives | `Detectives` in `game/director.tscn` |
 | a sound: file, volume, pitch | `audio/sound.tscn` |
 | how the music sounds in a chapter | `audio/moods/*.tres` |
+| the melodies, their order and the rest between them | `audio/music.tscn` |
+| what is heard in a room | `audio/ambience.tscn` |
 | colours, fonts, buttons | `ui/theme/` |
 | a panel or a screen | `ui/panels/`, `ui/screens/` |
 | the order of events | `game/director.gd`, then the step it runs |
+
+In the interface an ink outline means "this can be pressed"; paper that is only read has a soft
+shadow and no outline. The yellow button is the one that goes on.
+
+Rooms, close-ups, suspects and cutscenes are loaded when they are needed, by the path of their file, so
+a phone never holds all of them at once.
 
 Positions on the stage are in room units: a room is 640 x 400 and people stand at y 386.
 Numbers you can tune are in the Inspector; hold the mouse over a name to read what it does.

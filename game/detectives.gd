@@ -16,6 +16,9 @@ signal _all_arrived
 ## The second detective sets off this much later.
 @export_range(0.0, 3.0, 0.01, "suffix:s") var stroll_delay := 0.26
 
+## The part of the room that somebody hides who stands at x = 0.
+@export var hidden_part := Rect2(-34.0, 186.0, 68.0, 200.0)
+
 @export_group("Taking a photo")
 ## From lifting the camera to the flash.
 @export_range(0.0, 3.0, 0.01, "suffix:s") var aim_seconds := 0.52
@@ -23,6 +26,9 @@ signal _all_arrived
 @export_range(0.0, 3.0, 0.01, "suffix:s") var lower_camera_seconds := 0.42
 ## From the flash to the first words about the photo.
 @export_range(0.0, 3.0, 0.01, "suffix:s") var after_flash_seconds := 0.62
+
+## Places in the room that nobody should stand in front of, if it can be helped.
+var keep_clear: Array[Rect2] = []
 
 var _stage: StageView
 ## Where everybody stands or is walking to.
@@ -40,13 +46,21 @@ func cast(places: Dictionary[StringName, float]) -> void:
 	_goals = places.duplicate()
 
 
-func place(id: StringName, x: float) -> void:
-	_goals[id] = x
-	_stage.actor(id).place_at(x)
+## Brings in one more, or lets one go; the others stay where they are.
+func change_cast(comes: StringName, x: float, leaves := &"") -> void:
+	var places: Dictionary[StringName, float] = {}
+	for id in _goals:
+		if id != leaves:
+			places[id] = _stage.actor(id).position.x
+	if comes != &"":
+		places[comes] = x
+	cast(places)
 
 
+## Nobody turns round who is not there.
 func face(id: StringName, direction: int) -> void:
-	_stage.actor(id).facing = direction
+	if _goals.has(id):
+		_stage.actor(id).facing = direction
 
 
 ## Await it to know when the character is there.
@@ -55,10 +69,11 @@ func walk(id: StringName, x: float) -> void:
 	await _stage.actor(id).walk_to(_goals[id])
 
 
-## Await it to know when everybody has arrived.
+## Await it to know when everybody who is there has arrived.
 func walk_all(goals: Dictionary[StringName, float]) -> void:
-	var still_walking: Array[StringName] = goals.keys()
-	for id in goals:
+	var still_walking: Array[StringName] = goals.keys().filter(
+			func(id: StringName) -> bool: return _goals.has(id))
+	for id in still_walking.duplicate():
 		_walk_one_of(id, goals[id], still_walking)
 	while not still_walking.is_empty():
 		await _all_arrived
@@ -90,8 +105,8 @@ func rest() -> void:
 
 
 ## While time is frozen nobody can lift the camera; only the flash is seen.
-func take_photo(is_frozen := false) -> void:
-	if not is_frozen:
+func take_photo(is_frozen := false, taker := Actor.PHOTOGRAPHER) -> void:
+	if not is_frozen and taker == Actor.PHOTOGRAPHER:
 		_stage.actor(Actor.PHOTOGRAPHER).pose = Actor.Pose.AIM
 		await get_tree().create_timer(aim_seconds).timeout
 		_lower_camera()
@@ -116,9 +131,11 @@ func _walk_one_of(id: StringName, x: float, still_walking: Array[StringName]) ->
 
 func _stroll_after(leader: StringName) -> void:
 	var follower := Actor.ARCHIVIST if leader == Actor.PHOTOGRAPHER else Actor.PHOTOGRAPHER
+	if not _goals.has(follower):
+		return
 	var leader_goal := _goals[leader]
 	var distance := absf(leader_goal - _goals[follower])
-	if distance >= too_close and distance <= too_far:
+	if distance >= too_close and distance <= too_far and _hidden_from(_goals[follower]) == 0.0:
 		return
 	var goal := _place_beside(leader_goal, _stage.actor(follower).position.x)
 	await get_tree().create_timer(stroll_delay).timeout
@@ -126,10 +143,42 @@ func _stroll_after(leader: StringName) -> void:
 		walk(follower, goal)
 
 
-## On the side where the follower already is, unless there is no room.
+## Where to look at a thing from: on the side of the middle of the room, unless something
+## that nobody has seen yet would be hidden there.
+func place_before(area: Rect2, distance: float) -> float:
+	var middle := area.get_center().x
+	var side := -1.0 if middle > Photo.ROOM_SIZE.x / 2.0 else 1.0
+	var away := area.size.x / 2.0 + distance
+	return _best_of([middle + side * away, middle - side * away])
+
+
+## On the side where the follower already is, unless there is no room or it hides something.
 func _place_beside(leader_goal: float, follower_x: float) -> float:
 	var side := -1.0 if follower_x < leader_goal else 1.0
-	var goal := leader_goal + side * polite_distance
-	if goal < StageView.MIN_X + wall_margin or goal > StageView.MAX_X - wall_margin:
-		goal = leader_goal - side * polite_distance
-	return goal
+	var between := (polite_distance + too_far) / 2.0
+	return _best_of([
+		leader_goal + side * polite_distance, leader_goal - side * polite_distance,
+		leader_goal + side * between, leader_goal - side * between,
+		leader_goal + side * too_far, leader_goal - side * too_far])
+
+
+## The first of the places that hides the least.
+func _best_of(places: Array[float]) -> float:
+	var best := places[0]
+	var least := INF
+	for x in places:
+		if x < StageView.MIN_X + wall_margin or x > StageView.MAX_X - wall_margin:
+			continue
+		if _hidden_from(x) < least:
+			best = x
+			least = _hidden_from(x)
+	return best
+
+
+## How much is hidden by somebody who stands here: 1 for each thing in its whole width.
+func _hidden_from(x: float) -> float:
+	var body := Rect2(hidden_part.position + Vector2(x, 0.0), hidden_part.size)
+	var hidden := 0.0
+	for place in keep_clear:
+		hidden += body.intersection(place).size.x / place.size.x
+	return hidden

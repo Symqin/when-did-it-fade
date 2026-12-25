@@ -6,3 +6,4 @@
 [resource]
 script = ExtResource("1_layout")
 page = ExtResource("2_page")
+words_min_height = 116.0

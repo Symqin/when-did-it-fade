@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://stage/stage_view.gd" id="stage"]
 [ext_resource type="Script" path="res://stage/cast.gd" id="cast"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/cutscene_place.tscn" id="cutscene_place"]
 [ext_resource type="Script" path="res://stage/look/stage_look.gd" id="look_script"]
 [ext_resource type="Script" path="res://stage/rooms/spot_layer.gd" id="spot_layer"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/title.webp" id="title"]
@@ -10,9 +11,6 @@
 [ext_resource type="PackedScene" path="res://stage/characters/photographer.tscn" id="photographer"]
 [ext_resource type="PackedScene" path="res://stage/characters/archivist.tscn" id="archivist"]
 [ext_resource type="PackedScene" path="res://stage/characters/woman.tscn" id="woman"]
-[ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="mirror"]
-[ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="clockman"]
-[ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="trophy"]
 
 [sub_resource type="ShaderMaterial" id="paleness"]
 resource_local_to_scene = true
@@ -143,7 +141,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [1.14]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -155,7 +153,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.85]
+"values": [1.02]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -167,7 +165,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.08]
+"values": [1.05]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -179,7 +177,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.75]
+"values": [0.9]
 }
 
 [sub_resource type="AnimationLibrary" id="look_library"]
@@ -218,7 +216,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.7),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0.5), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="flash_library"]
@@ -234,11 +232,6 @@ anchors_preset = 0
 offset_right = 1264.0
 offset_bottom = 790.0
 script = ExtResource("stage")
-suspect_scenes = Dictionary[StringName, PackedScene]({
-&"mirror": ExtResource("mirror"),
-&"clockman": ExtResource("clockman"),
-&"trophy": ExtResource("trophy")
-})
 
 [node name="Shape" type="AspectRatioContainer" parent="."]
 layout_mode = 1
@@ -287,12 +280,15 @@ visible = false
 copy_mode = 2
 
 [node name="People" type="Node2D" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
 
 [node name="SuspectPlace" type="Node2D" parent="Shape/Frame/Picture/People"]
 unique_name_in_owner = true
+use_parent_material = true
 
 [node name="Cast" type="Node2D" parent="Shape/Frame/Picture/People"]
 unique_name_in_owner = true
+use_parent_material = true
 position = Vector2(0, 386)
 script = ExtResource("cast")
 character_scenes = Dictionary[StringName, PackedScene]({
@@ -331,6 +327,11 @@ offset_right = 640.0
 offset_bottom = 400.0
 mouse_filter = 2
 script = ExtResource("spot_layer")
+
+[node name="CutscenePlace" parent="Shape/Frame/Picture" instance=ExtResource("cutscene_place")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
 
 [node name="Flash" type="ColorRect" parent="Shape/Frame"]
 modulate = Color(1, 1, 1, 0)

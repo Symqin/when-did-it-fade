@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/ending_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/parts/sketch_pad.tscn" id="pad"]
+[ext_resource type="PackedScene" path="res://ui/panels/menu_panel.tscn" id="menu"]
+[ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="crossed_out"]
+
+[sub_resource type="StyleBoxFlat" id="stamp"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.72, 0.2, 0.18, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Animation" id="appear"]
+resource_name = "appear"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.70, 1.00),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.25, 1.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.80, 2.10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.35, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value5:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.90, 3.20),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Stamp:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.7, 3.82),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Stamp:offset_transform_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.7, 3.88),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.7, 1.7), Vector2(1.7, 1.7), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"appear": SubResource("appear")
+}
+
+[node name="EndingScreen" type="PanelContainer"]
+theme_type_variation = &"CorkPanel"
+script = ExtResource("script")
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Scroll" type="ScrollContainer" parent="Padding"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Middle" type="VBoxContainer" parent="Padding/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Page" type="HFlowContainer" parent="Padding/Scroll/Middle"]
+layout_mode = 2
+theme_override_constants/h_separation = 44
+theme_override_constants/v_separation = 28
+alignment = 1
+
+[node name="Picture" type="PanelContainer" parent="Padding/Scroll/Middle/Page"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_rotation = -0.02
+theme_type_variation = &"PaperPanel"
+
+[node name="SketchPad" parent="Padding/Scroll/Middle/Page/Picture" instance=ExtResource("pad")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 434)
+layout_mode = 2
+mouse_behavior_recursive = 1
+
+[node name="CrossedOut" type="TextureRect" parent="Padding/Scroll/Middle/Page/Picture"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 434)
+layout_mode = 2
+texture = ExtResource("crossed_out")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sheet" type="PanelContainer" parent="Padding/Scroll/Middle/Page"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"PaperPanel"
+
+[node name="Padding" type="MarginContainer" parent="Padding/Scroll/Middle/Page/Sheet"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Lines" type="VBoxContainer" parent="Padding/Scroll/Middle/Page/Sheet/Padding"]
+layout_mode = 2
+theme_type_variation = &"SheetLines"
+
+[node name="Heading" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SheetHeading"
+text = "Report"
+
+[node name="Fields" type="GridContainer" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 2
+
+[node name="Field1" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"ReportField"
+
+[node name="Value1" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportValue"
+autowrap_mode = 3
+
+[node name="Field2" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"ReportField"
+
+[node name="Value2" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportValue"
+autowrap_mode = 3
+
+[node name="Field3" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"ReportField"
+
+[node name="Value3" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportValue"
+autowrap_mode = 3
+
+[node name="Field4" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"ReportField"
+
+[node name="Value4" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportValue"
+autowrap_mode = 3
+
+[node name="Field5" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"ReportField"
+
+[node name="Value5" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportValue"
+autowrap_mode = 3
+
+[node name="Stamp" type="Label" parent="Padding/Scroll/Middle/Page/Sheet"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_rotation = 0.09
+offset_transform_position = Vector2(-26, 22)
+theme_override_colors/font_color = Color(0.72, 0.2, 0.18, 1)
+theme_override_styles/normal = SubResource("stamp")
+theme_type_variation = &"SheetHeading"
+text = "Case closed"
+
+[node name="MenuPanel" parent="Padding/Scroll/Middle" instance=ExtResource("menu")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Prompt" parent="Padding/Scroll/Middle/MenuPanel" index="0"]
+autowrap_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

@@ -5,12 +5,9 @@ extends Node
 ## step instead, name a folder and, if you like, a window size:
 ##   godot --path . --resolution 375x812 tests/manual/ui_walkthrough.tscn -- --shots=C:/shots
 
-const STORY := "res://story/data/"
-const CHAPTERS: Array[String] = [
-	"chapter_1_childhood_room", "chapter_2_classroom", "chapter_3_office",
-	"chapter_4_present_room",
-]
-const HOURS: Array[String] = ["3:00", "10:07", "6:46"]
+const HOURS: Array[String] = ["3:00", "5:30", "10:07", "7:15", "11:52", "6:46"]
+## The chapter whose photos are shown.
+const CLASSROOM := 2
 const SHOTS_ARGUMENT := "--shots="
 ## Long enough for every fade to end.
 const SHOT_DELAY := 0.9
@@ -31,22 +28,19 @@ func _ready() -> void:
 
 
 func _walk_through() -> void:
-	var chapters: Array[Chapter] = []
-	for file_name in CHAPTERS:
-		var text := FileAccess.get_file_as_string(STORY + file_name + ".json")
-		chapters.append(Chapter.from_dict(JSON.parse_string(text)))
-	_ui.mount_stage(_create_picture(chapters[1].room))
+	var story := StoryLibrary.load_all()
+	var chapters := story.chapters
+	_ui.mount_stage(_create_picture(chapters[CLASSROOM].room))
 	await _show_menus()
-	await _show_chapter(chapters[1])
+	await _show_chapter(chapters[CLASSROOM])
+	await _show_other_boards(story)
 	await _show_suspects(chapters)
 	await _show_endings(chapters)
 	get_tree().quit()
 
 
 func _show_menus() -> void:
-	await _step(_ui.choose.bind(
-			"Two detectives. One victim nobody will name. Find the hour.",
-			_options(["Continue: Chapter 3: Office", "New case", "Watch the animations"], 0)))
+	await _show_main_menu()
 	await _step(_ui.choose.bind("", _options([
 		"Walk", "Stand", "Take a photo", "Think", "Surprise", "Sad", "Talk", "Slow motion", "Back",
 	], 8)))
@@ -59,6 +53,23 @@ func _show_menus() -> void:
 	await _pause("prompt")
 
 
+func _show_main_menu() -> void:
+	var story := StoryLibrary.load_all()
+	await _step(_ui.choose_in_main_menu.bind(story.title.prompt, story.chapters[5].title, _options(
+			["Continue", "New case", "Load a case", "Settings", "Sketchbook", "Quit"], 0)))
+	var folders: Array[CaseFolder] = []
+	for slot in range(1, 4):
+		var folder := CaseFolder.new()
+		folder.slot = slot
+		folders.append(folder)
+	for i in 2:
+		folders[i].chapter_title = story.chapters[i + 2].title
+		folders[i].saved_on = "24 Dec, 14:05"
+		folders[i].photos = _photos(story.chapters[i + 2])
+	await _step(_ui.ask_saved_case.bind(story.title.load_question, folders, false))
+	await _step(_ui.show_settings.bind(PlayerSettings.new(), true))
+
+
 func _show_chapter(chapter: Chapter) -> void:
 	_ui.set_wall_color(chapter.wall_color)
 	_ui.set_heading(chapter.title)
@@ -66,20 +77,36 @@ func _show_chapter(chapter: Chapter) -> void:
 	_ui.set_case_file_visible(true)
 	await _step(_ui.title_card.bind(chapter.short_title(), chapter.number_title(), 1.5))
 	await _step(_ui.say.bind([chapter.intro[0]] as Array[DialogueLine]))
-	var status := GameUi.InvestigationStatus.new()
+	var status := InvestigationStatus.new()
 	status.detective = DialogueLine.PHOTOGRAPHER
-	status.photos_taken = 5
-	status.photos_needed = 6
+	status.photos_taken = 6
+	status.photos_needed = 7
+	status.notes_taken = 1
+	status.notes_needed = 3
 	status.tip = "One photo is missing, and it is not in the room. Try Freeze time."
 	_ui.show_investigation(status)
 	await _pause("investigation")
+	status.photos_taken = 7
+	status.notes_taken = 3
+	status.tip = StoryLibrary.load_all().investigation.tip_complete
+	_ui.show_investigation(status)
+	await _pause("all_photos")
 	var no_photos: Array[Photo] = []
 	var no_hours: Array[String] = []
-	await _step(_ui.show_case_file.bind(no_photos, no_hours))
-	await _step(_ui.show_case_file.bind(_photos(chapter), HOURS))
+	await _step(_ui.show_case_file.bind(no_photos, no_hours, [] as Array[CaseNote]))
+	await _step(_ui.show_case_file.bind(
+			_photos(chapter), HOURS, StoryLibrary.load_all().find_notes(chapter.note_ids())))
 	await _step(_ui.ask_board.bind(chapter.board[0], _photos(chapter)))
 	if not _shots_folder.is_empty():
 		await _show_wrong_answer(chapter)
+
+
+func _show_other_boards(story: StoryLibrary) -> void:
+	for question: Question in [
+			story.chapters[1].suspects[0].statements, story.chapters[1].suspects[0].question,
+			story.chapters[3].board[0], story.chapters[3].board[1],
+			story.chapters[4].board[0], story.chapters[6].board[1]]:
+		await _step(_ui.ask_board.bind(question, question.photos_from(story, [])))
 
 
 func _show_suspects(chapters: Array[Chapter]) -> void:
@@ -91,16 +118,17 @@ func _show_suspects(chapters: Array[Chapter]) -> void:
 
 
 func _show_endings(chapters: Array[Chapter]) -> void:
-	_ui.set_wall_color(chapters[3].wall_color)
-	_ui.set_heading(chapters[3].title)
+	_ui.set_wall_color(chapters[-1].wall_color)
+	_ui.set_heading(chapters[-1].title)
 	_ui.set_freeze_visible(false)
 	await _step(_ui.show_photo.bind(
-			"The last photo", Photo.of_the_last(chapters[3].room), "Put it down"))
+			"The last photo", Photo.of_the_last(chapters[-1].room), "Put it down"))
 	var ruled_out: Array[String] = []
 	await _step(_ui.ask_report.bind(HOURS, ruled_out))
 	ruled_out = ["3:00", "6:46"]
 	await _step(_ui.ask_report.bind(HOURS, ruled_out))
 	await _step(_ui.draw_face)
+	await _step(_ui.write_message.bind(StoryLibrary.load_all().close_ending.phone))
 
 
 ## Presses the first photo and one right photo, and gives that answer.
@@ -127,8 +155,12 @@ func _step(action: Callable) -> void:
 
 ## Does what the player would do to leave the screen; those not open ignore it.
 func _finish_open_screen() -> void:
-	(_ui.find_child("PhotoBoard", true, false) as PhotoBoard).solved.emit()
+	for board: QuestionBoard in _ui.find_children("*", "QuestionBoard", true, false):
+		board.solved.emit()
+	(_ui.find_child("PhoneScreen", true, false) as PhoneScreen).closed.emit()
 	(_ui.find_child("CaseFile", true, false) as CaseFile).closed.emit()
+	(_ui.find_child("CaseShelf", true, false) as CaseShelf).closed.emit()
+	(_ui.find_child("SettingsScreen", true, false) as SettingsScreen).closed.emit()
 	(_ui.find_child("PhotoScreen", true, false) as PhotoScreen).closed.emit()
 	(_ui.find_child("ReportForm", true, false) as ReportForm).answered.emit(&"blank")
 	(_ui.find_child("SketchScreen", true, false) as SketchScreen).pinned.emit()

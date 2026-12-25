@@ -1,46 +1,24 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stage/props/second_hand.tscn" id="second_hand"]
 [ext_resource type="Script" path="res://stage/rooms/room.gd" id="room"]
-[ext_resource type="PackedScene" path="res://stage/props/kite.tscn" id="kite"]
-[ext_resource type="PackedScene" path="res://stage/rooms/child_shadow.tscn" id="child_shadow"]
+[ext_resource type="Script" path="res://stage/props/floating_bits.gd" id="floating_bits"]
 
-[sub_resource type="Animation" id="reset"]
-resource_name = "RESET"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Window:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
+[sub_resource type="Gradient" id="mote"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.75, 1, 1, 1, 0)
 
-[sub_resource type="Animation" id="freeze"]
-resource_name = "freeze"
-length = 0.6
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Window:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.25)]
-}
+[sub_resource type="GradientTexture2D" id="mote_picture"]
+gradient = SubResource("mote")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
-[sub_resource type="AnimationLibrary" id="library"]
-_data = {
-&"RESET": SubResource("reset"),
-&"freeze": SubResource("freeze")
-}
+[sub_resource type="Gradient" id="mote_life"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Room" type="Control"]
 texture_filter = 4
@@ -55,25 +33,6 @@ unique_name_in_owner = true
 scale = Vector2(0.3125, 0.3125)
 centered = false
 
-[node name="Window" type="Control" parent="."]
-clip_contents = true
-offset_left = 483.0
-offset_top = 57.0
-offset_right = 559.0
-offset_bottom = 221.0
-mouse_filter = 2
-
-[node name="StringEnd" type="Marker2D" parent="Window"]
-position = Vector2(15, 167)
-
-[node name="Kite" parent="Window" node_paths=PackedStringArray("string_end") instance=ExtResource("kite")]
-unique_name_in_owner = true
-position = Vector2(35, 55)
-string_end = NodePath("../StringEnd")
-
-[node name="ChildShadow" parent="." instance=ExtResource("child_shadow")]
-unique_name_in_owner = true
-
 [node name="SuspectPlace" type="Marker2D" parent="."]
 unique_name_in_owner = true
 position = Vector2(386, 386)
@@ -84,6 +43,27 @@ offset_right = 640.0
 offset_bottom = 400.0
 mouse_filter = 2
 
-[node name="LookPlayer" type="AnimationPlayer" parent="."]
-unique_name_in_owner = true
-libraries/ = SubResource("library")
+[node name="SecondHand" parent="." instance=ExtResource("second_hand")]
+editor_description = "A room with a clock on the wall shows it, and moves it to the middle of the clock."
+visible = false
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(330, 210)
+amount = 34
+texture = SubResource("mote_picture")
+lifetime = 11.0
+preprocess = 11.0
+lifetime_randomness = 0.4
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(290, 150)
+direction = Vector2(1, -0.4)
+spread = 70.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 5.0
+scale_amount_min = 0.04
+scale_amount_max = 0.09
+color = Color(1, 0.96, 0.84, 0.6)
+color_ramp = SubResource("mote_life")
+script = ExtResource("floating_bits")

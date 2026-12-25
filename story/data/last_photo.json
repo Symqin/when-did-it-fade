@@ -1,10 +1,19 @@
 {
 	"room": "room_present",
 	"before": [
-		{ "who": "photographer", "mood": "happy", "text": "So! No killer. No hour. One very full camera." },
+		{ "who": "photographer", "mood": "think", "text": "So nobody did it, we have no hour, and my camera is nearly full." },
+		{ "who": "archivist", "mood": "tired", "text": "And the box \"Last seen by\" is still empty. A witness cannot write down her own name." },
+		{ "who": "photographer", "mood": "soft", "text": "Then we need a photo. Of you." },
+		{ "who": "archivist", "mood": "tired", "text": "You have one photo left. You always kept me out of them." },
+		{ "who": "photographer", "mood": "tired", "text": "You were the sad bit of every room. I only take the nice bits." },
+		{ "who": "archivist", "mood": "soft", "text": "I know." },
+		{ "who": "photographer", "mood": "soft", "text": "...Not this time. Stand still." }
+	],
+	"before_again": [
+		{ "who": "photographer", "mood": "think", "text": "So nobody did it, and we have no hour. Again." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
-		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
-		{ "who": "archivist", "mood": "tired", "text": "You have never taken one of me." }
+		{ "who": "photographer", "mood": "soft", "text": "I already know what it will show, don't I?" },
+		{ "who": "archivist", "mood": "soft", "text": "Take it anyway." }
 	],
 	"take_photo": {
 		"id": "us",
@@ -17,14 +26,39 @@
 	"photo_title": "The last photo",
 	"photo_button": "Put it down",
 	"after": [
-		{ "who": "photographer", "mood": "shock", "text": "It is broken. There is only one person in it." },
-		{ "who": "archivist", "mood": "tired", "text": "It is a good camera." },
-		{ "who": "photographer", "mood": "think", "text": "Which one of us is that?" },
+		{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "The photo is wrong. She's holding your umbrella, but she's got my camera too." },
+		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "think", "text": "So which one of us is that?" },
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },
-		{ "who": "archivist", "mood": "tired", "text": "Since the train." },
-		{ "who": "photographer", "mood": "tired", "text": "You could have said." },
-		{ "who": "archivist", "mood": "cry", "text": "You were laughing. I did not want to be the one who stopped it." },
+		{ "who": "archivist", "mood": "tired", "reaction": "long_sigh", "text": "Since the first room." }
+	],
+	"after_again": [
+		{ "who": "photographer", "mood": "soft", "text": "There she is. Your umbrella. My camera." },
+		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "think", "text": "How often have I asked you which one of us that is?" },
+		{ "who": "archivist", "mood": "tired", "text": "I stopped counting." }
+	],
+	"after_asking": [
+		{ "who": "photographer", "mood": "soft", "text": "I kept asking you things. All the way down that corridor." },
+		{ "who": "archivist", "mood": "soft", "text": "I noticed. Nobody had in a while." }
+	],
+	"after_cheering": [
+		{ "who": "photographer", "mood": "soft", "text": "I kept trying to cheer you up. All the way down that corridor." },
+		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "I know. It worked twice." }
+	],
+	"after_sorry": [
+		{ "who": "photographer", "mood": "soft", "text": "You said sorry. In that corridor." },
+		{ "who": "archivist", "mood": "shock", "text": "But you had already gone." },
+		{ "who": "photographer", "mood": "soft", "text": "I was round the corner. Where would I go?" }
+	],
+	"after_silence": [
+		{ "who": "photographer", "mood": "soft", "text": "You were so quiet in that corridor. I could hear it from round the corner." },
+		{ "who": "archivist", "mood": "soft", "text": "I was listening for you." }
+	],
+	"ending": [
+		{ "who": "photographer", "mood": "tired", "text": "You could have told me." },
+		{ "who": "archivist", "mood": "cry", "reaction": "long_sigh", "text": "You were laughing. I did not want to spoil that." },
 		{ "who": "photographer", "mood": "tired", "text": "...The form still needs an hour." }
 	]
 }

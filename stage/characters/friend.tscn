@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/characters/woman.tscn" id="woman"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_trouser_leg.webp" id="trouser_leg"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_back.webp" id="back"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_torso.webp" id="torso"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_sleeve_right.webp" id="sleeve_right"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_shoulder_right.webp" id="shoulder_right"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_cuff.webp" id="cuff"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_sleeve_left.webp" id="sleeve_left"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_shoulder_left.webp" id="shoulder_left"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_shoulder_line.webp" id="shoulder_line"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_skirt.webp" id="skirt"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_front.webp" id="front"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_shoe.webp" id="shoe"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/friend_collar.webp" id="collar"]
+
+[node name="Friend" instance=ExtResource("woman")]
+id = &"friend"
+
+[node name="Trouser" parent="Figure/Drawing/LegRight" index="0"]
+texture = ExtResource("trouser_leg")
+
+[node name="Picture" parent="Figure/Drawing/LegRight/Shoe" index="0"]
+texture = ExtResource("shoe")
+
+[node name="TurnUp" parent="Figure/Drawing/LegRight" index="2"]
+visible = false
+
+[node name="Trouser" parent="Figure/Drawing/LegLeft" index="0"]
+texture = ExtResource("trouser_leg")
+
+[node name="Picture" parent="Figure/Drawing/LegLeft/Shoe" index="0"]
+texture = ExtResource("shoe")
+
+[node name="TurnUp" parent="Figure/Drawing/LegLeft" index="2"]
+visible = false
+
+[node name="HairBack" parent="Figure/Drawing" index="2"]
+texture = ExtResource("back")
+
+[node name="Torso" parent="Figure/Drawing" index="3"]
+texture = ExtResource("torso")
+
+[node name="Skirt" type="Node2D" parent="Figure/Drawing/Torso"]
+use_parent_material = true
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Torso/Skirt"]
+use_parent_material = true
+position = Vector2(-99, -70)
+scale = Vector2(0.742, 0.742)
+texture = ExtResource("skirt")
+centered = false
+
+[node name="Sleeve" parent="Figure/Drawing/ArmRight" index="0"]
+texture = ExtResource("sleeve_right")
+
+[node name="Picture" parent="Figure/Drawing/ArmRight/Shoulder" index="0"]
+texture = ExtResource("shoulder_right")
+
+[node name="Cuff" parent="Figure/Drawing/ArmRight/Hand" index="1"]
+texture = ExtResource("cuff")
+
+[node name="Sleeve" parent="Figure/Drawing/ArmLeft" index="0"]
+texture = ExtResource("sleeve_left")
+
+[node name="SleeveRaised" parent="Figure/Drawing/ArmLeft" index="1"]
+texture = ExtResource("sleeve_right")
+
+[node name="Picture" parent="Figure/Drawing/ArmLeft/Shoulder" index="0"]
+texture = ExtResource("shoulder_left")
+
+[node name="Picture" parent="Figure/Drawing/ArmLeft/ShoulderLine" index="0"]
+texture = ExtResource("shoulder_line")
+
+[node name="Cuff" parent="Figure/Drawing/ArmLeft/Hand" index="2"]
+texture = ExtResource("cuff")
+
+[node name="Cuff" parent="Figure/Drawing/ArmLeft/HandOpen" index="2"]
+texture = ExtResource("cuff")
+
+[node name="Collar" type="Node2D" parent="Figure/Drawing" index="6"]
+use_parent_material = true
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Collar"]
+use_parent_material = true
+position = Vector2(-80, -203)
+scale = Vector2(0.742, 0.76)
+texture = ExtResource("collar")
+centered = false
+
+[node name="Ponytail" parent="Figure/Drawing" index="9"]
+visible = false
+
+[node name="Locks" parent="Figure/Drawing" index="10"]
+texture = ExtResource("front")
+
+[node name="MovesCollar" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest"]
+remote_path = NodePath("../../../../../Drawing/Collar")
+
+[node name="HairTie" parent="Figure/Drawing" index="11"]
+visible = false
+
+[node name="MovesSkirt" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis"]
+remote_path = NodePath("../../../../Drawing/Torso/Skirt")

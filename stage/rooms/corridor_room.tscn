@@ -1,0 +1,293 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="Script" path="res://stage/rooms/corridor_room.gd" id="corridor"]
+[ext_resource type="Script" path="res://stage/props/wall_shadow.gd" id="wall_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_corridor.webp" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/art/props/corridor_door.webp" id="door"]
+[ext_resource type="Texture2D" path="res://assets/art/props/corridor_door_unnamed.webp" id="unnamed_door"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wall_shadow_photographer.webp" id="photographer"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wall_shadow_archivist.webp" id="archivist"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(1, 0.92, 0.8, 1)
+shader_parameter/shade = Color(0.84, 0.7, 0.72, 1)
+shader_parameter/exposure = 1.06
+
+[sub_resource type="Animation" id="progress"]
+resource_name = "progress"
+length = 6.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Doors/First:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Doors/Second:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, true, true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Doors/Third:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true, true, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Doors/Fourth:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, true, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Doors/Fifth:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, false, true, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Doors/Sixth:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, false, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Doors/Next:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Doors/Last:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, false, false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:closeness")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [-0.12, 0.0, 0.14, 0.27, 0.38, 0.5]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Dim:color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0.12, 0.08, 0.2, 0), Color(0.12, 0.08, 0.2, 0.05), Color(0.12, 0.08, 0.2, 0.1), Color(0.12, 0.08, 0.2, 0.2), Color(0.12, 0.08, 0.2, 0.26), Color(0.12, 0.08, 0.2, 0.32)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("HeightMarks:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="progress_library"]
+_data = {
+&"progress": SubResource("progress")
+}
+
+[node name="CorridorRoom" instance=ExtResource("base")]
+script = ExtResource("corridor")
+light_on_people = SubResource("light_on_people")
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Doors" type="Node2D" parent="." index="1"]
+position = Vector2(0, 97)
+
+[node name="First" type="Sprite2D" parent="Doors" index="0"]
+position = Vector2(8, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Second" type="Sprite2D" parent="Doors" index="1"]
+position = Vector2(93, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Third" type="Sprite2D" parent="Doors" index="2"]
+position = Vector2(178, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Fourth" type="Sprite2D" parent="Doors" index="3"]
+position = Vector2(263, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Fifth" type="Sprite2D" parent="Doors" index="4"]
+position = Vector2(348, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Sixth" type="Sprite2D" parent="Doors" index="5"]
+position = Vector2(433, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Next" type="Sprite2D" parent="Doors" index="6"]
+position = Vector2(544, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("door")
+centered = false
+
+[node name="Last" type="Sprite2D" parent="Doors" index="7"]
+position = Vector2(544, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("unnamed_door")
+centered = false
+
+[node name="HeightMarks" type="Node2D" parent="." index="3"]
+editor_description = "The marks from the first room, without numbers."
+position = Vector2(530, 140)
+
+[node name="Highest" type="Line2D" parent="HeightMarks" index="0"]
+points = PackedVector2Array(0, 0, 9, -1)
+width = 1.6
+default_color = Color(0.35, 0.22, 0.2, 0.75)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="High" type="Line2D" parent="HeightMarks" index="1"]
+points = PackedVector2Array(0, 18, 9, 17)
+width = 1.6
+default_color = Color(0.35, 0.22, 0.2, 0.75)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Low" type="Line2D" parent="HeightMarks" index="2"]
+points = PackedVector2Array(0, 36, 9, 35)
+width = 1.6
+default_color = Color(0.35, 0.22, 0.2, 0.75)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Lowest" type="Line2D" parent="HeightMarks" index="3"]
+points = PackedVector2Array(0, 52, 9, 51)
+width = 1.6
+default_color = Color(0.35, 0.22, 0.2, 0.75)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="WallShadows" type="Node2D" parent="." index="4"]
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="ArchivistShadow" type="Sprite2D" parent="WallShadows" index="0"]
+unique_name_in_owner = true
+position = Vector2(320, 290)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("archivist")
+centered = false
+offset = Vector2(-150, -480)
+flip_h = true
+script = ExtResource("wall_shadow")
+caster_id = &"archivist"
+beside = -14.0
+head_height = -171.5
+
+[node name="PhotographerShadow" type="Sprite2D" parent="WallShadows" index="1"]
+unique_name_in_owner = true
+position = Vector2(320, 290)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("photographer")
+centered = false
+offset = Vector2(-150, -480)
+script = ExtResource("wall_shadow")
+caster_id = &"photographer"
+beside = 14.0
+head_height = -163.5
+
+[node name="Dim" type="ColorRect" parent="." index="5"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.12, 0.08, 0.2, 0)
+
+[node name="ProgressPlayer" type="AnimationPlayer" parent="." index="10"]
+unique_name_in_owner = true
+libraries/ = SubResource("progress_library")

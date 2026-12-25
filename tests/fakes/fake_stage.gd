@@ -42,10 +42,6 @@ func set_frozen(p_is_frozen: bool) -> void:
 	shown_frozen = p_is_frozen
 
 
-func set_time_scale(scale_value: float) -> void:
-	events.append("speed %s" % scale_value)
-
-
 func flash() -> void:
 	events.append("flash")
 
@@ -68,11 +64,15 @@ func clear_spots() -> void:
 	shown_spots.clear()
 
 
-func hint_spots() -> void:
+func hint_spots(_ids: Array[StringName]) -> void:
+	pass
+
+
+func glimpse_spots() -> void:
 	events.append("hint")
 
 
-func show_shadow(p_shadow: ShadowSpot) -> void:
+func show_shadow(p_shadow: ShadowSpot, _steps_done := 0) -> void:
 	shown_shadow = p_shadow
 
 
@@ -89,20 +89,22 @@ func set_suspect_talking(_is_talking: bool) -> void:
 	pass
 
 
-func show_floor_drawing() -> void:
-	events.append("floor drawing")
+func show_corridor_progress(number: int) -> void:
+	events.append("corridor %d" % number)
 
 
-func open_curtain() -> void:
-	events.append("curtain")
+func show_floor_drawing(is_shown := true) -> void:
+	events.append("floor drawing" if is_shown else "drawing taken")
 
 
-func roll_pencil_in() -> void:
-	events.append("pencil")
+## Takes a moment, as every movement does.
+func act(id: StringName) -> void:
+	events.append(String(id))
+	await (Engine.get_main_loop() as SceneTree).process_frame
 
 
-func remove_pencil() -> void:
-	events.append("pencil gone")
+func play_cutscene(id: StringName) -> void:
+	events.append("cutscene %s" % id)
 
 
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:

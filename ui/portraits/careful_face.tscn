@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/portraits/mirror_face.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/art/props/careful_body.webp" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/careful_head.webp" id="head"]
+
+[node name="CarefulFace" instance=ExtResource("base")]
+
+[node name="Body" parent="View" index="0"]
+texture = ExtResource("body")
+
+[node name="Head" parent="View" index="1"]
+texture = ExtResource("head")

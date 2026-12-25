@@ -3,35 +3,64 @@
 		{
 			"time": "3:00",
 			"why_not": [
-				{ "who": "photographer", "mood": "think", "text": "At three she was laughing. I have the photo. It cannot be three." }
+				{ "who": "photographer", "mood": "think", "text": "At three she was hiding, and she couldn't stop giggling. I have the photo. It's not this hour!" }
+			]
+		},
+		{
+			"time": "5:30",
+			"why_not": [
+				{ "who": "archivist", "mood": "think", "text": "At half past five she put her shoes back, very carefully. So she still loved them. It is not this hour." }
 			]
 		},
 		{
 			"time": "10:07",
 			"why_not": [
-				{ "who": "archivist", "mood": "think", "text": "At 10:07 she was seventeenth. She still drew a kite. No." }
+				{ "who": "archivist", "mood": "think", "text": "At 10:07 she was in seventeenth place, and she still drew a hopscotch in the corner. It is not this hour." }
+			]
+		},
+		{
+			"time": "7:15",
+			"why_not": [
+				{ "who": "photographer", "mood": "think", "text": "At quarter past seven she was backstage, really laughing. It's not this hour!" }
+			]
+		},
+		{
+			"time": "11:52",
+			"why_not": [
+				{ "who": "archivist", "mood": "think", "text": "At 11:52 she was still keeping a seat free for M. It is not this hour." }
 			]
 		},
 		{
 			"time": "6:46",
 			"why_not": [
-				{ "who": "archivist", "mood": "think", "text": "At 6:46 she looked out of the window. The dead do not do that." }
+				{ "who": "archivist", "mood": "think", "text": "At 6:46 she turned her chair to the window, to see the hopscotch. It is not this hour." }
 			]
 		}
 	],
 	"left_empty_at_once": [
-		{ "who": "photographer", "mood": "tired", "text": "Empty? We had three hours to choose from." },
-		{ "who": "archivist", "mood": "soft", "text": "She was there at every one of them." }
+		{ "who": "photographer", "mood": "tired", "text": "Empty? We had six hours to choose from." },
+		{ "who": "archivist", "mood": "soft", "text": "She was still there at every one of them." },
+		{ "who": "photographer", "mood": "think", "text": "Then she isn't gone. She's only..." },
+		{ "who": "archivist", "mood": "soft", "text": "Hiding. And nobody finished counting." }
 	],
 	"left_empty_after_an_hour": [
-		{ "who": "photographer", "mood": "tired", "text": "You cannot file it like that. There is nothing in the box." },
-		{ "who": "archivist", "mood": "soft", "text": "That is what we found." }
+		{ "who": "photographer", "mood": "tired", "text": "You can't file it like that. There's nothing in the box." },
+		{ "who": "archivist", "mood": "soft", "text": "That is what we found." },
+		{ "who": "photographer", "mood": "think", "text": "Six hours, and she was there at every one. She isn't gone at all." },
+		{ "who": "archivist", "mood": "soft", "text": "No. She is only hiding. And nobody finished counting." }
 	],
-	"decision": {
-		"text": "The pen is waiting.",
+	"ruled_out": {
+		"text": "This hour does not fit. What do we do with it?",
 		"options": [
-			{ "value": "freeze", "text": "Freeze time" },
-			{ "value": "close", "text": "Close the case", "primary": true }
+			{ "value": "cross", "text": "Cross it out" },
+			{ "value": "file", "text": "File it anyway" }
+		]
+	},
+	"decision": {
+		"text": "How does this case end?",
+		"options": [
+			{ "value": "freeze", "text": "Freeze time, and stay here" },
+			{ "value": "close", "text": "Close the case, and let time go on" }
 		]
 	}
 }

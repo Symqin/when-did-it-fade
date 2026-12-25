@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://audio/ambience.gd" id="ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/birds.ogg" id="birds"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/rain_on_window.ogg" id="rain"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/fan_hum.ogg" id="hum"]
+
+[node name="Ambience" type="Node" node_paths=PackedStringArray("players")]
+script = ExtResource("ambience")
+players = {
+&"room_childhood": NodePath("Birds"),
+&"room_classroom": NodePath("BirdsFarAway"),
+&"room_corridor": NodePath("Lamps"),
+&"room_hall": NodePath("Lamps"),
+&"room_kitchen": NodePath("BirdsFarAway"),
+&"room_office": NodePath("OfficeFans"),
+&"room_station": NodePath("Rain")
+}
+
+[node name="Birds" type="AudioStreamPlayer" parent="."]
+editor_description = "Also heard at the end, when the curtain is open."
+stream = ExtResource("birds")
+volume_db = -20.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="BirdsFarAway" type="AudioStreamPlayer" parent="."]
+editor_description = "Outside, while everybody sits in class; and in the kitchen, where the rain has stopped."
+stream = ExtResource("birds")
+volume_db = -27.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="Rain" type="AudioStreamPlayer" parent="."]
+editor_description = "On the window of the waiting room. Never in the kitchen: there the rain has stopped."
+stream = ExtResource("rain")
+volume_db = -21.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="OfficeFans" type="AudioStreamPlayer" parent="."]
+editor_description = "Computers that are never switched off."
+stream = ExtResource("hum")
+volume_db = -19.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="Lamps" type="AudioStreamPlayer" parent="."]
+editor_description = "The lamps of the corridor and of the stage, when nobody else is there."
+stream = ExtResource("hum")
+volume_db = -23.0
+bus = &"Effects"
+playback_type = 1

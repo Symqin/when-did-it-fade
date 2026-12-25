@@ -55,11 +55,16 @@ func _run_test(file_name: String) -> void:
 
 ## The tests must never touch the player's own files.
 func _make_empty_folder() -> String:
-	var folder := "user://tests"
+	# Two runs at the same time must not share their saved games.
+	var folder := "user://tests/%d" % OS.get_process_id()
 	DirAccess.make_dir_recursive_absolute(folder)
-	for file_name in DirAccess.get_files_at(folder):
-		DirAccess.remove_absolute(folder.path_join(file_name))
 	return folder
+
+
+func _remove_folder() -> void:
+	for file_name in DirAccess.get_files_at(GameState.folder):
+		DirAccess.remove_absolute(GameState.folder.path_join(file_name))
+	DirAccess.remove_absolute(GameState.folder)
 
 
 func _on_timeout() -> void:
@@ -68,6 +73,7 @@ func _on_timeout() -> void:
 
 
 func _finish() -> void:
+	_remove_folder()
 	OS.remove_logger(_errors)
 	for message in _errors.messages:
 		_check.is_true(false, "Godot reported: " + message)

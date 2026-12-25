@@ -6,17 +6,22 @@ const FOLDER := "res://story/data/"
 ## The chapters in the order in which they are played.
 const CHAPTER_FILES: Array[String] = [
 	"chapter_1_childhood_room.json",
-	"chapter_2_classroom.json",
-	"chapter_3_office.json",
-	"chapter_4_present_room.json",
+	"chapter_2_kitchen.json",
+	"chapter_3_classroom.json",
+	"chapter_4_school_hall.json",
+	"chapter_5_waiting_room.json",
+	"chapter_6_office.json",
+	"chapter_7_present_room.json",
 ]
 
 var chapters: Array[Chapter] = []
 var title: TitleText
 var investigation: InvestigationText
+var corridors: CorridorsText
 var last_photo: LastPhotoText
 var report: ReportText
 var freeze_ending: FreezeEndingText
+var file_ending: FileEndingText
 var close_ending: CloseEndingText
 var animation_viewer: AnimationViewerText
 
@@ -27,9 +32,11 @@ static func load_all() -> StoryLibrary:
 		story.chapters.append(Chapter.from_dict(_read(file_name)))
 	story.title = TitleText.from_dict(_read("title.json"))
 	story.investigation = InvestigationText.from_dict(_read("investigation.json"))
+	story.corridors = CorridorsText.from_dict(_read("corridors.json"))
 	story.last_photo = LastPhotoText.from_dict(_read("last_photo.json"))
 	story.report = ReportText.from_dict(_read("report.json"))
 	story.freeze_ending = FreezeEndingText.from_dict(_read("ending_freeze_time.json"))
+	story.file_ending = FileEndingText.from_dict(_read("ending_file_an_hour.json"))
 	story.close_ending = CloseEndingText.from_dict(_read("ending_close_the_case.json"))
 	story.animation_viewer = AnimationViewerText.from_dict(_read("animation_viewer.json"))
 	if OS.is_debug_build():
@@ -58,6 +65,28 @@ func find_photos(photo_ids: Array[StringName]) -> Array[Photo]:
 		if photo != null:
 			photos.append(photo)
 	return photos
+
+
+## What the Archivist wrote about these spots.
+func find_notes(spot_ids: Array[StringName]) -> Array[CaseNote]:
+	var notes: Array[CaseNote] = []
+	for spot_id in spot_ids:
+		for chapter in chapters:
+			var spot := chapter.find_spot(spot_id)
+			if spot != null and spot.archivist_line != "":
+				notes.append(CaseNote.of_spot(chapter, spot))
+	return notes
+
+
+## What was seen through the windows with these ids, in whichever rooms they are.
+func find_windows(spot_ids: Array[StringName]) -> Array[Photo]:
+	var windows: Array[Photo] = []
+	for spot_id in spot_ids:
+		for chapter in chapters:
+			var spot := chapter.find_spot(spot_id)
+			if spot != null:
+				windows.append(Photo.of_spot(chapter, spot))
+	return windows
 
 
 ## Every photo there is, the last one included.

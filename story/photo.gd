@@ -4,7 +4,7 @@ extends RefCounted
 
 enum Kind {
 	SPOT, ## a crop of the room
-	SHADOW, ## a grey crop of the room with the small shadow in it
+	SHADOW, ## what is seen only while time is frozen
 	LAST, ## the photo of the Archivist, with only one person in it
 }
 
@@ -17,8 +17,13 @@ var kind: Kind
 var room: StringName
 ## Part of the room that is visible, in room units.
 var region: Rect2
-## Only for Kind.SHADOW.
-var shadow: ShadowSpot
+## Shown in place of that part of the room, when there is one.
+var closeup: Texture2D:
+	get:
+		return load(closeup_path) if has_closeup() else null
+var closeup_path: String
+## Name of the room for the player.
+var room_title: String
 
 
 static func of_spot(chapter: Chapter, spot: Spot) -> Photo:
@@ -27,10 +32,9 @@ static func of_spot(chapter: Chapter, spot: Spot) -> Photo:
 	photo.label = spot.label
 	photo.kind = Kind.SPOT
 	photo.room = chapter.room
-	var width := maxf(spot.area.size.x * 1.25, spot.area.size.y * 1.25 * ASPECT)
-	var size := Vector2(width, width / ASPECT)
-	var corner := (spot.area.get_center() - size / 2.0).clamp(Vector2.ZERO, ROOM_SIZE - size)
-	photo.region = Rect2(corner, size)
+	photo.region = _region_around(spot.area)
+	photo.closeup_path = spot.closeup_path
+	photo.room_title = chapter.short_title()
 	return photo
 
 
@@ -40,11 +44,9 @@ static func of_shadow(chapter: Chapter) -> Photo:
 	photo.label = chapter.shadow.label
 	photo.kind = Kind.SHADOW
 	photo.room = chapter.room
-	photo.shadow = chapter.shadow
-	var k := chapter.shadow.scale
-	var width := 215.0 * k
-	photo.region = Rect2(
-			chapter.shadow.position - Vector2(36, 12) * k, Vector2(width, width / ASPECT))
+	photo.room_title = chapter.short_title()
+	photo.closeup_path = chapter.shadow.closeup_path
+	photo.region = _region_around(chapter.shadow.area)
 	return photo
 
 
@@ -56,3 +58,14 @@ static func of_the_last(room_id: StringName) -> Photo:
 	photo.room = room_id
 	photo.region = Rect2(250, 160, 150, 150 / ASPECT)
 	return photo
+
+
+func has_closeup() -> bool:
+	return not closeup_path.is_empty()
+
+
+## A little more than the area itself, and all of it inside the room.
+static func _region_around(area: Rect2) -> Rect2:
+	var width := maxf(area.size.x * 1.25, area.size.y * 1.25 * ASPECT)
+	var size := Vector2(width, width / ASPECT)
+	return Rect2((area.get_center() - size / 2.0).clamp(Vector2.ZERO, ROOM_SIZE - size), size)

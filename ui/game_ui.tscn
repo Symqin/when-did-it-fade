@@ -1,11 +1,20 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/screens/credits_screen.tscn" id="credits"]
+[ext_resource type="PackedScene" path="res://ui/screens/count_screen.tscn" id="count"]
+[ext_resource type="PackedScene" path="res://ui/screens/ending_screen.tscn" id="ending"]
 [ext_resource type="PackedScene" path="res://ui/panels/bar_buttons.tscn" id="bar_buttons"]
 [ext_resource type="PackedScene" path="res://ui/panels/dialogue_panel.tscn" id="dialogue"]
 [ext_resource type="PackedScene" path="res://ui/panels/investigation_panel.tscn" id="investigation"]
 [ext_resource type="PackedScene" path="res://ui/panels/menu_panel.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://ui/panels/main_menu.tscn" id="main_menu"]
+[ext_resource type="PackedScene" path="res://ui/screens/case_shelf.tscn" id="case_shelf"]
+[ext_resource type="PackedScene" path="res://ui/screens/settings_screen.tscn" id="settings"]
 [ext_resource type="PackedScene" path="res://ui/panels/title_card.tscn" id="title_card"]
 [ext_resource type="PackedScene" path="res://ui/screens/photo_board.tscn" id="board"]
+[ext_resource type="PackedScene" path="res://ui/screens/choice_board.tscn" id="choice_board"]
+[ext_resource type="PackedScene" path="res://ui/screens/order_board.tscn" id="order_board"]
+[ext_resource type="PackedScene" path="res://ui/screens/phone_screen.tscn" id="phone"]
 [ext_resource type="PackedScene" path="res://ui/screens/case_file.tscn" id="case_file"]
 [ext_resource type="PackedScene" path="res://ui/screens/photo_screen.tscn" id="photo"]
 [ext_resource type="PackedScene" path="res://ui/screens/report_form.tscn" id="report"]
@@ -21,6 +30,7 @@
 [ext_resource type="Script" path="res://ui/support/content_scale.gd" id="content_scale"]
 [ext_resource type="Script" path="res://ui/support/window_frame.gd" id="window_frame"]
 [ext_resource type="Script" path="res://ui/support/keyboard_focus.gd" id="keyboard_focus"]
+[ext_resource type="Script" path="res://ui/support/safe_area.gd" id="safe_area"]
 
 [node name="GameUi" type="Control"]
 layout_mode = 3
@@ -54,8 +64,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("safe_area")
 
-[node name="Page" type="Control" parent="Screen" node_paths=PackedStringArray("shape", "heading", "buttons", "panel", "strip")]
+[node name="Page" type="Control" parent="Screen" node_paths=PackedStringArray("shape", "heading", "buttons", "panel", "strip", "menu")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -70,6 +81,7 @@ heading = NodePath("WidePage/HeadingSlot/Heading")
 buttons = NodePath("WidePage/ButtonsSlot/BarButtons")
 panel = NodePath("WidePage/PanelSlot/Panel")
 strip = NodePath("WidePage/Column/StripRoom/StripSlot/Strip")
+menu = NodePath("WidePage/MenuSlot/MenuPaper")
 
 [node name="PictureFrame" type="ColorRect" parent="Screen/Page"]
 unique_name_in_owner = true
@@ -150,7 +162,7 @@ size_flags_horizontal = 0
 offset_transform_enabled = true
 offset_transform_rotation = -0.0105
 theme_type_variation = &"HeadingTag"
-text = "Time of Death"
+text = "When Did It Fade"
 
 [node name="BarButtons" parent="Screen/Page/WidePage/ButtonsSlot" index="0" instance=ExtResource("bar_buttons")]
 unique_name_in_owner = true
@@ -174,6 +186,22 @@ layout_mode = 2
 [node name="MenuPanel" parent="Screen/Page/WidePage/PanelSlot/Panel/Padding" instance=ExtResource("menu")]
 unique_name_in_owner = true
 visible = false
+layout_mode = 2
+
+[node name="MenuPaper" type="PanelContainer" parent="Screen/Page/WidePage/MenuSlot" index="0" node_paths=PackedStringArray("parts")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperPanel"
+script = ExtResource("paper_sheet")
+parts = [NodePath("Padding/MainMenu")]
+
+[node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/MenuSlot/MenuPaper"]
+layout_mode = 2
+theme_type_variation = &"MenuPadding"
+
+[node name="MainMenu" parent="Screen/Page/WidePage/MenuSlot/MenuPaper/Padding" instance=ExtResource("main_menu")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="OverlayHost" type="Control" parent="Screen" node_paths=PackedStringArray("page")]
@@ -206,7 +234,32 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
+[node name="ChoiceBoard" parent="Screen/OverlayHost/Margins" instance=ExtResource("choice_board")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OrderBoard" parent="Screen/OverlayHost/Margins" instance=ExtResource("order_board")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PhoneScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("phone")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CountScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("count")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
 [node name="CaseFile" parent="Screen/OverlayHost/Margins" instance=ExtResource("case_file")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="EndingScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("ending")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -217,6 +270,21 @@ visible = false
 layout_mode = 2
 
 [node name="ReportForm" parent="Screen/OverlayHost/Margins" instance=ExtResource("report")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CaseShelf" parent="Screen/OverlayHost/Margins" instance=ExtResource("case_shelf")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SettingsScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CreditsScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("credits")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
