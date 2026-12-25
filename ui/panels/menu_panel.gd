@@ -4,6 +4,8 @@ extends VBoxContainer
 
 signal option_chosen(value: StringName)
 
+## How long a menu without a recommended answer waits before Enter can choose one.
+const READING_SECONDS := 0.6
 const PRIMARY_BUTTON := &"PrimaryButton"
 
 @export var button_scene: PackedScene
@@ -28,6 +30,9 @@ func show_menu(text: String, options: Array[MenuOption]) -> void:
 	_prompt.visible = not text.is_empty()
 	_prompt.text = text
 	_fit_options()
+	if not options.any(func(option: MenuOption) -> bool: return option.is_primary):
+		# Whoever pressed Enter through the dialogue must not choose without having read.
+		await get_tree().create_timer(READING_SECONDS).timeout
 	KeyboardFocus.give(_first_choice())
 
 

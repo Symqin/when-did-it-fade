@@ -21,7 +21,7 @@ gizmo_extents = 24.0
 
 [node name="FirstPlace" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(236, 386)
+position = Vector2(264, 386)
 gizmo_extents = 24.0
 
 [node name="AtTheCurtain" type="Marker2D" parent="."]

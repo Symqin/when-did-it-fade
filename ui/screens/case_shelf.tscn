@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/case_shelf.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/parts/case_folder_card.tscn" id="3_card"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="4_button"]
+
+[node name="CaseShelf" type="PanelContainer"]
+theme_type_variation = &"FilePanel"
+script = ExtResource("1_script")
+card_scene = ExtResource("3_card")
+closes_with_escape = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Parts" type="VBoxContainer" parent="Padding"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+
+[node name="Head" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+alignment = 1
+
+[node name="Title" type="Label" parent="Padding/Parts/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_rotation = -0.0105
+theme_type_variation = &"HeadingTag"
+text = "Load a case"
+
+[node name="Question" type="Label" parent="Padding/Parts/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"QuestionSlip"
+text = "Which case do you want to open?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Padding/Parts"]
+follow_focus = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Pinned" type="MarginContainer" parent="Padding/Parts/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 12
+
+[node name="Cards" type="BoxContainer" parent="Padding/Parts/Scroll/Pinned"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 26
+
+[node name="Foot" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+alignment = 1
+
+[node name="Back" parent="Padding/Parts/Foot" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(424, 0)
+text = "Back"
+sound = 5

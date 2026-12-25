@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="base"]
+
+[node name="StatementButton" instance=ExtResource("base")]
+custom_minimum_size = Vector2(0, 92)
+size_flags_horizontal = 3
+theme_type_variation = &"SlipButton"
+text = "She was fine."
+autowrap_mode = 3
+plays_sound = false

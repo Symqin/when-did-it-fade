@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/forget_me_not.ogg-c2d7f3555ce821d20431e4e99dd
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0
 bpm=0
 beat_count=0

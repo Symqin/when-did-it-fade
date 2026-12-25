@@ -51,3 +51,17 @@ func _choose_columns() -> void:
 	var total := _cards.size()
 	var wanted := maxi(ceili(float(total) / WANTED_ROWS), mini(total, FEWEST_COLUMNS))
 	columns = clampi(wanted, 1, _most_columns)
+	_pull_rows_together()
+
+
+## Free height goes above and below two rows, not between them.
+func _pull_rows_together() -> void:
+	var has_two_rows := ceili(float(_cards.size()) / columns) == 2
+	for i in get_child_count():
+		var cell: AspectRatioContainer = get_child(i)
+		if not has_two_rows:
+			cell.alignment_vertical = AspectRatioContainer.ALIGNMENT_CENTER
+		elif i < columns:
+			cell.alignment_vertical = AspectRatioContainer.ALIGNMENT_END
+		else:
+			cell.alignment_vertical = AspectRatioContainer.ALIGNMENT_BEGIN

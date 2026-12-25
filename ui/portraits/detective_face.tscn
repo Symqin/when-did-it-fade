@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/portraits/speaker_face.gd" id="1_face"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_detective_soft.webp" id="2_soft"]
 [ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_detective_tired.webp" id="3_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/portrait_detective_soft_peak.webp" id="peak_soft"]
 
 [node name="DetectiveFace" type="AspectRatioContainer"]
 anchors_preset = 15
@@ -16,6 +17,9 @@ script = ExtResource("1_face")
 moods = Dictionary[StringName, Texture2D]({
 &"soft": ExtResource("2_soft"),
 &"tired": ExtResource("3_tired")
+})
+peaks = Dictionary[StringName, Texture2D]({
+&"soft": ExtResource("peak_soft")
 })
 
 [node name="View" type="Control" parent="."]

@@ -4,10 +4,13 @@ extends Button
 ## Something in a room that can be pressed. Drag and stretch it over the thing it belongs to.
 ##
 ## In the editor its frame and id are always visible. In the game the frame appears when the
-## pointer or the keyboard reaches it, or when the player asks for a hint. The frames are
-## in spot_theme.tres, the timing in the two AnimationPlayers.
+## pointer or the keyboard reaches it, or when the player asks for a hint. The line is
+## drawn by pencil_frame.gdshader, its colours are in spot_theme.tres, the timing is in the
+## two AnimationPlayers.
 ## It is a tool script only to show the id in the editor and to warn when there is none.
 
+## Fingers need this many units of a phone, however small the thing in the picture is.
+const TOUCH_SIZE := 44.0
 const _DONE := &"SpotDone"
 const _FRAME := &"SpotFrame"
 const _FRAME_DONE := &"SpotFrameDone"
@@ -20,9 +23,13 @@ const _FRAME_DONE := &"SpotFrameDone"
 			_id_label.text = id
 		update_configuration_warnings()
 
+## What a photo of it shows, when that is more than this part of the room.
+@export var closeup: Texture2D
+
 var _is_done := false
 
 @onready var _frame: Panel = %Frame
+@onready var _done_mark: Node2D = %DoneMark
 @onready var _id_label: Label = %IdLabel
 @onready var _mark_player: AnimationPlayer = %MarkPlayer
 @onready var _hint_player: AnimationPlayer = %HintPlayer
@@ -39,15 +46,41 @@ func _ready() -> void:
 	hide()
 
 
+## A small thing can also be pressed a little beside it, unless another one is nearer.
+func _has_point(point: Vector2) -> bool:
+	var own_distance := _distance_to(point)
+	if own_distance == 0.0 or Engine.is_editor_hint():
+		return own_distance == 0.0
+	var missing := (Vector2.ONE * _touch_size() - size).max(Vector2.ZERO) / 2.0
+	if not Rect2(-missing, size + 2.0 * missing).has_point(point):
+		return false
+	for other in get_parent().get_children():
+		if other != self and other is SpotButton and other.visible:
+			if other._distance_to(point + position - other.position) < own_distance:
+				return false
+	return true
+
+
+func _distance_to(point: Vector2) -> float:
+	return point.distance_to(point.clamp(Vector2.ZERO, size))
+
+
+## TOUCH_SIZE in the units of the room.
+func _touch_size() -> float:
+	var density := DisplayServer.screen_get_scale(get_window().current_screen)
+	return TOUCH_SIZE * density / get_screen_transform().get_scale().x
+
+
 func _get_configuration_warnings() -> PackedStringArray:
 	return [] if id else ["The spot needs the id that it has in the story files."]
 
 
-## Makes it something to press. A photographed one looks finished and gives no hint.
+## Makes it something to press. A finished one has a tick and gives no hint.
 func offer(label: String, is_done: bool) -> void:
 	_is_done = is_done
-	accessibility_name = label + (", photographed" if is_done else "")
+	accessibility_name = label + (", done" if is_done else "")
 	theme_type_variation = _DONE if is_done else &""
+	_done_mark.visible = is_done
 	_frame.theme_type_variation = _FRAME_DONE if is_done else _FRAME
 	show()
 
@@ -57,7 +90,7 @@ func withdraw() -> void:
 	hide()
 
 
-func hint() -> void:
+func hint(is_quiet: bool) -> void:
 	if visible and not _is_done:
 		_hint_player.stop()
-		_hint_player.play(&"hint")
+		_hint_player.play(&"glimpse" if is_quiet else &"hint")

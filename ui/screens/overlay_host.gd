@@ -1,20 +1,27 @@
 class_name OverlayHost
 extends Control
-## Shows one OverlayScreen at a time over the page and takes care of the keyboard focus.
+## Shows an OverlayScreen over the page and takes care of the keyboard focus.
+## There is one at a time; only the settings may lie over another one.
+
+signal settings_requested
 
 const APPEAR_SECONDS := 0.28
 
 ## Cannot be reached with the keyboard while a screen lies over it.
 @export var page: Control
 
-var _open_screen: OverlayScreen
-var _focus_before: Control
+## The last one is on top, and the only one that is seen.
+var _screens: Array[OverlayScreen] = []
+## What had the focus before each of them.
+var _focus_before: Array[Control] = []
 
 @onready var _wall: WallPaper = $Wall
 
 
 func _ready() -> void:
 	hide()
+	for screen: OverlayScreen in find_children("*", "OverlayScreen", true, false):
+		screen.settings_requested.connect(settings_requested.emit)
 
 
 func set_wall_color(color: Color) -> void:
@@ -22,18 +29,54 @@ func set_wall_color(color: Color) -> void:
 
 
 ## Fill the screen before opening it, so that it knows what to focus.
+## A case file that is still open is put away: the story needs the place now.
 func open(screen: OverlayScreen) -> void:
-	_focus_before = get_viewport().gui_get_focus_owner()
+	if not screen.lies_over_others:
+		_put_everything_away()
+	_focus_before.append(get_viewport().gui_get_focus_owner())
 	page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
-	_open_screen = screen
+	if screen.has_opening_sound:
+		Sound.play(screen.opening_sound)
+	if is_open():
+		_screens.back().hide()
+	else:
+		Motion.fade_in(self, APPEAR_SECONDS)
+	_screens.append(screen)
 	screen.show()
-	Motion.fade_in(self, APPEAR_SECONDS)
 	KeyboardFocus.give(screen.first_focus())
 
 
-func close() -> void:
-	_open_screen.hide()
-	hide()
-	page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
-	if is_instance_valid(_focus_before):
-		KeyboardFocus.give(_focus_before)
+## await: opens the screen, waits for that signal of it, closes it, and returns what the
+## signal brought along.
+func show_until(screen: OverlayScreen, answer: Signal) -> Variant:
+	open(screen)
+	var brought: Variant = await answer
+	close(screen)
+	return brought
+
+
+func is_open() -> bool:
+	return not _screens.is_empty()
+
+
+## A screen below the settings can end by itself, like the phone after the message was sent.
+func close(screen: OverlayScreen) -> void:
+	var was_on_top: bool = screen == _screens.back()
+	var focus_before: Control = _focus_before.pop_at(_screens.find(screen))
+	_screens.erase(screen)
+	screen.hide()
+	if not was_on_top:
+		return
+	if is_open():
+		_screens.back().show()
+	else:
+		hide()
+		page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	KeyboardFocus.give_back(focus_before)
+
+
+func _put_everything_away() -> void:
+	var from_the_top := _screens.duplicate()
+	from_the_top.reverse()
+	for screen: OverlayScreen in from_the_top:
+		screen.closed.emit()

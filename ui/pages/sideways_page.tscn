@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://ui/pages/picture_slot.gd" id="2_picture"]
 [ext_resource type="Script" path="res://ui/pages/width_limit.gd" id="3_limit"]
 
-[node name="SidewaysPage" type="Control" node_paths=PackedStringArray("picture_slot", "heading_slot", "buttons_slot", "panel_slot", "strip_slot")]
+[node name="SidewaysPage" type="Control" node_paths=PackedStringArray("picture_slot", "heading_slot", "buttons_slot", "panel_slot", "strip_slot", "menu_slot")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,11 +14,11 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_shape")
 picture_slot = NodePath("Row/PictureFit/PictureSlot")
-heading_slot = NodePath("HeadingSlot")
+heading_slot = NodePath("Row/SideColumn/HeadingSlot")
 buttons_slot = NodePath("Row/SideColumn/ButtonsSlot")
 panel_slot = NodePath("PanelSlot")
 strip_slot = NodePath("Row/SideColumn/StripSlot")
-is_heading_over_picture = true
+menu_slot = NodePath("Row/SideColumn/StripSlot")
 
 [node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -54,6 +54,10 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
+[node name="HeadingSlot" type="MarginContainer" parent="Row/SideColumn"]
+layout_mode = 2
+mouse_filter = 2
+
 [node name="ButtonsSlot" type="MarginContainer" parent="Row/SideColumn"]
 layout_mode = 2
 mouse_filter = 2
@@ -63,14 +67,6 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_limit")
-
-[node name="HeadingSlot" type="MarginContainer" parent="."]
-layout_mode = 1
-offset_left = 14.0
-offset_top = 14.0
-offset_right = 14.0
-offset_bottom = 14.0
-mouse_filter = 2
 
 [node name="PanelSlot" type="MarginContainer" parent="."]
 layout_mode = 1

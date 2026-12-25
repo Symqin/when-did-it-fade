@@ -26,7 +26,7 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export var is_sideways := false
 
 @export_group("Papers")
-@export var portrait_size := Vector2(140, 147)
+@export var portrait_size := Vector2(92, 97)
 ## Room for the longest line of dialogue, so that the paper keeps its height.
 @export_range(40.0, 300.0) var words_min_height := 94.0
 @export var detective_face := Vector2(64, 64)
@@ -35,12 +35,23 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 ## The same for a menu without a sentence, which has many buttons.
 @export_range(0.0, 600.0) var bare_option_width := 0.0
 
+@export_group("Saved cases")
+## The photo on the folder of a saved case.
+@export var case_photo_size := Vector2(330, 287)
+
 @export_group("Boards")
 ## Title and buttons are in a column beside the photos, not above and below them.
 @export var has_side_column := true
+## The suspect a question is about.
+@export var board_face_size := Vector2(200, 210)
+## What a detective answers lies below the things on the board, close to the last click.
+## Otherwise it lies above the button.
+@export var has_reply_below := true
 @export_range(1, 6) var most_columns := 4
 ## Photos share the free height, but the board scrolls before they become lower than this.
 @export_range(100.0, 600.0) var photo_min_height := 280.0
+## The views out of a window that are put in order.
+@export_range(100.0, 400.0) var window_height := 230.0
 
 
 static func for_size(size: Vector2) -> ScreenLayout:

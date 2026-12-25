@@ -11,6 +11,8 @@ signal spot_pressed(spot_id: StringName)
 signal floor_pressed(x: float)
 ## A foot touched the ground; for the sound of steps.
 signal footstep(actor_id: StringName)
+## Empty for the title.
+signal room_shown(room: StringName)
 
 ## Characters stay between these.
 const MIN_X := 34.0
@@ -40,6 +42,7 @@ var _room: Room
 @onready var _picture: Control = %Picture
 @onready var _title: TextureRect = %Title
 @onready var _room_place: Control = %RoomPlace
+@onready var _people: Node2D = %People
 @onready var _suspect_place: Node2D = %SuspectPlace
 @onready var _cast: Cast = %Cast
 @onready var _spots: SpotLayer = %SpotPlace
@@ -82,6 +85,7 @@ func show_title() -> void:
 	_leave_room()
 	cast({})
 	_title.show()
+	room_shown.emit(&"")
 
 
 ## Shows a room and resets everything in it: spots, shadow, suspect, props, frozen time.
@@ -92,8 +96,10 @@ func show_room(room: StringName) -> void:
 	_room = RoomPlan.SCENES[room].instantiate()
 	_room_place.add_child(_room)
 	_room.set_time_rate(_time_rate)
+	_people.material = _room.light_on_people
 	_suspect_place.position = _room.suspect_place.position
 	_spots.receive(_room.hand_over_spots(_spots))
+	room_shown.emit(room)
 
 
 ## The washed-out colours after the "Freeze time" ending.
@@ -144,9 +150,9 @@ func clear_spots() -> void:
 	_spots.withdraw()
 
 
-## Marks the spots that are not done for about three seconds.
-func hint_spots() -> void:
-	_spots.hint()
+## Marks spots for a moment: these, or all that are not done. Quietly: once, without a pulse.
+func hint_spots(ids: Array[StringName] = [], is_quiet := false) -> void:
+	_spots.hint(ids, is_quiet)
 
 
 ## The small shadow, seen only while time is frozen. Null hides it.
@@ -157,7 +163,7 @@ func show_shadow(shadow: ShadowSpot) -> void:
 
 # --- suspects ---
 
-## The suspect enters; await it. Ids: mirror, clockman, trophy.
+## The suspect enters; await it. The ids are in suspect_scenes.
 func show_suspect(id: StringName) -> void:
 	hide_suspect()
 	_suspect = suspect_scenes[id].instantiate()
@@ -171,9 +177,7 @@ func hide_suspect() -> void:
 	if _suspect:
 		var leaving := _suspect
 		_suspect = null
-		leaving.queue_free()
-		# Whoever still waits for the entrance goes on.
-		leaving.entered.emit()
+		leaving.leave()
 
 
 func set_suspect_talking(is_talking: bool) -> void:
@@ -181,7 +185,13 @@ func set_suspect_talking(is_talking: bool) -> void:
 		_suspect.is_talking = is_talking
 
 
-# --- the last room; other rooms ignore these ---
+# --- the corridor and the last room; other rooms ignore these ---
+
+## number: 1 for the corridor after the first chapter.
+func show_corridor_progress(number: int) -> void:
+	if _room is CorridorRoom:
+		(_room as CorridorRoom).show_progress(number)
+
 
 ## The drawing with the crossed-out face, lying on the floor.
 func show_floor_drawing() -> void:
@@ -219,7 +229,7 @@ func _leave_room() -> void:
 	hide_suspect()
 	set_frozen(false)
 	_spots.clear()
-	for old in _room_place.get_children():
+	for old in _room_place.get_children() + _suspect_place.get_children():
 		old.get_parent().remove_child(old)
 		old.queue_free()
 	_room = null

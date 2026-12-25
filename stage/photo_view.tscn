@@ -31,6 +31,12 @@ texture = ExtResource("backdrop")
 centered = false
 script = ExtResource("cropped")
 
+[node name="Closeup" type="Sprite2D" parent="Picture"]
+unique_name_in_owner = true
+visible = false
+use_parent_material = true
+centered = false
+
 [node name="Curtain" type="Sprite2D" parent="Picture"]
 unique_name_in_owner = true
 use_parent_material = true

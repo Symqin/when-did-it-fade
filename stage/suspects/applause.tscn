@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/art/props/applause_body.webp" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/applause_head.webp" id="head"]
+
+[node name="Applause" instance=ExtResource("base")]
+editor_description = "Uses the skeleton and the movements of Trophy: the cape moves the coat tails."
+
+[node name="LeftFootShadow" parent="Figure" index="1"]
+position = Vector2(-39, 0.4)
+
+[node name="RightFootShadow" parent="Figure" index="2"]
+position = Vector2(46, 0.4)
+
+[node name="Body" parent="Figure" index="3"]
+texture = ExtResource("body")
+
+[node name="Picture" parent="Figure/Skeleton/Ground/Legs/Waist/Chest/Head" index="0"]
+texture = ExtResource("head")

@@ -1,0 +1,155 @@
+{
+	"id": "waiting_room",
+	"title": "Chapter 5: Waiting room",
+	"room": "room_station",
+	"wall_color": "#8fa6aa",
+	"clock": {
+		"spot": "clock_station",
+		"time": "11:52"
+	},
+	"intro": [
+		{ "who": "photographer", "mood": "happy", "text": "Trains! Big ones, this time!" },
+		{ "who": "archivist", "mood": "think", "text": "There are no trains. Read the board." },
+		{ "who": "photographer", "mood": "think", "text": "Delayed. Delayed. Delayed. Delayed... Well, it's a popular choice!" },
+		{ "who": "archivist", "mood": "tired", "text": "It is eight minutes to midnight." },
+		{ "who": "photographer", "mood": "happy", "text": "Eight whole minutes! Plenty of time." },
+		{ "who": "archivist", "mood": "think", "text": "Yes. That is what everybody says in here." }
+	],
+	"intro_again": [
+		{ "who": "archivist", "mood": "tired", "text": "Eight minutes to midnight." },
+		{ "who": "photographer", "mood": "think", "text": "Still? You'd think one of them would have gone by now." },
+		{ "who": "archivist", "mood": "think", "text": "Nobody in here has moved. Why should it?" }
+	],
+	"spots": [
+		{
+			"id": "suitcase",
+			"label": "Suitcase",
+			"photographer": "All packed! I love a girl with a plan.",
+			"archivist": "The label has seven dates on it. Six are crossed out."
+		},
+		{
+			"id": "bench",
+			"label": "Bench",
+			"photographer": "Room for two. Sit, sit!",
+			"archivist": "Only the left side is worn."
+		},
+		{
+			"id": "tickets",
+			"label": "Two tickets",
+			"photographer": "Two tickets to the seaside! Windy there. Good and windy.",
+			"archivist": "They were bought by somebody else, and sent to her. They have not been stamped."
+		},
+		{
+			"id": "phone",
+			"label": "Phone on the bench",
+			"photographer": "Seven messages! Somebody is popular!",
+			"archivist": "Seven messages from one person. Then none."
+		},
+		{
+			"id": "far_kite",
+			"label": "Kite, far away",
+			"photographer": "A star! No, a lamp! No... it's the kite! It's so small now.",
+			"archivist": "It is a long way off. It is still on a string."
+		},
+		{
+			"id": "clock_station",
+			"label": "Station clock",
+			"photographer": "Eight to twelve. Nearly a new day.",
+			"archivist": "It has been nearly a new day for a while."
+		}
+	],
+	"shadow": {
+		"id": "shadow_waiting_room",
+		"label": "Small shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "happy", "reaction": "hello", "text": "There you are! Were you waiting for the train too?" },
+			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the trains." },
+			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side." },
+			{ "who": "archivist", "mood": "soft", "reaction": "long_sigh", "text": "She was waiting for somebody to stay." }
+		]
+	},
+	"photos_done": [],
+	"board": [
+		{
+			"kind": "order",
+			"question": "Seven times M. wrote: \"Windy on Sunday! Bring the kite?\" The last two were never answered. The phone lost its dates. Put the answers back in order, from the first to the last.",
+			"items": [
+				{ "id": "this_month", "text": "Sorry. Later this month?" },
+				{ "id": "later", "text": "later" },
+				{ "id": "promise", "text": "I would LOVE to!! This week is mad, but next Sunday, I promise! Do not let go without me!!" },
+				{ "id": "later_sorry", "text": "Later, sorry!" },
+				{ "id": "next_sunday", "text": "So sorry! Next Sunday for sure!" }
+			],
+			"answer": ["promise", "next_sunday", "this_month", "later_sorry", "later"],
+			"nudge": "Start with the longest one.",
+			"after": [
+				{ "who": "photographer", "mood": "happy", "text": "She answered five times! That's polite!" },
+				{ "who": "archivist", "mood": "think", "text": "Out of seven. Now count the words." },
+				{ "who": "photographer", "mood": "think", "text": "...It's like watching somebody walk away." },
+				{ "who": "archivist", "mood": "tired", "text": "She did not move. She was sitting right here." }
+			]
+		},
+		{
+			"question": "She sat here every evening, and it was not for a train. Which two photos show what she was waiting for?",
+			"answer": ["bench", "shadow_waiting_room"],
+			"nudge": "Only one side of it is worn. She is looking at the other one.",
+			"after": [
+				{ "who": "archivist", "mood": "think", "text": "One side for her. One side for M." },
+				{ "who": "photographer", "mood": "soft", "text": "And M.?" },
+				{ "who": "archivist", "mood": "soft", "text": "I think M. went anyway. Every Sunday." }
+			]
+		}
+	],
+	"suspects": [
+		{
+			"id": "later",
+			"name": "The Later",
+			"testimony": [
+				{ "who": "suspect", "text": "Good evening. I will be with you shortly." },
+				{ "who": "archivist", "mood": "tired", "text": "You are with us now." },
+				{ "who": "suspect", "text": "Am I? How unusual. One passenger?" },
+				{ "who": "photographer", "mood": "happy", "text": "Two passengers!" },
+				{ "who": "suspect", "text": "One seat is taken. I do keep records." }
+			],
+			"statements": [
+				{
+					"text": "I never said no to her. Not a single time.",
+					"reply": { "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Correct, unfortunately. It is a very accurate board." }
+				},
+				{
+					"text": "She asked for a little more time, and I gave it to her.",
+					"reply": { "who": "archivist", "mood": "think", "text": "It did. It is the only thing it has to give." }
+				},
+				{ "text": "And her friend did not mind. There was always another invitation.", "is_untrue": true },
+				{
+					"text": "I have never cancelled a train. Not one. Please write that down.",
+					"reply": { "who": "photographer", "mood": "think", "text": "That's true. They're all still coming. That's sort of worse." }
+				}
+			],
+			"statement_nudge": "It is exact about trains. Listen to what it says about people.",
+			"notes": [
+				{
+					"note": "tickets",
+					"reply": { "who": "archivist", "mood": "think", "text": "That is one invitation. The board said \"always\"." }
+				},
+				{ "note": "phone", "is_right": true },
+				{
+					"note": "suitcase",
+					"reply": { "who": "photographer", "mood": "think", "text": "Those are her dates. What about M.'s?" }
+				}
+			],
+			"nudge": "\"Always\" is a large number. It is larger than seven.",
+			"cleared": [
+				{ "who": "archivist", "mood": "think", "text": "There were seven. Then there were none." },
+				{ "who": "suspect", "text": "The eighth is delayed." },
+				{ "who": "archivist", "mood": "soft", "text": "It is not delayed." },
+				{ "who": "suspect", "text": "...I do not have a word for that. I have only the one word." },
+				{ "who": "photographer", "mood": "happy", "text": "She still could! Write back, I mean! Later is a yes. It's only a slow one!" },
+				{ "who": "archivist", "mood": "shock", "text": "Seven of them. Seven. Are you listening to yourself?" },
+				{ "who": "photographer", "mood": "shock", "text": "I was only trying to..." },
+				{ "who": "suspect", "text": "If it helps, I meant every one of them." },
+				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." }
+			]
+		}
+	]
+}

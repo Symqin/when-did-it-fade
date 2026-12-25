@@ -4,7 +4,7 @@
 		{ "who": "photographer", "mood": "happy", "text": "So! No killer. No hour. One very full camera." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
 		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
-		{ "who": "archivist", "mood": "tired", "text": "You have never taken one of me." }
+		{ "who": "archivist", "mood": "soft", "text": "You have never taken one of me." }
 	],
 	"take_photo": {
 		"id": "us",
@@ -17,14 +17,32 @@
 	"photo_title": "The last photo",
 	"photo_button": "Put it down",
 	"after": [
-		{ "who": "photographer", "mood": "shock", "text": "It is broken. There is only one person in it." },
-		{ "who": "archivist", "mood": "tired", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "It's broken. She's holding your umbrella. And she's got my camera." },
+		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
 		{ "who": "photographer", "mood": "think", "text": "Which one of us is that?" },
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },
-		{ "who": "archivist", "mood": "tired", "text": "Since the train." },
+		{ "who": "archivist", "mood": "tired", "reaction": "long_sigh", "text": "Since the little train." }
+	],
+	"after_asking": [
+		{ "who": "photographer", "mood": "soft", "text": "I kept asking you things. All the way down that corridor." },
+		{ "who": "archivist", "mood": "soft", "text": "I noticed. Nobody had in a while." }
+	],
+	"after_cheering": [
+		{ "who": "photographer", "mood": "soft", "text": "I kept trying to cheer you up. All the way down that corridor." },
+		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "I know. It worked twice." }
+	],
+	"after_sorry": [
+		{ "who": "photographer", "mood": "soft", "text": "You said sorry for counting them." },
+		{ "who": "archivist", "mood": "soft", "text": "I would count them again. I am sorry about that too." }
+	],
+	"after_silence": [
+		{ "who": "photographer", "mood": "soft", "text": "You kept walking next to me. Even then." },
+		{ "who": "archivist", "mood": "soft", "text": "I do not know another way to walk." }
+	],
+	"ending": [
 		{ "who": "photographer", "mood": "tired", "text": "You could have said." },
-		{ "who": "archivist", "mood": "cry", "text": "You were laughing. I did not want to be the one who stopped it." },
+		{ "who": "archivist", "mood": "cry", "reaction": "long_sigh", "text": "You were laughing. I did not want to be the one who stopped it." },
 		{ "who": "photographer", "mood": "tired", "text": "...The form still needs an hour." }
 	]
 }

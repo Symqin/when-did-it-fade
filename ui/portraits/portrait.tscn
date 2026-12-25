@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://ui/portraits/mirror_face.tscn" id="5_mirror"]
 [ext_resource type="PackedScene" path="res://ui/portraits/clockman_face.tscn" id="6_clockman"]
 [ext_resource type="PackedScene" path="res://ui/portraits/trophy_face.tscn" id="7_trophy"]
+[ext_resource type="PackedScene" path="res://ui/portraits/careful_face.tscn" id="8_careful"]
+[ext_resource type="PackedScene" path="res://ui/portraits/applause_face.tscn" id="9_applause"]
+[ext_resource type="PackedScene" path="res://ui/portraits/later_face.tscn" id="10_later"]
 
 [node name="Portrait" type="MarginContainer"]
 mouse_filter = 2
@@ -17,5 +20,8 @@ faces = Dictionary[StringName, PackedScene]({
 &"detective": ExtResource("4_detective"),
 &"mirror": ExtResource("5_mirror"),
 &"clockman": ExtResource("6_clockman"),
-&"trophy": ExtResource("7_trophy")
+&"trophy": ExtResource("7_trophy"),
+&"careful": ExtResource("8_careful"),
+&"applause": ExtResource("9_applause"),
+&"later": ExtResource("10_later")
 })

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/screens/question_board.tscn" id="base"]
+[ext_resource type="Script" path="res://ui/screens/choice_board.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/parts/photo_grid.tscn" id="photo_grid"]
+[ext_resource type="PackedScene" path="res://ui/parts/statement_button.tscn" id="statement_button"]
+
+[node name="ChoiceBoard" instance=ExtResource("base")]
+script = ExtResource("script")
+option_scene = ExtResource("statement_button")
+
+[node name="Rows" type="VBoxContainer" parent="Padding/Parts/Middle/Scroll/Pinned" index="0"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PhotoGrid" parent="Padding/Parts/Middle/Scroll/Pinned/Rows" index="0" instance=ExtResource("photo_grid")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Options" type="GridContainer" parent="Padding/Parts/Middle/Scroll/Pinned/Rows" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 22

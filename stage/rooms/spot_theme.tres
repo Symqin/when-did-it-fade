@@ -2,91 +2,32 @@
 
 [sub_resource type="StyleBoxEmpty" id="nothing"]
 
-[sub_resource type="StyleBoxFlat" id="focus"]
-draw_center = false
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.788, 0.204, 0.141, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(1, 1, 1, 1)
-shadow_size = 2
-anti_aliasing_size = 0.4
+[sub_resource type="StyleBoxFlat" id="line"]
+bg_color = Color(0.788, 0.204, 0.141, 1)
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="focus_done"]
-draw_center = false
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.18, 0.176, 0.2, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(1, 1, 1, 1)
-shadow_size = 2
-anti_aliasing_size = 0.4
-
-[sub_resource type="StyleBoxFlat" id="frame"]
-bg_color = Color(1, 1, 1, 0.2)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.788, 0.204, 0.141, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-anti_aliasing_size = 0.4
-
-[sub_resource type="StyleBoxFlat" id="frame_done"]
-bg_color = Color(1, 1, 1, 0.2)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.18, 0.176, 0.2, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-anti_aliasing_size = 0.4
-
-[sub_resource type="StyleBoxFlat" id="pulse"]
-draw_center = false
-border_width_left = 7
-border_width_top = 7
-border_width_right = 7
-border_width_bottom = 7
-border_color = Color(0.788, 0.204, 0.141, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-anti_aliasing_size = 0.4
+[sub_resource type="StyleBoxFlat" id="line_done"]
+bg_color = Color(0.18, 0.176, 0.2, 1)
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+anti_aliasing = false
 
 [resource]
 Button/styles/disabled = SubResource("nothing")
-Button/styles/focus = SubResource("focus")
+Button/styles/focus = SubResource("line")
 Button/styles/hover = SubResource("nothing")
 Button/styles/hover_pressed = SubResource("nothing")
 Button/styles/normal = SubResource("nothing")
 Button/styles/pressed = SubResource("nothing")
 SpotDone/base_type = &"Button"
-SpotDone/styles/focus = SubResource("focus_done")
+SpotDone/styles/focus = SubResource("line_done")
 SpotFrame/base_type = &"Panel"
-SpotFrame/styles/panel = SubResource("frame")
+SpotFrame/styles/panel = SubResource("line")
 SpotFrameDone/base_type = &"Panel"
-SpotFrameDone/styles/panel = SubResource("frame_done")
-SpotPulse/base_type = &"Panel"
-SpotPulse/styles/panel = SubResource("pulse")
+SpotFrameDone/styles/panel = SubResource("line_done")

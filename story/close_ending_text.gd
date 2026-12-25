@@ -11,6 +11,7 @@ var curtain: PromptedSpot
 var curtain_open: Array[DialogueLine] = []
 var pencil: PromptedSpot
 var floor_drawing: PromptedSpot
+var phone: PhoneText
 var card_none_recorded: CardText
 var menu: StoryMenu
 
@@ -26,6 +27,7 @@ static func from_dict(data: Dictionary) -> CloseEndingText:
 	ending.curtain_open = DialogueLine.list_from(data["curtain_open"])
 	ending.pencil = PromptedSpot.from_dict(data["pencil"], plan)
 	ending.floor_drawing = PromptedSpot.from_dict(data["floor_drawing"], plan)
+	ending.phone = PhoneText.from_dict(data["phone"])
 	ending.card_none_recorded = CardText.from_dict(data["card_none_recorded"])
 	ending.menu = StoryMenu.from_dict(data["menu"])
 	return ending

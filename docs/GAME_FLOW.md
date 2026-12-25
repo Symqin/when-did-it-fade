@@ -5,10 +5,11 @@ plays its part in `perform()`, returns an outcome and is freed.
 
 ```
 Director
-├─ TitleMenu          new case, continue, or animations
+├─ TitleMenu          continue, new case, load a case, settings, sketchbook (animations), quit
 ├─ AnimationViewer    └─ AnimationDemo, one for each action
 ├─ ChapterRunner      once for each chapter: card, intro, board, suspects
-│  └─ Investigation   until all photos of the room are taken
+│  └─ Investigation   until RoomProgress has every photo and note, and the player is done
+├─ Corridor           after each chapter but the last: a talk and one choice
 ├─ LastPhoto
 ├─ Report             leads to one of the endings
 ├─ FreezeEnding       back to the report, or through all chapters again
@@ -34,7 +35,21 @@ These nodes stay for the whole game and help the steps. The first three are in `
 | `Detectives` | walks the characters about and takes photos |
 | `DialogueActing` | faces, mouths and poses while somebody speaks |
 | `CaseFileOpener` | opens the case file when its button is pressed |
-| `GameState` (autoload) | progress and settings, and the files they are kept in |
+| `SettingsOpener` | the settings during a case, also over a board, and the way back to the title |
+| `GameState` (autoload) | progress of up to three cases and settings, and the files they are kept in |
+
+## Photos and notes
+
+The Photographer takes photos, the Archivist writes notes. Every look of hers is kept in the case
+file, but a room only waits for the notes that one of its questions asks for: an answer of the form
+`{ "note": "bear" }`. `RoomProgress` counts both. Her words stand once, in the spot itself.
+
+## Saving
+
+The game is saved after every photo, look, question, suspect and corridor choice. The endings save nothing:
+after either of them the case can be opened again at the report.
+`GameState.finished` holds the names of the parts that are over, for example
+`kitchen/question_0`; `ChapterRunner` and `Director` leave those out when the player continues.
 
 ## Waiting and stopping
 

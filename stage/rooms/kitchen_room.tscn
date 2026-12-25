@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_kitchen.webp" id="backdrop"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(1, 0.96, 0.86, 1)
+shader_parameter/shade = Color(0.88, 0.8, 0.76, 1)
+shader_parameter/exposure = 1.06
+
+[node name="KitchenRoom" instance=ExtResource("base")]
+light_on_people = SubResource("light_on_people")
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Window" parent="." index="1"]
+visible = false
+
+[node name="ChildShadow" parent="." index="2"]
+position = Vector2(154, 188)
+scale = Vector2(0.4, 0.4)
+
+[node name="WetWindow" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 400
+offset_top = 60
+offset_right = 558
+offset_bottom = 220
+id = &"wet_window"
+
+[node name="KiteOnCupboard" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 60
+offset_top = 64
+offset_right = 164
+offset_bottom = 98
+id = &"kite_on_cupboard"
+
+[node name="Chair" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 160
+offset_top = 234
+offset_right = 208
+offset_bottom = 348
+id = &"chair"
+
+[node name="FridgeNote" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 234
+offset_top = 196
+offset_right = 280
+offset_bottom = 238
+id = &"fridge_note"
+
+[node name="ClockKitchen" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 316
+offset_top = 186
+offset_right = 354
+offset_bottom = 222
+id = &"clock_kitchen"
+
+[node name="ShadowKitchen" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 159.6
+offset_top = 186.4
+offset_right = 209.2
+offset_bottom = 293.6
+id = &"shadow_kitchen"

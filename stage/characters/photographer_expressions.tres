@@ -14,6 +14,15 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_tired.webp" id="12_ffdsk"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_cry.webp" id="13_bdsgy"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_shock.webp" id="14_xmaye"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_cry.webp" id="talk_cry"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_excited.webp" id="talk_excited"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_happy.webp" id="talk_happy"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_shock.webp" id="talk_shock"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_soft.webp" id="talk_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_think.webp" id="talk_think"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_mouth_talk_tired.webp" id="talk_tired"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_eyes_excited_peak.webp" id="peak_excited"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_eyes_happy_peak.webp" id="peak_happy"]
 [ext_resource type="Script" path="res://stage/characters/expressions.gd" id="15_p35m6"]
 
 [resource]
@@ -27,6 +36,10 @@ eyes = Dictionary[StringName, Texture2D]({
 &"think": ExtResource("4_oxb1n"),
 &"tired": ExtResource("5_yv85h")
 })
+peak_eyes = Dictionary[StringName, Texture2D]({
+&"excited": ExtResource("peak_excited"),
+&"happy": ExtResource("peak_happy")
+})
 mouths = Dictionary[StringName, Texture2D]({
 &"cry": ExtResource("13_bdsgy"),
 &"excited": ExtResource("8_m5qsy"),
@@ -35,4 +48,13 @@ mouths = Dictionary[StringName, Texture2D]({
 &"soft": ExtResource("10_enc75"),
 &"think": ExtResource("11_wpm75"),
 &"tired": ExtResource("12_ffdsk")
+})
+talking_mouths = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("talk_cry"),
+&"excited": ExtResource("talk_excited"),
+&"happy": ExtResource("talk_happy"),
+&"shock": ExtResource("talk_shock"),
+&"soft": ExtResource("talk_soft"),
+&"think": ExtResource("talk_think"),
+&"tired": ExtResource("talk_tired")
 })

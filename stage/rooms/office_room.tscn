@@ -3,8 +3,17 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="backdrop"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(0.9, 0.94, 0.98, 1)
+shader_parameter/shade = Color(0.74, 0.78, 0.9, 1)
+shader_parameter/exposure = 1.06
 
 [node name="OfficeRoom" instance=ExtResource("base")]
+light_on_people = SubResource("light_on_people")
 
 [node name="Backdrop" parent="." index="0"]
 texture = ExtResource("backdrop")

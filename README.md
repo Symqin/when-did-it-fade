@@ -6,7 +6,7 @@ Two detectives. One victim nobody will name. Find the hour.
 
 A cheerful Photographer and a quiet Archivist are asked for one thing: a time of death. Take
 photos, look closer, stop time to find what hides in the movement, and connect the evidence on
-the deduction board. Four rooms, three suspects, two endings, drawn in coloured pencil.
+the deduction board. Seven rooms, six suspects, two endings, drawn in coloured pencil.
 
 ![Questioning a suspect in the office](docs/images/office.jpg)
 
@@ -29,8 +29,8 @@ Sounds and fonts: [CREDITS.md](CREDITS.md).
   function `run(check)` is found by itself. On a fresh copy run
   `godot --headless --path . --import` first.
 - **Play the real scenes automatically:** `godot --path . res://tests/playthrough_real.tscn`
-  It takes about a minute, needs a window, saves pictures in `user://playthrough` and lists
-  all errors.
+  It takes about two minutes, needs a window, saves pictures in `user://playthrough` and lists
+  all errors. Two halves can run at the same time: `-- --until=4` and `-- --from=5`.
 - **Try real clicks and keys at any window size:**
   `godot --path . --resolution 812x375 res://tests/manual/real_input.tscn`
   It reports what is missing or covered; pictures go to `user://real_input`. The other scenes in `tests/manual/` show every character
@@ -44,12 +44,21 @@ The player's progress and settings are kept in `user://`; only `game/game_state.
 
 **A line of dialogue.** Find it in `story/data/` and change `text`. `mood` picks the face; the
 moods a speaker has are the files `portrait_<speaker>_<mood>` in `assets/art/portraits`.
+`"reaction"` adds a laugh, a sigh or a short word before the line; the ones a speaker has are listed
+on their node under `Voices` in `audio/sound.tscn`. Use it rarely.
 Tips and prompts are there as well. Words on fixed buttons, such as "Next", are in `ui/`.
 
 **A chapter.** Copy a chapter file in `story/data/` and give every photo a new id. Make its room in
 `stage/rooms/` and give the spots there the same ids. Add the file name to `CHAPTER_FILES` in
 `story/story_library.gd`; the last chapter in that list is where the story ends. Add a mood for the
-music to the list of the `Music` node in `audio/music.tscn`, and the clock's hour to `report.json`.
+music to the list of the `Music` node in `audio/music.tscn`, the clock's hour to `report.json`,
+and the way to the next room to `corridors.json`.
+
+**A question.** `"kind"` in the chapter file says how it is answered: `photos` (the usual one,
+it can be left out), `choice` (one of a few sentences) or `order` (put things in order).
+In a `choice`, `{ "note": "bear" }` offers what the Archivist wrote about that spot. A new kind
+needs a class that extends `Question` in `story/` and a board that inherits
+`ui/screens/question_board.tscn`; `GameUi` picks the board.
 
 **Everything else** (rooms, characters, animations, sounds, colours) is changed in the editor:
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says which scene to open.

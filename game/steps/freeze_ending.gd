@@ -10,6 +10,9 @@ const BACK_TO_REPORT := &"back"
 @export_range(0.0, 10.0, 0.1, "suffix:s") var reopened_card_seconds := 2.6
 @export_range(0.0, 10.0, 0.1, "suffix:s") var return_card_seconds := 0.7
 
+## The case as it was at the report, for the way back.
+var _case_at_the_report: Dictionary
+
 @onready var _door: StandingPlaces = %Door
 @onready var _first_places: StandingPlaces = %FirstPlaces
 @onready var _last_photo_places: StandingPlaces = %LastPhotoPlaces
@@ -17,6 +20,7 @@ const BACK_TO_REPORT := &"back"
 
 func perform() -> StringName:
 	var text := story.freeze_ending
+	_case_at_the_report = GameState.snapshot()
 	await ui.say(text.decision)
 	ui.set_case_file_visible(false)
 	ui.hide_panel()
@@ -28,7 +32,7 @@ func perform() -> StringName:
 	await ui.say(text.first_room_again)
 	var second_card := text.card_case_reopened
 	await ui.title_card(second_card.title, second_card.subtitle, reopened_card_seconds)
-	GameState.save_progress()
+	# Saved is still the case at the report, until the player investigates again.
 	var outcome := await ui.choose(text.menu.text, text.menu.options)
 	if outcome == BACK_TO_REPORT:
 		await _return_to_report()
@@ -47,11 +51,7 @@ func _return_to_first_room() -> void:
 
 func _return_to_report() -> void:
 	var chapter := story.last_chapter()
-	GameState.start_new_case()
-	GameState.chapter_index = story.chapters.size() - 1
-	for photo_id in story.all_photo_ids():
-		GameState.add_photo(photo_id)
-	GameState.save_progress()
+	GameState.restore(_case_at_the_report)
 	set_surroundings(chapter.title, chapter.wall_color)
 	ui.hide_panel()
 	await ui.title_card(chapter.short_title(), "", return_card_seconds, _show_last_room)
@@ -60,7 +60,7 @@ func _return_to_report() -> void:
 
 func _show_last_room() -> void:
 	stage.show_room(story.last_chapter().room)
-	stage.set_faded(false)
+	stage.set_faded(GameState.is_faded)
 	detectives.cast(_last_photo_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, -1)

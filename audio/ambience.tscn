@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://audio/ambience.gd" id="ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/birds.ogg" id="birds"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/rain_on_window.ogg" id="rain"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/fan_hum.ogg" id="hum"]
+
+[node name="Ambience" type="Node" node_paths=PackedStringArray("players")]
+script = ExtResource("ambience")
+players = {
+&"room_childhood": NodePath("Birds"),
+&"room_classroom": NodePath("BirdsFarAway"),
+&"room_kitchen": NodePath("Rain"),
+&"room_office": NodePath("OfficeFans"),
+&"room_station": NodePath("StationFans")
+}
+
+[node name="Birds" type="AudioStreamPlayer" parent="."]
+editor_description = "Also heard at the end, when the curtain is open."
+stream = ExtResource("birds")
+volume_db = -20.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="BirdsFarAway" type="AudioStreamPlayer" parent="."]
+editor_description = "Outside, while everybody sits in class."
+stream = ExtResource("birds")
+volume_db = -27.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="Rain" type="AudioStreamPlayer" parent="."]
+editor_description = "It rains until half past five."
+stream = ExtResource("rain")
+volume_db = -19.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="StationFans" type="AudioStreamPlayer" parent="."]
+editor_description = "An empty waiting room at night."
+stream = ExtResource("hum")
+volume_db = -25.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="OfficeFans" type="AudioStreamPlayer" parent="."]
+editor_description = "Computers that are never switched off."
+stream = ExtResource("hum")
+volume_db = -19.0
+bus = &"Effects"
+playback_type = 1

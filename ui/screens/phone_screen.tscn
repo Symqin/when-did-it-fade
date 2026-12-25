@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/phone_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="button"]
+
+[sub_resource type="StyleBoxFlat" id="room"]
+expand_margin_left = 80.0
+expand_margin_top = 80.0
+expand_margin_right = 80.0
+expand_margin_bottom = 80.0
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.24, 0.25, 0.32, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="phone"]
+content_margin_left = 34.0
+content_margin_top = 20.4
+content_margin_right = 34.0
+content_margin_bottom = 20.4
+bg_color = Color(0.86, 0.9, 0.9, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.18, 0.18, 0.2, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+
+[sub_resource type="StyleBoxFlat" id="theirs"]
+content_margin_left = 22.0
+content_margin_top = 13.2
+content_margin_right = 22.0
+content_margin_bottom = 13.2
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.18, 0.2, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="mine"]
+content_margin_left = 22.0
+content_margin_top = 13.2
+content_margin_right = 22.0
+content_margin_bottom = 13.2
+bg_color = Color(0.72, 0.84, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.18, 0.2, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="draft"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.96, 0.95, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.18, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="Animation" id="write"]
+resource_name = "write"
+length = 9.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Phone/Padding/Rows/Writing/Draft/Texts/FirstTry:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.2, 3.4, 4.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Middle/Phone/Padding/Rows/Writing/Draft/Texts/Message:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.4, 8.6, 9.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Middle/Phone/Padding/Rows/LastAnswer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Middle/Phone/Padding/Rows/Sent:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Middle/Phone/Padding/Rows/Invitation:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="send"]
+resource_name = "send"
+length = 5.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Middle/Phone/Padding/Rows/Writing/Draft/Texts/Message:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Middle/Phone/Padding/Rows/Sent:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Middle/Phone/Padding/Rows/Sent/SentMark:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.3, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Middle/Phone/Padding/Rows/Invitation:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Middle/Phone/Padding/Rows/LastAnswer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"send": SubResource("send"),
+&"write": SubResource("write")
+}
+
+[node name="PhoneScreen" type="PanelContainer"]
+theme_override_styles/panel = SubResource("room")
+script = ExtResource("script")
+has_opening_sound = false
+
+[node name="Middle" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Phone" type="PanelContainer" parent="Middle"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("phone")
+
+[node name="Padding" type="MarginContainer" parent="Middle/Phone"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Middle/Phone/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Contact" type="Label" parent="Middle/Phone/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SheetHeading"
+text = "M."
+horizontal_alignment = 1
+
+[node name="Invitation" type="Label" parent="Middle/Phone/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("theirs")
+text = "Windy on Sunday!"
+
+[node name="LastAnswer" type="Label" parent="Middle/Phone/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/normal = SubResource("mine")
+text = "later"
+
+[node name="NextInvitation" type="Label" parent="Middle/Phone/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("theirs")
+text = "Windy on Sunday!"
+
+[node name="LastInvitation" type="Label" parent="Middle/Phone/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("theirs")
+text = "Windy on Sunday!"
+
+[node name="Sent" type="VBoxContainer" parent="Middle/Phone/Padding/Rows"]
+visible = false
+layout_mode = 2
+
+[node name="SentMessage" type="Label" parent="Middle/Phone/Padding/Rows/Sent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/normal = SubResource("mine")
+text = "Windy on Sunday."
+
+[node name="SentMark" type="Label" parent="Middle/Phone/Padding/Rows/Sent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"Tip"
+text = "Sent"
+
+[node name="Writing" type="HBoxContainer" parent="Middle/Phone/Padding/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Draft" type="PanelContainer" parent="Middle/Phone/Padding/Rows/Writing"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("draft")
+
+[node name="Texts" type="Control" parent="Middle/Phone/Padding/Rows/Writing/Draft"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="FirstTry" type="Label" parent="Middle/Phone/Padding/Rows/Writing/Draft/Texts"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Later"
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="Middle/Phone/Padding/Rows/Writing/Draft/Texts"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Windy on Sunday."
+vertical_alignment = 1
+
+[node name="Send" parent="Middle/Phone/Padding/Rows/Writing" instance=ExtResource("button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Send"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

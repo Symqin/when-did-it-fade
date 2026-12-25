@@ -3,31 +3,41 @@ extends Node
 ## Needs a window; the pictures go to user://playthrough.
 ##
 ## godot --path . res://tests/playthrough_real.tscn
+## Two halves that can run at the same time: add -- --until=4 to one and -- --from=5 to the other.
 
 const SPEED := 6.0
 const FOLDER := "user://playthrough"
+const FROM := "--from="
+const UNTIL := "--until="
 ## Real seconds to wait for a button or a prompt before giving up.
 const PATIENCE_SECONDS := 20.0
 const POLL_SECONDS := 0.05
 const NEXT := "Next"
 const HINT := "Hint"
 const FREEZE := "Freeze time"
+const DONE_HERE := "We are done here"
 const SMALL_SMILE := "Draw a small smile for me"
 const PIN := "Pin it to the wall"
 const LEAVE_EMPTY := "Leave it empty"
-const ANSWER_BUTTONS: Array[String] = ["Use this photo", "Connect these two"]
+const ANSWER_BUTTONS: Array[String] = [
+	PhotoBoard.USE_TEXT, PhotoBoard.CONNECT_TEXT, OrderBoard.ANSWER_TEXT]
 
 var _story := StoryLibrary.load_all()
 var _errors := ErrorCounter.new()
 var _robot: Robot
-var _picture_count := 0
+var _pictures: PictureFolder
+var _folder := FOLDER
+var _first_chapter := 1
+var _last_chapter := _story.chapters.size()
 
 
 func _ready() -> void:
 	OS.add_logger(_errors)
-	DirAccess.make_dir_recursive_absolute(FOLDER)
-	GameState.folder = FOLDER
-	GameState.delete_progress()
+	_read_arguments()
+	_pictures = PictureFolder.new(_folder)
+	GameState.folder = _folder
+	if _first_chapter > 1:
+		_save_progress_before(_first_chapter)
 	var main := (load("res://game/main.tscn") as PackedScene).instantiate()
 	add_child(main)
 	_robot = Robot.new(main)
@@ -36,11 +46,38 @@ func _ready() -> void:
 	_finish()
 
 
+func _read_arguments() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with(FROM):
+			_first_chapter = int(argument.trim_prefix(FROM))
+			_folder = FOLDER + "_second_half"
+		elif argument.begins_with(UNTIL):
+			_last_chapter = int(argument.trim_prefix(UNTIL))
+
+
+func _save_progress_before(chapter_number: int) -> void:
+	GameState.start_new_case()
+	GameState.chapter_index = chapter_number - 1
+	for index in chapter_number - 1:
+		for photo_id in _story.chapters[index].photo_ids():
+			GameState.add_photo(photo_id)
+	GameState.save_progress()
+
+
 func _play() -> void:
-	await _take_picture("title")
-	await _press(_story.title.open_first_case)
-	for chapter in _story.chapters:
-		await _play_chapter(chapter)
+	if _first_chapter > 1:
+		await _press(_story.title.continue_case)
+	else:
+		await _press(_story.title.new_case)
+	for index in range(_first_chapter - 1, _last_chapter):
+		await _play_chapter(_story.chapters[index])
+		if index < _story.corridors.corridors.size():
+			await _walk_corridor(index)
+	if _last_chapter == _story.chapters.size():
+		await _play_endings()
+
+
+func _play_endings() -> void:
 	await _press_prompted(_story.last_photo.take_photo)
 	await _press(_story.last_photo.photo_button)
 	await _press(_story.report.hours[0])
@@ -57,60 +94,117 @@ func _play() -> void:
 		await _press_prompted(prompted)
 	await _press(SMALL_SMILE)
 	await _press(PIN)
-	await _pause(2.0)
-	await _take_picture("pinned")
+	await _pause(0.2)
+	await _pictures.add("pinned")
+	await _wait_until(_robot.is_text_visible.bind(_story.close_ending.phone.contact), "the phone")
+	await _press(_story.close_ending.phone.send)
+	await _pause(0.5)
+	await _pictures.add("message_sent")
 	await _press(_story.close_ending.menu.options[0].text)
 	await _pause(1.0)
-	await _take_picture("title_again")
+	await _pictures.add("title_again")
 
 
 func _play_chapter(chapter: Chapter) -> void:
 	for spot in chapter.spots:
 		await _photograph(spot.id)
 	await _wait_until(func() -> bool: return _robot.find_button(HINT) != null, "the investigation")
+	await _write_notes(chapter)
 	await _press(FREEZE)
 	await _pause(0.5)
-	await _take_picture(chapter.id + "_frozen")
+	await _pictures.add(chapter.id + "_frozen")
 	await _photograph(chapter.shadow.id)
-	for question in chapter.board:
-		await _answer(question)
+	await _press(DONE_HERE)
+	await _answer_all(chapter.questions_after(&""))
 	for suspect in chapter.suspects:
 		await _look_at(suspect.testimony[0].text, suspect.id)
+		if suspect.statements != null:
+			await _answer(suspect.statements)
 		await _answer(suspect.question)
+		await _answer_all(chapter.questions_after(suspect.id))
 
 
-## A detective who is busy does not react, so this asks again until the photo is there.
+func _walk_corridor(index: int) -> void:
+	var corridor := _story.corridors.corridors[index]
+	await _look_at(corridor.lines[1].text, "corridor_%d" % (index + 1))
+	await _press(corridor.options[index % 2].text)
+
+
+func _answer_all(questions: Array[Question]) -> void:
+	for question in questions:
+		await _answer(question)
+
+
+func _write_notes(chapter: Chapter) -> void:
+	await _press("Archivist")
+	await _pictures.add(chapter.id + "_hint")
+	for id in chapter.note_ids():
+		await _press_spot(id, GameState.has_note)
+	await _press("Photographer")
+	await _pictures.add(chapter.id + "_ticks")
+
+
 func _photograph(photo_id: StringName) -> void:
-	var has_photo := func() -> bool:
-		var spot := _robot.find_spot(photo_id)
-		if spot != null and _robot.find_button(HINT) != null and not GameState.has_photo(photo_id):
+	await _press_spot(photo_id, GameState.has_photo)
+
+
+## Again and again until it is done, because somebody may still be talking.
+func _press_spot(id: StringName, is_done: Callable) -> void:
+	var press := func() -> bool:
+		var spot := _robot.find_spot(id)
+		if spot != null and _robot.find_button(HINT) != null and not is_done.call(id):
 			_robot.press(spot)
-		return GameState.has_photo(photo_id)
-	await _wait_until(has_photo, "photo '%s'" % photo_id)
+		return is_done.call(id)
+	await _wait_until(press, "spot '%s'" % id)
 
 
 func _look_at(line: String, picture_name: String) -> void:
 	await _wait_until(_robot.is_text_visible.bind(line), line)
 	await _pause(0.4)
-	await _take_picture(picture_name)
+	await _pictures.add(picture_name)
 
 
 func _press_prompted(prompted: PromptedSpot) -> void:
 	await _wait_until(_robot.is_text_visible.bind(prompted.prompt), prompted.prompt)
-	await _take_picture(prompted.spot.id)
+	await _pictures.add(prompted.spot.id)
 	_robot.press(_robot.find_spot(prompted.spot.id))
 
 
-func _answer(question: BoardQuestion) -> void:
+func _answer(question: Question) -> void:
 	await _wait_until(_robot.is_text_visible.bind(question.question), question.question)
-	for id in question.answer:
-		await _press(_story.find_photo(id).label)
+	if question is ChoiceQuestion:
+		await _choose_option(question as ChoiceQuestion)
+		return
+	var id_in_name: StringName
+	if question is PhotoQuestion:
+		for id in (question as PhotoQuestion).answer:
+			await _press(_story.find_photo(id).label)
+			id_in_name = id
+	else:
+		for id in (question as OrderQuestion).answer:
+			_robot.press(_robot.find_order_card(id))
+			id_in_name = id
 	await _pause(0.3)
-	await _take_picture("board_" + question.answer[0])
+	await _pictures.add("board_" + id_in_name)
 	for text in ANSWER_BUTTONS:
 		var button := _robot.find_button(text)
 		if button != null:
 			_robot.press(button)
+	if question is OrderQuestion and (question as OrderQuestion).has_windows():
+		await _pause(0.3)
+		await _pictures.add("rooms_revealed")
+		await _press(OrderBoard.GO_ON_TEXT)
+
+
+## Tries a wrong sentence first, to see the reply and the hint.
+func _choose_option(question: ChoiceQuestion) -> void:
+	for option in question.options:
+		if not option.is_right:
+			await _press(option.text)
+			break
+	await _pause(0.3)
+	await _pictures.add("choice")
+	await _press(question.right_option().text)
 
 
 func _press(text: String) -> void:
@@ -126,7 +220,7 @@ func _wait_until(is_true: Callable, description: String) -> bool:
 	while not is_true.call():
 		if Time.get_ticks_msec() > deadline:
 			push_error("Waited in vain for " + description)
-			await _take_picture("stuck")
+			await _pictures.add("stuck")
 			_finish()
 			await get_tree().create_timer(INF).timeout
 			return false
@@ -142,21 +236,12 @@ func _pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true, false, true).timeout
 
 
-func _take_picture(picture_name: String) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	await RenderingServer.frame_post_draw
-	_picture_count += 1
-	var path := "%s/%02d_%s.jpg" % [FOLDER, _picture_count, picture_name]
-	get_viewport().get_texture().get_image().save_jpg(path)
-
-
 func _finish() -> void:
 	OS.remove_logger(_errors)
 	for message in _errors.messages:
 		print("ERROR  ", message)
 	print("%d pictures in %s, %d errors" % [
-			_picture_count, ProjectSettings.globalize_path(FOLDER), _errors.messages.size()])
+			_pictures.count, ProjectSettings.globalize_path(_folder), _errors.messages.size()])
 	await Sound.shut_down()
 	# After a long run the audio thread is slower to let go of the music.
 	await _pause(1.5)

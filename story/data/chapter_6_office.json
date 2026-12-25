@@ -1,0 +1,163 @@
+{
+	"id": "office",
+	"title": "Chapter 6: Office",
+	"room": "room_office",
+	"wall_color": "#bcc3c4",
+	"photographer_mood": "think",
+	"clock": {
+		"spot": "clock3",
+		"time": "6:46"
+	},
+	"intro": [
+		{ "who": "photographer", "mood": "tired", "text": "An office." },
+		{ "who": "archivist", "mood": "think", "text": "You did not say anything about free pens." },
+		{ "who": "photographer", "mood": "think", "text": "...Are there free pens?" },
+		{ "who": "archivist", "mood": "soft", "text": "Four." },
+		{ "who": "photographer", "mood": "soft", "text": "That's a lot of pens." }
+	],
+	"intro_again": [
+		{ "who": "photographer", "mood": "tired", "text": "Four pens." },
+		{ "who": "archivist", "mood": "soft", "text": "Four pens." },
+		{ "who": "photographer", "mood": "think", "text": "We could just stay in the room with the train, you know. Every time." },
+		{ "who": "archivist", "mood": "think", "text": "That is what we are doing." }
+	],
+	"spots": [
+		{
+			"id": "cal",
+			"label": "Calendar",
+			"photographer": "X, X, X. Is it a treasure map? Oh. It's every single day.",
+			"archivist": "Every day is crossed out. Including tomorrow."
+		},
+		{
+			"id": "target",
+			"label": "Monthly target",
+			"photographer": "\"Monthly target\". There's a pale square behind it. Something else used to hang here.",
+			"archivist": "There is no number on it. It only says that there is one."
+		},
+		{
+			"id": "bin",
+			"label": "Waste bin",
+			"photographer": "It's the crayon drawing! Somebody dropped it by mistake. And crossed out the face. By mistake.",
+			"archivist": "It was folded first, very carefully. Then it was dropped."
+		},
+		{
+			"id": "clock3",
+			"label": "Wall clock",
+			"photographer": "Almost seven. Morning or evening?",
+			"archivist": "Fourteen minutes to seven. I do not think she knew if it was morning or evening."
+		},
+		{
+			"id": "win",
+			"label": "Window",
+			"lines": [
+				{ "who": "photographer", "mood": "tired", "text": "Buildings. More buildings." },
+				{ "who": "archivist", "mood": "soft", "text": "Higher. There." },
+				{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "It's still flying!" },
+				{ "who": "photographer", "mood": "soft", "text": "...You found the nice thing." },
+				{ "who": "archivist", "mood": "soft", "text": "The chair is turned towards it. Anybody would have." }
+			]
+		}
+	],
+	"shadow": {
+		"id": "shadow_office",
+		"label": "Small shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "think", "text": "She followed us to work?" },
+			{ "who": "archivist", "mood": "think", "text": "She was here before us. She is under the desk." },
+			{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "...Good hiding place!" }
+		]
+	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Enough. On the table." }
+	],
+	"board": [
+		{
+			"question": "Nobody folds a drawing neatly and throws it away for fun. Which two photos show what she threw away, and what was put in its place?",
+			"answer": ["bin", "target"],
+			"nudge": "One of them is covering a pale square on the wall.",
+			"after": [
+				{ "who": "photographer", "mood": "tired", "text": "It wasn't a mistake, was it?" },
+				{ "who": "archivist", "mood": "soft", "text": "No. But she folded it first." },
+				{ "who": "photographer", "mood": "think", "text": "You're being nice to me." },
+				{ "who": "archivist", "mood": "think", "text": "I am being accurate." }
+			],
+			"after_suspect": "clockman"
+		}
+	],
+	"suspects": [
+		{
+			"id": "clockman",
+			"name": "The Realist",
+			"testimony": [
+				{ "who": "suspect", "text": "Sit. Or stand. It makes no difference." },
+				{ "who": "photographer", "mood": "tired", "text": "He's fun." },
+				{ "who": "suspect", "text": "I am accurate." }
+			],
+			"statements": [
+				{
+					"text": "I told her that a kite does not pay rent.",
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true of most kites." }
+				},
+				{
+					"text": "She thought about it, and she agreed with me.",
+					"reply": { "who": "photographer", "mood": "tired", "text": "She did. She agrees with everybody." }
+				},
+				{
+					"text": "I never took anything out of her hands.",
+					"reply": { "who": "archivist", "mood": "think", "text": "True. He is very rarely wrong. She put it down herself." }
+				},
+				{ "text": "After that, she never looked up again.", "is_untrue": true }
+			],
+			"statement_nudge": "He is exact about that day. He can only guess about every day after it.",
+			"wrong_photo": "win",
+			"nudge": "He is wrong about where she was looking.",
+			"cleared": [
+				{ "who": "archivist", "mood": "think", "text": "Look at her chair." },
+				{ "who": "suspect", "text": "It is facing the window." },
+				{ "who": "photographer", "mood": "soft", "text": "And from there, the kite's right in front of you." },
+				{ "who": "suspect", "text": "...The whole time?" },
+				{ "who": "archivist", "mood": "soft", "text": "The whole time." },
+				{ "who": "suspect", "text": "Then I never closed the window. I was only bad weather." },
+				{ "who": "archivist", "mood": "soft", "text": "I will write \"weather\"." }
+			]
+		},
+		{
+			"id": "trophy",
+			"name": "The Success",
+			"testimony": [
+				{ "who": "suspect", "text": "Darling! At last, somebody who matters!" },
+				{ "who": "photographer", "mood": "tired", "text": "I bet it says that to everybody." },
+				{ "who": "suspect", "text": "I do! And I mean it for almost a minute!" },
+				{ "who": "archivist", "mood": "think", "text": "Tell us about her." },
+				{ "who": "suspect", "text": "I gave her a badge with her name on it! She treasured every single day with me." }
+			],
+			"question": "\"She treasured every single day with me.\" Which note says how she counted them?",
+			"notes": [
+				{
+					"note": "clock3",
+					"reply": { "who": "photographer", "mood": "tired", "text": "That's one day. We need all of them." }
+				},
+				{
+					"note": "target",
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is what was asked of her. Look for what she did with the days." }
+				},
+				{ "note": "cal", "is_right": true }
+			],
+			"nudge": "Look at how she counted the days.",
+			"cleared": [
+				{ "who": "archivist", "mood": "think", "text": "These are the days." },
+				{ "who": "suspect", "text": "They are... crossed out." },
+				{ "who": "photographer", "mood": "think", "text": "You cross out the ones you want to be over." },
+				{ "who": "suspect", "text": "Could you look inside my head? I have always wondered." },
+				{ "who": "photographer", "mood": "tired", "text": "It's empty." },
+				{ "who": "suspect", "text": "I thought so. It echoes." },
+				{ "who": "photographer", "mood": "soft", "text": "That's all right. You can keep things in there now. Not guilty." },
+				{ "who": "archivist", "mood": "shock", "text": "That is my line." },
+				{ "who": "photographer", "mood": "soft", "text": "You looked tired." },
+				{ "who": "archivist", "mood": "soft", "text": "...That is everyone, then." },
+				{ "who": "photographer", "mood": "happy", "text": "So nobody did it! Great! Case... case closed?" },
+				{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "There is one more room." }
+			]
+		}
+	]
+}

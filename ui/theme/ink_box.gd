@@ -12,6 +12,7 @@ extends StyleBox
 
 ## The drawings are made twice as large as they appear, to stay sharp on phones.
 const DRAWING_SCALE := 2.0
+const SHADOW_OFFSET := Vector2(2, 5)
 
 ## The sheet. Without a drawing the whole rectangle is filled.
 @export var fill: Texture2D:
@@ -35,6 +36,11 @@ const DRAWING_SCALE := 2.0
 	set(value):
 		outline_color = value
 		emit_changed()
+## A sheet that lies loosely on the board. Transparent for none.
+@export var shadow_color := Color.TRANSPARENT:
+	set(value):
+		shadow_color = value
+		emit_changed()
 ## Width of the edge that keeps its shape while the rest is stretched, in pixels.
 @export_range(2.0, 30.0) var edge := 12.8:
 	set(value):
@@ -43,6 +49,8 @@ const DRAWING_SCALE := 2.0
 
 
 func _draw(canvas_item: RID, rect: Rect2) -> void:
+	if fill and shadow_color.a > 0.0:
+		_draw_stretched(canvas_item, Rect2(rect.position + SHADOW_OFFSET, rect.size), fill, shadow_color)
 	if fill:
 		_draw_stretched(canvas_item, rect, fill, fill_color)
 	else:

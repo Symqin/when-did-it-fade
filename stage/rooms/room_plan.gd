@@ -6,9 +6,13 @@ extends RefCounted
 
 const SCENES: Dictionary[StringName, PackedScene] = {
 	&"room_childhood": preload("res://stage/rooms/childhood_room.tscn"),
+	&"room_kitchen": preload("res://stage/rooms/kitchen_room.tscn"),
 	&"room_classroom": preload("res://stage/rooms/classroom_room.tscn"),
+	&"room_hall": preload("res://stage/rooms/hall_room.tscn"),
+	&"room_station": preload("res://stage/rooms/station_room.tscn"),
 	&"room_office": preload("res://stage/rooms/office_room.tscn"),
 	&"room_present": preload("res://stage/rooms/present_room.tscn"),
+	&"room_corridor": preload("res://stage/rooms/corridor_room.tscn"),
 }
 
 static var _plans: Dictionary[StringName, RoomPlan] = {}
@@ -18,6 +22,10 @@ var spot_areas: Dictionary[StringName, Rect2] = {}
 ## Ids that more than one spot of the room has.
 var repeated_ids: Array[StringName] = []
 var backdrop: Texture2D
+## Drawings that photos show in place of the room, by the id of the spot.
+var closeups: Dictionary[StringName, Texture2D] = {}
+## False in a room whose window is empty.
+var has_kite: bool
 var kite_position: Vector2
 var kite_scale: float
 var shadow_position: Vector2
@@ -44,8 +52,11 @@ func _read(room: Node) -> void:
 		if spot_areas.has(spot.id):
 			repeated_ids.append(spot.id)
 		spot_areas[spot.id] = spot.get_rect()
+		if spot.closeup != null:
+			closeups[spot.id] = spot.closeup
 	backdrop = (room.get_node(^"%Backdrop") as Sprite2D).texture
 	var kite: Node2D = room.get_node(^"%Kite")
+	has_kite = (kite.get_parent() as Control).visible
 	kite_position = (kite.get_parent() as Control).position + kite.position
 	kite_scale = kite.scale.x
 	var shadow: Node2D = room.get_node(^"%ChildShadow")

@@ -21,16 +21,24 @@ var _pictures := 0
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(FOLDER)
 	# The player's own progress stays untouched.
-	GameState.folder = FOLDER
+	# Every window size has a folder of its own, so that two sizes can run at the same time.
+	GameState.folder = _save_folder()
 	GameState.delete_progress()
 	var main := MAIN.instantiate()
 	add_child(main)
-	_robot = Robot.new(main)
+	_robot = Robot.new(self)
 	await _pause(1.0)
 	await _watch_the_animations()
 	await _look_around()
+	await _leave_and_load()
 	await Sound.shut_down()
 	get_tree().quit()
+
+
+func _save_folder() -> String:
+	var folder := FOLDER.path_join("%dx%d" % [get_window().size.x, get_window().size.y])
+	DirAccess.make_dir_recursive_absolute(folder)
+	return folder
 
 
 func _watch_the_animations() -> void:
@@ -42,7 +50,7 @@ func _watch_the_animations() -> void:
 
 
 func _look_around() -> void:
-	await _press_button(_story.title.open_first_case)
+	await _press_button(_story.title.new_case)
 	await _wait_for_button(NEXT)
 	await _pause(1.0)
 	await _take_picture("intro")
@@ -68,6 +76,25 @@ func _look_around() -> void:
 	await _press_button("Case file")
 	await _pause(0.8)
 	await _take_picture("case_file")
+
+
+## Back to the title in the middle of a case, and into it again through the saved cases.
+func _leave_and_load() -> void:
+	await _press_button("Close")
+	await _press_button(_story.title.settings)
+	await _pause(0.5)
+	await _take_picture("settings")
+	await _press_button("Back to the title")
+	await _wait_for_button(_story.title.continue_case)
+	await _pause(0.8)
+	await _take_picture("title_with_case")
+	await _press_button(_story.title.load_case)
+	await _pause(0.5)
+	await _take_picture("load")
+	await _press_button(CaseFolderCard.TITLE % 1)
+	await _wait_for_button(HINT)
+	await _pause(1.0)
+	await _take_picture("loaded")
 
 
 func _press_button(text: String) -> void:

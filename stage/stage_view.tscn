@@ -13,6 +13,9 @@
 [ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="mirror"]
 [ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="clockman"]
 [ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="trophy"]
+[ext_resource type="PackedScene" path="res://stage/suspects/careful.tscn" id="careful"]
+[ext_resource type="PackedScene" path="res://stage/suspects/applause.tscn" id="applause"]
+[ext_resource type="PackedScene" path="res://stage/suspects/later.tscn" id="later"]
 
 [sub_resource type="ShaderMaterial" id="paleness"]
 resource_local_to_scene = true
@@ -179,7 +182,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.75]
+"values": [0.9]
 }
 
 [sub_resource type="AnimationLibrary" id="look_library"]
@@ -237,7 +240,10 @@ script = ExtResource("stage")
 suspect_scenes = Dictionary[StringName, PackedScene]({
 &"mirror": ExtResource("mirror"),
 &"clockman": ExtResource("clockman"),
-&"trophy": ExtResource("trophy")
+&"trophy": ExtResource("trophy"),
+&"careful": ExtResource("careful"),
+&"applause": ExtResource("applause"),
+&"later": ExtResource("later")
 })
 
 [node name="Shape" type="AspectRatioContainer" parent="."]
@@ -287,12 +293,15 @@ visible = false
 copy_mode = 2
 
 [node name="People" type="Node2D" parent="Shape/Frame/Picture"]
+unique_name_in_owner = true
 
 [node name="SuspectPlace" type="Node2D" parent="Shape/Frame/Picture/People"]
 unique_name_in_owner = true
+use_parent_material = true
 
 [node name="Cast" type="Node2D" parent="Shape/Frame/Picture/People"]
 unique_name_in_owner = true
+use_parent_material = true
 position = Vector2(0, 386)
 script = ExtResource("cast")
 character_scenes = Dictionary[StringName, PackedScene]({

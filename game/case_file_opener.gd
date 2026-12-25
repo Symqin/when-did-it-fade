@@ -2,10 +2,9 @@ class_name CaseFileOpener
 extends Node
 ## Opens the case file whenever the player asks for it.
 
-var is_open := false
-
 var _ui: GameUi
 var _story: StoryLibrary
+var _is_open := false
 
 
 ## Call once. From then on the button in the interface works.
@@ -16,9 +15,10 @@ func begin(ui: GameUi, story: StoryLibrary) -> void:
 
 
 func _on_requested() -> void:
-	if is_open:
+	if _is_open:
 		return
-	is_open = true
+	_is_open = true
 	await _ui.show_case_file(
-			_story.find_photos(GameState.photos), _story.hours_on(GameState.photos))
-	is_open = false
+			_story.find_photos(GameState.photos), _story.hours_on(GameState.photos),
+			_story.find_notes(GameState.notes()))
+	_is_open = false

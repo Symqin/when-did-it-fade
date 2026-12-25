@@ -14,6 +14,7 @@ var photo: Photo:
 
 @onready var _picture: Node2D = %Picture
 @onready var _backdrop: CroppedSprite = %Backdrop
+@onready var _closeup: Sprite2D = %Closeup
 @onready var _curtain: CroppedSprite = %Curtain
 @onready var _kite: CroppedSprite = %Kite
 @onready var _child_shadow: CroppedSprite = %ChildShadow
@@ -29,15 +30,17 @@ func _show_photo() -> void:
 	_picture.visible = photo != null
 	if not photo:
 		return
-	for drawing: CroppedSprite in _picture.get_children():
+	for drawing: Sprite2D in _picture.get_children():
 		drawing.hide()
 	var plan := RoomPlan.of(photo.room)
 	_backdrop.texture = plan.backdrop
 	_backdrop.show_part(photo.region)
 	match photo.kind:
+		Photo.Kind.SPOT when photo.closeup != null:
+			_lay_closeup_over(photo.region)
 		Photo.Kind.SPOT when photo.room == StageView.PRESENT_ROOM:
 			_curtain.show_part(photo.region)
-		Photo.Kind.SPOT:
+		Photo.Kind.SPOT when plan.has_kite:
 			_kite.show_part(photo.region, plan.kite_position, plan.kite_scale)
 		Photo.Kind.SHADOW:
 			_child_shadow.show_part(photo.region, photo.shadow.position, photo.shadow.scale)
@@ -45,6 +48,13 @@ func _show_photo() -> void:
 			_detective.show_part(photo.region)
 	_picture.material = grey_material if photo.kind == Photo.Kind.SHADOW else null
 	_fit_picture()
+
+
+func _lay_closeup_over(region: Rect2) -> void:
+	_closeup.texture = photo.closeup
+	_closeup.position = region.position
+	_closeup.scale = region.size / photo.closeup.get_size()
+	_closeup.show()
 
 
 ## Puts the photo into the middle, as large as this control allows.

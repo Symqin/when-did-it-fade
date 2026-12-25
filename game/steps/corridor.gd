@@ -1,0 +1,40 @@
+class_name Corridor
+extends StoryStep
+## The way from one room to the next: a short talk, and one choice that the last photo remembers.
+
+## How long it is dark between the room and the corridor.
+@export_range(0.0, 5.0, 0.1, "suffix:s") var dark_seconds := 0.4
+
+## The chapter that is over. Set it before the step runs.
+var chapter_index := 0
+
+@onready var _door: StandingPlaces = %Door
+@onready var _talking_places: StandingPlaces = %TalkingPlaces
+@onready var _far_end: StandingPlaces = %FarEnd
+
+
+func perform() -> StringName:
+	var text := story.corridors.corridors[chapter_index]
+	ui.hide_panel()
+	await ui.title_card("", "", dark_seconds, _show_corridor)
+	await detectives.walk_all(_talking_places.by_actor())
+	detectives.face(Actor.PHOTOGRAPHER, -1)
+	await ui.say(text.lines)
+	var choice := await ui.choose("", text.options)
+	GameState.corridor_choices[story.chapters[chapter_index].id] = choice
+	GameState.save_progress()
+	await ui.say(text.answer_to(choice))
+	ui.hide_panel()
+	await detectives.walk_all(_far_end.by_actor())
+	return DONE
+
+
+func _show_corridor() -> void:
+	var corridors := story.corridors
+	set_surroundings(corridors.heading, corridors.wall_color)
+	stage.show_room(corridors.room)
+	stage.show_corridor_progress(chapter_index + 1)
+	stage.set_faded(GameState.is_faded)
+	ui.set_case_file_visible(true)
+	detectives.cast(_door.by_actor())
+	Sound.set_chapter_mood(chapter_index)

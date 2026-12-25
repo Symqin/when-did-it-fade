@@ -8,6 +8,8 @@ func run(check: Check) -> void:
 	check.are_equal(StoryValidator.find_problems(story), [] as Array[String], "story problems")
 	_test_photos(check, story)
 	_test_board_answers(check, story)
+	_test_other_questions(check, story)
+	_test_windows(check, story)
 	_test_validator_notices(check, story)
 	_test_validator_compares_with_rooms(check)
 
@@ -24,7 +26,7 @@ func _test_photos(check: Check, story: StoryLibrary) -> void:
 
 
 func _test_board_answers(check: Check, story: StoryLibrary) -> void:
-	var question := story.chapters[0].board[1]
+	var question: PhotoQuestion = story.chapters[0].board[2]
 	check.is_true(question.is_solved_by([&"kite", &"drawing"]), "the order does not matter")
 	check.is_true(not question.is_solved_by([&"kite"]), "one of two is not enough")
 	check.is_true(not question.is_solved_by([&"kite", &"bear"]), "one wrong photo is wrong")
@@ -32,11 +34,48 @@ func _test_board_answers(check: Check, story: StoryLibrary) -> void:
 	check.is_true(not question.is_half_right([&"marks", &"bear"]), "two wrong ones are not")
 
 
+func _test_other_questions(check: Check, story: StoryLibrary) -> void:
+	var careful := story.chapters[1].suspects[0]
+	check.is_true(careful.statements.right_option().text in careful.question.question,
+			"the untrue sentence is quoted when the photo is asked for")
+	var note := (careful.question as ChoiceQuestion).right_option()
+	check.are_equal(note.text, story.find_notes([&"wet_window"])[0], "an answer is a note")
+	check.are_equal(story.chapters[1].note_ids().size(), 3, "notes the kitchen asks for")
+	var applause: PhotoQuestion = story.chapters[3].suspects[0].question
+	check.is_true(applause.is_solved_by([&"shadow_school_hall"]) and applause.is_solved_by([&"snapshot"]),
+			"two photos fit equally well")
+	var order: OrderQuestion = story.chapters[4].board[0]
+	check.are_equal(order.words_of(order.answer[4]), "later", "the last message")
+	check.is_true(not order.has_windows(), "messages are words")
+	var office := story.chapters[5]
+	check.are_equal(office.questions_after(&"").size(), 0, "the office begins with a suspect")
+	check.are_equal(office.questions_after(&"clockman").size(), 1, "the board comes after the clock")
+
+
+## The puzzle needs a kite in every window, each smaller than the one before.
+func _test_windows(check: Check, story: StoryLibrary) -> void:
+	var order: OrderQuestion = story.chapters[6].board[1]
+	var windows := order.photos_from(story, [])
+	check.are_equal(windows.size(), 4, "windows to put in order")
+	var last_scale := INF
+	for id in order.answer:
+		for photo in windows:
+			if photo.id == id:
+				var plan := RoomPlan.of(photo.room)
+				check.is_true(plan.has_kite and plan.kite_scale < last_scale * 0.7,
+						"the kite in '%s' is clearly smaller" % id)
+				check.is_true(photo.region.has_point(plan.kite_position), "and it is in the photo")
+				last_scale = plan.kite_scale
+
+
 func _test_validator_notices(check: Check, story: StoryLibrary) -> void:
 	story.chapters[0].spots[0].area.position.x = 900.0
-	story.chapters[1].board[0].answer[0] = &"nonsense"
+	(story.chapters[1].board[0] as PhotoQuestion).answer[0] = &"nonsense"
 	story.chapters[2].intro[0].mood = &"nonsense"
-	check.are_equal(StoryValidator.find_problems(story).size(), 3, "planted mistakes found")
+	(story.chapters[4].board[0] as OrderQuestion).answer.pop_back()
+	story.chapters[5].board[0].after_suspect = &"nobody"
+	story.corridors.corridors.pop_back()
+	check.are_equal(StoryValidator.find_problems(story).size(), 6, "planted mistakes found")
 
 
 func _test_validator_compares_with_rooms(check: Check) -> void:

@@ -11,6 +11,14 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/curtain_tied.webp" id="curtain_tied"]
 [ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="floor_drawing"]
 [ext_resource type="Texture2D" path="res://assets/art/props/red_pencil.webp" id="pencil"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(0.84, 0.83, 0.92, 1)
+shader_parameter/shade = Color(0.66, 0.62, 0.78, 1)
+shader_parameter/exposure = 1.06
 
 [sub_resource type="ShaderMaterial" id="growing_light"]
 resource_local_to_scene = true
@@ -106,6 +114,30 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:light_on_people:shader_parameter/light")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.84, 0.83, 0.92, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:light_on_people:shader_parameter/shade")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.66, 0.62, 0.78, 1)]
 }
 
 [sub_resource type="Animation" id="open"]
@@ -209,6 +241,30 @@ tracks/7/keys = {
 "method": &"emit_signal"
 }]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:light_on_people:shader_parameter/light")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.3, 2.6),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(0.84, 0.83, 0.92, 1), Color(1, 0.94, 0.85, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:light_on_people:shader_parameter/shade")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.3, 2.6),
+"transitions": PackedFloat32Array(-3, 1),
+"update": 0,
+"values": [Color(0.66, 0.62, 0.78, 1), Color(0.92, 0.77, 0.75, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="curtain_library"]
 _data = {
@@ -270,6 +326,7 @@ _data = {
 
 [node name="PresentRoom" instance=ExtResource("base")]
 script = ExtResource("present")
+light_on_people = SubResource("light_on_people")
 
 [node name="Backdrop" parent="." index="0"]
 texture = ExtResource("backdrop")

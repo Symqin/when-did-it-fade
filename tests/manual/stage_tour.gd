@@ -1,17 +1,17 @@
 extends Control
 ## Plays everything the stage can do. Run the scene, resize the window, press things.
 ##
-## Keys 1 to 4 choose a room, 5 the title, 6 to 8 a suspect. F freezes time, C fades the
-## colours, H gives a hint, L plays the last scene. A click on the floor makes them walk.
+## Keys 1 to 7 choose a room, 0 the title, 8 the next suspect, 9 the next corridor. F freezes
+## time, C fades the colours, H gives a hint, L plays the last scene. A click on the floor makes them walk.
 
-const ROOM_FILES: Array[String] = [
-	"chapter_1_childhood_room", "chapter_2_classroom", "chapter_3_office",
-	"chapter_4_present_room"]
 const PHOTO_VIEW: PackedScene = preload("res://stage/photo_view.tscn")
-const SUSPECTS: Array[StringName] = [&"mirror", &"clockman", &"trophy"]
+const SUSPECTS: Array[StringName] = [
+	&"careful", &"mirror", &"applause", &"later", &"clockman", &"trophy"]
 
 var chapter: Chapter
 var is_frozen := false
+var suspect_index := -1
+var corridor_number := 0
 var is_faded := false
 
 @onready var stage: StageView = $StageView
@@ -28,14 +28,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo():
 		return
 	var key := (event as InputEventKey).keycode
-	if key >= KEY_1 and key <= KEY_4:
+	if key >= KEY_1 and key <= KEY_7:
 		enter_room(key - KEY_1)
-	elif key >= KEY_6 and key <= KEY_8:
-		stage.show_suspect(SUSPECTS[key - KEY_6])
-		stage.set_suspect_talking(true)
 	match key:
-		KEY_5:
+		KEY_0:
 			stage.show_title()
+		KEY_8:
+			suspect_index = (suspect_index + 1) % SUSPECTS.size()
+			stage.show_suspect(SUSPECTS[suspect_index])
+			stage.set_suspect_talking(true)
+		KEY_9:
+			corridor_number = corridor_number % 6 + 1
+			stage.show_room(&"room_corridor")
+			stage.show_corridor_progress(corridor_number)
 		KEY_F:
 			toggle_frozen()
 		KEY_C:
@@ -48,7 +53,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func enter_room(index: int) -> void:
-	var file := "res://story/data/%s.json" % ROOM_FILES[index]
+	var file := StoryLibrary.FOLDER + StoryLibrary.CHAPTER_FILES[index]
 	chapter = Chapter.from_dict(JSON.parse_string(FileAccess.get_file_as_string(file)))
 	is_frozen = false
 	stage.show_room(chapter.room)

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/screens/question_board.tscn" id="base"]
+[ext_resource type="Script" path="res://ui/screens/order_board.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/parts/order_card.tscn" id="order_card"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="paper_button"]
+
+[node name="OrderBoard" instance=ExtResource("base")]
+script = ExtResource("script")
+card_scene = ExtResource("order_card")
+
+[node name="Cards" type="GridContainer" parent="Padding/Parts/Middle/Scroll/Pinned" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 12
+
+[node name="Answer" parent="Padding/Parts/Foot/Buttons" index="1" instance=ExtResource("paper_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "This is the order"
+plays_sound = false

@@ -1,8 +1,7 @@
 class_name Investigation
 extends StoryStep
-## The player walks around, photographs and examines until all photos of the room are taken.
-
-signal _all_photos_taken
+## The player walks around: the Photographer takes photos, the Archivist writes notes. Once
+## the room has given both, the player decides when it is enough.
 
 ## Distance between a detective and the edge of the thing they look at, in room units.
 @export_range(0.0, 200.0, 1.0) var looking_distance := 46.0
@@ -15,6 +14,7 @@ signal _all_photos_taken
 var chapter_index := 0
 
 var _chapter: Chapter
+var _progress: RoomProgress
 var _detective := Actor.PHOTOGRAPHER
 var _is_frozen := false
 ## True while a detective walks up to something, takes a photo or talks.
@@ -26,18 +26,29 @@ var _is_busy := false
 
 func perform() -> StringName:
 	_chapter = story.chapters[chapter_index]
+	_progress = RoomProgress.new(_chapter)
 	stage.spot_pressed.connect(_on_spot_pressed)
 	stage.floor_pressed.connect(_on_floor_pressed)
 	ui.freeze_toggled.connect(_on_freeze_toggled)
 	ui.detective_selected.connect(_on_detective_selected)
 	ui.hint_requested.connect(_on_hint_requested)
+	ui.set_freeze_visible(true)
 	_show_things_to_press()
-	var is_first_room := chapter_index == 0
-	_show_status(story.investigation.tip_first_room if is_first_room
-			else story.investigation.tip_photographer)
-	await _all_photos_taken
+	_show_status(_first_tip())
+	stage.hint_spots([], true)
+	await _wait_until_finished()
+	_set_frozen(false)
 	stage.clear_spots()
+	ui.set_freeze_visible(false)
 	return DONE
+
+
+## Not in the middle of a look: whoever talks may finish.
+func _wait_until_finished() -> void:
+	await ui.investigation_finished
+	while _is_busy or not _progress.is_complete():
+		await ui.investigation_finished
+	_is_busy = true
 
 
 ## The arrow keys walk, whichever button has the focus.
@@ -47,7 +58,7 @@ func _input(event: InputEvent) -> void:
 		direction = -1
 	elif event.is_action_pressed(&"ui_right", true):
 		direction = 1
-	if direction == 0 or not _can_walk() or case_file.is_open:
+	if direction == 0 or not _can_walk() or ui.is_screen_open():
 		return
 	get_viewport().set_input_as_handled()
 	detectives.lead_by(_detective, direction * arrow_key_distance)
@@ -67,12 +78,8 @@ func _on_spot_pressed(spot_id: StringName) -> void:
 	else:
 		await _visit(_chapter.find_spot(spot_id))
 	GameState.save_progress()
-	if _count_photos() == _chapter.photo_ids().size():
-		_all_photos_taken.emit()
-		return
 	_show_things_to_press()
-	_show_status(story.investigation.tip_shadow_missing if _is_only_shadow_missing()
-			else story.investigation.tip_after_a_look)
+	_show_status(_tip_after_a_look())
 	_is_busy = false
 
 
@@ -88,19 +95,23 @@ func _on_detective_selected(id: StringName) -> void:
 	if _is_busy:
 		return
 	_detective = id
-	_show_status(story.investigation.tip_archivist if id == Actor.ARCHIVIST
-			else story.investigation.tip_photographer)
+	_show_things_to_press()
+	if id == Actor.ARCHIVIST:
+		_show_status(story.investigation.tip_archivist)
+	else:
+		_show_status(story.investigation.tip_shadow_missing if _progress.is_only_shadow_missing()
+				else story.investigation.tip_photographer)
+	stage.hint_spots([], true)
 
 
 func _on_hint_requested() -> void:
 	if _is_busy:
 		return
-	if _is_only_shadow_missing() and not _is_frozen:
-		_show_status(story.investigation.tip_shadow_missing)
-		return
-	stage.hint_spots()
-	if _detective == Actor.ARCHIVIST:
-		_show_status(story.investigation.tip_needs_photographer)
+	if _detective == Actor.ARCHIVIST and not _is_frozen:
+		stage.hint_spots(_progress.missing_notes())
+	else:
+		stage.hint_spots()
+	_show_status(_hint_tip())
 
 
 ## Walks up to a thing and photographs or examines it.
@@ -112,10 +123,19 @@ func _visit(spot: Spot) -> void:
 	if _detective == Actor.PHOTOGRAPHER:
 		await detectives.take_photo()
 		GameState.add_photo(spot.id)
-		await _say(_photographer_mood(spot.photographer_line), spot.photographer_line)
 	else:
 		stage.actor(Actor.ARCHIVIST).pose = Actor.Pose.THINK
 		await wait(look_seconds)
+		GameState.add_note(spot.id)
+	await _talk_about(spot)
+
+
+func _talk_about(spot: Spot) -> void:
+	if not spot.lines.is_empty():
+		await ui.say(spot.lines)
+	elif _detective == Actor.PHOTOGRAPHER:
+		await _say(_photographer_mood(spot.photographer_line), spot.photographer_line)
+	else:
 		await _say(&"think", spot.archivist_line)
 
 
@@ -149,36 +169,57 @@ func _show_things_to_press() -> void:
 		stage.show_spots([_chapter.shadow.as_spot()] as Array[Spot], GameState.photos)
 	else:
 		stage.show_shadow(null)
-		stage.show_spots(_chapter.spots, GameState.photos)
+		stage.show_spots(_chapter.spots, _progress.done_spots(_detective))
 
 
 func _show_status(tip: String) -> void:
 	detectives.rest()
-	var status := GameUi.InvestigationStatus.new()
-	status.detective = _detective
-	status.photos_taken = _count_photos()
-	status.photos_needed = _chapter.photo_ids().size()
-	status.tip = tip
-	ui.show_investigation(status)
+	ui.show_investigation(_progress.status_for(_detective, tip))
 
 
 func _say(mood: StringName, text: String) -> void:
 	await ui.say([DialogueLine.new(_detective, mood, text)] as Array[DialogueLine])
 
 
-## The excitement wears off where the words hesitate, and in the last room.
+## The excitement wears off where the words hesitate.
 func _photographer_mood(text: String) -> StringName:
-	return &"happy" if "..." in text or _chapter == story.last_chapter() else &"excited"
+	var mood := _chapter.photographer_mood
+	return &"happy" if "..." in text and mood == &"excited" else mood
 
 
 func _can_walk() -> bool:
 	return not _is_busy and not _is_frozen
 
 
-func _count_photos() -> int:
-	return _chapter.photo_ids().filter(GameState.has_photo).size()
+func _first_tip() -> String:
+	if _progress.is_complete():
+		return story.investigation.tip_complete
+	return (story.investigation.tip_first_room if chapter_index == 0
+			else story.investigation.tip_photographer)
 
 
-func _is_only_shadow_missing() -> bool:
-	return (not GameState.has_photo(_chapter.shadow.id)
-			and _count_photos() == _chapter.spots.size())
+func _tip_after_a_look() -> String:
+	if _progress.is_complete():
+		return story.investigation.tip_complete
+	if _progress.missing_photos().is_empty():
+		return story.investigation.tip_notes_missing
+	if _progress.is_only_shadow_missing() and _progress.missing_notes().is_empty():
+		return story.investigation.tip_shadow_missing
+	if _detective == Actor.PHOTOGRAPHER:
+		return story.investigation.tip_after_a_look
+	return (story.investigation.tip_needs_photographer if _progress.missing_notes().is_empty()
+			else story.investigation.tip_noted)
+
+
+## What the marked things are, or where to look when nothing is marked.
+func _hint_tip() -> String:
+	if _is_frozen:
+		return story.investigation.tip_frozen
+	if _detective == Actor.ARCHIVIST and not _progress.missing_notes().is_empty():
+		return story.investigation.tip_worth_noting
+	if _progress.is_only_shadow_missing():
+		return story.investigation.tip_shadow_missing
+	if _progress.missing_photos().is_empty():
+		return story.investigation.tip_notes_missing
+	return (story.investigation.tip_photographer if _detective == Actor.PHOTOGRAPHER
+			else story.investigation.tip_needs_photographer)

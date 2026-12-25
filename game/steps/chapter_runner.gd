@@ -1,6 +1,7 @@
 class_name ChapterRunner
 extends StoryStep
 ## One room: the detectives come in, look around, think at the board and question the suspects.
+## What was finished before a break is not played again.
 
 @export var investigation_scene: PackedScene
 ## How long the card with the name of the room is seen.
@@ -24,20 +25,37 @@ func perform() -> StringName:
 	await detectives.walk_all(_first_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, -1)
 	var photos_taken := _photos_of_this_room().size()
-	if photos_taken == 0:
-		await ui.say(_chapter.intro)
-	if photos_taken < _chapter.photo_ids().size():
-		var investigation: Investigation = investigation_scene.instantiate()
-		investigation.chapter_index = chapter_index
-		await run(investigation)
-	ui.set_freeze_visible(false)
-	await ui.say(_chapter.photos_done)
-	for question in _chapter.board:
-		await ui.ask_board(question, _photos_of_this_room())
-		await ui.say(question.after)
+	# The ending "Freeze time" has already said the greeting of the first room.
+	if photos_taken == 0 and not (GameState.is_faded and chapter_index == 0):
+		await ui.say(_greeting())
+	await _once("investigation", _investigate)
+	await _think_at_the_board(_chapter.questions_after(&""))
 	for suspect in _chapter.suspects:
-		await _question(suspect)
+		await _once(suspect.id, _question.bind(suspect))
+		await _think_at_the_board(_chapter.questions_after(suspect.id))
+	GameState.finish(_chapter.id)
 	return DONE
+
+
+## After "Freeze time" they have been here before, and it shows.
+func _greeting() -> Array[DialogueLine]:
+	return _chapter.intro_again if GameState.is_faded else _chapter.intro
+
+
+## Plays a part of the chapter, unless it was finished before a break.
+func _once(part: String, play: Callable) -> void:
+	var step := StringName("%s/%s" % [_chapter.id, part])
+	if not GameState.is_finished(step):
+		await play.call()
+		GameState.finish(step)
+
+
+func _investigate() -> void:
+	var investigation: Investigation = investigation_scene.instantiate()
+	investigation.chapter_index = chapter_index
+	await run(investigation)
+	if not _chapter.photos_done.is_empty():
+		await ui.say(_chapter.photos_done)
 
 
 func _prepare_room() -> void:
@@ -45,7 +63,6 @@ func _prepare_room() -> void:
 	GameState.save_progress()
 	set_surroundings(_chapter.title, _chapter.wall_color)
 	ui.set_freeze_pressed(false)
-	ui.set_freeze_visible(true)
 	ui.set_case_file_visible(true)
 	stage.show_room(_chapter.room)
 	stage.set_faded(GameState.is_faded)
@@ -53,16 +70,32 @@ func _prepare_room() -> void:
 	Sound.set_chapter_mood(chapter_index)
 
 
+func _think_at_the_board(questions: Array[Question]) -> void:
+	for question in questions:
+		await _once("question_%d" % _chapter.board.find(question), _ask_and_discuss.bind(question))
+
+
+func _ask_and_discuss(question: Question) -> void:
+	await _ask(question)
+	await ui.say(question.after)
+
+
 func _question(suspect: Suspect) -> void:
 	ui.hide_panel()
-	stage.hide_suspect()
 	await detectives.walk_all(_questioning_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, 1)
 	await stage.show_suspect(suspect.id)
 	await ui.say(suspect.testimony, suspect)
-	await ui.ask_board(suspect.question, _photos_of_this_room())
+	if suspect.statements != null:
+		await _ask(suspect.statements)
+	await _ask(suspect.question)
 	await ui.say(suspect.cleared, suspect)
+	stage.hide_suspect()
+
+
+func _ask(question: Question) -> void:
+	await ui.ask_board(question, question.photos_from(story, _photos_of_this_room()))
 
 
 func _photos_of_this_room() -> Array[Photo]:

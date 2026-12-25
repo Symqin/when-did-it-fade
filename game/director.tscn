@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://game/steps/animation_viewer.tscn" id="animation_viewer_tscn"]
 [ext_resource type="PackedScene" path="res://game/steps/chapter_runner.tscn" id="chapter_runner_tscn"]
 [ext_resource type="PackedScene" path="res://game/steps/last_photo.tscn" id="last_photo_tscn"]
+[ext_resource type="PackedScene" path="res://game/steps/corridor.tscn" id="corridor_tscn"]
 [ext_resource type="PackedScene" path="res://game/steps/freeze_ending.tscn" id="freeze_ending_tscn"]
 [ext_resource type="PackedScene" path="res://game/steps/close_ending.tscn" id="close_ending_tscn"]
 [ext_resource type="Script" path="res://game/detectives.gd" id="detectives_gd"]
@@ -14,6 +15,7 @@
 script = ExtResource("director_gd")
 animation_viewer = ExtResource("animation_viewer_tscn")
 chapter_runner = ExtResource("chapter_runner_tscn")
+corridor = ExtResource("corridor_tscn")
 last_photo = ExtResource("last_photo_tscn")
 freeze_ending = ExtResource("freeze_ending_tscn")
 close_ending = ExtResource("close_ending_tscn")

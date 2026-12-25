@@ -21,6 +21,7 @@ const TAGS: Dictionary[StringName, StringName] = {
 @onready var _head: BoxContainer = %Head
 @onready var _portrait_paper: PanelContainer = %PortraitPaper
 @onready var _portrait: Portrait = %Portrait
+@onready var _words: BoxContainer = %Words
 @onready var _name_tag: Label = %NameTag
 @onready var _line: Label = %Line
 @onready var _next: Button = %Next
@@ -30,11 +31,15 @@ func _ready() -> void:
 	_next.pressed.connect(next_pressed.emit)
 
 
-## Wide: portrait, words and Next in a row, the name below the portrait.
+## Wide: portrait, name, words and Next in a row, so that the feet in the picture stay visible.
 ## Stacked: all below each other, the name beside the portrait.
 func apply_layout(layout: ScreenLayout) -> void:
 	vertical = layout.is_stacked
-	_head.vertical = not layout.is_stacked
+	_name_tag.reparent(_head if layout.is_stacked else _words, false)
+	if not layout.is_stacked:
+		_words.move_child(_name_tag, 0)
+	# Beside the words the name stands on their first line.
+	_name_tag.size_flags_vertical = SIZE_SHRINK_CENTER if layout.is_stacked else SIZE_SHRINK_BEGIN
 	_portrait_paper.custom_minimum_size = layout.portrait_size
 	_line.custom_minimum_size.y = layout.words_min_height
 
@@ -46,7 +51,7 @@ func show_line(line: DialogueLine, suspect: Suspect) -> void:
 		_portrait.show_face(suspect.id)
 	else:
 		_name_tag.text = NAMES[line.speaker]
-		_portrait.show_face(line.speaker, line.mood)
+		_portrait.act(line.speaker, line.mood)
 	_name_tag.theme_type_variation = TAGS.get(line.speaker, DEFAULT_TAG)
 	_line.text = line.text
 	Motion.fade_in(_portrait, APPEAR_SECONDS)

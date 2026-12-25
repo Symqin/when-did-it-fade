@@ -16,6 +16,14 @@ func rest() -> void:
 	pass
 
 
+func speak(_seconds: float) -> void:
+	pass
+
+
+func be_quiet() -> void:
+	pass
+
+
 func walk_to(x: float) -> void:
 	position.x = x
 

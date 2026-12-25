@@ -4,9 +4,15 @@ extends PanelContainer
 
 ## The player is done with a screen that only shows something.
 signal closed
+## The button for the settings, on screens that have one.
+signal settings_requested
 
 ## Escape does the same as the button that closes the screen.
 @export var closes_with_escape := false
+## The screen below comes back when this one is closed.
+@export var lies_over_others := false
+@export var has_opening_sound := true
+@export var opening_sound: Sound.Effect = Sound.Effect.PAPER_OPEN
 
 
 ## The control that has the focus when the screen opens.
@@ -14,7 +20,7 @@ func first_focus() -> Control:
 	return null
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if closes_with_escape and is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		closed.emit()

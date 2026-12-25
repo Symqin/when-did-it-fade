@@ -3,7 +3,10 @@ extends RefCounted
 ## Finds mistakes in the story files and in the spots of the room scenes: unknown ids,
 ## missing drawings, spots without text, texts without a spot, spots outside the room.
 
-const PHOTOS_PER_ROOM := 6
+const FEWEST_PHOTOS := 6
+const MOST_PHOTOS := 7
+## The board has a letter for this many.
+const MOST_WINDOWS := 6
 
 var _problems: Array[String] = []
 
@@ -15,6 +18,8 @@ static func find_problems(story: StoryLibrary) -> Array[String]:
 	for chapter in story.chapters:
 		validator._check_chapter(chapter)
 	validator._check_room_scenes(story)
+	validator._check_windows(story)
+	validator._check_corridors(story)
 	validator._check_shared_scenes(story)
 	validator._check_report(story)
 	return validator._problems
@@ -33,21 +38,31 @@ func _check_chapter(chapter: Chapter) -> void:
 	var photo_ids := chapter.photo_ids()
 	_expect(RoomPlan.SCENES.has(chapter.room), "%s: no room '%s'" % [place, chapter.room])
 	_expect(": " in chapter.title, "%s: the title needs the form 'Chapter 1: Name'" % place)
-	_expect(photo_ids.size() == PHOTOS_PER_ROOM,
-			"%s: %d photos instead of %d" % [place, photo_ids.size(), PHOTOS_PER_ROOM])
+	_expect(photo_ids.size() >= FEWEST_PHOTOS and photo_ids.size() <= MOST_PHOTOS,
+			"%s: %d photos are too few or too many" % [place, photo_ids.size()])
 	_expect(chapter.clock_spot == &"" or chapter.find_spot(chapter.clock_spot) != null,
 			"%s: the clock '%s' is not a spot" % [place, chapter.clock_spot])
 	for spot in chapter.spots:
 		_check_spot(place, spot)
-		_expect(spot.photographer_line != "" and spot.archivist_line != "",
-				"%s: a detective has nothing to say about '%s'" % [place, spot.id])
+		if spot.lines.is_empty():
+			_expect(spot.photographer_line != "" and spot.archivist_line != "",
+					"%s: a detective has nothing to say about '%s'" % [place, spot.id])
+		else:
+			_check_lines(place, spot.lines)
 	_check_spot(place, chapter.shadow.as_spot())
 	_check_lines(place, chapter.intro)
 	_check_lines(place, chapter.shadow.lines)
-	_check_lines(place, chapter.photos_done)
+	if not chapter.intro_again.is_empty():
+		_check_lines(place, chapter.intro_again)
+	_expect(not chapter.note_ids().is_empty(), "%s: no question needs the Archivist" % place)
+	if not chapter.photos_done.is_empty():
+		_check_lines(place, chapter.photos_done)
 	_expect(not chapter.board.is_empty(), "%s: the board has no question" % place)
 	for question in chapter.board:
 		_check_question(place, question, photo_ids)
+		_expect(question.after_suspect == &"" or chapter.suspects.any(
+				func(suspect: Suspect) -> bool: return suspect.id == question.after_suspect),
+				"%s: a question waits for '%s', who is not there" % [place, question.after_suspect])
 	for suspect in chapter.suspects:
 		_check_suspect(place, suspect, photo_ids)
 
@@ -77,24 +92,50 @@ func _check_suspect(place: String, suspect: Suspect, photo_ids: Array[StringName
 	_check_lines(place, suspect.testimony, true)
 	_check_lines(place, suspect.cleared, true)
 	_check_question(place, suspect.question, photo_ids)
+	if suspect.statements != null:
+		_check_question(place, suspect.statements, photo_ids)
 
 
-func _check_question(
-		place: String, question: BoardQuestion, photo_ids: Array[StringName]) -> void:
+func _check_question(place: String, question: Question, photo_ids: Array[StringName]) -> void:
 	_expect(question.question != "" and question.nudge != "",
 			"%s: a question has no text or no nudge" % place)
-	_expect(not question.answer.is_empty(), "%s: a question has no answer" % place)
-	for id in question.answer:
-		_expect(id in photo_ids, "%s: the answer '%s' is not a photo of the room" % [place, id])
+	for problem in question.find_problems(photo_ids):
+		_expect(false, "%s: %s" % [place, problem])
 	if not question.after.is_empty():
 		_check_lines(place, question.after)
+
+
+func _check_windows(story: StoryLibrary) -> void:
+	for chapter in story.chapters:
+		for question in chapter.board:
+			var order := question as OrderQuestion
+			if order != null and order.has_windows():
+				_expect(story.find_windows(order.ids).size() == order.ids.size(),
+						"%s: a window to put in order does not exist" % chapter.id)
+				_expect(order.ids.size() <= MOST_WINDOWS,
+						"%s: too many windows to put in order" % chapter.id)
+
+
+func _check_corridors(story: StoryLibrary) -> void:
+	var corridors := story.corridors.corridors
+	_expect(RoomPlan.SCENES.has(story.corridors.room), "corridors: no such room")
+	_expect(corridors.size() == story.chapters.size() - 1,
+			"corridors: there must be one after each chapter but the last")
+	for corridor in corridors:
+		_check_lines("corridors", corridor.lines)
+		for option in corridor.options:
+			_expect(option.value in CorridorText.ALL_VALUES,
+					"corridors: nobody remembers the choice '%s'" % option.value)
+			_check_lines("corridors", corridor.answer_to(option.value))
 
 
 func _check_shared_scenes(story: StoryLibrary) -> void:
 	var scenes: Dictionary[String, Array] = {
 		"investigation": [story.investigation.archivist_leaves_shadow],
 		"last_photo": [
-			story.last_photo.before, story.last_photo.developing, story.last_photo.after],
+			story.last_photo.before, story.last_photo.developing, story.last_photo.after,
+			story.last_photo.after_asking, story.last_photo.after_cheering,
+			story.last_photo.after_sorry, story.last_photo.after_silence, story.last_photo.ending],
 		"report": [story.report.left_empty_at_once, story.report.left_empty_after_an_hour],
 		"ending_freeze_time": [
 			story.freeze_ending.decision, story.freeze_ending.first_room_again],

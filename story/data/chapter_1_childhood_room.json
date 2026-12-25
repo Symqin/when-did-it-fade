@@ -8,17 +8,17 @@
 		"time": "3:00"
 	},
 	"intro": [
-		{ "who": "photographer", "mood": "excited", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
-		{ "who": "archivist", "mood": "tired", "text": "Someone died. We were asked for the hour." },
-		{ "who": "photographer", "mood": "happy", "text": "Right, right. Who was it?" },
-		{ "who": "archivist", "mood": "tired", "text": "The form does not say." },
-		{ "who": "photographer", "mood": "happy", "text": "A mystery victim! I take the photos, you do the frowning. Deal?" }
+		{ "who": "photographer", "mood": "excited", "reaction": "hey", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone died. We were asked for the hour." },
+		{ "who": "photographer", "mood": "happy", "reaction": "okay", "text": "Right, right. Who was it?" },
+		{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "The form does not say." },
+		{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A mystery victim! I take the photos, you do the frowning. Deal?" }
 	],
 	"spots": [
 		{
 			"id": "bear",
 			"label": "Bear",
-			"photographer": "Smile, sir! ...He is a professional. Look at that face.",
+			"photographer": "Smile, sir! ...He's a professional. Look at that face.",
 			"archivist": "One ear is worn flat. She slept on that side."
 		},
 		{
@@ -30,47 +30,71 @@
 		{
 			"id": "kite",
 			"label": "Kite in the window",
-			"photographer": "It is right outside! Somebody must be holding the string.",
+			"photographer": "It's right outside! Somebody must be holding the string.",
 			"archivist": "I followed the string down. It ends inside this room."
 		},
 		{
 			"id": "clock1",
 			"label": "Wall clock",
 			"photographer": "Three on the dot. Snack time!",
-			"archivist": "It is not ticking. I have never heard it tick."
+			"archivist": "It is not ticking. The hands have dust on them."
 		},
 		{
 			"id": "marks",
 			"label": "Height marks",
 			"photographer": "Four, five, six, seven! She was shooting up!",
 			"archivist": "There is plenty of wall above seven."
+		},
+		{
+			"id": "train",
+			"label": "Toy train",
+			"photographer": "All aboard! Next stop: under the bed!",
+			"archivist": "One wheel has been glued back on. More than once."
 		}
 	],
 	"shadow": {
 		"id": "shadow_childhood_room",
 		"label": "Small shadow",
 		"lines": [
-			{ "who": "photographer", "mood": "shock", "text": "Did you see that? A tiny ghost!" },
-			{ "who": "archivist", "mood": "think", "text": "Ghosts come after. She is not after." }
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "Did you see that? A tiny ghost! She was laughing!" },
+			{ "who": "archivist", "mood": "think", "text": "Ghosts are dead. That one was only hiding." }
 		]
 	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "text": "That is all of them. Give me the photos." }
+	],
 	"board": [
 		{
 			"question": "We need an hour for the form. Which photo gives us one?",
-			"answer": [
-				"clock1"
-			],
+			"answer": ["clock1"],
 			"nudge": "Something in here with hands, and no pulse.",
 			"after": [
-				{ "who": "archivist", "mood": "tired", "text": "Three o'clock. I will write it in pencil." }
+				{ "who": "archivist", "mood": "think", "text": "Three o'clock. I will write it in pencil." }
+			]
+		},
+		{
+			"kind": "choice",
+			"question": "Somebody must be holding that string. Which note says where she is?",
+			"options": [
+				{
+					"note": "bear",
+					"reply": { "who": "archivist", "mood": "think", "text": "That one says where she slept. It does not say where she went." }
+				},
+				{ "note": "kite", "is_right": true },
+				{
+					"note": "clock1",
+					"reply": { "who": "photographer", "mood": "happy", "text": "That's a when! We need a where!" }
+				}
+			],
+			"nudge": "Follow the string, not the kite.",
+			"after": [
+				{ "who": "photographer", "mood": "excited", "text": "So the tiny ghost is flying it! From in here!" },
+				{ "who": "archivist", "mood": "think", "text": "Or somebody would like us to think of a ghost." }
 			]
 		},
 		{
 			"question": "This room belonged to somebody who loved one thing more than the rest. Which two photos agree on it?",
-			"answer": [
-				"drawing",
-				"kite"
-			],
+			"answer": ["drawing", "kite"],
 			"nudge": "One is on the wall. One is in the sky.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "text": "She drew it and then she got one. Best day ever!" },
@@ -78,8 +102,5 @@
 			]
 		}
 	],
-	"suspects": [],
-	"photos_done": [
-		{ "who": "archivist", "mood": "tired", "text": "That is all of them. Give me the photos." }
-	]
+	"suspects": []
 }

@@ -11,7 +11,6 @@ const MAY_DRAW: Dictionary[String, String] = {
 const MAY_MAKE_NODES: Dictionary[String, String] = {}
 const SCENE_FOLDERS: Array[String] = ["res://stage/", "res://ui/"]
 const ASSET_TYPES: Array[String] = ["webp", "png", "svg", "ogg", "wav", "ttf"]
-const PORTRAIT := "res://assets/art/portraits/portrait_%s_"
 
 var _check: Check
 var _files := ProjectFiles.new()
@@ -63,7 +62,7 @@ func _test_uses_scenes(path: String) -> void:
 
 func _test_nothing_is_left_over() -> void:
 	for asset in _files.of_type(ASSET_TYPES):
-		_check.is_true(_files.is_used(asset) or _is_face_of_a_speaker(asset), asset + " is not used")
+		_check.is_true(_files.is_used(asset), asset + " is not used")
 	for script in _files.of_type(["gd"]):
 		if script.begins_with("res://tests/"):
 			continue
@@ -81,15 +80,6 @@ func _test_allow_lists_are_needed() -> void:
 				path + " does not draw and can leave the allow-list")
 	for path in MAY_MAKE_NODES:
 		_check.is_true(FileAccess.file_exists(path), path + " is gone; tidy the allow-list")
-
-
-## Whoever speaks has a face for every mood, for the writers to choose from.
-func _is_face_of_a_speaker(path: String) -> bool:
-	for story_file in _files.of_type(["json"], "res://story/"):
-		for found in _find_all('"who": "(\\w+)"', _files.text_of(story_file)):
-			if path.begins_with(PORTRAIT % found.get_string(1)):
-				return true
-	return false
 
 
 func _is_node_class(name_of_class: String) -> bool:

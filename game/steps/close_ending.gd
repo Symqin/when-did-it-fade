@@ -1,6 +1,7 @@
 class_name CloseEnding
 extends StoryStep
 ## Ending "Close the case": one woman opens the curtain and gives the drawing a face.
+## The saved case stays at the report, so that the other ending can be seen as well.
 
 @export_group("Cards")
 @export_range(0.0, 10.0, 0.1, "suffix:s") var empty_card_seconds := 0.7
@@ -9,9 +10,9 @@ extends StoryStep
 @export_group("The woman")
 ## From lifting her hand to the moment the curtain moves.
 @export_range(0.0, 5.0, 0.01, "suffix:s") var reach_seconds := 0.52
-@export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_pencil_seconds := 0.42
-@export_range(0.0, 5.0, 0.01, "suffix:s") var after_pencil_seconds := 0.3
-@export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_drawing_seconds := 0.48
+@export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_pencil_seconds := 0.75
+@export_range(0.0, 5.0, 0.01, "suffix:s") var after_pencil_seconds := 0.5
+@export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_drawing_seconds := 0.7
 ## How long she looks at the finished drawing before the last card.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var look_at_drawing_seconds := 3.2
 
@@ -53,8 +54,10 @@ func _open_curtain() -> void:
 	_woman.pose = Actor.Pose.REACH
 	await wait(reach_seconds)
 	Sound.play(Sound.Effect.CURTAIN)
-	# With the daylight the music comes back to where it was in the beginning.
+	# With the daylight the music and the birds of the first room come back.
 	Sound.set_chapter_mood(0)
+	Sound.restart_music()
+	Sound.enter_room(story.chapters[0].room)
 	await stage.open_curtain()
 	_woman.pose = Actor.Pose.NONE
 	await ui.say(_text.curtain_open)
@@ -88,10 +91,10 @@ func _finish() -> void:
 	ui.hide_panel()
 	_turn_to_drawing()
 	await wait(look_at_drawing_seconds)
+	await ui.write_message(_text.phone)
 	var card := _text.card_none_recorded
 	await ui.title_card(card.title, card.subtitle, last_card_seconds)
 	Sound.set_clock_ticking(false)
-	GameState.delete_progress()
 	await ui.choose(_text.menu.text, _text.menu.options)
 
 
@@ -104,7 +107,7 @@ func _walk_to(place: Marker2D) -> void:
 	await detectives.walk(Actor.WOMAN, place.global_position.x)
 
 
-## The sad pose bends forward, which also reads as reaching for the floor.
+## Down to something on the floor.
 func _bend_down(seconds: float) -> void:
-	_woman.pose = Actor.Pose.SAD
+	_woman.pose = Actor.Pose.BEND
 	await wait(seconds)

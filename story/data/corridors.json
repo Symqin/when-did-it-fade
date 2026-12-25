@@ -1,0 +1,185 @@
+{
+	"heading": "The corridor",
+	"room": "room_corridor",
+	"wall_color": "#c9a77c",
+	"corridors": [
+		{
+			"lines": [
+				{ "who": "photographer", "mood": "happy", "text": "One down! How many rooms does this house have?" },
+				{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "It is not on the form." },
+				{ "who": "photographer", "mood": "excited", "text": "You really love that form." }
+			],
+			"choices": [
+				{
+					"value": "ask",
+					"text": "Ask her about the bear",
+					"lines": [
+						{ "who": "photographer", "mood": "happy", "text": "You said she slept on that side. How did you know?" },
+						{ "who": "archivist", "mood": "think", "text": "The fur was worn." },
+						{ "who": "photographer", "mood": "happy", "text": "You're good!" },
+						{ "who": "archivist", "mood": "tired", "text": "I have had practice." }
+					]
+				},
+				{
+					"value": "cheer",
+					"text": "Tell her a joke",
+					"lines": [
+						{ "who": "photographer", "mood": "happy", "text": "What do you call a bear with no ears?" },
+						{ "who": "archivist", "mood": "think", "reaction": "what", "text": "What." },
+						{ "who": "photographer", "mood": "excited", "reaction": "laugh", "text": "Anything you like, he can't hear you!" },
+						{ "who": "archivist", "mood": "soft", "text": "...Next room." }
+					]
+				}
+			]
+		},
+		{
+			"lines": [
+				{ "who": "photographer", "mood": "happy", "text": "So. Nice umbrella." },
+				{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "It is an umbrella." },
+				{ "who": "photographer", "mood": "happy", "text": "It hasn't rained since we got here." },
+				{ "who": "archivist", "mood": "think", "text": "It might." }
+			],
+			"choices": [
+				{
+					"value": "ask",
+					"text": "Ask where she got it",
+					"lines": [
+						{ "who": "archivist", "mood": "think", "text": "I do not remember being given it." },
+						{ "who": "photographer", "mood": "think", "text": "That's a funny way to put it." },
+						{ "who": "archivist", "mood": "tired", "text": "I remember not being able to put it down." }
+					]
+				},
+				{
+					"value": "cheer",
+					"text": "Say that it suits her",
+					"lines": [
+						{ "who": "photographer", "mood": "happy", "text": "It suits you! It's the only cheerful thing you own." },
+						{ "who": "archivist", "mood": "soft", "reaction": "eh", "text": "...Is it?" },
+						{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "It's very yellow!" }
+					]
+				}
+			]
+		},
+		{
+			"lines": [
+				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
+				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
+				{ "who": "photographer", "mood": "happy", "text": "It matters if it's out of seventeen!" },
+				{ "who": "archivist", "mood": "think", "text": "Nobody wrote down who was first. Only who was \"me\"." }
+			],
+			"choices": [
+				{
+					"value": "ask",
+					"text": "Ask what number she would be",
+					"lines": [
+						{ "who": "archivist", "mood": "tired", "text": "I do not compete." },
+						{ "who": "photographer", "mood": "happy", "text": "Everybody has a number!" },
+						{ "who": "archivist", "mood": "think", "text": "I was told mine once." },
+						{ "who": "photographer", "mood": "excited", "reaction": "gasp", "text": "Ooh, what was it?" },
+						{ "who": "archivist", "mood": "tired", "reaction": "grumble", "text": "You would not like it." }
+					]
+				},
+				{
+					"value": "cheer",
+					"text": "Rank the biscuits instead",
+					"lines": [
+						{ "who": "photographer", "mood": "excited", "text": "First: ginger. Second: ginger, but warm." },
+						{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "Third: the broken ones. Nobody counts those." },
+						{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "Ha! She plays!" }
+					]
+				}
+			]
+		},
+		{
+			"lines": [
+				{ "who": "archivist", "mood": "tired", "text": "You were very good in there." },
+				{ "who": "photographer", "mood": "happy", "reaction": "thanks", "text": "Thank you! I..." },
+				{ "who": "archivist", "mood": "tired", "text": "It was not a compliment." },
+				{ "who": "photographer", "mood": "think", "text": "Oh." }
+			],
+			"choices": [
+				{
+					"value": "ask",
+					"text": "Ask her to say what she means",
+					"lines": [
+						{ "who": "archivist", "mood": "think", "text": "You smiled at that lamp before you knew who it was." },
+						{ "who": "photographer", "mood": "happy", "text": "That's called being friendly." },
+						{ "who": "archivist", "mood": "tired", "text": "When do you stop?" },
+						{ "who": "photographer", "mood": "tired", "text": "...When somebody else starts." }
+					]
+				},
+				{
+					"value": "cheer",
+					"text": "Offer to take her picture",
+					"lines": [
+						{ "who": "photographer", "mood": "happy", "text": "Your turn! Say cheese!" },
+						{ "who": "archivist", "mood": "shock", "text": "No." },
+						{ "who": "photographer", "mood": "think", "text": "You've never let me. Not once." },
+						{ "who": "archivist", "mood": "tired", "text": "Save me for the last one." }
+					]
+				}
+			]
+		},
+		{
+			"lines": [
+				{ "who": "photographer", "mood": "tired", "text": "You didn't have to shout." },
+				{ "who": "archivist", "mood": "tired", "text": "I did not shout." },
+				{ "who": "photographer", "mood": "tired", "text": "You did it quietly. It's worse." },
+				{ "who": "archivist", "mood": "think", "text": "Every room, you find the one nice thing and stand in front of the rest." },
+				{ "who": "photographer", "mood": "shock", "text": "And you find the one sad thing and write it down in ink!" },
+				{ "who": "archivist", "mood": "tired", "text": "In pencil." },
+				{ "who": "photographer", "mood": "cry", "text": "Somebody has to like it here!" },
+				{ "who": "archivist", "mood": "cry", "text": "And somebody has to stay awake!" }
+			],
+			"choices": [
+				{
+					"value": "sorry",
+					"text": "Say sorry first",
+					"lines": [
+						{ "who": "photographer", "mood": "soft", "text": "I'm sorry I didn't count them." },
+						{ "who": "archivist", "mood": "soft", "text": "I am sorry that I did." }
+					]
+				},
+				{
+					"value": "silence",
+					"text": "Walk on in silence",
+					"lines": [
+						{ "who": "photographer", "mood": "tired", "text": "..." },
+						{ "who": "archivist", "mood": "tired", "text": "..." },
+						{ "who": "photographer", "mood": "soft", "text": "You're still walking next to me." },
+						{ "who": "archivist", "mood": "tired", "text": "There is only one corridor." }
+					]
+				}
+			]
+		},
+		{
+			"lines": [
+				{ "who": "photographer", "mood": "happy", "text": "Last one! I've never been in there. Never seen it in my life." },
+				{ "who": "archivist", "mood": "think", "text": "You have not looked at the door yet." },
+				{ "who": "photographer", "mood": "think", "text": "Does it have to be tonight?" },
+				{ "who": "archivist", "mood": "soft", "text": "It has been tonight for a long time." }
+			],
+			"choices": [
+				{
+					"value": "ask",
+					"text": "Ask what is behind it",
+					"lines": [
+						{ "who": "archivist", "mood": "soft", "text": "Nothing dangerous." },
+						{ "who": "photographer", "mood": "soft", "reaction": "why", "text": "Then why are you holding my sleeve?" },
+						{ "who": "archivist", "mood": "soft", "reaction": "eh", "text": "...Am I?" }
+					]
+				},
+				{
+					"value": "cheer",
+					"text": "Ask her to go first",
+					"lines": [
+						{ "who": "archivist", "mood": "tired", "text": "I always go first. You always say it was fun." },
+						{ "who": "photographer", "mood": "soft", "text": "Together, then." },
+						{ "who": "archivist", "mood": "soft", "text": "It is a narrow door." },
+						{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "We'll fit." }
+					]
+				}
+			]
+		}
+	]
+}

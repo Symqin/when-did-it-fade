@@ -8,6 +8,7 @@
 [node name="PhotoScreen" type="PanelContainer"]
 theme_type_variation = &"CorkPanel"
 script = ExtResource("1_script")
+opening_sound = 5
 closes_with_escape = true
 
 [node name="Padding" type="MarginContainer" parent="."]

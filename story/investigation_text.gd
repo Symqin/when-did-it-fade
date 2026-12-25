@@ -9,6 +9,11 @@ var tip_after_a_look: String
 var tip_shadow_missing: String
 var tip_frozen: String
 var tip_needs_photographer: String
+## The photos are complete, the notes are not.
+var tip_notes_missing: String
+var tip_worth_noting: String
+var tip_noted: String
+var tip_complete: String
 ## Said when the Archivist is sent to the small shadow.
 var archivist_leaves_shadow: Array[DialogueLine] = []
 
@@ -23,5 +28,9 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_shadow_missing = tips["shadow_missing"]
 	investigation.tip_frozen = tips["frozen"]
 	investigation.tip_needs_photographer = tips["needs_photographer"]
+	investigation.tip_notes_missing = tips["notes_missing"]
+	investigation.tip_worth_noting = tips["worth_noting"]
+	investigation.tip_noted = tips["noted"]
+	investigation.tip_complete = tips["complete"]
 	investigation.archivist_leaves_shadow = DialogueLine.list_from(data["archivist_leaves_shadow"])
 	return investigation

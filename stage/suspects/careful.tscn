@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/art/props/careful_body.webp" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/careful_head.webp" id="head"]
+
+[node name="Careful" instance=ExtResource("base")]
+editor_description = "Uses the skeleton and the movements of Mirror: the tape swings the raincoat."
+
+[node name="LeftFootShadow" parent="Figure" index="1"]
+position = Vector2(-6, 0.4)
+
+[node name="RightFootShadow" parent="Figure" index="2"]
+position = Vector2(28, 0.4)
+
+[node name="Body" parent="Figure" index="3"]
+texture = ExtResource("body")
+
+[node name="Picture" parent="Figure/Skeleton/Ground/Legs/Waist/Chest/Head" index="0"]
+texture = ExtResource("head")

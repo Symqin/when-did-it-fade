@@ -1,0 +1,114 @@
+{
+	"id": "classroom",
+	"title": "Chapter 3: Classroom",
+	"room": "room_classroom",
+	"wall_color": "#d8c497",
+	"clock": {
+		"spot": "clock2",
+		"time": "10:07"
+	},
+	"intro": [
+		{ "who": "photographer", "mood": "happy", "text": "School! Quick, look like you did the reading." },
+		{ "who": "archivist", "mood": "tired", "text": "The window has not moved." },
+		{ "who": "photographer", "mood": "happy", "text": "Give it time! Maybe one day it will." }
+	],
+	"intro_again": [
+		{ "who": "photographer", "mood": "think", "text": "Seventeenth. I knew that before I looked." },
+		{ "who": "archivist", "mood": "think", "text": "So did I." },
+		{ "who": "photographer", "mood": "happy", "text": "See? We're getting good at this!" }
+	],
+	"spots": [
+		{
+			"id": "window2",
+			"label": "Window",
+			"photographer": "Hey, there's that kite again! Hello!",
+			"archivist": "The string goes down behind the houses. I cannot see who has it."
+		},
+		{
+			"id": "rank",
+			"label": "Class ranking",
+			"photographer": "Seventeenth! That's almost sixteenth!",
+			"archivist": "It says \"me\". The teacher would have written a name."
+		},
+		{
+			"id": "chart",
+			"label": "Winners' steps",
+			"photographer": "A little staircase. For little winners!",
+			"archivist": "Three steps. There were more than three children."
+		},
+		{
+			"id": "desk",
+			"label": "Test paper",
+			"photographer": "Every answer filled in! And in the corner, a tiny kite.",
+			"archivist": "Every answer is right. The mark was taken off for the kite."
+		},
+		{
+			"id": "bag",
+			"label": "School bag",
+			"photographer": "Red bag, red kite clip. She has taste!",
+			"archivist": "It is packed. She was ready to leave all day."
+		},
+		{
+			"id": "clock2",
+			"label": "Wall clock",
+			"photographer": "Seven minutes past ten. Is it time to play yet?",
+			"archivist": "Another hour. The same silence."
+		}
+	],
+	"shadow": {
+		"id": "shadow_classroom",
+		"label": "Small shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "think", "text": "She's in the middle seat. She's sitting very straight." },
+			{ "who": "archivist", "mood": "think", "text": "She is trying to take up less room." }
+		]
+	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "tired", "text": "Seven. Let me see." }
+	],
+	"board": [
+		{
+			"question": "It is the same child as before, and she is hiding things. Which two photos show it: once a kite, and once herself?",
+			"answer": ["desk", "shadow_classroom"],
+			"nudge": "One is drawn very small. One only shows when time stands still.",
+			"after": [
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny kite, and a tiny her!" },
+				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." }
+			]
+		}
+	],
+	"suspects": [
+		{
+			"id": "mirror",
+			"name": "The Comparer",
+			"testimony": [
+				{ "who": "suspect", "text": "Stand up straight. Hm. Shorter than the last one. You came alone?" },
+				{ "who": "photographer", "mood": "happy", "text": "Alone? I brought my best friend!" },
+				{ "who": "suspect", "text": "I see one of you. I always count." },
+				{ "who": "archivist", "mood": "tired", "text": "Keep it talking." },
+				{ "who": "suspect", "text": "I only hold the tape. I never wrote a single thing about that child." }
+			],
+			"question": "It never wrote a single thing about that child. Then who did? Which note shows it?",
+			"notes": [
+				{
+					"note": "chart",
+					"reply": { "who": "photographer", "mood": "think", "text": "That's only the staircase. Nobody wrote on that." }
+				},
+				{ "note": "rank", "is_right": true },
+				{
+					"note": "desk",
+					"reply": { "who": "archivist", "mood": "think", "text": "A teacher wrote that mark. I want to know who wrote the other one." }
+				}
+			],
+			"nudge": "Somebody wrote a number. Read what stands beside it.",
+			"cleared": [
+				{ "who": "archivist", "mood": "think", "text": "Somebody wrote \"17. me\"." },
+				{ "who": "suspect", "text": "Yes. Read it again. Is that my handwriting?" },
+				{ "who": "archivist", "mood": "think", "text": "...No. It is hers." },
+				{ "who": "suspect", "text": "I held the tape. She did the reading." },
+				{ "who": "archivist", "mood": "tired", "text": "Not guilty. Write that down." },
+				{ "who": "photographer", "mood": "happy", "text": "It has nice posture, though!" }
+			]
+		}
+	]
+}

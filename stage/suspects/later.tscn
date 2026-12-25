@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/art/props/later_body.webp" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/props/later_head.webp" id="head"]
+
+[node name="Later" instance=ExtResource("base")]
+editor_description = "Uses the skeleton and the movements of Clockman: the bag swings the lantern, the tie the whistle."
+
+[node name="LeftFootShadow" parent="Figure" index="1"]
+position = Vector2(-18, 0.4)
+
+[node name="RightFootShadow" parent="Figure" index="2"]
+position = Vector2(20, 0.4)
+
+[node name="Body" parent="Figure" index="3"]
+texture = ExtResource("body")
+
+[node name="Picture" parent="Figure/Skeleton/Ground/Legs/Waist/Chest/Head" index="0"]
+texture = ExtResource("head")

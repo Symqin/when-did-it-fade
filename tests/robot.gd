@@ -30,6 +30,14 @@ func find_spot(spot_id: StringName) -> SpotButton:
 	return null
 
 
+## The card that stands for one of the things that are put in order.
+func find_order_card(id: StringName) -> OrderCard:
+	for card: OrderCard in _main.find_children("*", "OrderCard", true, false):
+		if card.is_visible_in_tree() and card.id == id:
+			return card
+	return null
+
+
 func is_text_visible(text: String) -> bool:
 	for control: Control in _main.find_children("*", "Control", true, false):
 		if control.is_visible_in_tree() and control.get(&"text") == text:
@@ -42,6 +50,15 @@ func press(button: BaseButton) -> void:
 	if button.toggle_mode:
 		button.button_pressed = not button.button_pressed
 	button.pressed.emit()
+
+
+## Like a key, but whatever key the action has.
+static func press_action(action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 ## The middle of a control in the window.

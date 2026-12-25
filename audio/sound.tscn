@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://audio/sound.gd" id="sound"]
 [ext_resource type="PackedScene" path="res://audio/music.tscn" id="music"]
+[ext_resource type="PackedScene" path="res://audio/ambience.tscn" id="ambience"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/camera_shutter.ogg" id="camera_shutter"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.ogg" id="ui_click"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_select.ogg" id="ui_select"]
@@ -20,6 +21,28 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_1.ogg" id="footstep_soft_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_2.ogg" id="footstep_soft_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_3.ogg" id="footstep_soft_3"]
+[ext_resource type="Script" path="res://audio/voice.gd" id="voice"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_hello.ogg" id="photographer_hello"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_okay.ogg" id="photographer_okay"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_thanks.ogg" id="photographer_thanks"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_why.ogg" id="photographer_why"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_sigh.ogg" id="archivist_sigh"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_long_sigh.ogg" id="archivist_long_sigh"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_grumble.ogg" id="archivist_grumble"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_small_laugh.ogg" id="archivist_small_laugh"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_gasp.ogg" id="archivist_gasp"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_eh.ogg" id="archivist_eh"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_hey_1.ogg" id="photographer_hey_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_hey_2.ogg" id="photographer_hey_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_laugh_1.ogg" id="photographer_laugh_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_laugh_2.ogg" id="photographer_laugh_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_laugh_3.ogg" id="photographer_laugh_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_gasp_1.ogg" id="photographer_gasp_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_gasp_2.ogg" id="photographer_gasp_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/photographer_gasp_3.ogg" id="photographer_gasp_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_what_1.ogg" id="archivist_what_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_what_2.ogg" id="archivist_what_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/archivist_what_3.ogg" id="archivist_what_3"]
 
 [sub_resource type="AudioStreamRandomizer" id="Click"]
 random_pitch = 1.04
@@ -63,7 +86,30 @@ stream_0/stream = ExtResource("footstep_soft_1")
 stream_1/stream = ExtResource("footstep_soft_2")
 stream_2/stream = ExtResource("footstep_soft_3")
 
-[node name="Sound" type="Node" node_paths=PackedStringArray("effect_players", "footstep_players")]
+[sub_resource type="AudioStreamRandomizer" id="PhotographerHey"]
+streams_count = 2
+stream_0/stream = ExtResource("photographer_hey_1")
+stream_1/stream = ExtResource("photographer_hey_2")
+
+[sub_resource type="AudioStreamRandomizer" id="PhotographerLaugh"]
+streams_count = 3
+stream_0/stream = ExtResource("photographer_laugh_1")
+stream_1/stream = ExtResource("photographer_laugh_2")
+stream_2/stream = ExtResource("photographer_laugh_3")
+
+[sub_resource type="AudioStreamRandomizer" id="PhotographerGasp"]
+streams_count = 3
+stream_0/stream = ExtResource("photographer_gasp_1")
+stream_1/stream = ExtResource("photographer_gasp_2")
+stream_2/stream = ExtResource("photographer_gasp_3")
+
+[sub_resource type="AudioStreamRandomizer" id="ArchivistWhat"]
+streams_count = 3
+stream_0/stream = ExtResource("archivist_what_1")
+stream_1/stream = ExtResource("archivist_what_2")
+stream_2/stream = ExtResource("archivist_what_3")
+
+[node name="Sound" type="Node" node_paths=PackedStringArray("effect_players", "footstep_players", "voices")]
 script = ExtResource("sound")
 effect_players = {
 0: NodePath("Effects/Shutter"),
@@ -83,8 +129,16 @@ footstep_players = {
 &"photographer": NodePath("Footsteps/Steps"),
 &"woman": NodePath("Footsteps/SoftSteps")
 }
+voices = {
+&"archivist": NodePath("Voices/Archivist"),
+&"detective": NodePath("Voices/Archivist"),
+&"photographer": NodePath("Voices/Photographer")
+}
 
 [node name="Music" parent="." instance=ExtResource("music")]
+unique_name_in_owner = true
+
+[node name="Ambience" parent="." instance=ExtResource("ambience")]
 unique_name_in_owner = true
 
 [node name="Effects" type="Node" parent="."]
@@ -165,6 +219,36 @@ bus = &"Effects"
 
 [node name="SoftSteps" type="AudioStreamPlayer" parent="Footsteps"]
 stream = SubResource("SoftSteps")
-volume_db = -6.0
+volume_db = 0.5
 max_polyphony = 4
 bus = &"Effects"
+
+[node name="Voices" type="Node" parent="."]
+
+[node name="Photographer" type="AudioStreamPlayer" parent="Voices"]
+volume_db = -2.5
+bus = &"Voices"
+script = ExtResource("voice")
+reactions = Dictionary[StringName, AudioStream]({
+&"gasp": SubResource("PhotographerGasp"),
+&"hello": ExtResource("photographer_hello"),
+&"hey": SubResource("PhotographerHey"),
+&"laugh": SubResource("PhotographerLaugh"),
+&"okay": ExtResource("photographer_okay"),
+&"thanks": ExtResource("photographer_thanks"),
+&"why": ExtResource("photographer_why")
+})
+
+[node name="Archivist" type="AudioStreamPlayer" parent="Voices"]
+volume_db = -2.5
+bus = &"Voices"
+script = ExtResource("voice")
+reactions = Dictionary[StringName, AudioStream]({
+&"eh": ExtResource("archivist_eh"),
+&"gasp": ExtResource("archivist_gasp"),
+&"grumble": ExtResource("archivist_grumble"),
+&"long_sigh": ExtResource("archivist_long_sigh"),
+&"sigh": ExtResource("archivist_sigh"),
+&"small_laugh": ExtResource("archivist_small_laugh"),
+&"what": SubResource("ArchivistWhat")
+})

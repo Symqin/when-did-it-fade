@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://stage/characters/face.gd" id="27_fuueo"]
 [ext_resource type="Resource" path="res://stage/characters/woman_expressions.tres" id="28_yxsnp"]
 [ext_resource type="AnimationLibrary" path="res://stage/characters/woman_animations.tres" id="29_euu8a"]
+[ext_resource type="AnimationLibrary" path="res://stage/characters/speaking.tres" id="speaking"]
 
 [sub_resource type="Animation" id="Animation_7wiep"]
 length = 0.2
@@ -92,7 +93,7 @@ _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_m6t7u"]
-xfade_time = 0.3
+xfade_time = 0.5
 xfade_curve = SubResource("Curve_r3hbt")
 input_0/name = "mood_soft"
 input_0/auto_advance = false
@@ -130,6 +131,10 @@ input_8/name = "reach"
 input_8/auto_advance = false
 input_8/break_loop_at_end = false
 input_8/reset = true
+input_9/name = "bend"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_r8vxn"]
 filter_enabled = true
@@ -137,6 +142,9 @@ filters = ["Figure/Skeleton/Body/Pelvis/Chest:rotation", "Figure/Skeleton/Body/P
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_awq7g"]
 animation = &"reach"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bend"]
+animation = &"bend"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b2y0w"]
 animation = &"sad"
@@ -164,6 +172,11 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cjj7g"]
 
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_listen"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_listen"]
+animation = &"listen"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a8k25"]
 nodes/output/position = Vector2(1600, 0)
 nodes/Posture/node = SubResource("AnimationNodeTransition_m6t7u")
@@ -186,6 +199,8 @@ nodes/Sad/node = SubResource("AnimationNodeAnimation_b2y0w")
 nodes/Sad/position = Vector2(0, 770)
 nodes/Reach/node = SubResource("AnimationNodeAnimation_awq7g")
 nodes/Reach/position = Vector2(0, 880)
+nodes/Bend/node = SubResource("AnimationNodeAnimation_bend")
+nodes/Bend/position = Vector2(0, 990)
 nodes/PostureInWalk/node = SubResource("AnimationNodeBlend2_r8vxn")
 nodes/PostureInWalk/position = Vector2(560, 0)
 nodes/Upright/node = SubResource("AnimationNodeAnimation_fn5dt")
@@ -202,11 +217,15 @@ nodes/IdleCycle/node = SubResource("AnimationNodeAnimation_gbl74")
 nodes/IdleCycle/position = Vector2(560, 740)
 nodes/IdleStart/node = SubResource("AnimationNodeTimeSeek_054l1")
 nodes/IdleStart/position = Vector2(820, 740)
+nodes/Listen/node = SubResource("AnimationNodeAdd2_listen")
+nodes/Listen/position = Vector2(1600, 0)
+nodes/ListenCycle/node = SubResource("AnimationNodeAnimation_listen")
+nodes/ListenCycle/position = Vector2(1340, 580)
 nodes/Talk/node = SubResource("AnimationNodeAdd2_mhlal")
 nodes/Talk/position = Vector2(1340, 0)
 nodes/TalkCycle/node = SubResource("AnimationNodeAnimation_80pwy")
 nodes/TalkCycle/position = Vector2(1080, 580)
-node_connections = [&"output", 0, &"Talk", &"Posture", 0, &"MoodSoft", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodShock", &"Posture", 3, &"MoodThink", &"Posture", 4, &"MoodTired", &"Posture", 5, &"Think", &"Posture", 6, &"Startle", &"Posture", 7, &"Sad", &"Posture", 8, &"Reach", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Idle", 0, &"Walk", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
+node_connections = [&"output", 0, &"Listen", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodSoft", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodShock", &"Posture", 3, &"MoodThink", &"Posture", 4, &"MoodTired", &"Posture", 5, &"Think", &"Posture", 6, &"Startle", &"Posture", 7, &"Sad", &"Posture", 8, &"Reach", &"Posture", 9, &"Bend", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Idle", 0, &"Walk", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
 
 [node name="Woman" type="Node2D" unique_id=1138645435]
 use_parent_material = true
@@ -235,7 +254,7 @@ beside = 15.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_p87fj")
 script = ExtResource("3_0cugn")
 caster = NodePath("../../Figure/Targets/FootLeft/Step/Sole")
@@ -245,7 +264,7 @@ gone_at = 6.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_p87fj")
 script = ExtResource("3_0cugn")
 caster = NodePath("../../Figure/Targets/FootRight/Step/Sole")
@@ -254,7 +273,7 @@ gone_at = 6.0
 [node name="Figure" type="Node2D" parent="." unique_id=762186847]
 unique_name_in_owner = true
 use_parent_material = true
-scale = Vector2(-0.28, 0.28)
+scale = Vector2(-0.305, 0.305)
 
 [node name="Drawing" type="Node2D" parent="Figure" unique_id=106891173]
 use_parent_material = true
@@ -483,7 +502,7 @@ position = Vector2(0, 6)
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/Head/Eyes" unique_id=1898511904]
 use_parent_material = true
 position = Vector2(-64, -32)
-scale = Vector2(0.74289995, 0.74509996)
+scale = Vector2(0.37145, 0.37255)
 texture = ExtResource("19_ilha0")
 centered = false
 
@@ -620,7 +639,7 @@ bone_angle = 0.0
 [node name="Head" type="Bone2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck" unique_id=1405059389]
 use_parent_material = true
 position = Vector2(-7, -63)
-scale = Vector2(0.93, 0.93)
+scale = Vector2(0.84, 0.84)
 rest = Transform2D(0.93, 0, 0, 0.93, -7, -63)
 auto_calculate_length_and_angle = false
 length = 80.0
@@ -721,15 +740,15 @@ stiffness = 6.6
 damping = 0.36
 tip_stiffness = 10.0
 tip_damping = 0.52
-drag = 1.35
+drag = 0.837
 inertia = 2.6
 gravity = 0.45
 turn_swing = 3.0
 breeze = 0.13
 tip_share = 1.2
 open_curl = 0.75
-limit_left = 1.1
-limit_right = 1.1
+limit_left = 0.715
+limit_right = 0.715
 
 [node name="Ponytail2" type="Bone2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck/Head/Ponytail1" unique_id=899455121]
 use_parent_material = true
@@ -1161,6 +1180,9 @@ mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_he4sm")
 
+[node name="Speaking" type="AnimationPlayer" parent="Face"]
+libraries/ = ExtResource("speaking")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266699444]
 unique_name_in_owner = true
 libraries/ = ExtResource("29_euu8a")
@@ -1178,4 +1200,5 @@ parameters/Walk/blend_amount = 0.0
 parameters/WalkSpeed/scale = 1.0
 parameters/Idle/add_amount = 0.0
 parameters/IdleStart/seek_request = -1.0
+parameters/Listen/add_amount = 0.0
 parameters/Talk/add_amount = 0.0

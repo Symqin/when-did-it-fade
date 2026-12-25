@@ -9,15 +9,6 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
 script = ExtResource("1_script")
 
-[node name="Freeze" parent="." instance=ExtResource("2_button")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BarButton"
-toggle_mode = true
-text = "Freeze time"
-
 [node name="CaseFileButton" parent="." instance=ExtResource("2_button")]
 unique_name_in_owner = true
 visible = false
@@ -26,10 +17,18 @@ size_flags_horizontal = 3
 theme_type_variation = &"BarButton"
 text = "Case file"
 
-[node name="SoundSwitch" parent="." instance=ExtResource("2_button")]
+[node name="SettingsButton" parent="." instance=ExtResource("2_button")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"BarButton"
+text = "Settings"
+
+[node name="Freeze" parent="." instance=ExtResource("2_button")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BarButton"
 toggle_mode = true
-text = "Sound off"
+text = "Freeze time"

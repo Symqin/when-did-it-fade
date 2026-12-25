@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://stage/look/contact_shadow.tres" id="3_hj5s0"]
 [ext_resource type="Texture2D" path="res://assets/art/props/mirror_body.webp" id="4_0jheb"]
 [ext_resource type="Texture2D" path="res://assets/art/props/mirror_head.webp" id="5_h0vyt"]
+[ext_resource type="AnimationLibrary" path="res://stage/suspects/leaving.tres" id="leaving"]
 
 [sub_resource type="Animation" id="Animation_ai66c"]
 length = 0.001
@@ -702,3 +703,7 @@ parameters/Entrance/active = false
 parameters/Entrance/internal_active = false
 parameters/Entrance/request = 0
 parameters/Time/scale = 1.0
+
+[node name="LeavePlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = ExtResource("leaving")

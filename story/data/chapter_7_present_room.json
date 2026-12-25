@@ -1,0 +1,108 @@
+{
+	"id": "present_room",
+	"title": "Chapter 7: Present room",
+	"room": "room_present",
+	"wall_color": "#a4a4ab",
+	"photographer_mood": "happy",
+	"intro": [
+		{ "who": "photographer", "mood": "think", "text": "Oh. I don't like this one. Can we do the room with the little train again?" },
+		{ "who": "archivist", "mood": "think", "text": "You told me you had never seen this one in your life." },
+		{ "who": "photographer", "mood": "excited", "text": "I said that? Funny! Let me get the camera." }
+	],
+	"intro_again": [
+		{ "who": "photographer", "mood": "think", "text": "This one is always last." },
+		{ "who": "archivist", "mood": "soft", "text": "You remember it now." },
+		{ "who": "photographer", "mood": "soft", "text": "I remember not wanting to." }
+	],
+	"spots": [
+		{
+			"id": "wallb",
+			"label": "Pinned board",
+			"photographer": "Somebody was already on this case. With string and everything!",
+			"archivist": "The string is knotted the way I knot it."
+		},
+		{
+			"id": "bed",
+			"label": "Bed",
+			"photographer": "Nice bed! Very... used.",
+			"archivist": "It is still warm."
+		},
+		{
+			"id": "box",
+			"label": "Cardboard box",
+			"photographer": "It's sir! Hello, sir! Why are you in a box?",
+			"archivist": "The tape has been opened and closed many times."
+		},
+		{
+			"id": "marks4",
+			"label": "Height marks",
+			"photographer": "Four, five, six, seven. Same as... a lot of walls, probably.",
+			"archivist": "The seven has a small tail. I know who writes it like that."
+		},
+		{
+			"id": "notes",
+			"label": "Papers on the floor",
+			"photographer": "Case notes! Terrible handwriting. Like mine, ha.",
+			"archivist": "They are all the same report. The last line is always empty."
+		}
+	],
+	"shadow": {
+		"id": "shadow_present_room",
+		"label": "Small shadow",
+		"lines": [
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "Wait. That's where we're standing." },
+			{ "who": "photographer", "mood": "think", "text": "Where are our shadows?" },
+			{ "who": "archivist", "mood": "soft", "text": "Keep the photo." }
+		]
+	},
+	"photos_done": [
+		{ "who": "archivist", "mood": "soft", "text": "Six photos. Sit down with me for this." }
+	],
+	"board": [
+		{
+			"question": "A witness with a worn ear, and four numbers on a wall. We met them in the very first room. Which two photos?",
+			"answer": ["box", "marks4"],
+			"nudge": "The witness is in a box now. The numbers are how tall she was.",
+			"after": [
+				{ "who": "photographer", "mood": "think", "text": "Same bear. Same wall. They just... moved it all here." },
+				{ "who": "archivist", "mood": "think", "text": "Nobody moved anything. Look at the window." }
+			]
+		},
+		{
+			"kind": "order",
+			"question": "Four windows, one kite. Put them in order, from the nearest to the furthest.",
+			"windows": ["win", "kite", "far_kite", "window2"],
+			"answer": ["kite", "window2", "far_kite", "win"],
+			"nudge": "Forget the rooms. Look only at the red.",
+			"after": [
+				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. It gets smaller every year." },
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "Kites don't shrink, silly!" },
+				{ "who": "photographer", "mood": "think", "text": "...It didn't go anywhere. She just kept walking." },
+				{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "I never thought of that." },
+				{ "who": "archivist", "mood": "think", "text": "All these reports. I never once thought of that." }
+			]
+		},
+		{
+			"kind": "choice",
+			"question": "Somebody opened this case long before we knocked. Which note says who?",
+			"options": [
+				{
+					"note": "bed",
+					"reply": { "who": "archivist", "mood": "think", "text": "That one says when. Not very long ago." }
+				},
+				{
+					"note": "box",
+					"reply": { "who": "photographer", "mood": "soft", "text": "Somebody misses sir. But who?" }
+				},
+				{ "note": "wallb", "is_right": true }
+			],
+			"nudge": "One of them is about me.",
+			"after": [
+				{ "who": "photographer", "mood": "shock", "text": "That's your knot." },
+				{ "who": "archivist", "mood": "soft", "text": "And the reports on the floor are in my handwriting. Read the last page." },
+				{ "who": "photographer", "mood": "think", "text": "...Who wrote this one?" }
+			]
+		}
+	],
+	"suspects": []
+}

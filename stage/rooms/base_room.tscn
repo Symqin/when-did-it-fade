@@ -56,6 +56,7 @@ scale = Vector2(0.3125, 0.3125)
 centered = false
 
 [node name="Window" type="Control" parent="."]
+editor_description = "Stays at the same place in every room: the story speaks about it."
 clip_contents = true
 offset_left = 483.0
 offset_top = 57.0

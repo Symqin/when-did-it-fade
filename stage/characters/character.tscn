@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="4_fbmbn"]
 [ext_resource type="Script" path="res://stage/rig/lifted_step.gd" id="5_3k5ti"]
 [ext_resource type="Script" path="res://stage/characters/face.gd" id="6_l4mvk"]
+[ext_resource type="AnimationLibrary" path="res://stage/characters/speaking.tres" id="speaking"]
 
 [sub_resource type="Animation" id="Animation_7wiep"]
 length = 0.2
@@ -66,7 +67,7 @@ beside = 15.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_fbmbn")
 script = ExtResource("3_rg0h3")
 caster = NodePath("../../Figure/Targets/FootLeft/Step/Sole")
@@ -76,7 +77,7 @@ gone_at = 6.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_fbmbn")
 script = ExtResource("3_rg0h3")
 caster = NodePath("../../Figure/Targets/FootRight/Step/Sole")
@@ -213,6 +214,9 @@ mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 [node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_he4sm")
+
+[node name="Speaking" type="AnimationPlayer" parent="Face"]
+libraries/ = ExtResource("speaking")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266699444]
 unique_name_in_owner = true

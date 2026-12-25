@@ -18,6 +18,7 @@ var _time_rate := 1.0
 var _talk_amount := 0.0
 
 @onready var _animations: AnimationTree = %AnimationTree
+@onready var _leave_player: AnimationPlayer = %LeavePlayer
 
 
 func _ready() -> void:
@@ -38,6 +39,14 @@ func enter() -> void:
 			&"parameters/Entrance/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	# Without this the figure would stand at its place for one frame.
 	_animations.advance(0.0)
+
+
+## Goes back to the side and is freed there. Whoever still waits for the entrance goes on.
+func leave() -> void:
+	is_talking = false
+	_leave_player.animation_finished.connect(queue_free.unbind(1))
+	_leave_player.play(&"leave")
+	entered.emit()
 
 
 ## 1 is normal speed, 0 stands still.

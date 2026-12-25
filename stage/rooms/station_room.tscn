@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="backdrop"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(0.78, 0.86, 0.9, 1)
+shader_parameter/shade = Color(0.6, 0.68, 0.84, 1)
+shader_parameter/exposure = 1.06
+
+[node name="StationRoom" instance=ExtResource("base")]
+light_on_people = SubResource("light_on_people")
+
+[node name="Backdrop" parent="." index="0"]
+texture = ExtResource("backdrop")
+
+[node name="Kite" parent="Window" index="1"]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(58, 20)
+scale = Vector2(0.18, 0.18)
+
+[node name="ChildShadow" parent="." index="2"]
+position = Vector2(259, 225)
+scale = Vector2(0.34, 0.34)
+
+[node name="SuspectPlace" parent="." index="3"]
+position = Vector2(456, 386)
+
+[node name="Suitcase" parent="Spots" index="0" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 328
+offset_top = 274
+offset_right = 398
+offset_bottom = 352
+id = &"suitcase"
+
+[node name="Bench" parent="Spots" index="1" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 96
+offset_top = 230
+offset_right = 324
+offset_bottom = 346
+id = &"bench"
+
+[node name="Tickets" parent="Spots" index="2" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 250
+offset_top = 274
+offset_right = 300
+offset_bottom = 304
+id = &"tickets"
+
+[node name="Phone" parent="Spots" index="3" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 146
+offset_top = 276
+offset_right = 190
+offset_bottom = 306
+id = &"phone"
+
+[node name="FarKite" parent="Spots" index="4" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 518
+offset_top = 58
+offset_right = 558
+offset_bottom = 104
+id = &"far_kite"
+
+[node name="ClockStation" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 318
+offset_top = 56
+offset_right = 364
+offset_bottom = 102
+id = &"clock_station"
+
+[node name="ShadowStation" parent="Spots" index="6" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 263.76
+offset_top = 223.64
+offset_right = 305.92
+offset_bottom = 314.76
+id = &"shadow_waiting_room"

@@ -11,19 +11,20 @@ const ROOM_SECONDS := 0.5
 @export var panel_slot: Control
 ## For the investigation and for sentences that ask to press something in the picture.
 @export var strip_slot: Control
+## For the main menu.
+@export var menu_slot: Control
 ## Empty when the strip has a place that the picture cannot use.
 @export var strip_room: Control
-## The heading then makes way for the title that is painted in the title picture.
-@export var is_heading_over_picture := false
 
 var _tween: Tween
 
 @onready var _room_height := strip_room.custom_minimum_size.y if strip_room else 0.0
 
 
-## Without the strip, as on the title screen, the picture takes the whole height.
+## Without the strip, as on the title screen, the picture takes the whole height, and the
+## heading makes way for the title that is painted in the picture.
 func set_strip_room(is_needed: bool, is_soft := true) -> void:
-	heading_slot.visible = is_needed or not is_heading_over_picture
+	heading_slot.visible = is_needed
 	if not strip_room:
 		return
 	if _tween:

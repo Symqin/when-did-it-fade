@@ -11,7 +11,6 @@ var stage: StageView
 var ui: GameUi
 var story: StoryLibrary
 var detectives: Detectives
-var case_file: CaseFileOpener
 
 
 ## Plays the step and returns its outcome. Every step has its own version.
@@ -26,7 +25,6 @@ func run(step: StoryStep) -> StringName:
 	step.ui = ui
 	step.story = story
 	step.detectives = detectives
-	step.case_file = case_file
 	add_child(step)
 	var outcome := await step.perform()
 	step.queue_free()

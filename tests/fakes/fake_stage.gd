@@ -68,7 +68,7 @@ func clear_spots() -> void:
 	shown_spots.clear()
 
 
-func hint_spots() -> void:
+func hint_spots(_ids: Array[StringName] = [], _is_quiet := false) -> void:
 	events.append("hint")
 
 
@@ -87,6 +87,10 @@ func hide_suspect() -> void:
 
 func set_suspect_talking(_is_talking: bool) -> void:
 	pass
+
+
+func show_corridor_progress(number: int) -> void:
+	events.append("corridor %d" % number)
 
 
 func show_floor_drawing() -> void:

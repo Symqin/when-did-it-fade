@@ -14,17 +14,22 @@ var speaker: StringName
 ## excited, happy, soft, think, tired, cry, shock, or empty for suspects.
 var mood: StringName
 var text: String
+## A sound made just before the words, or empty. Most lines have none.
+var reaction: StringName
 
 
-func _init(p_speaker: StringName, p_mood: StringName, p_text: String) -> void:
+func _init(
+		p_speaker: StringName, p_mood: StringName, p_text: String, p_reaction := &"") -> void:
 	speaker = p_speaker
 	mood = p_mood
 	text = p_text
+	reaction = p_reaction
 
 
 static func from_dict(data: Dictionary) -> DialogueLine:
 	return DialogueLine.new(
-			StringName(data["who"]), StringName(data.get("mood", "")), data["text"])
+			StringName(data["who"]), StringName(data.get("mood", "")), data["text"],
+			StringName(data.get("reaction", "")))
 
 
 static func list_from(items: Array) -> Array[DialogueLine]:

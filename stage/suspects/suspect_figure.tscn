@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://stage/suspects/suspect_figure.gd" id="1_nwb24"]
 [ext_resource type="Texture2D" path="res://stage/look/soft_shadow.tres" id="2_ex3yv"]
 [ext_resource type="Texture2D" path="res://stage/look/contact_shadow.tres" id="3_sei71"]
+[ext_resource type="AnimationLibrary" path="res://stage/suspects/leaving.tres" id="leaving"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k7ws4"]
 animation = &"enter"
@@ -151,3 +152,7 @@ parameters/Entrance/active = false
 parameters/Entrance/internal_active = false
 parameters/Entrance/request = 0
 parameters/Time/scale = 1.0
+
+[node name="LeavePlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = ExtResource("leaving")

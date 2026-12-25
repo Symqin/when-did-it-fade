@@ -3,8 +3,17 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_childhood.webp" id="backdrop"]
+[ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+
+[sub_resource type="ShaderMaterial" id="light_on_people"]
+resource_local_to_scene = true
+shader = ExtResource("room_light")
+shader_parameter/light = Color(1, 0.965, 0.89, 1)
+shader_parameter/shade = Color(0.93, 0.8, 0.76, 1)
+shader_parameter/exposure = 1.06
 
 [node name="ChildhoodRoom" instance=ExtResource("base")]
+light_on_people = SubResource("light_on_people")
 
 [node name="Backdrop" parent="." index="0"]
 texture = ExtResource("backdrop")
@@ -57,7 +66,15 @@ offset_right = 628
 offset_bottom = 292
 id = &"marks"
 
-[node name="ShadowChildhoodRoom" parent="Spots" index="5" instance=ExtResource("spot")]
+[node name="Train" parent="Spots" index="5" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 474
+offset_top = 308
+offset_right = 612
+offset_bottom = 374
+id = &"train"
+
+[node name="ShadowChildhoodRoom" parent="Spots" index="6" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 459
 offset_top = 248

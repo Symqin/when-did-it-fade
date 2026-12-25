@@ -13,14 +13,24 @@ signal never_answered
 var choices: Array[StringName] = []
 var report_answers: Array[StringName] = []
 
+## Slots, for the saved cases.
+var shelf_answers: Array[int] = []
+
+var shown_folders: Array[CaseFolder] = []
+var settings_count := 0
 var said: Array[String] = []
 var cards: Array[String] = []
 var last_status: InvestigationStatus
 var shown_photo_count := 0
 var shown_hours: Array[String] = []
+var shown_notes: Array[String] = []
 var shown_heading: String
 ## Things a player could not have answered.
 var problems: Array[String] = []
+
+
+func is_screen_open() -> bool:
+	return false
 
 
 func mount_stage(_stage: Control) -> void:
@@ -47,7 +57,7 @@ func set_case_file_visible(_is_visible: bool) -> void:
 	pass
 
 
-func set_sound_on(_is_on: bool) -> void:
+func set_bar_visible(_is_visible: bool) -> void:
 	pass
 
 
@@ -82,6 +92,24 @@ func choose(_text: String, options: Array[MenuOption]) -> StringName:
 	return choice
 
 
+func choose_in_main_menu(
+		_prompt: String, _note: String, options: Array[MenuOption]) -> StringName:
+	return await choose("", options)
+
+
+func ask_saved_case(
+		_question: String, folders: Array[CaseFolder], _is_for_new_case: bool) -> int:
+	await _next_frame()
+	shown_folders = folders
+	return shelf_answers.pop_front()
+
+
+func show_settings(_settings_to_change: PlayerSettings, _can_leave: bool) -> bool:
+	settings_count += 1
+	await _next_frame()
+	return false
+
+
 func hide_panel() -> void:
 	pass
 
@@ -95,14 +123,25 @@ func title_card(
 	await (Engine.get_main_loop() as SceneTree).create_timer(seconds).timeout
 
 
-func ask_board(question: BoardQuestion, photos: Array[Photo]) -> void:
-	for id in question.answer:
+func ask_board(question: Question, photos: Array[Photo]) -> void:
+	for id in _photos_needed_for(question):
 		if not photos.any(func(photo: Photo) -> bool: return photo.id == id):
 			problems.append("photo '%s' is missing on the board" % id)
+	if question is ChoiceQuestion:
+		for option in (question as ChoiceQuestion).options:
+			if not option.is_right:
+				said.append(option.reply.text)
 	await _next_frame()
 
 
-func show_case_file(photos: Array[Photo], hours: Array[String]) -> void:
+func write_message(text: PhoneText) -> void:
+	said.append(text.message)
+	await _next_frame()
+
+
+func show_case_file(
+		photos: Array[Photo], hours: Array[String], notes: Array[String]) -> void:
+	shown_notes = notes
 	shown_photo_count = photos.size()
 	shown_hours = hours
 	await _next_frame()
@@ -125,6 +164,16 @@ func ask_report(hours: Array[String], ruled_out: Array[String]) -> StringName:
 func draw_face() -> Array[PackedVector2Array]:
 	await _next_frame()
 	return [PackedVector2Array([Vector2(140, 90), Vector2(170, 90)])]
+
+
+func _photos_needed_for(question: Question) -> Array[StringName]:
+	if question is PhotoQuestion:
+		return (question as PhotoQuestion).answer
+	if question is ChoiceQuestion:
+		return (question as ChoiceQuestion).photo_ids
+	var order := question as OrderQuestion
+	var none: Array[StringName] = []
+	return order.answer if order.has_windows() else none
 
 
 func _next_frame() -> void:

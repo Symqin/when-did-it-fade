@@ -10,6 +10,13 @@ var developing: Array[DialogueLine] = []
 var photo_title: String
 var photo_button: String
 var after: Array[DialogueLine] = []
+## Said when the player mostly asked things in the corridors, or mostly cheered her up.
+var after_asking: Array[DialogueLine] = []
+var after_cheering: Array[DialogueLine] = []
+## Said about the quarrel in the fifth corridor.
+var after_sorry: Array[DialogueLine] = []
+var after_silence: Array[DialogueLine] = []
+var ending: Array[DialogueLine] = []
 
 
 static func from_dict(data: Dictionary) -> LastPhotoText:
@@ -22,4 +29,9 @@ static func from_dict(data: Dictionary) -> LastPhotoText:
 	last_photo.photo_title = data["photo_title"]
 	last_photo.photo_button = data["photo_button"]
 	last_photo.after = DialogueLine.list_from(data["after"])
+	last_photo.after_asking = DialogueLine.list_from(data["after_asking"])
+	last_photo.after_cheering = DialogueLine.list_from(data["after_cheering"])
+	last_photo.after_sorry = DialogueLine.list_from(data["after_sorry"])
+	last_photo.after_silence = DialogueLine.list_from(data["after_silence"])
+	last_photo.ending = DialogueLine.list_from(data["ending"])
 	return last_photo

@@ -5,6 +5,9 @@ extends Control
 ##
 ## Every room is its own scene and inherits base_room.tscn.
 
+## The colour of the light in this room, as it falls on the people.
+@export var light_on_people: ShaderMaterial
+
 ## Suspects stand here.
 @onready var suspect_place: Marker2D = %SuspectPlace
 

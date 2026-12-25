@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/steps/corridor.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game/places/door.tscn" id="door"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_corridor.webp" id="room"]
+[ext_resource type="Script" path="res://game/places/room_guide.gd" id="guide"]
+[ext_resource type="Script" path="res://game/places/standing_places.gd" id="places"]
+[ext_resource type="Script" path="res://game/places/standing_place.gd" id="place"]
+
+[node name="Corridor" type="Node"]
+script = ExtResource("script")
+
+[node name="Door" parent="." instance=ExtResource("door")]
+unique_name_in_owner = true
+
+[node name="RoomGuide" type="Sprite2D" parent="."]
+z_index = -1
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("room")
+centered = false
+script = ExtResource("guide")
+
+[node name="TalkingPlaces" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("places")
+
+[node name="Photographer" type="Marker2D" parent="TalkingPlaces"]
+position = Vector2(380, 386)
+gizmo_extents = 24.0
+script = ExtResource("place")
+actor_id = "photographer"
+
+[node name="Archivist" type="Marker2D" parent="TalkingPlaces"]
+position = Vector2(270, 386)
+gizmo_extents = 24.0
+script = ExtResource("place")
+actor_id = "archivist"
+
+[node name="FarEnd" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("places")
+
+[node name="Photographer" type="Marker2D" parent="FarEnd"]
+position = Vector2(590, 386)
+gizmo_extents = 24.0
+script = ExtResource("place")
+actor_id = "photographer"
+
+[node name="Archivist" type="Marker2D" parent="FarEnd"]
+position = Vector2(500, 386)
+gizmo_extents = 24.0
+script = ExtResource("place")
+actor_id = "archivist"

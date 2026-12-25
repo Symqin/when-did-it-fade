@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_straps.webp" id="19_wh5ho"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_camera_strap.webp" id="20_jqhc7"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_camera.webp" id="21_46u5p"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_thumb.webp" id="22_sbq8g"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_hold.webp" id="23_wncs5"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_face.webp" id="24_kk5n0"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/photographer_eyes_excited.webp" id="25_i6g86"]
@@ -34,6 +33,7 @@
 [ext_resource type="Script" path="res://stage/characters/face.gd" id="32_jwee2"]
 [ext_resource type="Resource" path="res://stage/characters/photographer_expressions.tres" id="33_bdugv"]
 [ext_resource type="AnimationLibrary" path="res://stage/characters/photographer_animations.tres" id="34_abojx"]
+[ext_resource type="AnimationLibrary" path="res://stage/characters/speaking.tres" id="speaking"]
 
 [sub_resource type="Animation" id="Animation_7wiep"]
 length = 0.2
@@ -190,6 +190,11 @@ filters = ["Figure/Drawing/ArmsCarrying/HandLeft:visible", "Figure/Drawing/ArmsC
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jchxv"]
 animation = &"wave"
 
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_listen"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_listen"]
+animation = &"listen"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jriws"]
 nodes/output/position = Vector2(1860, 0)
 nodes/Posture/node = SubResource("AnimationNodeTransition_4gjf8")
@@ -236,11 +241,15 @@ nodes/IdleCycle/node = SubResource("AnimationNodeAnimation_63i5n")
 nodes/IdleCycle/position = Vector2(820, 740)
 nodes/IdleStart/node = SubResource("AnimationNodeTimeSeek_mhwsf")
 nodes/IdleStart/position = Vector2(1080, 740)
+nodes/Listen/node = SubResource("AnimationNodeAdd2_listen")
+nodes/Listen/position = Vector2(1860, 0)
+nodes/ListenCycle/node = SubResource("AnimationNodeAnimation_listen")
+nodes/ListenCycle/position = Vector2(1600, 580)
 nodes/Talk/node = SubResource("AnimationNodeAdd2_07hjs")
 nodes/Talk/position = Vector2(1600, 0)
 nodes/TalkCycle/node = SubResource("AnimationNodeAnimation_62ps4")
 nodes/TalkCycle/position = Vector2(1340, 580)
-node_connections = [&"output", 0, &"Talk", &"Posture", 0, &"MoodExcited", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodHappy", &"Posture", 3, &"MoodShock", &"Posture", 4, &"MoodSoft", &"Posture", 5, &"MoodThink", &"Posture", 6, &"MoodTired", &"Posture", 7, &"Think", &"Posture", 8, &"Startle", &"Posture", 9, &"Sad", &"Posture", 10, &"Aim", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Wave", 0, &"Walk", &"Wave", 1, &"WaveCycle", &"Idle", 0, &"Wave", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
+node_connections = [&"output", 0, &"Listen", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodExcited", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodHappy", &"Posture", 3, &"MoodShock", &"Posture", 4, &"MoodSoft", &"Posture", 5, &"MoodThink", &"Posture", 6, &"MoodTired", &"Posture", 7, &"Think", &"Posture", 8, &"Startle", &"Posture", 9, &"Sad", &"Posture", 10, &"Aim", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Wave", 0, &"Walk", &"Wave", 1, &"WaveCycle", &"Idle", 0, &"Wave", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
 
 [node name="Photographer" type="Node2D" unique_id=1138645435]
 use_parent_material = true
@@ -270,7 +279,7 @@ beside = 15.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_4wrus")
 script = ExtResource("3_cu7jd")
 caster = NodePath("../../Figure/Targets/FootLeft/Step/Sole")
@@ -280,7 +289,7 @@ gone_at = 6.0
 process_priority = 10
 use_parent_material = true
 position = Vector2(0, 0.5)
-scale = Vector2(0.2421875, 0.0421875)
+scale = Vector2(0.285, 0.058)
 texture = ExtResource("4_4wrus")
 script = ExtResource("3_cu7jd")
 caster = NodePath("../../Figure/Targets/FootRight/Step/Sole")
@@ -479,16 +488,6 @@ scale = Vector2(0.73969996, 0.73969996)
 texture = ExtResource("17_lbtfu")
 centered = false
 
-[node name="FingersBehindCamera" type="Node2D" parent="Figure/Drawing/ArmsCarrying" unique_id=1403420756]
-use_parent_material = true
-
-[node name="Picture" type="Sprite2D" parent="Figure/Drawing/ArmsCarrying/FingersBehindCamera" unique_id=653041924]
-use_parent_material = true
-position = Vector2(-33, 18)
-scale = Vector2(0.7434, 0.75)
-texture = ExtResource("18_aol3g")
-centered = false
-
 [node name="Braces" type="Node2D" parent="Figure/Drawing/ArmsCarrying" unique_id=401873824]
 use_parent_material = true
 
@@ -519,11 +518,14 @@ scale = Vector2(0.7421, 0.7442)
 texture = ExtResource("21_46u5p")
 centered = false
 
-[node name="Thumb" type="Sprite2D" parent="Figure/Drawing/ArmsCarrying/Camera" unique_id=1758567381]
+[node name="HandUnderCamera" type="Node2D" parent="Figure/Drawing/ArmsCarrying" unique_id=1403420756]
 use_parent_material = true
-position = Vector2(-2, -2)
-scale = Vector2(0.74579996, 0.7463)
-texture = ExtResource("22_sbq8g")
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/ArmsCarrying/HandUnderCamera" unique_id=653041924]
+use_parent_material = true
+position = Vector2(-24, 6)
+scale = Vector2(0.7434, 0.75)
+texture = ExtResource("18_aol3g")
 centered = false
 
 [node name="CuffRight" type="Node2D" parent="Figure/Drawing/ArmsCarrying" unique_id=1414059402]
@@ -576,7 +578,7 @@ position = Vector2(0, 6)
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/Head/Eyes" unique_id=1898511904]
 use_parent_material = true
 position = Vector2(-38, -32)
-scale = Vector2(0.7417, 0.74509996)
+scale = Vector2(0.37085, 0.37255)
 texture = ExtResource("25_i6g86")
 centered = false
 
@@ -989,7 +991,7 @@ bone_angle = 0.0
 
 [node name="HandRight" type="Marker2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Camera" unique_id=1087971912]
 use_parent_material = true
-position = Vector2(33, 42)
+position = Vector2(58, 30)
 gizmo_extents = 14.0
 
 [node name="MovesHandRight" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Camera/HandRight" unique_id=50573278]
@@ -998,9 +1000,9 @@ rotation = -0.12
 scale = Vector2(0.9, 0.9)
 remote_path = NodePath("../../../../../../../Drawing/ArmsAiming/HandRight")
 
-[node name="MovesFingersBehindCamera" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Camera" unique_id=194803859]
+[node name="MovesHandUnderCamera" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Camera" unique_id=194803859]
 use_parent_material = true
-remote_path = NodePath("../../../../../../Drawing/ArmsCarrying/FingersBehindCamera")
+remote_path = NodePath("../../../../../../Drawing/ArmsCarrying/HandUnderCamera")
 
 [node name="MovesCamera" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Camera" unique_id=14108763]
 use_parent_material = true
@@ -1346,6 +1348,9 @@ mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_he4sm")
 
+[node name="Speaking" type="AnimationPlayer" parent="Face"]
+libraries/ = ExtResource("speaking")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266699444]
 unique_name_in_owner = true
 libraries/ = ExtResource("34_abojx")
@@ -1364,4 +1369,5 @@ parameters/WalkSpeed/scale = 1.0
 parameters/Wave/blend_amount = 0.0
 parameters/Idle/add_amount = 0.0
 parameters/IdleStart/seek_request = -1.0
+parameters/Listen/add_amount = 0.0
 parameters/Talk/add_amount = 0.0

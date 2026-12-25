@@ -10,7 +10,7 @@ signal arrived
 ## A foot touched the ground.
 signal stepped
 
-enum Pose { NONE, AIM, THINK, REACH, STARTLE, SAD }
+enum Pose { NONE, AIM, THINK, REACH, STARTLE, SAD, BEND }
 
 const PHOTOGRAPHER := &"photographer"
 const ARCHIVIST := &"archivist"
@@ -19,6 +19,7 @@ const WOMAN := &"woman"
 const _POSE_ANIMATIONS: Dictionary[Pose, StringName] = {
 	Pose.AIM: &"aim", Pose.THINK: &"think", Pose.REACH: &"reach",
 	Pose.STARTLE: &"startle", Pose.SAD: &"sad",
+	Pose.BEND: &"bend",
 }
 const _LONGEST_FRAME := 0.05
 ## Turning around is not worth it for a shorter way, in room units.
@@ -29,6 +30,8 @@ const _AUDIBLE_WALK := 0.3
 const _SHORTEST_STEP := 0.35
 ## How fast talking and waving begin and end.
 const _GESTURE_SPEED := 6.0
+## Listeners need a moment before they react.
+const _LISTEN_SPEED := 2.2
 
 @export var id: StringName
 ## The feeling the character has when nothing is going on.
@@ -43,11 +46,14 @@ const _GESTURE_SPEED := 6.0
 ## Changing the pose blends softly into it.
 var pose := Pose.NONE
 var is_talking := false
+## Leans in and nods while somebody else speaks.
+var is_listening := false
 ## 1 looks to the right, -1 to the left.
 var facing := 1
 
 var _time_rate := 1.0
 var _talk := 0.0
+var _listen := 0.0
 var _wave := 0.0
 var _posture: StringName
 ## A new posture waits until the last change is finished, so that nothing ever jumps.
@@ -90,6 +96,8 @@ func _process(delta: float) -> void:
 	var is_waving := is_talking and pose == Pose.NONE and _face.mood == waving_mood
 	var part := 1.0 - exp(-time * _GESTURE_SPEED)
 	_talk = lerpf(_talk, 1.0 if is_talking else 0.0, part)
+	_listen = lerpf(
+			_listen, 1.0 if is_listening else 0.0, 1.0 - exp(-time * _LISTEN_SPEED))
 	_wave = lerpf(_wave, 1.0 if is_waving else 0.0, part)
 	_posture_change_left -= time
 	if _posture_change_left <= 0.0:
@@ -115,7 +123,16 @@ func set_mood(mood: StringName) -> void:
 
 ## The feeling the character has when nothing is going on.
 func rest() -> void:
-	set_mood(resting_mood)
+	_face.calm_down_to(resting_mood)
+
+
+## Moves the mouth for this long, or until it is told to be quiet.
+func speak(seconds: float) -> void:
+	_face.speak(seconds)
+
+
+func be_quiet() -> void:
+	_face.be_quiet()
 
 
 ## Walks to x in room units. Await it to know when the character is there; a new order
@@ -149,6 +166,8 @@ func place_at(x: float) -> void:
 func enter_at(x: float) -> void:
 	pose = Pose.NONE
 	is_talking = false
+	is_listening = false
+	be_quiet()
 	facing = 1
 	rest()
 	place_at(x)
@@ -182,6 +201,7 @@ func _apply() -> void:
 	_tree.set(&"parameters/PostureInWalk/blend_amount", walking * posture_lost_in_walk)
 	_tree.set(&"parameters/Idle/add_amount", 1.0 - walking)
 	_tree.set(&"parameters/Talk/add_amount", _talk)
+	_tree.set(&"parameters/Listen/add_amount", _listen * (1.0 - walking))
 	if waving_mood:
 		_tree.set(&"parameters/Wave/blend_amount", _wave * (1.0 - walking))
 

@@ -12,15 +12,12 @@ script = ExtResource("1_script")
 
 [node name="Head" type="BoxContainer" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
-alignment = 1
-vertical = true
 
 [node name="PortraitPaper" type="PanelContainer" parent="Head"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 147)
+custom_minimum_size = Vector2(92, 97)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -50,15 +47,24 @@ texture = ExtResource("5_tape")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameTag" type="Label" parent="Head"]
+[node name="Words" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="NameTag" type="Label" parent="Words"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_type_variation = &"NameTag"
+custom_minimum_size = Vector2(264, 0)
 text = "The Detective"
+horizontal_alignment = 1
 
-[node name="Line" type="Label" parent="."]
+[node name="Line" type="Label" parent="Words"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 94)
 layout_mode = 2
@@ -70,7 +76,7 @@ autowrap_mode = 3
 
 [node name="Next" parent="." instance=ExtResource("4_button")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 84)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"PrimaryButton"

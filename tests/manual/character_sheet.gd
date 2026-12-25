@@ -19,7 +19,8 @@ const TURN_BACK_AT := 8
 const MOODS: Array[StringName] = [
 	&"excited", &"happy", &"soft", &"think", &"tired", &"cry", &"shock"]
 const POSES: Array[Actor.Pose] = [
-	Actor.Pose.AIM, Actor.Pose.THINK, Actor.Pose.REACH, Actor.Pose.STARTLE, Actor.Pose.SAD]
+	Actor.Pose.AIM, Actor.Pose.THINK, Actor.Pose.REACH, Actor.Pose.STARTLE, Actor.Pose.SAD,
+	Actor.Pose.BEND]
 
 @export var characters: Array[PackedScene] = []
 
@@ -49,6 +50,7 @@ func _add_moods_and_poses(character: PackedScene, row: int) -> void:
 			actor.pose = POSES[column - MOODS.size()]
 		else:
 			actor.is_talking = true
+			actor.speak(3600.0)
 
 
 func _add_walk(character: PackedScene, row: int, column: int) -> void:

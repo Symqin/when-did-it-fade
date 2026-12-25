@@ -17,20 +17,20 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Photographer" parent="Detectives" instance=ExtResource("2_detective")]
+unique_name_in_owner = true
 layout_mode = 2
 button_group = SubResource("one_detective")
 detective = &"photographer"
 mood = &"happy"
 short_name = "Photographer"
-task = "take photos"
 
 [node name="Archivist" parent="Detectives" instance=ExtResource("2_detective")]
+unique_name_in_owner = true
 layout_mode = 2
 button_group = SubResource("one_detective")
 detective = &"archivist"
 mood = &"tired"
 short_name = "Archivist"
-task = "look closer"
 
 [node name="Tip" type="Label" parent="."]
 unique_name_in_owner = true
@@ -45,16 +45,16 @@ autowrap_mode = 3
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Count" type="Label" parent="Status"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"Count"
-text = "Photos: 0 of 6"
-horizontal_alignment = 1
-
 [node name="Hint" parent="Status" instance=ExtResource("3_button")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 text = "Hint"
+
+[node name="Finish" parent="Status" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PrimaryButton"
+text = "We are done here"
