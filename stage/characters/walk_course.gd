@@ -6,6 +6,9 @@ signal arrived
 ## A walk at full speed is coming to its end: the body sinks into the knees.
 signal stopping
 
+## Characters stay between these, in room units.
+const MIN_X := 34.0
+const MAX_X := 606.0
 ## Close and slow enough to count as arrived, in room units and room units per second.
 const ARRIVAL_DISTANCE := 2.5
 const ARRIVAL_SPEED := 16.0
@@ -85,3 +88,13 @@ func paper_width() -> float:
 ## The part of the remaining way to go in this frame; the same at any frame rate.
 func _part(delta: float, speed: float) -> float:
 	return 1.0 - exp(-delta * speed)
+
+
+## How far one cycle of the walk carries a figure of full size. Read from the animation, so that
+## planted feet hold however it is edited: in the first half of the walk the left foot stands
+## on the floor and the body passes over it.
+static func measure_cycle(walk: Animation, foot: String) -> float:
+	var track := walk.find_track(NodePath(foot + ":position:x"), Animation.TYPE_BEZIER)
+	var way := (walk.bezier_track_interpolate(track, 0.0)
+			- walk.bezier_track_interpolate(track, walk.length / 2.0))
+	return absf(way) * 2.0 / walk.length

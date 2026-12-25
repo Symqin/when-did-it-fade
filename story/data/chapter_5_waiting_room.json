@@ -18,7 +18,7 @@
 	"intro_again": [
 		{ "who": "archivist", "mood": "tired", "text": "Eight minutes to midnight." },
 		{ "who": "photographer", "mood": "think", "text": "Still? You'd think one of them would have gone by now." },
-		{ "who": "archivist", "mood": "think", "text": "Nobody in here has moved. Why should it?" }
+		{ "who": "archivist", "mood": "think", "text": "Nobody in here has moved either." }
 	],
 	"spots": [
 		{
@@ -31,31 +31,31 @@
 			"id": "bench",
 			"label": "Bench",
 			"photographer": "Room for two. Sit, sit!",
-			"archivist": "Only the left side is worn."
+			"archivist": "Only the left side is worn. She always sat there, and kept the other side free."
 		},
 		{
 			"id": "tickets",
 			"label": "Two tickets",
 			"photographer": "Two tickets to the seaside! Sandcastles! Ice cream!",
-			"archivist": "They were bought by somebody else, and sent to her. They have not been stamped."
+			"archivist": "Her friend sent them to her. They were never used."
 		},
 		{
 			"id": "phone",
 			"label": "Phone on the bench",
 			"photographer": "Seven messages! Somebody is popular!",
-			"archivist": "Seven messages from one person. Then none."
+			"archivist": "Seven messages from the same friend. After that, nothing."
 		},
 		{
 			"id": "far_friend",
 			"label": "Somebody outside",
 			"photographer": "There's somebody out there! In yellow! She's waving! Hello!!",
-			"archivist": "One. She is standing where she can be seen from the bench."
+			"archivist": "Only one child is left. She stands where you can see her from the bench."
 		},
 		{
 			"id": "clock_station",
 			"label": "Station clock",
 			"photographer": "Eight to twelve. Nearly a new day.",
-			"archivist": "It has been nearly a new day for a while."
+			"archivist": "This clock has stopped too. The new day never comes."
 		}
 	],
 	"shadow": {
@@ -64,7 +64,7 @@
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "reaction": "hello", "text": "There you are! Were you waiting for the train too?" },
 			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the trains." },
-			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side." }
+			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side of the bench." }
 		]
 	},
 	"game": {
@@ -81,14 +81,14 @@
 				"id": "message_two",
 				"label": "Girl with a phone",
 				"lines": [
-					{ "who": "archivist", "mood": "think", "text": "She writes the same thing every time. It never arrives." }
+					{ "who": "archivist", "mood": "think", "text": "Every time, she writes that she wants to come. Then she deletes it." }
 				]
 			},
 			{
 				"id": "message_three",
 				"label": "Girl with a phone",
 				"lines": [
-					{ "who": "photographer", "mood": "soft", "text": "She used to write it all the way to the end." }
+					{ "who": "photographer", "mood": "soft", "text": "She used to write long answers. Now it is only one word." }
 				]
 			}
 		]
@@ -98,7 +98,7 @@
 		{
 			"id": "question_0",
 			"kind": "order",
-			"question": "M. kept writing: \"One short on Sunday! You're still it!!\" The phone lost its dates. Put the answers back in order, from the first to the last.",
+			"question": "M. kept asking: \"One short on Sunday! You're still it!!\" Put her answers in order, from the first to the last.",
 			"items": [
 				{ "id": "this_month", "text": "Sorry. Later this month?" },
 				{ "id": "later", "text": "later" },
@@ -107,27 +107,27 @@
 				{ "id": "next_sunday", "text": "So sorry! Next Sunday for sure!" }
 			],
 			"answer": ["promise", "next_sunday", "this_month", "later_sorry", "later"],
-			"nudge": "Start with the longest one.",
+			"nudge": "Her answers got shorter every time.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "text": "M.! Like on the back of the photo!" },
 				{ "who": "archivist", "mood": "think", "text": "Yes. The same M." },
-				{ "who": "photographer", "mood": "happy", "text": "And she answered five! That's polite!" },
-				{ "who": "archivist", "mood": "think", "text": "Now count the words." },
+				{ "who": "photographer", "mood": "happy", "text": "And she answered five times! That's polite!" },
+				{ "who": "archivist", "mood": "think", "text": "Look how short they get." },
 				{ "who": "photographer", "mood": "think", "text": "...It's like watching somebody walk away." },
-				{ "who": "archivist", "mood": "tired", "text": "She did not move. She was sitting right here." }
+				{ "who": "archivist", "mood": "tired", "text": "And all that time she was sitting right here." }
 			]
 		},
 		{
 			"id": "question_1",
 			"cutscene": "seven_sundays",
-			"question": "She sat here every evening, and never took a train. Which two photos show the place she kept free, and who kept it?",
+			"question": "She kept a seat free for M. Which two photos show the seat, and who kept it?",
 			"answer": ["bench", "shadow_waiting_room"],
-			"nudge": "Only one side of it is worn. She is looking at the other one.",
-			"second_nudge": "The bench, and the girl who sits on it.",
+			"nudge": "One is something to sit on. The other only appears when you press Freeze time.",
+			"second_nudge": "The bench, and the girl with a phone.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One side for her. One side for M." },
 				{ "who": "photographer", "mood": "soft", "text": "And M.?" },
-				{ "who": "archivist", "mood": "soft", "text": "I think M. went anyway. Every Sunday." }
+				{ "who": "archivist", "mood": "soft", "text": "I think M. went without her. Every Sunday." }
 			]
 		}
 	],
@@ -137,49 +137,49 @@
 			"name": "The Later",
 			"testimony": [
 				{ "who": "suspect", "text": "Good evening. I will be with you shortly." },
-				{ "who": "archivist", "mood": "tired", "text": "You are with us now." },
-				{ "who": "suspect", "text": "Am I? How unusual. One passenger?" },
+				{ "who": "archivist", "mood": "tired", "text": "We would like to talk now." },
+				{ "who": "suspect", "text": "Now? How unusual. One passenger?" },
 				{ "who": "photographer", "mood": "happy", "text": "Two passengers!" },
-				{ "who": "suspect", "text": "One seat is taken. I do keep records." }
+				{ "who": "suspect", "text": "I only have one in my records." }
 			],
 			"statements": [
 				{
 					"text": "I never said no to her. Not a single time.",
-					"reply": { "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "No, that one is true, unfortunately. It is a very accurate board." }
+					"reply": { "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "That is true. It never said no. It only said later." }
 				},
 				{
 					"text": "She asked for a little more time, and I gave it to her.",
-					"reply": { "who": "archivist", "mood": "think", "text": "It did. It is the only thing it has to give." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. More time is the only thing it can give." }
 				},
-				{ "text": "And her friend did not mind. There was always another invitation.", "is_untrue": true },
+				{ "text": "Her friend did not mind. She always asked again.", "is_untrue": true },
 				{
 					"text": "I have never cancelled a train. Not one. Please write that down.",
-					"reply": { "who": "photographer", "mood": "think", "text": "That's true. They're all still coming. That's sort of worse." }
+					"reply": { "who": "photographer", "mood": "think", "text": "That's true. All the trains are just late. That's sort of worse." }
 				}
 			],
-			"statement_nudge": "It is exact about trains. Listen to what it says about people.",
+			"statement_nudge": "It knows about trains. It does not know what her friend felt.",
 			"notes": [
 				{
 					"note": "tickets",
-					"reply": { "who": "archivist", "mood": "think", "text": "That is one invitation. The board said \"always\"." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is about one trip. We want to know if her friend kept asking." }
 				},
 				{ "note": "phone", "is_right": true },
 				{
 					"note": "suitcase",
-					"reply": { "who": "photographer", "mood": "think", "text": "Those are her dates. What about M.'s?" }
+					"reply": { "who": "photographer", "mood": "think", "text": "That is about her suitcase. We need a note about her friend." }
 				}
 			],
-			"nudge": "\"Always\" is a large number. It is larger than seven.",
+			"nudge": "Did her friend really always ask again? Count the messages.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "There were seven. Then there were none." },
-				{ "who": "suspect", "text": "The eighth is delayed." },
-				{ "who": "archivist", "mood": "soft", "text": "It is not delayed." },
-				{ "who": "suspect", "text": "...I do not have a word for that. I have only the one word." },
-				{ "who": "photographer", "mood": "happy", "text": "She still could! Write back, I mean! Later is a yes. It's only a slow one!" },
-				{ "who": "archivist", "mood": "shock", "text": "Seven of them. Seven. Are you listening to yourself?" },
+				{ "who": "archivist", "mood": "think", "text": "Her friend asked seven times. Then she stopped." },
+				{ "who": "suspect", "text": "The eighth message is only delayed." },
+				{ "who": "archivist", "mood": "soft", "text": "It is not delayed. It is not coming." },
+				{ "who": "suspect", "text": "...I do not have a word for that. The only word I know is \"later\"." },
+				{ "who": "photographer", "mood": "happy", "text": "But she can still write back! \"Later\" means yes. It's just a slow yes!" },
+				{ "who": "archivist", "mood": "shock", "text": "Seven times, and she never went. Are you listening to yourself?" },
 				{ "who": "photographer", "mood": "shock", "text": "I was only trying to..." },
-				{ "who": "archivist", "mood": "soft", "text": "I know. You always are." },
-				{ "who": "suspect", "text": "If it helps, I meant every one of them." },
+				{ "who": "archivist", "mood": "soft", "text": "You were trying to cheer me up. You always do." },
+				{ "who": "suspect", "text": "If it helps, I meant it every time I said \"later\"." },
 				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." }
 			]
 		}

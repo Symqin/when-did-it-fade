@@ -97,12 +97,26 @@ func _expect_one_problem(check: Check, story: StoryLibrary, words: String) -> vo
 
 ## Everything that is said exists in every language, and nothing that is said no longer.
 func _test_translations(check: Check) -> void:
-	var said := SpokenTexts.find_all()
+	var read := SpokenTexts.find_all()
+	var sources := _read_sources("res://story/") + _read_sources("res://ui/")
+	sources += _read_sources("res://stage/cutscenes/")
 	for locale: String in PlayerSettings.LANGUAGES:
 		if locale == "en":
 			continue
 		var translated := TranslationServer.get_translation_object(locale).get_message_list()
-		for text in said:
-			check.is_true(text in translated or text == "...", "%s: missing: %s" % [locale, text])
+		for text in read:
+			check.is_true(text in translated, "%s: missing: %s" % [locale, text])
 		for text in translated:
-			check.is_true(text in said, "%s: nobody says: %s" % [locale, text])
+			var written := "\"%s\"" % text.c_escape().replace("\\'", "'")
+			check.is_true(written in sources, "%s: stands nowhere: %s" % [locale, text])
+
+
+## Everything that is written in the story files, scenes and scripts of a folder.
+func _read_sources(folder: String) -> String:
+	var sources := ""
+	for file_name in DirAccess.get_files_at(folder):
+		if file_name.get_extension() in ["json", "tscn", "gd"]:
+			sources += FileAccess.get_file_as_string(folder + file_name)
+	for name in DirAccess.get_directories_at(folder):
+		sources += _read_sources(folder + name + "/")
+	return sources

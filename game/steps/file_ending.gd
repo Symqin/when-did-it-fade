@@ -28,7 +28,7 @@ func perform() -> StringName:
 	await ui.say(text.decision)
 	ui.set_case_file_visible(false)
 	ui.hide_panel()
-	await ui.title_card(text.card_filed.title % hour, text.card_filed.subtitle,
+	await ui.title_card(tr(text.card_filed.title) % hour, text.card_filed.subtitle,
 			filed_card_seconds, _leave_her_alone)
 	await detectives.walk(Actor.ARCHIVIST, _alone.global_position.x)
 	await wait(silent_seconds)

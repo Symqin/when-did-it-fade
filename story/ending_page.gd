@@ -25,5 +25,5 @@ func with_hour(hour: String) -> EndingPage:
 	page.stamp = stamp
 	page.menu = menu
 	for field in fields:
-		page.fields[field] = fields[field].replace("%s", hour)
+		page.fields[field] = tr(fields[field]).replace("%s", hour)
 	return page

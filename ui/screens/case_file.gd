@@ -19,11 +19,11 @@ func _ready() -> void:
 
 
 func fill(photos: Array[Photo], hours: Array[String], notes: Array[String]) -> void:
-	_summary.text = SUMMARY % (", ".join(hours) if not hours.is_empty() else NO_HOURS)
+	_summary.text = tr(SUMMARY) % (", ".join(hours) if not hours.is_empty() else tr(NO_HOURS))
 	_no_photos.visible = photos.is_empty()
 	_grid.show_photos(photos, false)
 	_notes.visible = not notes.is_empty()
-	_notes.text = NOTES % "\n".join(notes)
+	_notes.text = tr(NOTES) % "\n".join(notes)
 	_scroll.scroll_vertical = 0
 
 

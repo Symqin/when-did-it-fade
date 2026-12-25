@@ -13,8 +13,8 @@ signal footstep(actor_id: StringName)
 signal room_shown(room: StringName) ## empty for the title
 
 ## Characters stay between these.
-const MIN_X := 34.0
-const MAX_X := 606.0
+const MIN_X := WalkCourse.MIN_X
+const MAX_X := WalkCourse.MAX_X
 
 const PRESENT_ROOM := &"room_present"
 
@@ -94,6 +94,7 @@ func show_room(room: StringName) -> void:
 	_room_place.add_child(_room)
 	_room.set_time_rate(_time_rate)
 	_people.material = _room.light_on_people
+	_room.receive_people(_cast)
 	_suspect_place.position = _room.suspect_place.position
 	_spots.receive(_room.hand_over_spots(_spots))
 	room_shown.emit(room)

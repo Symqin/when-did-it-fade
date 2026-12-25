@@ -74,7 +74,7 @@ func find_notes(spot_ids: Array[StringName]) -> Array[String]:
 		for chapter in chapters:
 			var spot := chapter.find_spot(spot_id)
 			if spot != null and spot.archivist_line != "":
-				notes.append(ChoiceQuestion.NOTE % [spot.label, tr(spot.archivist_line)])
+				notes.append(ChoiceQuestion.NOTE % [tr(spot.label), tr(spot.archivist_line)])
 	return notes
 
 

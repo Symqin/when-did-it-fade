@@ -9,7 +9,7 @@ const NOTE := "%s: %s"
 class Option:
 	var text: String:
 		get:
-			return text if note_label.is_empty() else NOTE % [note_label, tr(text)]
+			return text if note_label.is_empty() else NOTE % [tr(note_label), tr(text)]
 	## Name of the thing when the answer is a note about it, or empty.
 	var note_label := ""
 	## Id of a spot when the answer is what the Archivist wrote about it, or empty.

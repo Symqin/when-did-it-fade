@@ -3,9 +3,9 @@
 	"heading": "When Did It Fade",
 	"wall_color": "#f2c98a",
 	"decision": [
-		{ "who": "photographer", "mood": "soft", "text": "And her? What do we write for her?" },
+		{ "who": "photographer", "mood": "soft", "text": "And the child? What do we write about her?" },
 		{ "who": "archivist", "mood": "soft", "text": "Not guilty." },
-		{ "who": "photographer", "mood": "cry", "text": "If we file it, do I have to go?" },
+		{ "who": "photographer", "mood": "cry", "text": "If we close the case, do I have to go?" },
 		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
 		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "Will you frown a little?" }

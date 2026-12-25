@@ -29,7 +29,7 @@ drawings, sounds and fonts, `tests` the checks.
 | Wish | Open |
 | --- | --- |
 | words, tips, questions, answers | `story/data/*.json` |
-| what is said in another language | `story/translations/dialogue.<locale>.po`, named in `PlayerSettings.LANGUAGES` |
+| the case in another language (the menu stays English) | `story/translations/dialogue.<locale>.po`, named in `PlayerSettings.LANGUAGES` |
 | where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
 | how a character looks or moves | `stage/characters/<name>.tscn` |
 | how a suspect looks | `stage/suspects/<name>.tscn` |

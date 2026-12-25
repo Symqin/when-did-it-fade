@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://stage/props/moving_prop.gd" id="moving_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_far.webp" id="friend_far"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
@@ -29,9 +30,15 @@ _data = {
 editor_description = "The last of the four. She waves."
 script = ExtResource("moving_prop")
 
+[node name="FriendShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(33, -1.6)
+scale = Vector2(0.09, 0.0234)
+texture = ExtResource("contact_shadow")
+
 [node name="Friend" type="Sprite2D" parent="."]
 modulate = Color(0.72, 0.76, 0.9, 1)
-position = Vector2(33, -4)
+position = Vector2(33, -1.6)
 scale = Vector2(0.062, 0.062)
 texture = ExtResource("friend_far")
 centered = false

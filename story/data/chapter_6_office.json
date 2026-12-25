@@ -10,30 +10,30 @@
 		"time": "6:46"
 	},
 	"intro": [
-		{ "who": "archivist", "mood": "tired", "text": "An office. It looks for missing people." },
-		{ "who": "archivist", "mood": "think", "text": "This is where somebody says something about free pens." },
+		{ "who": "archivist", "mood": "tired", "text": "A detective office. It looks for missing people." },
+		{ "who": "archivist", "mood": "think", "text": "If the Photographer were here, she would ask for the free pens." },
 		{ "who": "archivist", "mood": "tired", "text": "..." },
-		{ "who": "archivist", "mood": "soft", "text": "There are four." }
+		{ "who": "archivist", "mood": "soft", "text": "There are four pens." }
 	],
 	"intro_again": [
 		{ "who": "archivist", "mood": "tired", "text": "Four pens." },
-		{ "who": "archivist", "mood": "soft", "text": "I counted them for her. She likes to know." }
+		{ "who": "archivist", "mood": "soft", "text": "I counted them for the Photographer. She would want to know." }
 	],
 	"spots": [
 		{
 			"id": "cal",
 			"label": "Calendar",
-			"archivist": "Every day is crossed out. Including tomorrow."
+			"archivist": "Every day is crossed out. Even tomorrow."
 		},
 		{
 			"id": "target",
 			"label": "Monthly target",
-			"archivist": "There is no number on it. Behind it is a pale square, where something else used to hang."
+			"archivist": "It covers a pale square on the wall. Something else used to hang there."
 		},
 		{
 			"id": "bin",
 			"label": "Waste bin",
-			"archivist": "A crayon drawing. It was folded first, very carefully. Then it was dropped."
+			"archivist": "A crayon drawing. She folded it carefully, and then she threw it away."
 		},
 		{
 			"id": "clock3",
@@ -43,16 +43,16 @@
 		{
 			"id": "win",
 			"label": "Window",
-			"archivist": "Nobody. Only chalk on the pavement. Squares. Her chair is turned towards them."
+			"archivist": "No children are left. Only a chalk hopscotch on the pavement. Her chair is turned towards it."
 		}
 	],
 	"shadow": {
 		"id": "shadow_office",
 		"label": "Small colleague",
 		"lines": [
-			{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "There is a child on the floor plan." },
-			{ "who": "archivist", "mood": "think", "text": "She has kept the hat." },
-			{ "who": "archivist", "mood": "soft", "text": "You would have liked this one." }
+			{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "There is a child under the desk." },
+			{ "who": "archivist", "mood": "think", "text": "She still has her paper hat." },
+			{ "who": "archivist", "mood": "soft", "text": "The Photographer would have liked this one." }
 		]
 	},
 	"game": {
@@ -69,8 +69,8 @@
 				"id": "file_screen",
 				"label": "Screen",
 				"lines": [
-					{ "who": "archivist", "mood": "tired", "text": "Missing. Found. Next. She was very good at this." },
-					{ "who": "archivist", "mood": "think", "text": "The floor is tiled. One. One. Two." }
+					{ "who": "archivist", "mood": "tired", "text": "Missing. Found. Next. She became very good at this job." },
+					{ "who": "archivist", "mood": "think", "text": "The floor has tiles. One foot. One foot. Two feet." }
 				]
 			},
 			{
@@ -86,7 +86,7 @@
 	"return_lines": [
 		{ "who": "photographer", "mood": "excited", "reaction": "laugh", "text": "You jumped." },
 		{ "who": "archivist", "mood": "shock", "text": "I did not." },
-		{ "who": "photographer", "mood": "happy", "text": "You did! On the tiles! One, one, two! I saw it from the door!" },
+		{ "who": "photographer", "mood": "happy", "text": "You did! Like hopscotch! One, one, two! I saw it from the door!" },
 		{ "who": "archivist", "mood": "tired", "text": "The floor is uneven." },
 		{ "who": "photographer", "mood": "soft", "text": "...Are there free pens?" },
 		{ "who": "archivist", "mood": "soft", "text": "Four." },
@@ -95,17 +95,17 @@
 	"board": [
 		{
 			"id": "question_0",
-			"question": "Nobody folds a drawing neatly and throws it away for fun. Which two photos show what she threw away, and what was put in its place?",
+			"question": "She threw something away, and hung something else in its place. Which two photos show that?",
 			"answer": ["bin", "target"],
-			"nudge": "One of them is covering a pale square on the wall.",
-			"second_nudge": "The drawing in the bin, and the frame that hangs over the pale square.",
+			"nudge": "One is in the bin. The other hangs on the wall.",
+			"second_nudge": "The waste bin, and the monthly target.",
 			"after": [
-				{ "who": "photographer", "mood": "tired", "text": "It wasn't a mistake, was it?" },
+				{ "who": "photographer", "mood": "tired", "text": "She didn't throw it away by accident, did she?" },
 				{ "who": "archivist", "mood": "soft", "text": "No. But she folded it first." },
 				{ "who": "photographer", "mood": "soft", "text": "Can we take it with us?" },
 				{ "who": "archivist", "mood": "soft", "text": "It is evidence. So, yes." },
 				{ "who": "photographer", "mood": "think", "text": "You're being nice to me." },
-				{ "who": "archivist", "mood": "think", "text": "I am being accurate." }
+				{ "who": "archivist", "mood": "think", "text": "I am only saying what is true." }
 			],
 			"after_suspect": "clockman"
 		}
@@ -117,8 +117,8 @@
 			"testimony": [
 				{ "who": "suspect", "text": "Sit. Or stand. It makes no difference." },
 				{ "who": "archivist", "mood": "think", "text": "You are very calm, for a suspect." },
-				{ "who": "suspect", "text": "I am accurate." },
-				{ "who": "archivist", "mood": "soft", "text": "I had a colleague who would have laughed at that." }
+				{ "who": "suspect", "text": "I only say what is true." },
+				{ "who": "archivist", "mood": "soft", "text": "My partner would have laughed at that." }
 			],
 			"statements": [
 				{
@@ -127,27 +127,27 @@
 				},
 				{
 					"text": "She thought about it, and she agreed with me.",
-					"reply": { "who": "archivist", "mood": "tired", "text": "She did. She agreed with everybody. It was quicker." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is true. She agreed with everybody, to get it over with." }
 				},
 				{
 					"text": "I never took anything out of her hands.",
-					"reply": { "who": "archivist", "mood": "think", "text": "True. He is very rarely wrong. She put it down herself." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. She let go of it herself." }
 				},
 				{ "text": "After that, she never looked out of the window again.", "is_untrue": true }
 			],
-			"statement_nudge": "He is exact about that day. He can only guess about every day after it.",
+			"statement_nudge": "He cannot know what she did after that day.",
 			"wrong_photo": "win",
 			"nudge": "He is wrong about where she was looking.",
-			"second_nudge": "Somebody did look up. Out of the window.",
+			"second_nudge": "The window. Her chair is turned towards it.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "Look at her chair." },
 				{ "who": "suspect", "text": "It is facing the window." },
-				{ "who": "archivist", "mood": "think", "text": "There are chalk squares down there. You can only see them from this chair." },
-				{ "who": "suspect", "text": "...The whole time?" },
+				{ "who": "archivist", "mood": "think", "text": "There is a chalk hopscotch down there. You can only see it from this chair." },
+				{ "who": "suspect", "text": "...She was looking at it the whole time?" },
 				{ "who": "archivist", "mood": "soft", "text": "The whole time." },
-				{ "who": "suspect", "text": "Then I never closed the window. I was only bad weather." },
-				{ "who": "archivist", "mood": "soft", "text": "I will write \"weather\"." },
-				{ "who": "archivist", "mood": "tired", "text": "This is where somebody laughs." }
+				{ "who": "suspect", "text": "Then I never made her stop. I was only bad weather." },
+				{ "who": "archivist", "mood": "soft", "text": "I will write that down. \"Weather.\"" },
+				{ "who": "archivist", "mood": "tired", "text": "My partner would laugh now." }
 			]
 		},
 		{
@@ -158,10 +158,10 @@
 				{ "who": "photographer", "mood": "tired", "text": "I bet it says that to everybody." },
 				{ "who": "suspect", "text": "I do! And I mean it for almost a minute!" },
 				{ "who": "archivist", "mood": "think", "text": "Tell us about her." },
-				{ "who": "suspect", "text": "I gave her a badge with her name on it! She treasured every single day with me." }
+				{ "who": "suspect", "text": "I gave her a badge with her name on it! She loved every single day with me." }
 			],
-			"question": "\"%s\" Which note says how she counted them?",
-			"quote": "She treasured every single day with me.",
+			"question": "\"%s\" Which note shows how she really felt about those days?",
+			"quote": "She loved every single day with me.",
 			"notes": [
 				{ "note": "cal", "is_right": true },
 				{
@@ -170,21 +170,21 @@
 				},
 				{
 					"note": "target",
-					"reply": { "who": "archivist", "mood": "tired", "text": "That is what was asked of her. Look for what she did with the days." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is about her target. We need a note about her days." }
 				}
 			],
-			"nudge": "It has a mark for every day.",
+			"nudge": "Look for something with a mark for every day.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "These are the days." },
-				{ "who": "suspect", "text": "They are... crossed out." },
-				{ "who": "photographer", "mood": "think", "text": "You cross out the ones you want to be over." },
-				{ "who": "suspect", "text": "Could you look inside my head? I have always wondered." },
+				{ "who": "archivist", "mood": "think", "text": "This is her calendar." },
+				{ "who": "suspect", "text": "Every day is... crossed out." },
+				{ "who": "photographer", "mood": "think", "text": "You cross out days when you want them to be over." },
+				{ "who": "suspect", "text": "Could you look inside my cup? I have always wondered what is in there." },
 				{ "who": "photographer", "mood": "tired", "text": "It's empty." },
 				{ "who": "suspect", "text": "I thought so. It echoes." },
 				{ "who": "photographer", "mood": "soft", "text": "That's all right. You can keep things in there now. Not guilty." },
 				{ "who": "archivist", "mood": "shock", "text": "That is my line." },
 				{ "who": "photographer", "mood": "soft", "text": "You looked tired." },
-				{ "who": "archivist", "mood": "soft", "text": "...That is everyone, then." },
+				{ "who": "archivist", "mood": "soft", "text": "...Then we have asked everyone." },
 				{ "who": "photographer", "mood": "happy", "text": "So nobody did it! Great! Case... case closed?" },
 				{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "There is one more room." }
 			]

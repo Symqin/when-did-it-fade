@@ -49,6 +49,11 @@ func hand_over_spots(new_parent: Control) -> Array[SpotButton]:
 
 # --- what only the corridor or the last room can do; see CorridorRoom and PresentRoom ---
 
+## Everybody who is in the room; the corridor shows their shadows.
+func receive_people(_people: Cast) -> void:
+	pass
+
+
 func show_progress(_number: int) -> void:
 	pass
 

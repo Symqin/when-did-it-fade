@@ -29,9 +29,9 @@ func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS if can_be_chosen else Control.MOUSE_FILTER_IGNORE
 	mouse_default_cursor_shape = (
 			Control.CURSOR_POINTING_HAND if can_be_chosen else Control.CURSOR_ARROW)
-	accessibility_name = photo.label
+	accessibility_name = tr(photo.label)
 	_view.photo = photo
-	_caption.text = photo.label
+	_caption.text = tr(photo.label)
 	if not can_be_chosen and names_the_room:
 		_caption.text += "\n" + photo.room_title
 

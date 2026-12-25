@@ -8,7 +8,7 @@ var id: StringName
 var title: String
 var question: String:
 	get:
-		return question if quote.is_empty() else question % tr(quote)
+		return question if quote.is_empty() else tr(question) % tr(quote)
 ## A sentence of the suspect that the question repeats at its %s, or empty.
 var quote := ""
 ## Shown at the first wrong answer.

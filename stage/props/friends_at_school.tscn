@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://stage/props/moving_prop.gd" id="moving_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_left.webp" id="friend_left"]
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_right.webp" id="friend_right"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
@@ -42,16 +43,28 @@ _data = {
 editor_description = "Two of the four are left, taking turns to hop."
 script = ExtResource("moving_prop")
 
+[node name="LeftShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(16, 0)
+scale = Vector2(0.11, 0.0286)
+texture = ExtResource("contact_shadow")
+
+[node name="RightShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(48, 0)
+scale = Vector2(0.11, 0.0286)
+texture = ExtResource("contact_shadow")
+
 [node name="Left" type="Sprite2D" parent="."]
 position = Vector2(16, 0)
-scale = Vector2(0.115, 0.115)
+scale = Vector2(0.14, 0.14)
 texture = ExtResource("friend_left")
 centered = false
 offset = Vector2(-84, -243)
 
 [node name="Right" type="Sprite2D" parent="."]
-position = Vector2(48, -2)
-scale = Vector2(0.115, 0.115)
+position = Vector2(48, 0)
+scale = Vector2(0.14, 0.14)
 texture = ExtResource("friend_right")
 centered = false
 offset = Vector2(-84, -243)

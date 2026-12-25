@@ -9,12 +9,12 @@
 		"time": "10:07"
 	},
 	"intro": [
-		{ "who": "archivist", "mood": "think", "text": "The window has not moved." },
-		{ "who": "photographer", "mood": "happy", "text": "Give it time! ...School! Quick, look like you did the reading." },
-		{ "who": "archivist", "mood": "tired", "text": "I did the reading." }
+		{ "who": "archivist", "mood": "think", "text": "The window is in the same place again." },
+		{ "who": "photographer", "mood": "happy", "text": "You and your windows! ...Look, a school! Quick, pretend we did our homework." },
+		{ "who": "archivist", "mood": "tired", "text": "I did mine." }
 	],
 	"intro_again": [
-		{ "who": "photographer", "mood": "think", "text": "Seventeenth. I knew that before I looked." },
+		{ "who": "photographer", "mood": "think", "text": "Seventeenth place. I knew that before I looked at the board." },
 		{ "who": "archivist", "mood": "think", "text": "So did I." },
 		{ "who": "photographer", "mood": "happy", "text": "See? We're getting good at this!" }
 	],
@@ -23,37 +23,37 @@
 			"id": "window2",
 			"label": "Window",
 			"photographer": "Hopping on one leg! In the middle of a lesson! Lucky things.",
-			"archivist": "Two of them. There used to be four."
+			"archivist": "Only two children are playing now. There used to be four."
 		},
 		{
 			"id": "rank",
 			"label": "Class ranking",
 			"photographer": "Seventeenth! That's almost sixteenth!",
-			"archivist": "It says \"me\", and the seven has a small tail. The teacher would have written a name."
+			"archivist": "It says \"17. me\", and the seven has a small tail. A teacher would have written a name."
 		},
 		{
 			"id": "chart",
 			"label": "Winners' steps",
 			"photographer": "A little staircase. For little winners!",
-			"archivist": "Three steps. There were more than three children."
+			"archivist": "There are only three steps, for a whole class of children."
 		},
 		{
 			"id": "desk",
 			"label": "Test paper",
 			"photographer": "Every answer filled in! And in the corner, a tiny hopscotch.",
-			"archivist": "Every answer is right. The mark was taken off for the hopscotch."
+			"archivist": "Every answer is right. She lost marks for drawing the hopscotch."
 		},
 		{
 			"id": "bag",
 			"label": "School bag",
 			"photographer": "Red bag, gold star. She has taste!",
-			"archivist": "It is packed. She was ready to leave all day."
+			"archivist": "It is already packed. She wanted to go home all day."
 		},
 		{
 			"id": "clock2",
 			"label": "Wall clock",
 			"photographer": "Seven minutes past ten. Is it time to play yet?",
-			"archivist": "Another hour. The same silence."
+			"archivist": "This clock has stopped too."
 		}
 	],
 	"shadow": {
@@ -61,7 +61,7 @@
 		"label": "Small number seventeen",
 		"lines": [
 			{ "who": "photographer", "mood": "think", "text": "Seventeen? Hopscotch doesn't go up to seventeen." },
-			{ "who": "archivist", "mood": "think", "text": "She has put her feet together. She is trying to take up less room." }
+			{ "who": "archivist", "mood": "think", "text": "She has put her feet together. She is trying to look as small as she can." }
 		]
 	},
 	"game": {
@@ -79,7 +79,7 @@
 				"label": "Fourth square",
 				"lines": [
 					{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "She's brilliant at this!" },
-					{ "who": "archivist", "mood": "think", "text": "Nobody is giving marks for it." }
+					{ "who": "archivist", "mood": "think", "text": "But nobody gives marks for this." }
 				]
 			},
 			{
@@ -90,22 +90,22 @@
 		]
 	},
 	"photos_done": [
-		{ "who": "archivist", "mood": "tired", "text": "Seven. Let me see. There is a corner of my cape in this one." },
+		{ "who": "archivist", "mood": "tired", "text": "Let me see the photos. The corner of my cape got into this one." },
 		{ "who": "photographer", "mood": "happy", "text": "Sorry! I'll cut it off. Nobody will know you were here." }
 	],
 	"board": [
 		{
 			"id": "question_0",
-			"question": "It is the same child as before, and she is making herself small. Which two photos show it: once a game, and once herself?",
+			"question": "She is trying to be small, and even her game is drawn small. Which two photos show that?",
 			"answer": ["desk", "shadow_classroom"],
-			"nudge": "One is drawn very small. One only shows when time stands still.",
-			"second_nudge": "The tiny hopscotch on her test, and the child in the last square.",
+			"nudge": "One has a tiny drawing in the corner. The other only appears when you press Freeze time.",
+			"second_nudge": "The test paper, and small number seventeen.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny hopscotch, and a tiny her!" },
-				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." },
-				{ "who": "photographer", "mood": "think", "text": "It's her, isn't it? The one on the form." },
-				{ "who": "archivist", "mood": "tired", "text": "Somebody is. And she is in every room." },
-				{ "who": "photographer", "mood": "happy", "text": "But she's only hiding! You said so yourself." },
+				{ "who": "archivist", "mood": "think", "text": "She did not want anyone to notice her." },
+				{ "who": "photographer", "mood": "think", "text": "It's her, isn't it? She's the one who is missing!" },
+				{ "who": "archivist", "mood": "tired", "text": "I think so. But she has been in every room so far." },
+				{ "who": "photographer", "mood": "happy", "text": "Then she's only hiding! You said so yourself." },
 				{ "who": "archivist", "mood": "think", "text": "...I did say that." }
 			]
 		}
@@ -117,36 +117,36 @@
 			"greeting": [
 				{ "who": "suspect", "text": "Stand up straight. Hm. Shorter than the last one. You came alone?" },
 				{ "who": "photographer", "mood": "happy", "text": "Alone? I brought my best friend!" },
-				{ "who": "suspect", "text": "I see one of you. I always count." },
+				{ "who": "suspect", "text": "I only see one person. I never count wrong." },
 				{ "who": "archivist", "mood": "tired", "text": "We will look around first." },
-				{ "who": "suspect", "text": "Everybody does. Mostly at themselves." }
+				{ "who": "suspect", "text": "Everybody does. Mostly they look at themselves." }
 			],
 			"testimony": [
 				{ "who": "suspect", "text": "Finished? You found eleven things. The last detective found twelve." },
-				{ "who": "photographer", "mood": "shock", "text": "There was a last detective?" },
-				{ "who": "archivist", "mood": "tired", "text": "Keep it talking." },
-				{ "who": "suspect", "text": "I only hold the tape. I never wrote a single thing about that child." }
+				{ "who": "photographer", "mood": "shock", "text": "There was a detective before us?" },
+				{ "who": "archivist", "mood": "tired", "text": "Never mind that. Let it talk." },
+				{ "who": "suspect", "text": "I only measure. I never wrote a single thing about that child." }
 			],
-			"question": "It never wrote a single thing about that child. Then who did? Which note shows it?",
+			"question": "Somebody wrote her place on the board. Which note shows who did it?",
 			"notes": [
 				{
 					"note": "chart",
-					"reply": { "who": "photographer", "mood": "think", "text": "That's only the staircase. Nobody wrote on that." }
+					"reply": { "who": "photographer", "mood": "think", "text": "That note is about the winners' steps. Nobody wrote anything there!" }
 				},
 				{ "note": "rank", "is_right": true },
 				{
 					"note": "desk",
-					"reply": { "who": "archivist", "mood": "think", "text": "A teacher wrote that mark. I want to know who wrote the other one." }
+					"reply": { "who": "archivist", "mood": "think", "text": "The teacher marked that test. We want to know who wrote on the board." }
 				}
 			],
-			"nudge": "Somebody wrote a number. Read what stands beside it.",
+			"nudge": "Read the last line of the class ranking.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "Somebody wrote \"17. me\"." },
+				{ "who": "archivist", "mood": "think", "text": "On the board it says \"17. me\"." },
 				{ "who": "suspect", "text": "Yes. Read it again. Is that my handwriting?" },
 				{ "who": "archivist", "mood": "think", "text": "...No. It is hers." },
-				{ "who": "suspect", "text": "I held the tape. She did the reading." },
+				{ "who": "suspect", "text": "I only measured. She was the one who compared." },
 				{ "who": "photographer", "mood": "think", "text": "Is that why the marks in the first room stop at seven?" },
-				{ "who": "suspect", "text": "At seven she asked how tall the others were. After that, nobody measured her for fun." },
+				{ "who": "suspect", "text": "At seven she began to ask how tall the others were. After that, being measured was no fun." },
 				{ "who": "archivist", "mood": "tired", "text": "Not guilty. Write that down." },
 				{ "who": "photographer", "mood": "happy", "text": "It has nice posture, though!" }
 			]

@@ -11,14 +11,14 @@
 		{ "who": "photographer", "mood": "excited", "reaction": "gasp", "text": "A stage! A real stage! Is my hat straight? Do I look all right?" },
 		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "There is nobody here." },
 		{ "who": "photographer", "mood": "happy", "text": "There could be! Smile, just in case." },
-		{ "who": "archivist", "mood": "think", "text": "You know where the steps are." },
+		{ "who": "archivist", "mood": "think", "text": "You walked straight to the steps. How did you know where they were?" },
 		{ "who": "photographer", "mood": "happy", "text": "All stages have steps!" },
-		{ "who": "archivist", "mood": "think", "text": "You did not look down." }
+		{ "who": "archivist", "mood": "think", "text": "You did not even look." }
 	],
 	"intro_again": [
 		{ "who": "photographer", "mood": "happy", "text": "My hat's straight. I didn't even have to ask!" },
 		{ "who": "archivist", "mood": "soft", "text": "It was straight last time." },
-		{ "who": "photographer", "mood": "think", "text": "...You looked?" }
+		{ "who": "photographer", "mood": "think", "text": "...You noticed?" }
 	],
 	"spots": [
 		{
@@ -37,24 +37,24 @@
 			"id": "photo_row",
 			"label": "Row of photos",
 			"photographer": "Nine photos, and she's smiling in all of them! What a pro.",
-			"archivist": "I laid one over the other. It is the same smile."
+			"archivist": "It is exactly the same smile in all nine."
 		},
 		{
 			"id": "snapshot",
 			"label": "Hidden snapshot",
 			"photographer": "Ooh, a secret one! Nobody said \"cheese\".",
-			"archivist": "Nobody told her it was being taken."
+			"archivist": "She did not know that somebody was taking her photo."
 		},
 		{
 			"id": "camera_box",
 			"label": "Empty camera box",
 			"photographer": "\"To our brightest smile.\" Aw. What a lovely present.",
-			"archivist": "The box is as old as the ninth photo. The camera is not in it."
+			"archivist": "She got the camera after the ninth photo. The box is empty, so she is using it."
 		},
 		{
 			"id": "clock_hall",
 			"label": "Hall clock",
-			"photographer": "Quarter past seven. Curtain up.",
+			"photographer": "Quarter past seven. The play begins!",
 			"archivist": "Everyone was looking at the stage. Nobody was looking at the time."
 		}
 	],
@@ -62,9 +62,9 @@
 		"id": "shadow_school_hall",
 		"label": "Laughing tree",
 		"lines": [
-			{ "who": "photographer", "mood": "happy", "text": "She's backstage! What's so funny back there?" },
+			{ "who": "photographer", "mood": "happy", "text": "She's backstage! What is she laughing at?" },
 			{ "who": "archivist", "mood": "think", "text": "I do not know. It is not in the programme." },
-			{ "who": "photographer", "mood": "soft", "text": "I'd have liked to hear it." }
+			{ "who": "photographer", "mood": "soft", "text": "I'd have liked to hear her laugh." }
 		]
 	},
 	"game": {
@@ -99,22 +99,22 @@
 		{
 			"id": "question_0",
 			"kind": "choice",
-			"question": "There are nine photos of her on that wall, and then none. Which note says why?",
+			"question": "There are nine photos of her on the wall, and then no more. Which note shows why?",
 			"options": [
 				{
 					"note": "photo_row",
-					"reply": { "who": "archivist", "mood": "think", "text": "That is what she did while she was in them. It is not why she stopped." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is about her smile. It does not say why the photos stopped." }
 				},
 				{ "note": "camera_box", "is_right": true },
 				{
 					"note": "programme",
-					"reply": { "who": "archivist", "mood": "think", "text": "She noticed everybody else. We are close. But it is not about photos." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is about the play. We need a note about photos." }
 				}
 			],
-			"nudge": "Somebody gave her a present. Look at what she did with it.",
+			"nudge": "Somebody gave her a present. After that, she took the photos herself.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "text": "Well, somebody has to take them!" },
-				{ "who": "archivist", "mood": "think", "text": "Yes. And nobody asks where that somebody is." },
+				{ "who": "archivist", "mood": "think", "text": "Yes. And then nobody notices that she is never in one." },
 				{ "who": "photographer", "mood": "excited", "text": "Behind the camera! Obviously!" }
 			]
 		},
@@ -123,16 +123,16 @@
 			"after_suspect": "applause",
 			"cutscene": "snapshot",
 			"kind": "choice",
-			"question": "Two photos of the same girl, on the same evening. One smile was for us. The other was not. What gives it away?",
+			"question": "In one photo she smiles for the audience. In the other she really laughs. What shows the difference?",
 			"photos": ["photo_row", "snapshot"],
 			"options": [
 				{
 					"text": "Her mouth",
-					"reply": { "who": "archivist", "mood": "think", "text": "The mouth is the same in both. A mouth can be told to smile." }
+					"reply": { "who": "archivist", "mood": "think", "text": "The mouth is the same in both. You can make a mouth smile." }
 				},
 				{
 					"text": "Her hair",
-					"reply": { "who": "archivist", "mood": "think", "text": "Not a hair is different. I checked." }
+					"reply": { "who": "archivist", "mood": "think", "text": "Her hair is the same in both. I checked." }
 				},
 				{
 					"text": "Her costume",
@@ -140,10 +140,10 @@
 				},
 				{ "text": "Her eyes", "is_right": true }
 			],
-			"nudge": "Look for the part of a smile that nobody can practise.",
+			"nudge": "Look for the part of a smile that nobody can fake.",
 			"after": [
-				{ "who": "photographer", "mood": "think", "text": "They're shut. She's laughing so hard that she can't even see." },
-				{ "who": "archivist", "mood": "think", "text": "In the other nine she is watching us. She is checking whether we like it." },
+				{ "who": "photographer", "mood": "think", "text": "Her eyes are shut. She's laughing so hard that she can't even see!" },
+				{ "who": "archivist", "mood": "think", "text": "In the other nine her eyes are open. She is checking whether people like her." },
 				{ "who": "photographer", "mood": "excited", "text": "Well, I do! I like all ten!" },
 				{ "who": "archivist", "mood": "think", "text": "Yes. You would." },
 				{ "who": "photographer", "mood": "think", "text": "Who took this one?" },
@@ -158,38 +158,38 @@
 			"testimony": [
 				{ "who": "suspect", "text": "There she is! The star! Turn to me, sweetheart. A little to the left. Lovely!" },
 				{ "who": "photographer", "mood": "excited", "text": "Like this?" },
-				{ "who": "suspect", "text": "You have not lost it!" },
+				{ "who": "suspect", "text": "You are still so good at it!" },
 				{ "who": "archivist", "mood": "think", "text": "You have met?" },
-				{ "who": "photographer", "mood": "happy", "text": "Never! It just has a friendly face. Lamp. Face." }
+				{ "who": "photographer", "mood": "happy", "text": "Never! It just looks friendly. For a lamp!" }
 			],
 			"statements": [
 				{ "text": "She was at her happiest up here, in my light.", "is_untrue": true },
 				{
 					"text": "I only ever clapped. Is clapping a crime?",
-					"reply": { "who": "archivist", "mood": "tired", "text": "It is not a crime. I looked it up." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is true. Clapping is not a crime. I checked." }
 				},
 				{
-					"text": "I cannot see what I am not pointing at. That is simply how a lamp works.",
-					"reply": { "who": "photographer", "mood": "happy", "text": "That's true! That's just lamps for you." }
+					"text": "I cannot see what I am not shining on. That is simply how a lamp works.",
+					"reply": { "who": "photographer", "mood": "happy", "text": "That's true! Lamps are like that." }
 				},
 				{
 					"text": "She never once asked me to stop.",
-					"reply": { "who": "archivist", "mood": "tired", "reaction": "grumble", "text": "That one is true. I checked it twice, because I did not like it." }
+					"reply": { "who": "archivist", "mood": "tired", "reaction": "grumble", "text": "That is true. I checked it twice, because I did not like it." }
 				}
 			],
-			"statement_nudge": "It knows what it did. It is only guessing how she felt.",
+			"statement_nudge": "A lamp cannot know how she felt.",
 			"wrong_photo": "snapshot",
 			"also_fits": ["shadow_school_hall"],
-			"nudge": "It cannot see what it is not pointing at. Look there.",
-			"second_nudge": "The smile that nobody was meant to see.",
+			"nudge": "Look for a photo that was taken where the lamp did not shine.",
+			"second_nudge": "The photo of her laughing backstage.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "This was taken in the dark. Behind you." },
+				{ "who": "archivist", "mood": "think", "text": "This photo was taken in the dark. Behind you." },
 				{ "who": "suspect", "text": "Behind me? But there is nothing behind me." },
 				{ "who": "archivist", "mood": "soft", "text": "There was a girl. She was laughing." },
 				{ "who": "suspect", "text": "Without me?" },
-				{ "who": "photographer", "mood": "soft", "text": "It's not your fault. You're very bright. You have to be pointed somewhere." },
+				{ "who": "photographer", "mood": "soft", "text": "It's not your fault. A lamp can only shine one way." },
 				{ "who": "suspect", "text": "Then who was she smiling at, all those evenings?" },
-				{ "who": "photographer", "mood": "happy", "text": "Everybody! That's the job. If you smile first, nobody asks." },
+				{ "who": "photographer", "mood": "happy", "text": "Everybody! If you smile first, nobody asks." },
 				{ "who": "archivist", "mood": "shock", "reaction": "what", "text": "Asks what?" },
 				{ "who": "photographer", "mood": "excited", "reaction": "gasp", "text": "...Ooh, look, a trapdoor!" },
 				{ "who": "archivist", "mood": "soft", "text": "Not guilty. Write it down. Please." }

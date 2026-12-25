@@ -77,6 +77,7 @@ var _moving_parts: Array[Node] = []
 @onready var _course := WalkCourse.new(top_speed)
 @onready var _figure: Node2D = %Figure
 @onready var _figure_size := _figure.scale
+@onready var _head: Node2D = $Figure/Drawing/Head
 @onready var _face: Face = %Face
 @onready var _animations: AnimationPlayer = %AnimationPlayer
 @onready var _tree: AnimationTree = %AnimationTree
@@ -89,7 +90,8 @@ func _ready() -> void:
 	_course.arrived.connect(arrived.emit)
 	_course.stopping.connect(_tree.set.bind(
 			&"parameters/Stop/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE))
-	_cycle_length = _measure_walk_cycle()
+	_cycle_length = _figure_size.y * WalkCourse.measure_cycle(
+			_animations.get_animation(&"walk"), str(get_path_to(%FootLeft)))
 	_swinging.assign(find_children("*", "SwingingChain"))
 	_moving_parts = find_children("*").filter(
 			func(part: Node) -> bool: return part.has_method(&"set_time_rate"))
@@ -158,7 +160,7 @@ func be_quiet() -> void:
 ## ends the earlier one, so waiting never hangs.
 func walk_to(x: float) -> void:
 	_course.finish()
-	var target := clampf(x, StageView.MIN_X, StageView.MAX_X)
+	var target := clampf(x, WalkCourse.MIN_X, WalkCourse.MAX_X)
 	if not visible:
 		# Nobody sees the way, and time does not pass for those who are not present.
 		place_at(target)
@@ -177,6 +179,16 @@ func place_at(x: float) -> void:
 	_apply()
 	for chain in _swinging:
 		chain.settle()
+
+
+## For the shadow on a wall: 1 looks to the right, -1 to the left, and between is turning round.
+func turned() -> float:
+	return _figure.scale.x / _figure_size.x
+
+
+## For the shadow on a wall: where the head is, in room units from the place of the character.
+func head_place() -> Vector2:
+	return to_local(_head.global_position)
 
 
 # --- only for the stage ---
@@ -234,14 +246,3 @@ func _take_posture() -> void:
 		_posture_change.xfade_time = _POSTURE_SECONDS.get(wanted, _usual_change_time)
 		_posture_change_left = _posture_change.xfade_time
 		_tree.set(&"parameters/Posture/transition_request", String(wanted))
-
-
-## Read from the animation, so that planted feet hold however it is edited: in the first
-## half of the walk the left foot stands on the floor and the body passes over it.
-func _measure_walk_cycle() -> float:
-	var walk := _animations.get_animation(&"walk")
-	var foot := NodePath(str(get_path_to(%FootLeft)) + ":position:x")
-	var track := walk.find_track(foot, Animation.TYPE_BEZIER)
-	var way := (walk.bezier_track_interpolate(track, 0.0)
-			- walk.bezier_track_interpolate(track, walk.length / 2.0))
-	return absf(way) * 2.0 * _figure_size.y / walk.length

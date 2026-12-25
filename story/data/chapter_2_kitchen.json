@@ -8,15 +8,15 @@
 		"time": "5:30"
 	},
 	"intro": [
-		{ "who": "photographer", "mood": "happy", "text": "Mm! Something is baking. Something was baking." },
-		{ "who": "archivist", "mood": "tired", "text": "The window is in the same place." },
-		{ "who": "photographer", "mood": "happy", "text": "Windows usually are." },
-		{ "who": "archivist", "mood": "think", "text": "It was raining here." },
+		{ "who": "photographer", "mood": "happy", "text": "Mm! I smell biscuits! Somebody was baking in here." },
+		{ "who": "archivist", "mood": "tired", "text": "The window is in the same place as in the last room." },
+		{ "who": "photographer", "mood": "happy", "text": "So? It's a window!" },
+		{ "who": "archivist", "mood": "think", "text": "It has been raining here." },
 		{ "who": "photographer", "mood": "excited", "reaction": "laugh", "text": "Then it's lucky you brought your umbrella!" },
 		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "I always bring it." }
 	],
 	"intro_again": [
-		{ "who": "photographer", "mood": "happy", "text": "Mm! Something is baking. Something was baking." },
+		{ "who": "photographer", "mood": "happy", "text": "Mm! I smell biscuits! Somebody was baking in here." },
 		{ "who": "archivist", "mood": "think", "text": "You said that last time." },
 		{ "who": "photographer", "mood": "think", "text": "It smelled better last time." }
 	],
@@ -25,40 +25,40 @@
 			"id": "shoes_on_cupboard",
 			"label": "Red shoes on the cupboard",
 			"photographer": "Running shoes! On top of a cupboard! What are you doing up there, sillies?",
-			"archivist": "The laces are tied very neatly. Small hands did that."
+			"archivist": "The laces are tied very neatly. A child did that."
 		},
 		{
 			"id": "wet_window",
 			"label": "Wet window",
-			"photographer": "Blue sky! The drops are just sitting there. Lazy!",
-			"archivist": "They are not falling any more. They are only left over."
+			"photographer": "Blue sky! There are only a few drops left on the glass.",
+			"archivist": "The rain has stopped. These drops are only left over."
 		},
 		{
 			"id": "chair",
 			"label": "Chair",
 			"photographer": "A chair, right by the cupboard. Somebody had a plan!",
-			"archivist": "There are two small footprints on the seat. From up there, she could reach it."
+			"archivist": "There are two small footprints on the seat. She stood on it to reach the top of the cupboard."
 		},
 		{
 			"id": "fridge_note",
 			"label": "Note on the fridge",
-			"photographer": "\"When it stops raining.\" See? It's a promise!",
-			"archivist": "It does not say who decides that it has stopped."
+			"photographer": "It says \"When it stops raining.\" So she was promised she could go out!",
+			"archivist": "But it does not say who decides when the rain has stopped."
 		},
 		{
 			"id": "clock_kitchen",
 			"label": "Oven clock",
 			"photographer": "Half past five! Biscuit o'clock.",
-			"archivist": "The biscuits were done at four."
+			"archivist": "The biscuits were ready at four. At half past five she was still waiting."
 		}
 	],
 	"shadow": {
 		"id": "shadow_kitchen",
 		"label": "Small climber",
 		"lines": [
-			{ "who": "photographer", "mood": "happy", "text": "She made it! Now she puts them on, and then out she goes!" },
-			{ "who": "archivist", "mood": "think", "text": "She is not taking them down." },
-			{ "who": "photographer", "mood": "think", "text": "She's not?" }
+			{ "who": "photographer", "mood": "happy", "text": "She's got her shoes! Now she'll put them on and go out to play!" },
+			{ "who": "archivist", "mood": "think", "text": "No. She is putting them back." },
+			{ "who": "photographer", "mood": "think", "text": "Putting them back?" }
 		]
 	},
 	"game": {
@@ -90,13 +90,13 @@
 	"board": [
 		{
 			"id": "question_0",
-			"question": "The laces were tied by small hands. Which two photos show whose, and how she got up there?",
+			"question": "Which two photos show who took the shoes down, and how she reached them?",
 			"answer": ["shadow_kitchen", "chair"],
-			"nudge": "She only holds still when everything else does. And she is standing on something.",
-			"second_nudge": "The small climber, and the chair she stood on.",
+			"nudge": "She only appears when you press Freeze time. And she is standing on something.",
+			"second_nudge": "The small climber, and the chair.",
 			"after": [
-				{ "who": "photographer", "mood": "think", "text": "So she got them down, all by herself. And then she put them back?" },
-				{ "who": "archivist", "mood": "think", "text": "Yes. By then she had stopped asking." }
+				{ "who": "photographer", "mood": "think", "text": "So she got her shoes down all by herself, and then she put them back?" },
+				{ "who": "archivist", "mood": "think", "text": "Yes. By then she had stopped asking if she could go out." }
 			]
 		}
 	],
@@ -108,24 +108,24 @@
 				{ "who": "suspect", "text": "Oh, come in, come in, you will get wet! Shoes off, dear." },
 				{ "who": "photographer", "mood": "happy", "text": "It's lovely and sunny out!" },
 				{ "who": "suspect", "text": "For now, dear. For now." },
-				{ "who": "archivist", "mood": "tired", "reaction": "grumble", "text": "We are asking the questions." }
+				{ "who": "archivist", "mood": "tired", "reaction": "grumble", "text": "We would like to ask some questions." }
 			],
 			"statements": [
 				{
 					"text": "Those shoes are perfectly safe up there, dear.",
-					"reply": { "who": "archivist", "mood": "tired", "text": "No, that one is true. Those shoes have never been safer in their lives." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is true. Nobody wears them, so of course they are safe." }
 				},
 				{ "text": "She cannot go out yet, dear. It is still raining.", "is_untrue": true },
 				{
 					"text": "I only asked her to wait a little.",
-					"reply": { "who": "archivist", "mood": "think", "text": "That is true. It only ever asked for a little." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. It asked her to wait a little. Every single time." }
 				},
 				{
 					"text": "I would never, ever want her to be sad.",
-					"reply": { "who": "archivist", "mood": "think", "text": "No. I believe that one. That is what makes it difficult." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. It really did not want her to be sad." }
 				}
 			],
-			"statement_nudge": "Three of these are kind. One of them is only about the sky.",
+			"statement_nudge": "Look at the window. Then read them again.",
 			"notes": [
 				{ "note": "wet_window", "is_right": true },
 				{
@@ -134,19 +134,19 @@
 				},
 				{
 					"note": "fridge_note",
-					"reply": { "who": "archivist", "mood": "tired", "text": "A fair complaint. But it is not about the weather." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is about who decides. We need a note about the rain itself." }
 				}
 			],
-			"nudge": "Look for the drops.",
-			"second_nudge": "The window. The drops are on it, and none are falling.",
+			"nudge": "Look for the note about the rain.",
+			"second_nudge": "The wet window. The rain has already stopped.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "It stopped raining at half past five." },
-				{ "who": "suspect", "text": "Did it? I never closed myself to check." },
+				{ "who": "suspect", "text": "Did it? I was open the whole time, so I never noticed." },
 				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair, putting them back." },
 				{ "who": "suspect", "text": "She did not cry, you know. She said, \"It is fine. It might rain again.\" I was so proud of her." },
 				{ "who": "photographer", "mood": "think", "text": "That's a very grown-up thing to say." },
 				{ "who": "suspect", "text": "She was seven." },
-				{ "who": "suspect", "text": "I gave her one of my own to carry, so that she would never be caught out again." },
+				{ "who": "suspect", "text": "I gave her one of my umbrellas to carry, so that she would never get wet again." },
 				{ "who": "photographer", "mood": "think", "text": "That was... kind of you." },
 				{ "who": "suspect", "text": "Thank you, dear. Nobody ever says so." },
 				{ "who": "archivist", "mood": "think", "text": "It was kind. That is what I will write. Next room." }

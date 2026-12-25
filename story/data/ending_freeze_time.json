@@ -1,15 +1,15 @@
 {
 	"wall_color": "#c9c0b0",
 	"decision": [
-		{ "who": "photographer", "mood": "happy", "text": "Or! We could just not. We could go back to the little train." },
+		{ "who": "photographer", "mood": "happy", "text": "Or we could just not finish it! We could go back to the room with the little train." },
 		{ "who": "archivist", "mood": "tired", "text": "...If you like." }
 	],
 	"card_first_room_again": { "title": "Childhood room", "subtitle": "Chapter 1, again" },
 	"first_room_again": [
 		{ "who": "photographer", "mood": "excited", "reaction": "hey", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
-		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone is missing. We were asked for the hour." },
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone is missing. We have to find out what time they were last seen." },
 		{ "who": "photographer", "mood": "happy", "text": "Was it always this pale in here?" },
-		{ "who": "photographer", "mood": "think", "text": "Weren't there four of them outside?" },
+		{ "who": "photographer", "mood": "think", "text": "Weren't there four children outside?" },
 		{ "who": "archivist", "mood": "tired", "text": "I do not remember." },
 		{ "who": "archivist", "mood": "tired", "text": "It is fine. Take your photo." },
 		{ "who": "photographer", "mood": "soft", "text": "One." }

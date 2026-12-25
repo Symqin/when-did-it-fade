@@ -15,7 +15,7 @@
 					"text": "Ask her about the bear",
 					"lines": [
 						{ "who": "photographer", "mood": "happy", "text": "You said she slept on that side. How did you know?" },
-						{ "who": "archivist", "mood": "think", "text": "The fur was worn." },
+						{ "who": "archivist", "mood": "think", "text": "The fur was worn on that side." },
 						{ "who": "photographer", "mood": "happy", "text": "You're good!" },
 						{ "who": "archivist", "mood": "tired", "text": "I have had practice." }
 					]
@@ -69,16 +69,16 @@
 					{ "who": "archivist", "mood": "soft", "text": "That was not the whole answer." }
 				],
 				"cheer": [
-					{ "who": "archivist", "mood": "think", "text": "Anything you like." },
+					{ "who": "archivist", "mood": "think", "text": "\"Anything you like, he can't hear you.\"" },
 					{ "who": "photographer", "mood": "think", "text": "What?" },
-					{ "who": "archivist", "mood": "soft", "text": "The bear with no ears. I understood it in the kitchen." }
+					{ "who": "archivist", "mood": "soft", "text": "Your joke about the bear. I understood it in the kitchen." }
 				]
 			},
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
 				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
-				{ "who": "photographer", "mood": "happy", "text": "It matters if it's out of seventeen!" },
-				{ "who": "archivist", "mood": "think", "text": "Nobody wrote down who was first. Only who was \"me\"." }
+				{ "who": "photographer", "mood": "happy", "text": "It matters if there were only seventeen!" },
+				{ "who": "archivist", "mood": "think", "text": "The board does not say who came first. It only says \"me\"." }
 			],
 			"choices": [
 				{
@@ -108,21 +108,21 @@
 				"after": "kitchen",
 				"ask": [
 					{ "who": "photographer", "mood": "think", "text": "You still have that umbrella." },
-					{ "who": "archivist", "mood": "tired", "text": "I tried to put it down in there. I counted instead." }
+					{ "who": "archivist", "mood": "tired", "text": "I tried to leave it behind. I could not." }
 				],
 				"cheer": [
-					{ "who": "photographer", "mood": "happy", "text": "Your yellow thing matched the stage light!" },
-					{ "who": "archivist", "mood": "soft", "text": "You are the first to say anything matches it." }
+					{ "who": "photographer", "mood": "happy", "text": "Your yellow umbrella matched the stage light!" },
+					{ "who": "archivist", "mood": "soft", "text": "You are the first to say that it matches anything." }
 				]
 			},
 			"lines": [
-				{ "who": "archivist", "mood": "tired", "text": "You were very good in there." },
+				{ "who": "archivist", "mood": "tired", "text": "You were very good at smiling in there." },
 				{ "who": "photographer", "mood": "happy", "reaction": "thanks", "text": "Thank you! I..." },
 				{ "who": "archivist", "mood": "tired", "text": "It was not a compliment." },
 				{ "who": "photographer", "mood": "think", "text": "Oh." },
 				{ "who": "archivist", "mood": "think", "text": "Who gave you that camera?" },
 				{ "who": "photographer", "mood": "happy", "text": "Somebody said, \"Here, you take them.\" So I did! It was a present." },
-				{ "who": "archivist", "mood": "think", "text": "And after that, who took you?" },
+				{ "who": "archivist", "mood": "think", "text": "And after that, who took photos of you?" },
 				{ "who": "photographer", "mood": "tired", "text": "...Nobody asked." }
 			],
 			"choices": [
@@ -132,7 +132,7 @@
 					"lines": [
 						{ "who": "archivist", "mood": "think", "text": "You smiled at that lamp before you knew who it was." },
 						{ "who": "photographer", "mood": "happy", "text": "That's called being friendly." },
-						{ "who": "archivist", "mood": "tired", "text": "When do you stop?" },
+						{ "who": "archivist", "mood": "tired", "text": "When do you stop smiling?" },
 						{ "who": "photographer", "mood": "tired", "text": "...When somebody else starts." }
 					]
 				},
@@ -141,9 +141,9 @@
 					"text": "Offer to take her picture",
 					"lines": [
 						{ "who": "photographer", "mood": "happy", "text": "Your turn! Say cheese!" },
-						{ "who": "archivist", "mood": "shock", "text": "You always go around me." },
-						{ "who": "photographer", "mood": "think", "text": "You never smile! It ruins the light." },
-						{ "who": "archivist", "mood": "tired", "text": "Then save me for the last one." }
+						{ "who": "archivist", "mood": "shock", "text": "You always keep me out of your photos." },
+						{ "who": "photographer", "mood": "think", "text": "You never smile! It makes the photo gloomy." },
+						{ "who": "archivist", "mood": "tired", "text": "Then keep the last photo for me." }
 					]
 				}
 			]
@@ -153,11 +153,11 @@
 				{ "who": "photographer", "mood": "tired", "text": "You didn't have to shout." },
 				{ "who": "archivist", "mood": "tired", "text": "I did not shout." },
 				{ "who": "photographer", "mood": "tired", "text": "You did it quietly. It's worse." },
-				{ "who": "archivist", "mood": "think", "text": "Every room, you find the one nice thing and stand in front of the rest." },
-				{ "who": "photographer", "mood": "shock", "text": "And you find the one sad thing and write it down in ink!" },
+				{ "who": "archivist", "mood": "think", "text": "In every room you show me one nice thing, so that I will not look at the rest." },
+				{ "who": "photographer", "mood": "shock", "text": "And you find one sad thing and write it down in ink!" },
 				{ "who": "archivist", "mood": "tired", "text": "In pencil." },
-				{ "who": "photographer", "mood": "cry", "text": "Somebody has to like it here!" },
-				{ "who": "archivist", "mood": "cry", "text": "And somebody has to stay awake!" },
+				{ "who": "photographer", "mood": "cry", "text": "Somebody has to see the good things!" },
+				{ "who": "archivist", "mood": "cry", "text": "And somebody has to see the truth!" },
 				{ "who": "photographer", "mood": "tired", "text": "...I'm going on ahead." }
 			],
 			"is_left_alone": true,
@@ -166,7 +166,7 @@
 					"value": "sorry",
 					"text": "Say sorry to the empty corridor",
 					"lines": [
-						{ "who": "archivist", "mood": "soft", "text": "I am sorry that I count." },
+						{ "who": "archivist", "mood": "soft", "text": "I am sorry. I always notice the sad things first." },
 						{ "who": "archivist", "mood": "tired", "text": "..." },
 						{ "who": "archivist", "mood": "think", "text": "She has left her camera on the floor." }
 					]
@@ -176,7 +176,7 @@
 					"text": "Walk on in silence",
 					"lines": [
 						{ "who": "archivist", "mood": "tired", "text": "..." },
-						{ "who": "archivist", "mood": "think", "text": "One pair of shoes is very loud." },
+						{ "who": "archivist", "mood": "think", "text": "It is very quiet with only one person walking." },
 						{ "who": "archivist", "mood": "think", "text": "She has left her camera on the floor." }
 					]
 				}
@@ -192,11 +192,11 @@
 			"echo": {
 				"after": "school_hall",
 				"ask": [
-					{ "who": "photographer", "mood": "soft", "text": "You asked me when I stop. Smiling." },
+					{ "who": "photographer", "mood": "soft", "text": "You asked me when I stop smiling." },
 					{ "who": "archivist", "mood": "soft", "text": "You may stop in there, if you like." }
 				],
 				"cheer": [
-					{ "who": "photographer", "mood": "happy", "text": "You said to save you for the last one." },
+					{ "who": "photographer", "mood": "happy", "text": "You said to keep the last photo for you." },
 					{ "who": "archivist", "mood": "tired", "text": "I did say that." }
 				]
 			},
@@ -204,7 +204,7 @@
 				{ "who": "photographer", "mood": "happy", "text": "Last one! I've never been in there. Never seen it in my life." },
 				{ "who": "archivist", "mood": "think", "text": "You have not looked at the door yet." },
 				{ "who": "photographer", "mood": "think", "text": "Does it have to be tonight?" },
-				{ "who": "archivist", "mood": "soft", "text": "It has been tonight for a long time." }
+				{ "who": "archivist", "mood": "soft", "text": "We have put it off for a long time." }
 			],
 			"choices": [
 				{

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_right.webp" id="friend_right"]
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_jump.webp" id="friend_jump"]
 [ext_resource type="Texture2D" path="res://assets/art/props/friend_clap.webp" id="friend_clap"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
@@ -103,6 +104,30 @@ _data = {
 [node name="FriendsOutside" type="Node2D"]
 editor_description = "Four children with a skipping rope. Their feet stand on the origin."
 script = ExtResource("moving_prop")
+
+[node name="WaitingShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(68, 0.6)
+scale = Vector2(0.15, 0.039)
+texture = ExtResource("contact_shadow")
+
+[node name="LeftShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(7, 0.6)
+scale = Vector2(0.15, 0.039)
+texture = ExtResource("contact_shadow")
+
+[node name="JumperShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(27.5, 0.6)
+scale = Vector2(0.15, 0.039)
+texture = ExtResource("contact_shadow")
+
+[node name="RightShadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(48, 0.6)
+scale = Vector2(0.15, 0.039)
+texture = ExtResource("contact_shadow")
 
 [node name="Waiting" type="Sprite2D" parent="."]
 position = Vector2(68, 0)
