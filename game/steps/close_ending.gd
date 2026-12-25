@@ -13,6 +13,11 @@ extends StoryStep
 @export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_pencil_seconds := 0.75
 @export_range(0.0, 5.0, 0.01, "suffix:s") var after_pencil_seconds := 0.5
 @export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_drawing_seconds := 0.7
+## From picking the drawing up to walking away with it.
+@export_range(0.0, 5.0, 0.01, "suffix:s") var pick_up_seconds := 0.55
+## From lifting the drawing to the board until it hangs, and until she lets go.
+@export_range(0.0, 5.0, 0.01, "suffix:s") var pin_seconds := 0.6
+@export_range(0.0, 5.0, 0.01, "suffix:s") var let_go_seconds := 0.45
 ## How long she looks at the finished drawing before the last card.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var look_at_drawing_seconds := 3.2
 
@@ -24,6 +29,7 @@ var _woman: Actor
 @onready var _at_the_curtain: Marker2D = %AtTheCurtain
 @onready var _at_the_pencil: Marker2D = %AtThePencil
 @onready var _at_the_drawing: Marker2D = %AtTheDrawing
+@onready var _at_the_board: Marker2D = %AtTheBoard
 @onready var _looking_at_the_wall: Marker2D = %LookingAtTheWall
 
 
@@ -58,6 +64,7 @@ func _open_curtain() -> void:
 	Sound.set_chapter_mood(0)
 	Sound.restart_music()
 	Sound.enter_room(story.chapters[0].room)
+	_woman.pose = Actor.Pose.PULL
 	await stage.open_curtain()
 	_woman.pose = Actor.Pose.NONE
 	await ui.say(_text.curtain_open)
@@ -79,12 +86,27 @@ func _give_drawing_a_face() -> void:
 	await _walk_to(_at_the_drawing)
 	await _bend_down(bend_to_drawing_seconds)
 	var strokes := await ui.draw_face()
-	set_surroundings(_text.heading, _text.wall_color)
+	ui.hide_panel()
+	stage.show_floor_drawing(false)
+	_woman.hold(true)
 	_woman.pose = Actor.Pose.NONE
+	await wait(pick_up_seconds)
+	await _pin_up(strokes)
+
+
+## She carries the drawing to the board; the player's lines are seen when it hangs there.
+func _pin_up(strokes: Array[PackedVector2Array]) -> void:
+	await _walk_to(_at_the_board)
+	_woman.pose = Actor.Pose.REACH
+	await wait(pin_seconds)
+	set_surroundings(_text.heading, _text.wall_color)
 	stage.pin_drawing(strokes)
+	_woman.hold(false)
 	Sound.play(Sound.Effect.PIN)
 	# The hour was never found, but time runs again.
 	Sound.set_clock_ticking(true)
+	await wait(let_go_seconds)
+	_woman.pose = Actor.Pose.NONE
 
 
 func _finish() -> void:

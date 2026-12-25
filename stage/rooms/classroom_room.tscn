@@ -82,3 +82,8 @@ offset_top = 62
 offset_right = 560
 offset_bottom = 172
 id = &"window2"
+
+[node name="SecondHand" parent="."]
+visible = true
+position = Vector2(206.1, 32)
+scale = Vector2(0.95, 0.95)

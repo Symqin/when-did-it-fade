@@ -14,7 +14,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 0.7, 0.9, 1.1, 1.35, 2.1, 2.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.015, -0.02, 0.03, -0.02, 0.025, -0.015, -0.04, -0.015]
+"values": [0.0113, 0.0045, 0.072, 0.0045, 0.0653, 0.0113, -0.0225, 0.0113]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -508,6 +508,18 @@ tracks/39/keys = {
 "update": 0,
 "values": [-0.7200000000000001]
 }
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Figure/Skeleton/Body/Pelvis/Chest:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -96)]
+}
 
 [sub_resource type="Animation" id="Animation_0by1t"]
 step = 0.05
@@ -841,7 +853,7 @@ tracks/27/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [68.0]
+"values": [80.0]
 }
 tracks/28/type = "value"
 tracks/28/imported = false
@@ -865,7 +877,7 @@ tracks/29/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [68.0]
+"values": [80.0]
 }
 tracks/30/type = "value"
 tracks/30/imported = false
@@ -930,7 +942,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.65, 3.3, 4.95, 6.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0051, 0.0074, -0.0051, -0.0074, 0.0051]
+"values": [0.0082, 0.0119, -0.0082, -0.0119, 0.0082]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -942,7 +954,19 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.65, 3.3, 4.95, 6.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.076, -0.09040000000000001, -0.10400000000000001, -0.0896, -0.076]
+"values": [-0.0739, -0.0905, -0.1061, -0.0895, -0.0739]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Figure/Skeleton/Body/Pelvis/Chest:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.7, 3.3, 4.7, 5.0, 6.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -96), Vector2(0, -100), Vector2(0, -100), Vector2(0, -96), Vector2(0, -100), Vector2(0, -100), Vector2(0, -96)]
 }
 
 [sub_resource type="Animation" id="Animation_ravr4"]
@@ -1085,7 +1109,7 @@ tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(9, 10)]
+"values": [Vector2(28, 6)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
@@ -1109,7 +1133,7 @@ tracks/13/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-41, 41)]
+"values": [Vector2(-62, 84)]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
@@ -1157,7 +1181,7 @@ tracks/17/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/18/type = "value"
 tracks/18/imported = false
@@ -1205,7 +1229,7 @@ tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
@@ -1217,7 +1241,7 @@ tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/23/type = "value"
 tracks/23/imported = false
@@ -1334,7 +1358,7 @@ tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
 tracks/7/path = NodePath("Figure/Targets/FootLeft:rotation")
-tracks/7/interp = 2
+tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.37, 0.74, 1.11, 1.48, 1.85, 2.22, 4.4),
@@ -1368,7 +1392,7 @@ tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
 tracks/10/path = NodePath("Figure/Targets/FootRight:rotation")
-tracks/10/interp = 2
+tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.37, 0.74, 1.11, 1.48, 1.85, 2.22, 4.4),
@@ -3182,7 +3206,7 @@ tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(9, 10)]
+"values": [Vector2(28, 6)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
@@ -3206,7 +3230,7 @@ tracks/13/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-41, 41)]
+"values": [Vector2(-62, 84)]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
@@ -3254,7 +3278,7 @@ tracks/17/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/18/type = "value"
 tracks/18/imported = false
@@ -3302,7 +3326,7 @@ tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
@@ -3314,7 +3338,7 @@ tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/23/type = "value"
 tracks/23/imported = false
@@ -3655,7 +3679,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.175, 0.35, 0.525, 0.7, 0.875, 1.05, 1.225, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.09000000000000001, -0.068, -0.09000000000000001, -0.112, -0.09000000000000001, -0.068, -0.09000000000000001, -0.112, -0.09000000000000001]
+"values": [-0.09, -0.0526, -0.09, -0.1274, -0.09, -0.0526, -0.09, -0.1274, -0.09]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3981,10 +4005,10 @@ tracks/0/path = NodePath("Figure/Skeleton/Body:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06, 0.28, 0.5, 0.56, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -252.29999), Vector2(0, -270.3), Vector2(0, -252.29999), Vector2(0, -270.3), Vector2(0, -252.29999)]
+"values": [Vector2(0, -249), Vector2(0, -251), Vector2(0, -266), Vector2(0, -249), Vector2(0, -251), Vector2(0, -266), Vector2(0, -249)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3996,7 +4020,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.1, 0.135, 0.1, 0.065, 0.1]
+"values": [0.1, 0.13, 0.1, 0.07, 0.1]
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
@@ -4006,7 +4030,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(50, -0.18, 0, 0.15, -37.2, -74, -0.15, 37.2, 0.18, 0, 50, -0.18, 0, 0.18, 0),
+"points": PackedFloat32Array(68, -0.05, 16.8, 0.1667, -56, -100, -0.1667, 56, 0.1667, -56, 68, -0.1667, 56, 0.05, -16.8),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 tracks/3/type = "bezier"
@@ -4016,21 +4040,20 @@ tracks/3/path = NodePath("Figure/Targets/FootLeft:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(-29, -0.07, -23.1, 0.1, 0, -29, -0.1, 0, 0.07, -23.1, -71, -0.1, 0, 0.1, 0, -29, -0.07, -23.1, 0.1, 0),
-"times": PackedFloat32Array(0, 0.5, 0.75, 1)
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-32, -0.05, -3.0141, 0.0233, 1.4066, -29, -0.0233, -0, 0.0967, 0, -29, -0.0967, -0, 0.0467, 0, -51.8346, -0.0467, 8.6901, 0.0333, -6.2072, -73.16, -0.0333, 2.1694, 0.0333, -2.1694, -77, -0.0333, -0, 0.0533, 0, -49.16, -0.0533, -7.6413, 0.0467, 6.6861, -32, -0.0467, -2.8131, 0.05, 3.0141),
+"times": PackedFloat32Array(0, 0.07, 0.36, 0.5, 0.6, 0.7, 0.86, 1)
 }
-tracks/4/type = "value"
+tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Figure/Targets/FootLeft:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.625, 0.75, 0.875, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 0.28, 0.0, -0.28, 0.0]
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-0.2, -0.05, -0.0321, 0.0233, 0.015, 0, -0.0233, -0, 0.0967, 0, 0, -0.0967, -0, 0.0467, 0, 0.42, -0.0467, -0.067, 0.0267, 0.0383, 0.5, -0.0267, -0, 0.0533, 0, 0.12, -0.0533, 0.1318, 0.0467, -0.1153, -0.24, -0.0467, -0, 0.04, 0, -0.2, -0.04, -0.0257, 0.05, 0.0321),
+"times": PackedFloat32Array(0, 0.07, 0.36, 0.5, 0.58, 0.74, 0.88, 1)
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -4044,17 +4067,16 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(-24.6, -24)]
 }
-tracks/6/type = "value"
+tracks/6/type = "bezier"
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/path = NodePath("Figure/Reaches/LegLeft:bend")
-tracks/6/interp = 2
+tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-1.0]
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-0.35, -0.05, -0, 0.0333, 0, -0.6, -0.0333, -0, 0.05, 0, -0.4, -0.05, -0, 0.05, 0, -0.4, -0.05, -0, 0.04, 0, -0.8, -0.04, 0.0743, 0.0533, -0.0991, -1, -0.0533, -0, 0.0667, 0, -0.75, -0.0667, -0.126, 0.04, 0.0756, -0.35, -0.04, -0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.1, 0.25, 0.4, 0.52, 0.68, 0.88, 1)
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -4076,7 +4098,7 @@ tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(-62, -0.15, 37.2, 0.18, 0, 62, -0.18, 0, 0.15, -37.2, -62, -0.15, 37.2, 0.18, 0),
+"points": PackedFloat32Array(-76, -0.05, 16.8, 0.1667, -56, 92, -0.1667, 56, 0.1667, -56, -76, -0.1667, 56, 0.05, -16.8),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 tracks/9/type = "bezier"
@@ -4086,21 +4108,20 @@ tracks/9/path = NodePath("Figure/Targets/FootRight:position:y")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(-20, -0.1, 0, 0.07, -23.1, -62, -0.1, 0, 0.1, 0, -20, -0.07, -23.1, 0.1, 0, -20, -0.1, 0, 0.07, -23.1),
-"times": PackedFloat32Array(0, 0.25, 0.5, 1)
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-42.8346, -0.05, 9.3108, 0.0333, -6.2072, -64.16, -0.0333, 2.1694, 0.0333, -2.1694, -68, -0.0333, -0, 0.0533, 0, -40.16, -0.0533, -7.6413, 0.0467, 6.6861, -23, -0.0467, -2.8131, 0.0233, 1.4066, -20, -0.0233, -0, 0.0967, 0, -20, -0.0967, -0, 0.0467, 0, -42.8346, -0.0467, 8.6901, 0.05, -9.3108),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.36, 0.5, 0.57, 0.86, 1)
 }
-tracks/10/type = "value"
+tracks/10/type = "bezier"
 tracks/10/imported = false
 tracks/10/enabled = true
 tracks/10/path = NodePath("Figure/Targets/FootRight:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.28, 0.0, -0.28, 0.0, 0.0]
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.42, -0.05, -0.0717, 0.0267, 0.0383, 0.5, -0.0267, -0, 0.0533, 0, 0.12, -0.0533, 0.1318, 0.0467, -0.1153, -0.24, -0.0467, -0, 0.04, 0, -0.2, -0.04, -0.0257, 0.0233, 0.015, 0, -0.0233, -0, 0.0967, 0, 0, -0.0967, -0, 0.0467, 0, 0.42, -0.0467, -0.067, 0.05, 0.0717),
+"times": PackedFloat32Array(0, 0.08, 0.24, 0.38, 0.5, 0.57, 0.86, 1)
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -4114,17 +4135,16 @@ tracks/11/keys = {
 "update": 0,
 "values": [Vector2(28.599998, -24)]
 }
-tracks/12/type = "value"
+tracks/12/type = "bezier"
 tracks/12/imported = false
 tracks/12/enabled = true
 tracks/12/path = NodePath("Figure/Reaches/LegRight:bend")
-tracks/12/interp = 2
+tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-1.0]
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-0.7333, -0.05, 0.1667, 0.0067, -0.0222, -0.8, -0.0067, 0.0137, 0.0533, -0.1099, -1, -0.0533, -0, 0.0667, 0, -0.75, -0.0667, -0.126, 0.04, 0.0756, -0.35, -0.04, -0, 0.0333, 0, -0.6, -0.0333, -0, 0.05, 0, -0.4, -0.05, -0, 0.05, 0, -0.4, -0.05, -0, 0.0333, 0, -0.7333, -0.0333, 0.1111, 0.05, -0.1667),
+"times": PackedFloat32Array(0, 0.02, 0.18, 0.38, 0.5, 0.6, 0.75, 0.9, 1)
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -4136,7 +4156,7 @@ tracks/13/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-132, 56), Vector2(-78, 78), Vector2(-61, 58), Vector2(-78, 78), Vector2(-132, 56)]
+"values": [Vector2(-134, 54), Vector2(-88, 76), Vector2(-46, 56), Vector2(-88, 76), Vector2(-134, 54)]
 }
 tracks/14/type = "value"
 tracks/14/imported = false

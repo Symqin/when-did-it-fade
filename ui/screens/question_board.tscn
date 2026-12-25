@@ -101,6 +101,34 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="Detectives" type="HBoxContainer" parent="Padding/Parts/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="PhotographerPaper" type="PanelContainer" parent="Padding/Parts/Foot/Detectives"]
+custom_minimum_size = Vector2(170, 180)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = -0.03
+theme_type_variation = &"PortraitPaper"
+
+[node name="PhotographerFace" parent="Padding/Parts/Foot/Detectives/PhotographerPaper" instance=ExtResource("3_portrait")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ArchivistPaper" type="PanelContainer" parent="Padding/Parts/Foot/Detectives"]
+custom_minimum_size = Vector2(170, 180)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = 0.022
+theme_type_variation = &"PortraitPaper"
+
+[node name="ArchivistFace" parent="Padding/Parts/Foot/Detectives/ArchivistPaper" instance=ExtResource("3_portrait")]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="Buttons" type="HBoxContainer" parent="Padding/Parts/Foot"]
 layout_mode = 2
 theme_override_constants/separation = 14

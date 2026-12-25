@@ -41,6 +41,7 @@ func apply_layout(layout: ScreenLayout) -> void:
 	# Beside the words the name stands on their first line.
 	_name_tag.size_flags_vertical = SIZE_SHRINK_CENTER if layout.is_stacked else SIZE_SHRINK_BEGIN
 	_portrait_paper.custom_minimum_size = layout.portrait_size
+	_portrait_paper.offset_transform_scale = Vector2.ONE * layout.portrait_zoom
 	_line.custom_minimum_size.y = layout.words_min_height
 
 

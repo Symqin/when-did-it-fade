@@ -20,6 +20,13 @@ var is_mouth_talking := false:
 		is_mouth_talking = value
 		_show_mouth()
 
+## Set by the animation "speak": 1 is the mouth as it is drawn, less is half closed.
+var mouth_opening := 1.0:
+	set(value):
+		mouth_opening = value
+		mouth.scale.y = _mouth_height * value
+		mouth.position.y = _mouth_top + mouth.texture.get_height() * _mouth_height * (1.0 - value) / 2.0
+
 var _time_rate := 1.0
 var _until_blink := randf_range(1.0, 3.0)
 var _speech_left := 0.0
@@ -29,6 +36,8 @@ var _last_feeling: StringName
 
 @onready var _blinking: AnimationPlayer = $Blinking
 @onready var _speaking: AnimationPlayer = $Speaking
+@onready var _mouth_height := mouth.scale.y
+@onready var _mouth_top := mouth.position.y
 
 
 func _process(delta: float) -> void:
@@ -38,7 +47,7 @@ func _process(delta: float) -> void:
 			_blink()
 	else:
 		_until_blink -= delta * _time_rate
-		if _until_blink < 0.0:
+		if _until_blink < 0.0 and expressions.closed_eyes.has(mood):
 			_blink()
 	if _speech_left > 0.0:
 		_speech_left -= delta * _time_rate
@@ -82,6 +91,13 @@ func be_quiet() -> void:
 	_speech_left = 0.0
 	_speaking.stop()
 	is_mouth_talking = false
+	mouth_opening = 1.0
+
+
+## Called by the blink when the lids come down.
+func close_eyes() -> void:
+	if expressions.closed_eyes.has(mood):
+		eyes.texture = expressions.closed_eyes[mood]
 
 
 ## Called by the blink while the eyes are closed.

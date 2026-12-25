@@ -193,10 +193,10 @@ func show_corridor_progress(number: int) -> void:
 		(_room as CorridorRoom).show_progress(number)
 
 
-## The drawing with the crossed-out face, lying on the floor.
-func show_floor_drawing() -> void:
+## The drawing with the crossed-out face, lying on the floor until somebody takes it.
+func show_floor_drawing(is_shown := true) -> void:
 	if _room is PresentRoom:
-		(_room as PresentRoom).show_floor_drawing()
+		(_room as PresentRoom).show_floor_drawing(is_shown)
 
 
 ## Draws the curtain aside; daylight grows over the room and the kite appears. Await it.
@@ -216,7 +216,7 @@ func remove_pencil() -> void:
 		(_room as PresentRoom).remove_pencil()
 
 
-## Takes the drawing off the floor and pins it, with the player's lines, to the board.
+## Pins the drawing, with the player's lines, to the board.
 ## Strokes are in the drawing's own units (300 x 210).
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
 	if _room is PresentRoom:

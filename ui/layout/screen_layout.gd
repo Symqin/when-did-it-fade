@@ -27,6 +27,10 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 
 @export_group("Papers")
 @export var portrait_size := Vector2(92, 97)
+## The faces of the detectives beside a question; small screens have no room for them.
+@export var shows_listeners := true
+## The portrait may stand out of the bar by this factor, so that its feeling can be read.
+@export_range(1.0, 2.0, 0.05) var portrait_zoom := 1.6
 ## Room for the longest line of dialogue, so that the paper keeps its height.
 @export_range(40.0, 300.0) var words_min_height := 94.0
 @export var detective_face := Vector2(64, 64)

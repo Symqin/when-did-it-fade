@@ -39,6 +39,11 @@ unique_name_in_owner = true
 position = Vector2(368, 386)
 gizmo_extents = 24.0
 
+[node name="AtTheBoard" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(266, 386)
+gizmo_extents = 24.0
+
 [node name="LookingAtTheWall" type="Marker2D" parent="."]
 unique_name_in_owner = true
 position = Vector2(356, 386)

@@ -12,7 +12,7 @@ content_margin_left = 20.0
 content_margin_top = 12.0
 content_margin_right = 20.0
 content_margin_bottom = 12.0
-bg_color = Color(0.24, 0.25, 0.32, 1)
+bg_color = Color(0.16, 0.16, 0.22, 0.6)
 corner_radius_top_left = 0
 corner_radius_top_right = 0
 corner_radius_bottom_right = 0
@@ -219,6 +219,7 @@ _data = {
 [node name="PhoneScreen" type="PanelContainer"]
 theme_override_styles/panel = SubResource("room")
 script = ExtResource("script")
+shows_the_room = true
 has_opening_sound = false
 
 [node name="Middle" type="CenterContainer" parent="."]

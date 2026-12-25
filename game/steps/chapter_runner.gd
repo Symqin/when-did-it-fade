@@ -14,6 +14,7 @@ var _chapter: Chapter
 
 @onready var _door: StandingPlaces = %Door
 @onready var _first_places: StandingPlaces = %FirstPlaces
+@onready var _places_by_room: Node = %PlacesByRoom
 @onready var _questioning_places: StandingPlaces = %QuestioningPlaces
 
 
@@ -22,7 +23,7 @@ func perform() -> StringName:
 	ui.hide_panel()
 	await ui.title_card(
 			_chapter.short_title(), _chapter.number_title(), card_seconds, _prepare_room)
-	await detectives.walk_all(_first_places.by_actor())
+	await detectives.walk_all(_places_to_stop().by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, -1)
 	var photos_taken := _photos_of_this_room().size()
 	# The ending "Freeze time" has already said the greeting of the first room.
@@ -102,3 +103,9 @@ func _photos_of_this_room() -> Array[Photo]:
 	var ids := _chapter.photo_ids()
 	return story.find_photos(GameState.photos.filter(
 			func(id: StringName) -> bool: return id in ids))
+
+
+## Where nothing that can be photographed is covered.
+func _places_to_stop() -> StandingPlaces:
+	var own := _places_by_room.get_node_or_null(_chapter.room.to_pascal_case()) as StandingPlaces
+	return own if own != null else _first_places

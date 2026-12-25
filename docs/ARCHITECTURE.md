@@ -34,6 +34,11 @@ drawings, sounds and fonts, `tests` the checks.
 | how a suspect looks or enters | `stage/suspects/<name>.tscn` |
 | the eyes when a feeling has just come up | `peak_eyes` in `*_expressions.tres`, `peaks` in `ui/portraits/*_face.tscn` |
 | how mouths move while talking | `stage/characters/speaking.tres`, pictures in `*_expressions.tres` |
+| the eyes in the middle of a blink | `closed_eyes` in `*_expressions.tres` |
+| how fast a posture is taken | `_POSTURE_SECONDS` in `stage/actor.gd` |
+| the hands of a suspect | animations `rest` and `talk` of the node Hands in `stage/suspects/*.tscn` |
+| where the detectives stop in a room | PlacesByRoom in `game/steps/chapter_runner.tscn` |
+| the second hand and the dust | SecondHand and Dust in `stage/rooms/*_room.tscn` |
 | how every suspect leaves | `stage/suspects/leaving.tres` |
 | the pencil line around things to press | `stage/rooms/pencil_frame.gdshader`, colours in `spot_theme.tres` |
 | the kite, the pinned drawing | `stage/props/*.tscn` |

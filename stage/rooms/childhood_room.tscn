@@ -81,3 +81,8 @@ offset_top = 248
 offset_right = 521
 offset_bottom = 382
 id = &"shadow_childhood_room"
+
+[node name="SecondHand" parent="."]
+visible = true
+position = Vector2(178, 152.1)
+scale = Vector2(1, 1)

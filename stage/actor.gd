@@ -10,7 +10,7 @@ signal arrived
 ## A foot touched the ground.
 signal stepped
 
-enum Pose { NONE, AIM, THINK, REACH, STARTLE, SAD, BEND }
+enum Pose { NONE, AIM, THINK, REACH, STARTLE, SAD, BEND, PULL }
 
 const PHOTOGRAPHER := &"photographer"
 const ARCHIVIST := &"archivist"
@@ -19,7 +19,14 @@ const WOMAN := &"woman"
 const _POSE_ANIMATIONS: Dictionary[Pose, StringName] = {
 	Pose.AIM: &"aim", Pose.THINK: &"think", Pose.REACH: &"reach",
 	Pose.STARTLE: &"startle", Pose.SAD: &"sad",
-	Pose.BEND: &"bend",
+	Pose.BEND: &"bend", Pose.PULL: &"pull",
+}
+## Seconds it takes to get into a posture: a shock is quick, grief is slow. All others take
+## the time that is set in the AnimationTree.
+const _POSTURE_SECONDS: Dictionary[StringName, float] = {
+	&"startle": 0.16, &"mood_shock": 0.18, &"reach": 0.42, &"think": 0.42, &"bend": 0.5,
+	&"pull": 0.9,
+	&"sad": 0.75, &"mood_cry": 0.6, &"mood_tired": 0.6, &"mood_soft": 0.45,
 }
 const _LONGEST_FRAME := 0.05
 ## Turning around is not worth it for a shorter way, in room units.
@@ -42,6 +49,9 @@ const _LISTEN_SPEED := 2.2
 @export_range(20.0, 400.0, 1.0) var top_speed := 120.0
 ## How much of the posture of a mood is lost in a walk.
 @export_range(0.0, 1.0, 0.01) var posture_lost_in_walk := 0.6
+
+## What this character can carry; every hand has its own drawing of it.
+@export var held_things: Array[CanvasItem] = []
 
 ## Changing the pose blends softly into it.
 var pose := Pose.NONE
@@ -70,8 +80,9 @@ var _moving_parts: Array[Node] = []
 @onready var _face: Face = %Face
 @onready var _animations: AnimationPlayer = %AnimationPlayer
 @onready var _tree: AnimationTree = %AnimationTree
-@onready var _posture_change_time: float = (
-		(_tree.tree_root as AnimationNodeBlendTree).get_node(&"Posture").xfade_time)
+@onready var _posture_change: AnimationNodeTransition = (
+		(_tree.tree_root as AnimationNodeBlendTree).get_node(&"Posture"))
+@onready var _usual_change_time := _posture_change.xfade_time
 
 
 func _ready() -> void:
@@ -119,6 +130,12 @@ func set_time_rate(rate: float) -> void:
 func set_mood(mood: StringName) -> void:
 	if _face.expressions.has(mood):
 		_face.change_to(mood)
+
+
+## Carries something, or puts it down.
+func hold(is_holding: bool) -> void:
+	for thing in held_things:
+		thing.visible = is_holding
 
 
 ## The feeling the character has when nothing is going on.
@@ -173,7 +190,7 @@ func enter_at(x: float) -> void:
 	place_at(x)
 	_take_posture()
 	# The change from the last posture is over before anybody sees it.
-	_tree.advance(_posture_change_time)
+	_tree.advance(_posture_change.xfade_time)
 	show()
 
 
@@ -212,7 +229,8 @@ func _take_posture() -> void:
 		wanted = _POSE_ANIMATIONS[pose]
 	if wanted != _posture:
 		_posture = wanted
-		_posture_change_left = _posture_change_time
+		_posture_change.xfade_time = _POSTURE_SECONDS.get(wanted, _usual_change_time)
+		_posture_change_left = _posture_change.xfade_time
 		_tree.set(&"parameters/Posture/transition_request", String(wanted))
 
 

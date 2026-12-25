@@ -93,8 +93,8 @@ func show_corridor_progress(number: int) -> void:
 	events.append("corridor %d" % number)
 
 
-func show_floor_drawing() -> void:
-	events.append("floor drawing")
+func show_floor_drawing(is_shown := true) -> void:
+	events.append("floor drawing" if is_shown else "drawing taken")
 
 
 func open_curtain() -> void:

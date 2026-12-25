@@ -10,7 +10,9 @@ const ARRIVAL_SPEED := 16.0
 ## The character slows down when the target is nearer than top speed divided by this.
 const BRAKING := 5.0
 ## How many times per second a turn would fit, from one side to the other and back.
-const TURN_SPEED := 9.0
+const TURN_SPEED := 11.0
+## The narrowest a figure gets in a turn. Any less looks like a needle.
+const NARROWEST := 0.42
 
 var x := 0.0
 var velocity := 0.0
@@ -66,7 +68,7 @@ func advance(delta: float, facing: int) -> void:
 ## Horizontal size of the paper figure: 1 or -1 seen in full, smaller during a turn.
 func paper_width() -> float:
 	var side := -1.0 if turn < 0.0 else 1.0
-	return side * maxf(0.16, sin(absf(turn) * PI / 2.0))
+	return side * maxf(NARROWEST, sin(absf(turn) * PI / 2.0))
 
 
 ## The part of the remaining way to go in this frame; the same at any frame rate.

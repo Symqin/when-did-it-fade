@@ -4,6 +4,7 @@ extends Node2D
 ##
 ## How they stand, sway, talk and come in is made in the scenes: pictures, bones and the
 ## animations idle, loose_parts, habit, talk and enter, which the AnimationTree adds up.
+## The hands have a player of their own: everybody has other gestures, "rest" and "talk".
 
 signal entered
 
@@ -12,12 +13,17 @@ signal entered
 ## Everybody starts at another moment of their idle animations, up to this many seconds.
 @export_range(0.0, 60.0, 1.0, "suffix:s") var latest_start := 40.0
 
-var is_talking := false
+var is_talking := false:
+	set(value):
+		if value != is_talking:
+			is_talking = value
+			_hands.play(&"talk" if value else &"rest")
 
 var _time_rate := 1.0
 var _talk_amount := 0.0
 
 @onready var _animations: AnimationTree = %AnimationTree
+@onready var _hands: AnimationPlayer = %Hands
 @onready var _leave_player: AnimationPlayer = %LeavePlayer
 
 
@@ -25,6 +31,7 @@ func _ready() -> void:
 	_animations.active = true
 	_animations.animation_finished.connect(_on_animation_finished)
 	_animations.set(&"parameters/Start/seek_request", randf() * latest_start)
+	_hands.advance(randf() * _hands.current_animation_length)
 
 
 func _process(delta: float) -> void:
@@ -53,6 +60,7 @@ func leave() -> void:
 func set_time_rate(rate: float) -> void:
 	_time_rate = rate
 	_animations.set(&"parameters/Time/scale", rate)
+	_hands.speed_scale = rate
 
 
 func _on_animation_finished(animation: StringName) -> void:

@@ -42,6 +42,7 @@ func open(screen: OverlayScreen) -> void:
 	else:
 		Motion.fade_in(self, APPEAR_SECONDS)
 	_screens.append(screen)
+	_wall.visible = not screen.shows_the_room
 	screen.show()
 	KeyboardFocus.give(screen.first_focus())
 
@@ -69,6 +70,7 @@ func close(screen: OverlayScreen) -> void:
 		return
 	if is_open():
 		_screens.back().show()
+		_wall.visible = not _screens.back().shows_the_room
 	else:
 		hide()
 		page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED

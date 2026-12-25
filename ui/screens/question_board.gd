@@ -19,6 +19,9 @@ var _keeps_reply_place := true
 @onready var _suspect_paper: Control = %SuspectPaper
 @onready var _suspect_face: Portrait = %SuspectFace
 @onready var _reply: Label = %Reply
+@onready var _detectives: Control = %Detectives
+@onready var _photographer_face: Portrait = %PhotographerFace
+@onready var _archivist_face: Portrait = %ArchivistFace
 
 
 func _ready() -> void:
@@ -28,6 +31,7 @@ func _ready() -> void:
 func apply_layout(layout: ScreenLayout) -> void:
 	_keeps_reply_place = not layout.is_stacked
 	_suspect_paper.custom_minimum_size = layout.board_face_size
+	_detectives.visible = layout.shows_listeners
 	_reply.reparent(_middle if layout.has_reply_below else _foot, false)
 	# Below the cards it is as wide as they are, so that a long answer breaks its lines.
 	_reply.size_flags_horizontal = SIZE_FILL if layout.has_reply_below else SIZE_SHRINK_CENTER
@@ -45,6 +49,8 @@ func fill(question: Question, photos: Array[Photo]) -> void:
 	if _suspect_paper.visible:
 		_suspect_face.show_face(question.suspect_id)
 	_show_reply("")
+	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"excited")
+	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"think")
 	_lay_out(photos)
 	# The first focus would scroll to a card before the cards have found their places.
 	_scroll.set_deferred(&"scroll_vertical", 0)
@@ -58,6 +64,8 @@ func _lay_out(_photos: Array[Photo]) -> void:
 ## A detective answers, and the Archivist adds her hint.
 func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
 	Sound.play(Sound.Effect.WRONG)
+	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"think")
+	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
 	var hint := _asked.nudge
 	var archivist := DialoguePanel.NAMES[DialogueLine.ARCHIVIST]
 	if speaker == DialogueLine.ARCHIVIST:
@@ -69,6 +77,8 @@ func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
 
 func _accept() -> void:
 	Sound.play(Sound.Effect.RIGHT)
+	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"happy")
+	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"soft")
 	solved.emit()
 
 

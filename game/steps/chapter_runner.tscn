@@ -6,6 +6,12 @@
 [ext_resource type="PackedScene" path="res://game/places/first_places.tscn" id="first_places_tscn"]
 [ext_resource type="Script" path="res://game/places/standing_places.gd" id="standing_places_gd"]
 [ext_resource type="Script" path="res://game/places/standing_place.gd" id="standing_place_gd"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_kitchen.webp" id="room_kitchen"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_classroom.webp" id="room_classroom"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_hall.webp" id="room_hall"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="room_station"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="room_office"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present"]
 
 [node name="ChapterRunner" type="Node"]
 script = ExtResource("chapter_runner_gd")
@@ -16,6 +22,82 @@ unique_name_in_owner = true
 
 [node name="FirstPlaces" parent="." instance=ExtResource("first_places_tscn")]
 unique_name_in_owner = true
+
+[node name="PlacesByRoom" type="Node" parent="."]
+unique_name_in_owner = true
+editor_description = "Where the detectives stop in a room when the usual places would cover something. Named like the room, in PascalCase."
+
+[node name="RoomKitchen" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomKitchen" index="0"]
+texture = ExtResource("room_kitchen")
+
+[node name="Photographer" parent="PlacesByRoom/RoomKitchen" index="1"]
+position = Vector2(400, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomKitchen" index="2"]
+position = Vector2(306, 386)
+
+[node name="RoomClassroom" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomClassroom" index="0"]
+texture = ExtResource("room_classroom")
+
+[node name="Photographer" parent="PlacesByRoom/RoomClassroom" index="1"]
+position = Vector2(382, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomClassroom" index="2"]
+position = Vector2(288, 386)
+
+[node name="RoomHall" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomHall" index="0"]
+texture = ExtResource("room_hall")
+
+[node name="Photographer" parent="PlacesByRoom/RoomHall" index="1"]
+position = Vector2(402, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomHall" index="2"]
+position = Vector2(304, 386)
+
+[node name="RoomStation" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomStation" index="0"]
+texture = ExtResource("room_station")
+
+[node name="Photographer" parent="PlacesByRoom/RoomStation" index="1"]
+position = Vector2(506, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomStation" index="2"]
+position = Vector2(428, 386)
+
+[node name="RoomOffice" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomOffice" index="0"]
+texture = ExtResource("room_office")
+
+[node name="Photographer" parent="PlacesByRoom/RoomOffice" index="1"]
+position = Vector2(338, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomOffice" index="2"]
+position = Vector2(212, 386)
+
+[node name="RoomPresent" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
+visible = false
+
+[node name="RoomGuide" parent="PlacesByRoom/RoomPresent" index="0"]
+texture = ExtResource("room_present")
+
+[node name="Photographer" parent="PlacesByRoom/RoomPresent" index="1"]
+position = Vector2(478, 386)
+
+[node name="Archivist" parent="PlacesByRoom/RoomPresent" index="2"]
+position = Vector2(392, 386)
 
 [node name="QuestioningPlaces" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -32,3 +114,10 @@ position = Vector2(104, 386)
 gizmo_extents = 24.0
 script = ExtResource("standing_place_gd")
 actor_id = "archivist"
+
+[editable path="PlacesByRoom/RoomKitchen"]
+[editable path="PlacesByRoom/RoomClassroom"]
+[editable path="PlacesByRoom/RoomHall"]
+[editable path="PlacesByRoom/RoomStation"]
+[editable path="PlacesByRoom/RoomOffice"]
+[editable path="PlacesByRoom/RoomPresent"]

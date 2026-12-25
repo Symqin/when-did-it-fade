@@ -14,6 +14,8 @@ extends Control
 @onready var _kite: Kite = %Kite
 @onready var _child_shadow: ChildShadow = %ChildShadow
 @onready var _spots: Control = %Spots
+@onready var _second_hand: SecondHand = %SecondHand
+@onready var _dust: CPUParticles2D = %Dust
 @onready var _look_player: AnimationPlayer = %LookPlayer
 
 
@@ -24,6 +26,8 @@ func _ready() -> void:
 ## 1 is normal speed, 0 stops everything that moves by itself.
 func set_time_rate(rate: float) -> void:
 	_kite.set_time_rate(rate)
+	_second_hand.set_time_rate(rate)
+	_dust.speed_scale = rate
 
 
 ## The kite turns pale like the people while time is frozen.

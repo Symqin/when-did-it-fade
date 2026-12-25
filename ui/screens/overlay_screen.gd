@@ -11,6 +11,8 @@ signal settings_requested
 @export var closes_with_escape := false
 ## The screen below comes back when this one is closed.
 @export var lies_over_others := false
+## The picture stays visible around it.
+@export var shows_the_room := false
 @export var has_opening_sound := true
 @export var opening_sound: Sound.Effect = Sound.Effect.PAPER_OPEN
 

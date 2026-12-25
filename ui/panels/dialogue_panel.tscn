@@ -22,7 +22,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
+offset_transform_scale = Vector2(1.6, 1.6)
 offset_transform_rotation = -0.035
+offset_transform_pivot_ratio = Vector2(0.15, 0.95)
 theme_type_variation = &"PortraitPaper"
 
 [node name="Portrait" parent="Head/PortraitPaper" instance=ExtResource("2_portrait")]

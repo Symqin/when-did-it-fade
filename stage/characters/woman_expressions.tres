@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_think.webp" id="talk_think"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_mouth_talk_tired.webp" id="talk_tired"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_soft_peak.webp" id="peak_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_closed.webp" id="closed"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/woman_eyes_closed_cry.webp" id="closed_cry"]
 [ext_resource type="Script" path="res://stage/characters/expressions.gd" id="11_mevp0"]
 
 [resource]
@@ -29,6 +31,13 @@ eyes = Dictionary[StringName, Texture2D]({
 })
 peak_eyes = Dictionary[StringName, Texture2D]({
 &"soft": ExtResource("peak_soft")
+})
+closed_eyes = Dictionary[StringName, Texture2D]({
+&"cry": ExtResource("closed_cry"),
+&"shock": ExtResource("closed"),
+&"soft": ExtResource("closed"),
+&"think": ExtResource("closed"),
+&"tired": ExtResource("closed")
 })
 mouths = Dictionary[StringName, Texture2D]({
 &"cry": ExtResource("9_d8j0y"),

@@ -29,8 +29,8 @@ func _exit_tree() -> void:
 	pencil_arrived.emit()
 
 
-func show_floor_drawing() -> void:
-	_floor_drawing.show()
+func show_floor_drawing(is_shown: bool) -> void:
+	_floor_drawing.visible = is_shown
 
 
 ## Await it.
@@ -53,5 +53,4 @@ func remove_pencil() -> void:
 
 ## Strokes are in the units of the drawing (300 x 210).
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
-	_floor_drawing.hide()
 	_pinned_drawing.pin(strokes)
