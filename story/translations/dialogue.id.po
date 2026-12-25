@@ -1948,7 +1948,7 @@ msgid "Row of photos"
 msgstr "Deretan foto"
 
 msgid "Hidden snapshot"
-msgstr "Foto tersembunyi"
+msgstr "Foto rahasia"
 
 msgid "Empty camera box"
 msgstr "Kotak kamera kosong"

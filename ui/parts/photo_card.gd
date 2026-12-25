@@ -41,6 +41,11 @@ func set_chosen(is_chosen: bool) -> void:
 	_show_choice(is_chosen)
 
 
+## The height that the name needs beyond its first line.
+func extra_name_height() -> float:
+	return (_caption.get_line_count() - 1) * _caption.get_line_height()
+
+
 ## Where a string is tied, in the coordinates of the canvas.
 func pin_position() -> Vector2:
 	return get_global_transform() * Vector2(size.x / 2.0, 0.0)

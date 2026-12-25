@@ -11,12 +11,20 @@ const APPEAR_DELAY := 0.05
 
 @export var cell_scene: PackedScene
 @export var names_rooms := false
+## With less room than this for each photo there are fewer in a row. 0: always the same number.
+@export var narrowest_photo := 0.0
 ## Every photo takes the next one of these, in degrees.
 @export var tilts: Array[float] = [-1.2, 1.0]
 
 var _cards: Array[PhotoCard] = []
+var _usual_ratio := 1.0
 var _cell_height := 0.0
 var _most_columns := 4
+
+
+func _ready() -> void:
+	resized.connect(_choose_columns)
+	sort_children.connect(_make_room_for_names, CONNECT_DEFERRED)
 
 
 func apply_layout(layout: ScreenLayout) -> void:
@@ -33,9 +41,10 @@ func show_photos(photos: Array[Photo], are_choosable: bool) -> void:
 		remove_child(old_cell)
 		old_cell.queue_free()
 	for i in photos.size():
-		var cell: Control = cell_scene.instantiate()
+		var cell: AspectRatioContainer = cell_scene.instantiate()
 		add_child(cell)
 		cell.custom_minimum_size.y = _cell_height
+		_usual_ratio = cell.ratio
 		var card: PhotoCard = cell.get_node("%PhotoCard")
 		card.names_the_room = names_rooms
 		card.show_photo(photos[i], are_choosable)
@@ -52,8 +61,24 @@ func cards() -> Array[PhotoCard]:
 func _choose_columns() -> void:
 	var total := _cards.size()
 	var wanted := maxi(ceili(float(total) / WANTED_ROWS), mini(total, FEWEST_COLUMNS))
-	columns = clampi(wanted, 1, _most_columns)
+	var most := _most_columns
+	if narrowest_photo > 0.0 and size.x > 0.0:
+		most = clampi(floori(size.x / narrowest_photo), 1, _most_columns)
+	columns = clampi(wanted, 1, most)
 	_pull_rows_together()
+
+
+## Long names take more than one line. All photos grow by the longest one, as far as there is
+## free height, so that their pictures stay large and the rows even.
+func _make_room_for_names() -> void:
+	var extra := 0.0
+	for card in _cards:
+		extra = maxf(extra, card.extra_name_height())
+	for cell: AspectRatioContainer in get_children():
+		if cell.size.x <= 0.0 or cell.size.y <= 0.0:
+			continue
+		var wanted := cell.size.x / (cell.size.x / _usual_ratio + extra)
+		cell.ratio = clampf(wanted, minf(cell.size.aspect(), _usual_ratio), _usual_ratio)
 
 
 ## Free height goes above and below two rows, not between them.

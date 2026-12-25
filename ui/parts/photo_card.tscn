@@ -23,9 +23,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 16
+theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 9
 
 [node name="Rows" type="VBoxContainer" parent="Border"]
@@ -38,6 +38,7 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 ratio = 1.15
+alignment_vertical = 0
 
 [node name="Empty" type="ColorRect" parent="Border/Rows/PictureFit"]
 layout_mode = 2
@@ -61,7 +62,7 @@ theme_type_variation = &"PhotoCaption"
 text = "Photo"
 horizontal_alignment = 1
 vertical_alignment = 1
-text_overrun_behavior = 3
+autowrap_mode = 3
 
 [node name="Pin" type="TextureRect" parent="."]
 unique_name_in_owner = true
