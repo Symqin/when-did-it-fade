@@ -94,7 +94,6 @@ func _play_endings() -> void:
 		await _press_prompted(prompted)
 	await _press(SMALL_SMILE)
 	await _press(PIN)
-	await _pause(0.2)
 	await _pictures.add("pinned")
 	await _wait_until(_robot.is_text_visible.bind(_story.close_ending.phone.contact), "the phone")
 	await _press(_story.close_ending.phone.send)
@@ -107,6 +106,8 @@ func _play_endings() -> void:
 
 
 func _play_chapter(chapter: Chapter) -> void:
+	if chapter.first_detective == Actor.ARCHIVIST:
+		await _press("Photographer")
 	for spot in chapter.spots:
 		await _photograph(spot.id)
 	await _wait_until(func() -> bool: return _robot.find_button(HINT) != null, "the investigation")
@@ -149,7 +150,6 @@ func _photograph(photo_id: StringName) -> void:
 	await _press_spot(photo_id, GameState.has_photo)
 
 
-## Again and again until it is done, because somebody may still be talking.
 func _press_spot(id: StringName, is_done: Callable) -> void:
 	var press := func() -> bool:
 		var spot := _robot.find_spot(id)

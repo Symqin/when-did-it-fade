@@ -10,6 +10,7 @@ const APPEAR_SECONDS := 0.45
 const APPEAR_DELAY := 0.05
 
 @export var cell_scene: PackedScene
+@export var names_rooms := false
 ## Every photo takes the next one of these, in degrees.
 @export var tilts: Array[float] = [-1.2, 1.0]
 
@@ -36,6 +37,7 @@ func show_photos(photos: Array[Photo], are_choosable: bool) -> void:
 		add_child(cell)
 		cell.custom_minimum_size.y = _cell_height
 		var card: PhotoCard = cell.get_node("%PhotoCard")
+		card.names_the_room = names_rooms
 		card.show_photo(photos[i], are_choosable)
 		card.offset_transform_rotation = deg_to_rad(tilts[i % tilts.size()])
 		Motion.fade_in(card, APPEAR_SECONDS, i * APPEAR_DELAY)

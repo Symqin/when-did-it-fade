@@ -6,6 +6,7 @@
 		"after_a_look": "Switch detectives to hear another side of the same thing.",
 		"shadow_missing": "One photo is missing, and it is not in the room. Try Freeze time.",
 		"frozen": "Nothing moves. Look for what was hiding in the movement.",
+		"frozen_later": "Nothing moves.",
 		"noted": "She wrote that down. It is in the case file.",
 		"noted_as_well": "That is in the case file too. The notes we still need are about other things.",
 		"nothing_noted": "She looked at it for a while, and wrote nothing down.",

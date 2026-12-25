@@ -11,6 +11,9 @@ var photo_title: String
 var photo_button: String
 var after: Array[DialogueLine] = []
 ## Said when the player mostly asked things in the corridors, or mostly cheered her up.
+## Both are said when the case is investigated again after "Freeze time".
+var before_again: Array[DialogueLine] = []
+var after_again: Array[DialogueLine] = []
 var after_asking: Array[DialogueLine] = []
 var after_cheering: Array[DialogueLine] = []
 ## Said about the quarrel in the fifth corridor.
@@ -29,6 +32,8 @@ static func from_dict(data: Dictionary) -> LastPhotoText:
 	last_photo.photo_title = data["photo_title"]
 	last_photo.photo_button = data["photo_button"]
 	last_photo.after = DialogueLine.list_from(data["after"])
+	last_photo.before_again = DialogueLine.list_from(data["before_again"])
+	last_photo.after_again = DialogueLine.list_from(data["after_again"])
 	last_photo.after_asking = DialogueLine.list_from(data["after_asking"])
 	last_photo.after_cheering = DialogueLine.list_from(data["after_cheering"])
 	last_photo.after_sorry = DialogueLine.list_from(data["after_sorry"])

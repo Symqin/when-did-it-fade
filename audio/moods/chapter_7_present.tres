@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_mood")
-volume_db = -12.5
-cutoff_hz = 2400.0
+volume_db = -13.5
+cutoff_hz = 650.0

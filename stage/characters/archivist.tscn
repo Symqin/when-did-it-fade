@@ -289,7 +289,7 @@ use_parent_material = true
 
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/BootRight" unique_id=415746994]
 use_parent_material = true
-position = Vector2(-62, -42)
+position = Vector2(-62, -83.86)
 scale = Vector2(0.7424, 0.7475)
 texture = ExtResource("5_36opy")
 centered = false
@@ -299,7 +299,7 @@ use_parent_material = true
 
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/BootLeft" unique_id=273580455]
 use_parent_material = true
-position = Vector2(-62, -42)
+position = Vector2(-62, -83.86)
 scale = Vector2(0.7424, 0.7475)
 texture = ExtResource("5_36opy")
 centered = false

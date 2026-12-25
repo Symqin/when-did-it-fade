@@ -10,8 +10,7 @@ signal spot_pressed(spot_id: StringName)
 signal floor_pressed(x: float)
 ## A foot touched the ground; for the sound of steps.
 signal footstep(actor_id: StringName)
-## Empty for the title.
-signal room_shown(room: StringName)
+signal room_shown(room: StringName) ## empty for the title
 
 ## Characters stay between these.
 const MIN_X := 34.0
@@ -170,6 +169,7 @@ func show_shadow(shadow: ShadowSpot) -> void:
 func show_suspect(id: StringName) -> void:
 	hide_suspect()
 	_suspect = suspect_scenes[id].instantiate()
+	_suspect.stepped.connect(footstep.emit.bind(id))
 	_suspect_place.add_child(_suspect)
 	_suspect.set_time_rate(_time_rate)
 	_suspect.enter()

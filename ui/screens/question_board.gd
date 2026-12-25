@@ -12,6 +12,7 @@ const SEEN_SECONDS := 0.8
 
 var _asked: Question
 var _is_right := false
+var _wrong_answers := 0
 var _keeps_reply_place := true
 
 @onready var _title: Label = %Title
@@ -29,6 +30,7 @@ var _keeps_reply_place := true
 
 func _ready() -> void:
 	(%Settings as Button).pressed.connect(settings_requested.emit)
+	(%CaseFileButton as Button).pressed.connect(case_file_requested.emit)
 
 
 func apply_layout(layout: ScreenLayout) -> void:
@@ -47,6 +49,7 @@ func apply_layout(layout: ScreenLayout) -> void:
 func fill(question: Question, photos: Array[Photo]) -> void:
 	_asked = question
 	_is_right = false
+	_wrong_answers = 0
 	_title.text = question.title
 	_question_slip.text = question.question
 	_suspect_paper.visible = not question.suspect_id.is_empty()
@@ -72,7 +75,8 @@ func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
 	Sound.play(Sound.Effect.WRONG)
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"think")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
-	var hint := _asked.nudge
+	_wrong_answers += 1
+	var hint := _asked.nudge if _wrong_answers == 1 else _asked.second_nudge
 	var archivist := DialoguePanel.NAMES[DialogueLine.ARCHIVIST]
 	if speaker == DialogueLine.ARCHIVIST:
 		_show_reply(REPLY % [archivist, reply + " " + hint])

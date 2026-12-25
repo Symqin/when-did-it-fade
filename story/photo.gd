@@ -59,6 +59,7 @@ static func of_shadow(chapter: Chapter) -> Photo:
 	photo.kind = Kind.SHADOW
 	photo.room = chapter.room
 	photo.shadow = chapter.shadow
+	photo.room_title = chapter.short_title()
 	var k := chapter.shadow.scale
 	var width := 215.0 * k
 	photo.region = Rect2(

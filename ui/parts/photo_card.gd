@@ -11,6 +11,9 @@ const CHOSEN_CAPTION := &"PhotoCaptionChosen"
 var photo: Photo
 
 @onready var _view: PhotoView = %PhotoView
+## In the case file, where photos of all rooms lie together.
+var names_the_room := false
+
 @onready var _caption: Label = %Caption
 @onready var _pin: TextureRect = %Pin
 
@@ -29,6 +32,8 @@ func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
 	accessibility_name = photo.label
 	_view.photo = photo
 	_caption.text = photo.label
+	if not can_be_chosen and names_the_room:
+		_caption.text += "\n" + photo.room_title
 
 
 func set_chosen(is_chosen: bool) -> void:

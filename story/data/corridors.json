@@ -61,6 +61,19 @@
 			]
 		},
 		{
+			"echo": {
+				"after": "childhood_room",
+				"ask": [
+					{ "who": "archivist", "mood": "think", "text": "You asked how I knew about the bear." },
+					{ "who": "photographer", "mood": "happy", "text": "And you said practice!" },
+					{ "who": "archivist", "mood": "soft", "text": "That was not the whole answer." }
+				],
+				"cheer": [
+					{ "who": "archivist", "mood": "think", "text": "Anything you like." },
+					{ "who": "photographer", "mood": "think", "text": "What?" },
+					{ "who": "archivist", "mood": "soft", "text": "The bear with no ears. I understood it in the kitchen." }
+				]
+			},
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
 				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
@@ -91,6 +104,17 @@
 			]
 		},
 		{
+			"echo": {
+				"after": "kitchen",
+				"ask": [
+					{ "who": "photographer", "mood": "think", "text": "You still have that umbrella." },
+					{ "who": "archivist", "mood": "tired", "text": "I tried to put it down in there. I counted instead." }
+				],
+				"cheer": [
+					{ "who": "photographer", "mood": "happy", "text": "Your yellow thing matched the stage light!" },
+					{ "who": "archivist", "mood": "soft", "text": "You are the first to say anything matches it." }
+				]
+			},
 			"lines": [
 				{ "who": "archivist", "mood": "tired", "text": "You were very good in there." },
 				{ "who": "photographer", "mood": "happy", "reaction": "thanks", "text": "Thank you! I..." },
@@ -153,6 +177,23 @@
 			]
 		},
 		{
+			"lines_again": [
+				{ "who": "photographer", "mood": "think", "text": "Last one. Have we been in there before?" },
+				{ "who": "archivist", "mood": "soft", "text": "What do you think?" },
+				{ "who": "photographer", "mood": "think", "text": "I think the door was a brighter colour." },
+				{ "who": "archivist", "mood": "tired", "text": "It was." }
+			],
+			"echo": {
+				"after": "school_hall",
+				"ask": [
+					{ "who": "photographer", "mood": "soft", "text": "You asked me when I stop. Smiling." },
+					{ "who": "archivist", "mood": "soft", "text": "You may stop in there, if you like." }
+				],
+				"cheer": [
+					{ "who": "photographer", "mood": "happy", "text": "You said to save you for the last one." },
+					{ "who": "archivist", "mood": "tired", "text": "I did say that." }
+				]
+			},
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "Last one! I've never been in there. Never seen it in my life." },
 				{ "who": "archivist", "mood": "think", "text": "You have not looked at the door yet." },

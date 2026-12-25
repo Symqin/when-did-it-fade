@@ -50,6 +50,18 @@ The game is saved after every photo, look, question, suspect and corridor choice
 after either of them the case can be opened again at the report.
 `GameState.finished` holds the names of the parts that are over, for example
 `kitchen/question_0`; `ChapterRunner` and `Director` leave those out when the player continues.
+The name of a question is its `"id"` in the chapter file. Questions can be moved and new ones can be put
+between them, but an `"id"` never changes: saved cases would ask that question once more.
+
+## What the detectives remember
+
+An `"echo"` in `corridors.json` names an earlier corridor (`"after"`) and what is said for each choice
+there. `"lines_again"` and the texts ending in `_again` are for the second round, after "Freeze time".
+
+## Builds
+
+`export_presets.cfg` has Windows, Web and Android. Android needs the SDK and a key in the editor settings
+of whoever builds it, and a package name of their own; neither belongs into this folder.
 
 ## Waiting and stopping
 

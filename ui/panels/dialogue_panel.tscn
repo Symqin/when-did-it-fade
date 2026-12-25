@@ -76,11 +76,24 @@ theme_type_variation = &"RuledText"
 text = "Oh. There it is."
 autowrap_mode = 3
 
-[node name="Next" parent="." instance=ExtResource("4_button")]
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Back" parent="Buttons" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Read the last line again"
+text = "Back"
+sound = 3
+
+[node name="Next" parent="Buttons" instance=ExtResource("4_button")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
 text = "Next"
 sound = 3

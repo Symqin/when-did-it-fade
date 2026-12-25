@@ -51,6 +51,7 @@ func _ready() -> void:
 	_bar.case_file_requested.connect(case_file_requested.emit)
 	_bar.settings_requested.connect(settings_requested.emit)
 	_overlays.settings_requested.connect(settings_requested.emit)
+	_overlays.case_file_requested.connect(case_file_requested.emit)
 	_settings.changed.connect(settings_changed.emit)
 	_investigation.detective_selected.connect(detective_selected.emit)
 	_investigation.hint_requested.connect(hint_requested.emit)
@@ -106,10 +107,11 @@ func set_bar_visible(should_show: bool) -> void:
 ## await: shows the lines one after another. suspect is needed when one of them speaks.
 func say(lines: Array[DialogueLine], suspect: Suspect = null) -> void:
 	_show(_panel, _dialogue)
-	for line in lines:
-		_dialogue.show_line(line, suspect)
-		line_started.emit(line)
-		await _dialogue.next_pressed
+	var index := 0
+	while index < lines.size():
+		_dialogue.show_line(lines[index], suspect, index > 0)
+		line_started.emit(lines[index])
+		index += await _dialogue.step_chosen
 	dialogue_finished.emit()
 
 

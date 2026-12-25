@@ -4,6 +4,7 @@ extends Control
 ## There is one at a time; only the settings may lie over another one.
 
 signal settings_requested
+signal case_file_requested
 signal _screen_closed
 
 const APPEAR_SECONDS := 0.28
@@ -26,6 +27,7 @@ func _ready() -> void:
 	hide()
 	for screen: OverlayScreen in find_children("*", "OverlayScreen", true, false):
 		screen.settings_requested.connect(settings_requested.emit)
+		screen.case_file_requested.connect(case_file_requested.emit)
 
 
 func set_wall_color(color: Color) -> void:
@@ -62,7 +64,7 @@ func open(screen: OverlayScreen) -> void:
 ## await: opens the screen, waits for that signal of it, closes it, and returns what the
 ## signal brought along. While the settings are open, the story waits for its turn.
 func show_until(screen: OverlayScreen, answer: Signal) -> Variant:
-	while _screens.any(func(other: OverlayScreen) -> bool: return other.lies_over_others):
+	while not screen.lies_over_others and _screens.any(_is_waited_for):
 		await _screen_closed
 		# By then the player may have left the case, and this screen is gone.
 		await get_tree().process_frame
@@ -70,6 +72,10 @@ func show_until(screen: OverlayScreen, answer: Signal) -> Variant:
 	var brought: Variant = await answer
 	close(screen)
 	return brought
+
+
+func _is_waited_for(screen: OverlayScreen) -> bool:
+	return screen.lies_over_others and not screen.gives_way
 
 
 func is_open() -> bool:

@@ -29,6 +29,8 @@ var _is_busy := false
 func perform() -> StringName:
 	_chapter = story.chapters[chapter_index]
 	_progress = RoomProgress.new(_chapter)
+	_detective = _chapter.first_detective
+	_next_detective = _detective
 	stage.spot_pressed.connect(_on_spot_pressed)
 	stage.floor_pressed.connect(_on_floor_pressed)
 	ui.freeze_toggled.connect(_on_freeze_toggled)
@@ -228,7 +230,7 @@ func _tip_for_a_change() -> String:
 ## What the marked things are, or where to look when nothing is marked.
 func _hint_tip() -> String:
 	if _is_frozen:
-		return story.investigation.tip_frozen
+		return story.investigation.tip_while_frozen(chapter_index)
 	if _progress.is_complete():
 		return story.investigation.tip_complete
 	if _detective == Actor.ARCHIVIST and not _progress.missing_notes().is_empty():

@@ -4,7 +4,8 @@ extends BoxContainer
 ##
 ## A row has propagate_maximum_size off: each part would otherwise get the width of the whole row.
 
-signal next_pressed
+## 1 for the next line, -1 for the one before.
+signal step_chosen(step: int)
 
 const APPEAR_SECONDS := 0.28
 const NAMES: Dictionary[StringName, String] = {
@@ -25,12 +26,14 @@ const TAGS: Dictionary[StringName, StringName] = {
 @onready var _name_tag: Label = %NameTag
 @onready var _line: Label = %Line
 @onready var _next: Button = %Next
+@onready var _back: Button = %Back
 ## Runs while a line is so new that nobody can have read it: a double click is one click.
 @onready var _too_soon: Timer = %TooSoon
 
 
 func _ready() -> void:
 	_next.pressed.connect(_on_next_pressed)
+	_back.pressed.connect(step_chosen.emit.bind(-1))
 
 
 ## The whole paper is as good as Next.
@@ -56,7 +59,8 @@ func apply_layout(layout: ScreenLayout) -> void:
 
 
 ## suspect is needed only when the suspect speaks.
-func show_line(line: DialogueLine, suspect: Suspect) -> void:
+func show_line(line: DialogueLine, suspect: Suspect, can_go_back: bool) -> void:
+	_back.visible = can_go_back
 	if line.speaker == DialogueLine.SUSPECT:
 		_name_tag.text = suspect.name
 		_portrait.show_face(suspect.id)
@@ -73,4 +77,4 @@ func show_line(line: DialogueLine, suspect: Suspect) -> void:
 
 func _on_next_pressed() -> void:
 	if _too_soon.is_stopped():
-		next_pressed.emit()
+		step_chosen.emit(1)

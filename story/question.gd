@@ -3,10 +3,14 @@ extends RefCounted
 ## Something the player has to answer at the deduction board. Every kind of question is a
 ## class of its own: PhotoQuestion, ChoiceQuestion and OrderQuestion.
 
+## Its name in the saved cases. Never change it, or players have to answer once more.
+var id: StringName
 var title: String
 var question: String
-## Shown from the first wrong answer on.
+## Shown at the first wrong answer.
 var nudge: String
+## Shown from the second one on. Without it the first is said again.
+var second_nudge: String
 var after: Array[DialogueLine] = []
 ## Id of the suspect after whom the question is asked. Empty: before all of them.
 var after_suspect: StringName
@@ -26,7 +30,9 @@ static func from_dict(data: Dictionary) -> Question:
 			asked = PhotoQuestion.new()
 	asked.title = "Deduction board"
 	asked.question = data["question"]
+	asked.id = StringName(data["id"])
 	asked.nudge = data["nudge"]
+	asked.second_nudge = data.get("second_nudge", asked.nudge)
 	asked.after = DialogueLine.list_from(data["after"])
 	asked.after_suspect = StringName(data.get("after_suspect", ""))
 	asked._read(data)

@@ -8,6 +8,8 @@ extends Node2D
 ## Everybody comes and goes in an own way, too: "enter" and "leave" in ways/*.tres.
 
 signal entered
+## A foot touches the floor; the ways call step at that moment.
+signal stepped
 
 ## How quickly the body joins in when talking starts, and rests when it stops.
 @export_range(1.0, 20.0, 0.5) var talk_easing := 6.0
@@ -53,6 +55,10 @@ func leave() -> void:
 	is_talking = false
 	_way_player.play(&"leave")
 	entered.emit()
+
+
+func step() -> void:
+	stepped.emit()
 
 
 ## 1 is normal speed, 0 stands still.

@@ -68,9 +68,11 @@
 	],
 	"board": [
 		{
+			"id": "question_0",
 			"question": "It is the same child as before, and she is hiding things. Which two photos show it: once a kite, and once herself?",
 			"answer": ["desk", "shadow_classroom"],
 			"nudge": "One is drawn very small. One only shows when time stands still.",
+			"second_nudge": "The drawing on her desk, and her shadow.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny kite, and a tiny her!" },
 				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." }

@@ -64,9 +64,11 @@
 	"photos_done": [],
 	"board": [
 		{
+			"id": "question_0",
 			"question": "The string was wound by small hands. Which two photos show whose, and how she got up there?",
 			"answer": ["shadow_kitchen", "chair"],
 			"nudge": "She only holds still when everything else does. And she is standing on something.",
+			"second_nudge": "The shadow, and the chair she climbed.",
 			"after": [
 				{ "who": "photographer", "mood": "think", "text": "So she got it down, all by herself. And then she put it back?" },
 				{ "who": "archivist", "mood": "think", "text": "Yes. By then she had stopped asking." }
@@ -111,6 +113,7 @@
 				{ "note": "wet_window", "is_right": true }
 			],
 			"nudge": "Look for the drops.",
+			"second_nudge": "The window. The drops are on it, and none are falling.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "It stopped raining at half past five." },
 				{ "who": "suspect", "text": "Did it? I never closed myself to check." },

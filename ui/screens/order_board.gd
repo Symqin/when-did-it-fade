@@ -2,6 +2,8 @@ class_name OrderBoard
 extends QuestionBoard
 ## The player answers an OrderQuestion by pressing the things one after another.
 
+const BEGINNING_RIGHT := "The first %d are right."
+const ONLY_FIRST_RIGHT := "The first one is right."
 const ANSWER_TEXT := "This is the order"
 ## Windows show which rooms they belong to before the story goes on.
 const GO_ON_TEXT := "Go on"
@@ -77,11 +79,23 @@ func _on_answer_pressed() -> void:
 	if _is_solved:
 		solved.emit()
 	elif _chosen != _question.answer:
-		_reject(WRONG_REPLY)
+		_reject(_wrong_reply())
 	elif _question.has_windows():
 		_reveal_rooms()
 	else:
 		_accept()
+
+
+func _wrong_reply() -> String:
+	var right := 0
+	while _chosen[right] == _question.answer[right]:
+		right += 1
+	match right:
+		0:
+			return WRONG_REPLY
+		1:
+			return ONLY_FIRST_RIGHT
+	return BEGINNING_RIGHT % right
 
 
 func _reveal_rooms() -> void:

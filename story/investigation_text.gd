@@ -2,12 +2,17 @@ class_name InvestigationText
 extends RefCounted
 ## Tips and lines that are the same in every room.
 
+## Index of the chapter from which on the tips say less.
+const LATER := 3
+
 var tip_first_room: String
 var tip_photographer: String
 var tip_archivist: String
 var tip_after_a_look: String
 var tip_shadow_missing: String
 var tip_frozen: String
+## From LATER on the player knows what to look for.
+var tip_frozen_later: String
 var tip_needs_photographer: String
 ## The photos are complete, the notes are not.
 var tip_notes_missing: String
@@ -30,6 +35,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_after_a_look = tips["after_a_look"]
 	investigation.tip_shadow_missing = tips["shadow_missing"]
 	investigation.tip_frozen = tips["frozen"]
+	investigation.tip_frozen_later = tips["frozen_later"]
 	investigation.tip_needs_photographer = tips["needs_photographer"]
 	investigation.tip_notes_missing = tips["notes_missing"]
 	investigation.tip_worth_noting = tips["worth_noting"]
@@ -39,3 +45,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_complete = tips["complete"]
 	investigation.archivist_leaves_shadow = DialogueLine.list_from(data["archivist_leaves_shadow"])
 	return investigation
+
+
+func tip_while_frozen(chapter_index: int) -> String:
+	return tip_frozen if chapter_index < LATER else tip_frozen_later

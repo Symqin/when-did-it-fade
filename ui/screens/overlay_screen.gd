@@ -6,11 +6,15 @@ extends PanelContainer
 signal closed
 ## The button for the settings, on screens that have one.
 signal settings_requested
+## The button for the case file, on screens that have one.
+signal case_file_requested
 
 ## Escape does the same as the button that closes the screen.
 @export var closes_with_escape := false
 ## The screen below comes back when this one is closed.
 @export var lies_over_others := false
+## The story does not wait for this one: it is put away when the next screen opens.
+@export var gives_way := false
 ## The picture stays visible around it.
 @export var shows_the_room := false
 @export var has_opening_sound := true

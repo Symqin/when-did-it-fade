@@ -124,6 +124,11 @@ func _check_corridors(story: StoryLibrary) -> void:
 			"corridors: there must be one after each chapter but the last")
 	for corridor in corridors:
 		_check_lines("corridors", corridor.lines)
+		if not corridor.lines_again.is_empty():
+			_check_lines("corridors", corridor.lines_again)
+		if not corridor.echo_of.is_empty():
+			_check_lines("corridors", corridor.echo_to(CorridorText.ASK))
+			_check_lines("corridors", corridor.echo_to(CorridorText.CHEER))
 		for option in corridor.options:
 			_expect(option.value in CorridorText.ALL_VALUES,
 					"corridors: nobody remembers the choice '%s'" % option.value)
@@ -134,7 +139,8 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 	var scenes: Dictionary[String, Array] = {
 		"investigation": [story.investigation.archivist_leaves_shadow],
 		"last_photo": [
-			story.last_photo.before, story.last_photo.developing, story.last_photo.after,
+			story.last_photo.before, story.last_photo.before_again, story.last_photo.developing,
+			story.last_photo.after, story.last_photo.after_again,
 			story.last_photo.after_asking, story.last_photo.after_cheering,
 			story.last_photo.after_sorry, story.last_photo.after_silence, story.last_photo.ending],
 		"report": [story.report.left_empty_at_once, story.report.left_empty_after_an_hour],

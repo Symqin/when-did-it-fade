@@ -125,8 +125,14 @@ effect_players = {
 10: NodePath("Effects/Pin")
 }
 footstep_players = {
+&"applause": NodePath("Footsteps/Steps"),
 &"archivist": NodePath("Footsteps/SoftSteps"),
+&"careful": NodePath("Footsteps/SoftSteps"),
+&"clockman": NodePath("Footsteps/HeavySteps"),
+&"later": NodePath("Footsteps/Steps"),
+&"mirror": NodePath("Footsteps/SoftSteps"),
 &"photographer": NodePath("Footsteps/Steps"),
+&"trophy": NodePath("Footsteps/HeavySteps"),
 &"woman": NodePath("Footsteps/SoftSteps")
 }
 voices = {
@@ -220,6 +226,14 @@ bus = &"Effects"
 [node name="SoftSteps" type="AudioStreamPlayer" parent="Footsteps"]
 stream = SubResource("SoftSteps")
 volume_db = 0.5
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="HeavySteps" type="AudioStreamPlayer" parent="Footsteps"]
+editor_description = "Those who are made of wood and metal."
+stream = SubResource("Steps")
+volume_db = -10.0
+pitch_scale = 0.72
 max_polyphony = 4
 bus = &"Effects"
 

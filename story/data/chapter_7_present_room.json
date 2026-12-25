@@ -60,15 +60,19 @@
 	],
 	"board": [
 		{
-			"question": "A witness with a worn ear, and four numbers on a wall. We met them in the very first room. Which two photos?",
-			"answer": ["box", "marks4"],
-			"nudge": "The witness is in a box now. The numbers are how tall she was.",
+			"id": "question_0",
+			"question": "A witness with a worn ear. We have met before, in another room. Which two photos show it?",
+			"photos": ["bed", "bear", "marks4", "train", "box", "drawing"],
+			"answer": ["bear", "box"],
+			"nudge": "It slept beside her then. Look where it sleeps now.",
+			"second_nudge": "The bear from the first room, and the box it is in now.",
 			"after": [
-				{ "who": "photographer", "mood": "think", "text": "Same bear. Same wall. They just... moved it all here." },
+				{ "who": "photographer", "mood": "think", "text": "Same bear. Same ear. Somebody just... moved it all here." },
 				{ "who": "archivist", "mood": "think", "text": "Nobody moved anything. Look at the window." }
 			]
 		},
 		{
+			"id": "question_1",
 			"kind": "order",
 			"question": "Four windows, one kite. Put them in order, from the nearest to the furthest.",
 			"windows": ["win", "kite", "far_kite", "window2"],
@@ -83,6 +87,7 @@
 			]
 		},
 		{
+			"id": "question_2",
 			"kind": "choice",
 			"question": "Somebody opened this case long before we knocked. Which note says who?",
 			"options": [

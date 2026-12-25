@@ -51,6 +51,7 @@ func _read_question(data: Dictionary) -> void:
 	question.title = TITLE % name
 	question.suspect_id = id
 	question.nudge = data["nudge"]
+	question.second_nudge = data.get("second_nudge", question.nudge)
 	question.question = data.get("question", "")
 	if statements != null and statements.right_option() != null:
 		question.question = ((WHICH_NOTE if asks_for_note else WHICH_PHOTO)

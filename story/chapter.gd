@@ -11,6 +11,8 @@ var room: StringName
 var wall_color: Color
 ## Face of the Photographer when she talks about a photo.
 var photographer_mood: StringName
+## Who looks around first. The player can change that at any time.
+var first_detective: StringName
 var intro: Array[DialogueLine]
 ## The greeting when the case is investigated again after "Freeze time". The first room has none.
 var intro_again: Array[DialogueLine]
@@ -32,6 +34,8 @@ static func from_dict(data: Dictionary) -> Chapter:
 	chapter.room = StringName(data["room"])
 	chapter.wall_color = Color(data["wall_color"])
 	chapter.photographer_mood = StringName(data.get("photographer_mood", "excited"))
+	chapter.first_detective = StringName(
+			data.get("first_detective", DialogueLine.PHOTOGRAPHER))
 	chapter.intro = DialogueLine.list_from(data["intro"])
 	chapter.intro_again = DialogueLine.list_from(data.get("intro_again", []))
 	var plan := RoomPlan.of(chapter.room)

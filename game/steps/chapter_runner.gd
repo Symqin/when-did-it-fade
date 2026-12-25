@@ -73,7 +73,7 @@ func _prepare_room() -> void:
 
 func _think_at_the_board(questions: Array[Question]) -> void:
 	for question in questions:
-		await _once("question_%d" % _chapter.board.find(question), _ask_and_discuss.bind(question))
+		await _once(question.id, _ask_and_discuss.bind(question))
 
 
 func _ask_and_discuss(question: Question) -> void:

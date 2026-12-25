@@ -70,6 +70,7 @@
 	"photos_done": [],
 	"board": [
 		{
+			"id": "question_0",
 			"kind": "order",
 			"question": "Seven times M. wrote: \"Windy on Sunday! Bring the kite?\" The last two were never answered. The phone lost its dates. Put the answers back in order, from the first to the last.",
 			"items": [
@@ -91,9 +92,11 @@
 			]
 		},
 		{
+			"id": "question_1",
 			"question": "She sat here every evening, and it was not for a train. Which two photos show what she was waiting for?",
 			"answer": ["bench", "shadow_waiting_room"],
 			"nudge": "Only one side of it is worn. She is looking at the other one.",
+			"second_nudge": "The bench, and the shadow that sits on it.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One side for her. One side for M." },
 				{ "who": "photographer", "mood": "soft", "text": "And M.?" },

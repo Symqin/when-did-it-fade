@@ -70,6 +70,7 @@
 	"photos_done": [],
 	"board": [
 		{
+			"id": "question_0",
 			"kind": "choice",
 			"question": "There are nine photos of her on that wall, and then none. Which note says why?",
 			"options": [
@@ -91,6 +92,7 @@
 			]
 		},
 		{
+			"id": "question_1",
 			"kind": "choice",
 			"question": "Two photos of the same girl, on the same evening. One smile was for us. The other was not. What gives it away?",
 			"photos": ["photo_row", "snapshot"],
@@ -150,6 +152,7 @@
 			"wrong_photo": "snapshot",
 			"also_fits": ["shadow_school_hall"],
 			"nudge": "It cannot see what it is not pointing at. Look there.",
+			"second_nudge": "The smile that nobody was meant to see.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "This was taken in the dark. Behind you." },
 				{ "who": "suspect", "text": "Behind me? But there is nothing behind me." },

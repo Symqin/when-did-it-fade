@@ -6,6 +6,12 @@
 		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
 		{ "who": "archivist", "mood": "soft", "text": "You have never taken one of me." }
 	],
+	"before_again": [
+		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. Again." },
+		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
+		{ "who": "photographer", "mood": "soft", "text": "I know what it shows, don't I?" },
+		{ "who": "archivist", "mood": "soft", "text": "Take it anyway." }
+	],
 	"take_photo": {
 		"id": "us",
 		"label": "The Archivist",
@@ -23,6 +29,12 @@
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },
 		{ "who": "archivist", "mood": "tired", "reaction": "long_sigh", "text": "Since the little train." }
+	],
+	"after_again": [
+		{ "who": "photographer", "mood": "soft", "text": "There she is. Your umbrella. My camera." },
+		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "think", "text": "How often have I asked you which one of us that is?" },
+		{ "who": "archivist", "mood": "tired", "text": "I stopped writing it down." }
 	],
 	"after_asking": [
 		{ "who": "photographer", "mood": "soft", "text": "I kept asking you things. All the way down that corridor." },

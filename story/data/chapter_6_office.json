@@ -2,6 +2,7 @@
 	"id": "office",
 	"title": "Chapter 6: Office",
 	"room": "room_office",
+	"first_detective": "archivist",
 	"wall_color": "#bcc3c4",
 	"photographer_mood": "think",
 	"clock": {
@@ -72,9 +73,11 @@
 	],
 	"board": [
 		{
+			"id": "question_0",
 			"question": "Nobody folds a drawing neatly and throws it away for fun. Which two photos show what she threw away, and what was put in its place?",
 			"answer": ["bin", "target"],
 			"nudge": "One of them is covering a pale square on the wall.",
+			"second_nudge": "The paper in the bin, and the paper with the numbers.",
 			"after": [
 				{ "who": "photographer", "mood": "tired", "text": "It wasn't a mistake, was it?" },
 				{ "who": "archivist", "mood": "soft", "text": "No. But she folded it first." },
@@ -111,6 +114,7 @@
 			"statement_nudge": "He is exact about that day. He can only guess about every day after it.",
 			"wrong_photo": "win",
 			"nudge": "He is wrong about where she was looking.",
+			"second_nudge": "Somebody did look up. Out of the window.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "Look at her chair." },
 				{ "who": "suspect", "text": "It is facing the window." },

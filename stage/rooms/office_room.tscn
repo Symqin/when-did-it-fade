@@ -24,6 +24,7 @@ position = Vector2(51, 27)
 scale = Vector2(0.1, 0.1)
 
 [node name="ChildShadow" parent="." index="2"]
+modulate = Color(0.3, 0.3, 0.36, 1)
 position = Vector2(243, 308)
 scale = Vector2(0.29, 0.29)
 

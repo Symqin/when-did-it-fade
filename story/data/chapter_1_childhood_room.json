@@ -65,14 +65,17 @@
 	],
 	"board": [
 		{
+			"id": "question_0",
 			"question": "We need an hour for the form. Which photo gives us one?",
 			"answer": ["clock1"],
 			"nudge": "Something in here with hands, and no pulse.",
+			"second_nudge": "The clock on the wall. It has stopped at an hour.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "Three o'clock. I will write it in pencil." }
 			]
 		},
 		{
+			"id": "question_1",
 			"kind": "choice",
 			"question": "Somebody must be holding that string. Which note says where she is?",
 			"options": [
@@ -93,9 +96,11 @@
 			]
 		},
 		{
+			"id": "question_2",
 			"question": "This room belonged to somebody who loved one thing more than the rest. Which two photos agree on it?",
 			"answer": ["drawing", "kite"],
 			"nudge": "One is on the wall. One is in the sky.",
+			"second_nudge": "Look for the kite, twice.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "text": "She drew it and then she got one. Best day ever!" },
 				{ "who": "archivist", "mood": "tired", "text": "Or the other way round. Next room." }
