@@ -37,8 +37,8 @@ Sounds and fonts: [CREDITS.md](CREDITS.md).
   It reports what is missing or covered; pictures go to `user://real_input`. The other scenes in `tests/manual/` show every character
   pose, room and panel.
 - **Export:** *Project > Export* has presets for Windows, Web and Android; export into `export/`
-- **Android signing:** the release key is not in this repository. Set `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD` before exporting; Godot reads them itself.
   (ignored by git).
+- **Android signing:** until 1.0 the app is exported as a debug build (*Export With Debug*), signed with Godot's own debug key. Always use the same `debug.keystore`, or players cannot update.
 
 The player's progress and settings are kept in `user://`; only `game/game_state.gd` touches them.
 
