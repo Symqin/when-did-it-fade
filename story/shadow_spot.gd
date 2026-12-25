@@ -7,7 +7,7 @@ var label: String
 ## The clickable area in room units. Like the place, it comes from the scene of the room.
 var area: Rect2
 ## What a photo of her shows. Every room needs one.
-var closeup: Texture2D
+var closeup_path: String
 var lines: Array[DialogueLine]
 
 
@@ -16,7 +16,7 @@ static func from_dict(data: Dictionary, plan: RoomPlan) -> ShadowSpot:
 	shadow.id = StringName(data["id"])
 	shadow.label = data["label"]
 	shadow.area = plan.area_of(shadow.id)
-	shadow.closeup = plan.closeups.get(shadow.id)
+	shadow.closeup_path = plan.closeups.get(shadow.id, "")
 	shadow.lines = DialogueLine.list_from(data["lines"])
 	return shadow
 

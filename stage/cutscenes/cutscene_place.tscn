@@ -1,11 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stage/cutscenes/cutscene_place.gd" id="place"]
-[ext_resource type="PackedScene" path="res://stage/cutscenes/opening.tscn" id="opening"]
-[ext_resource type="PackedScene" path="res://stage/cutscenes/snapshot.tscn" id="snapshot"]
-[ext_resource type="PackedScene" path="res://stage/cutscenes/seven_sundays.tscn" id="seven_sundays"]
-[ext_resource type="PackedScene" path="res://stage/cutscenes/developing.tscn" id="developing"]
-[ext_resource type="PackedScene" path="res://stage/cutscenes/your_turn.tscn" id="your_turn"]
 [ext_resource type="FontFile" path="res://assets/fonts/patrick_hand.ttf" id="patrick_hand"]
 
 [sub_resource type="Animation" id="reset"]
@@ -52,13 +47,6 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 400.0
 script = ExtResource("place")
-scenes = Dictionary[StringName, PackedScene]({
-&"opening": ExtResource("opening"),
-&"snapshot": ExtResource("snapshot"),
-&"seven_sundays": ExtResource("seven_sundays"),
-&"developing": ExtResource("developing"),
-&"your_turn": ExtResource("your_turn")
-})
 
 [node name="CutscenePicture" type="Control" parent="."]
 unique_name_in_owner = true

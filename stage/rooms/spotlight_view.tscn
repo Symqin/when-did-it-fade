@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/child_tree.webp" id="child_tree"]
 [ext_resource type="Texture2D" path="res://assets/art/props/child_laugh.webp" id="child_laugh"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_4.webp" id="chalk_4"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -368,6 +369,12 @@ polygon = PackedVector2Array(176, 72, 200, 72, 254, 268, 122, 268)
 [node name="Child" type="Node2D" parent="."]
 position = Vector2(188, 266)
 
+[node name="Shadow" type="Sprite2D" parent="Child"]
+self_modulate = Color(1, 1, 1, 0.7)
+position = Vector2(0, 0)
+scale = Vector2(0.34, 0.055)
+texture = ExtResource("contact_shadow")
+
 [node name="Tree" type="Sprite2D" parent="Child"]
 position = Vector2(0, 0)
 scale = Vector2(0.27, 0.27)
@@ -377,6 +384,12 @@ offset = Vector2(-163, -488)
 
 [node name="Backstage" type="Node2D" parent="."]
 position = Vector2(46, 376)
+
+[node name="Shadow" type="Sprite2D" parent="Backstage"]
+self_modulate = Color(1, 1, 1, 0.7)
+position = Vector2(0, 0)
+scale = Vector2(0.34, 0.055)
+texture = ExtResource("contact_shadow")
 
 [node name="Laugh" type="Sprite2D" parent="Backstage"]
 position = Vector2(0, 0)

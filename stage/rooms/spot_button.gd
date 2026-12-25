@@ -10,7 +10,7 @@ extends Button
 ## It is a tool script only to show the id in the editor and to warn when there is none.
 
 ## Fingers need this many units of the interface, however small the thing in the picture is.
-const TOUCH_SIZE := 72.0
+const TOUCH_SIZE := 77.0
 const _DONE := &"SpotDone"
 const _FRAME := &"SpotFrame"
 const _FRAME_DONE := &"SpotFrameDone"

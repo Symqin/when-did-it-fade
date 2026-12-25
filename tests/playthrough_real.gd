@@ -1,9 +1,8 @@
 extends Node
-## Plays the real scenes from the title to all three endings, takes pictures and reports errors.
-## Needs a window; the pictures go to user://playthrough.
+## Plays the real scenes from the title to all endings, into pictures in user://playthrough.
 ##
 ## godot --path . res://tests/playthrough_real.tscn
-## Two halves at the same time: add -- --until=4 to one and -- --from=5 to the other.
+## Parts can run at the same time, for example -- --until=4 in one and -- --from=5 in the other.
 
 const SPEED := 6.0
 ## Real seconds to wait for a button or a prompt before giving up.
@@ -114,11 +113,14 @@ func _play_chapter(chapter: Chapter) -> void:
 func _play_child_game(chapter: Chapter) -> void:
 	if chapter.game == null:
 		return
+	var is_gone := func(id: StringName) -> bool: return _robot.find_spot(id) == null
+	if not chapter.game.wrong.is_empty():
+		await _press_spot(chapter.game.steps.back().id, is_gone)
+		await _look_at(chapter.game.wrong[0].text, chapter.id + "_wrong_place")
 	for step in chapter.game.steps:
-		var is_done := func(id: StringName) -> bool: return _robot.find_spot(id) == null
 		await _wait_until(func() -> bool: return _robot.find_spot(step.id) != null, step.id)
 		await _pictures.add(step.id)
-		await _press_spot(step.id, is_done)
+		await _press_spot(step.id, is_gone)
 	await _wait_until(
 			func() -> bool: return _robot.find_spot(chapter.shadow.id) != null, "the child")
 	await _pictures.add(chapter.id + "_child")
@@ -213,7 +215,7 @@ func _press_all(texts: Array[String]) -> void:
 		await _press(text)
 
 
-## Reads on through the dialogue while it waits. False when the thing never came.
+## Reads on through the dialogue meanwhile. False when the thing never came.
 func _wait_until(is_true: Callable, description: String) -> bool:
 	var deadline := Time.get_ticks_msec() + int(PATIENCE_SECONDS * 1000.0)
 	while not is_true.call():

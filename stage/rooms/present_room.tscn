@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/child_in_wardrobe.webp" id="child_in_wardrobe"]
 [ext_resource type="PackedScene" path="res://stage/rooms/wardrobe_view.tscn" id="wardrobe_view"]
 [ext_resource type="Texture2D" path="res://assets/art/props/closeup_wardrobe.webp" id="closeup_wardrobe"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -534,10 +535,24 @@ editor_description = "The umbrella leans on the wall and the camera lies on the 
 [node name="Umbrella" type="Sprite2D" parent="LeftBehind"]
 unique_name_in_owner = true
 material = SubResource("light_on_people")
-position = Vector2(431, 262)
-rotation = 0.16
+position = Vector2(433, 274)
+rotation = 0.2
 scale = Vector2(0.2088, 0.2074)
 texture = ExtResource("umbrella")
+
+[node name="OnTheWall" type="Sprite2D" parent="LeftBehind/Umbrella"]
+self_modulate = Color(0.16, 0.11, 0.19, 0.22)
+show_behind_parent = true
+position = Vector2(34, 6)
+rotation = -0.07
+texture = ExtResource("umbrella")
+
+[node name="OnTheFloor" type="Sprite2D" parent="LeftBehind/Umbrella"]
+show_behind_parent = true
+position = Vector2(8, 272)
+rotation = -0.2
+scale = Vector2(0.95, 0.17)
+texture = ExtResource("contact_shadow")
 
 [node name="Camera" type="Sprite2D" parent="LeftBehind"]
 material = SubResource("light_on_people")

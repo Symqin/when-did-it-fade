@@ -76,9 +76,9 @@ id = &"programme"
 
 [node name="PhotoRow" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
-offset_left = 122
+offset_left = 144
 offset_top = 8
-offset_right = 376
+offset_right = 398
 offset_bottom = 44
 id = &"photo_row"
 closeup = ExtResource("closeup_stage_smile")

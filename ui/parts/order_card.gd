@@ -2,6 +2,10 @@ class_name OrderCard
 extends Button
 ## One of the things that are put in order: a few words, or the view out of a window.
 
+const NUMBER := &"CardNumber"
+## An empty ring that waits for a number.
+const NO_NUMBER := &"CardNumberFree"
+
 var id: StringName
 
 var _photo: Photo
@@ -30,6 +34,7 @@ func show_window(photo: Photo, words: String, height: float) -> void:
 ## Its place in the order; 0 while it has none.
 func show_number(number: int) -> void:
 	_number.text = str(number) if number > 0 else ""
+	_number.theme_type_variation = NUMBER if number > 0 else NO_NUMBER
 
 
 func reveal_room() -> void:

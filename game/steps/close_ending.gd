@@ -164,6 +164,7 @@ func _show_last_room() -> void:
 	detectives.cast(_last_photo_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, -1)
+	Sound.set_chapter_mood(GameState.chapter_index)
 
 
 func _turn_to_drawing() -> void:

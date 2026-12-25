@@ -2,14 +2,11 @@ class_name ChoiceQuestion
 extends Question
 ## A question with a few answers in words, of which one is right. It may show photos to look at.
 
-## Name of the thing and what the Archivist wrote about it.
-const NOTE := "%s: %s"
-
 ## One of the answers.
 class Option:
 	var text: String:
 		get:
-			return text if note_label.is_empty() else NOTE % [tr(note_label), tr(text)]
+			return text if note_label.is_empty() else CaseNote.WORDS % [tr(note_label), tr(text)]
 	## Name of the thing when the answer is a note about it, or empty.
 	var note_label := ""
 	## Id of a spot when the answer is what the Archivist wrote about it, or empty.
@@ -73,7 +70,7 @@ func find_problems(known_photo_ids: Array[StringName]) -> Array[String]:
 			problems.append("the answer '%s' has no text or no reply" % option.text)
 	for id in photo_ids:
 		if id not in known_photo_ids:
-			problems.append("the photo '%s' is not one of the room" % id)
+			problems.append("there is no photo '%s'" % id)
 	return problems
 
 

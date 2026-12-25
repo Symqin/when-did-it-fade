@@ -11,14 +11,14 @@ var last_chapter := 1
 var folder := FOLDER
 
 
-## The whole story, unless the command line asks for a half.
+## The whole story, unless the command line asks for a part.
 static func from_arguments(story: StoryLibrary) -> StoryPart:
 	var part := StoryPart.new()
 	part.last_chapter = story.chapters.size()
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with(FROM):
 			part.first_chapter = int(argument.trim_prefix(FROM))
-			part.folder = FOLDER + "_second_half"
+			part.folder = "%s_from_%d" % [FOLDER, part.first_chapter]
 		elif argument.begins_with(UNTIL):
 			part.last_chapter = int(argument.trim_prefix(UNTIL))
 	return part

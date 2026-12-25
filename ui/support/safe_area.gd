@@ -9,12 +9,14 @@ func _ready() -> void:
 		_update()
 
 
+## A phone does not tell when it was turned upside down, so both sides keep the same distance.
 func _update() -> void:
 	var safe := DisplayServer.get_display_safe_area()
 	var insets := insets_in(Vector2(get_window().size), Rect2(safe), get_screen_transform().get_scale().x)
-	offset_left = insets.position.x
+	var side := maxf(insets.position.x, -insets.end.x)
+	offset_left = side
 	offset_top = insets.position.y
-	offset_right = insets.end.x
+	offset_right = -side
 	offset_bottom = insets.end.y
 
 

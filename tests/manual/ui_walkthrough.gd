@@ -93,7 +93,7 @@ func _show_chapter(chapter: Chapter) -> void:
 	await _pause("all_photos")
 	var no_photos: Array[Photo] = []
 	var no_hours: Array[String] = []
-	await _step(_ui.show_case_file.bind(no_photos, no_hours, no_hours))
+	await _step(_ui.show_case_file.bind(no_photos, no_hours, [] as Array[CaseNote]))
 	await _step(_ui.show_case_file.bind(
 			_photos(chapter), HOURS, StoryLibrary.load_all().find_notes(chapter.note_ids())))
 	await _step(_ui.ask_board.bind(chapter.board[0], _photos(chapter)))

@@ -28,6 +28,9 @@ func _notification(what: int) -> void:
 		_quit()
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_go_back()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		# A phone may end a game that is not in front without another word.
+		GameState.save_settings()
 
 
 ## Escape closes the screen that is open. When there is none, it opens the settings.

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stage/props/second_hand.tscn" id="second_hand"]
 [ext_resource type="PackedScene" path="res://stage/rooms/base_room.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_kitchen.webp" id="backdrop"]
@@ -31,7 +32,12 @@ child_view = NodePath("LavaView")
 [node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="LavaView" parent="." index="1" instance=ExtResource("lava_view")]
+[node name="OvenClockHand" parent="." index="1" instance=ExtResource("second_hand")]
+editor_description = "Below the drawings of the child, who jumps past the clock."
+position = Vector2(335.1, 204.1)
+scale = Vector2(0.76, 0.76)
+
+[node name="LavaView" parent="." index="2" instance=ExtResource("lava_view")]
 
 [node name="ShoesOnCupboard" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
@@ -105,11 +111,6 @@ offset_top = 186
 offset_right = 354
 offset_bottom = 222
 id = &"clock_kitchen"
-
-[node name="SecondHand" parent="."]
-visible = true
-position = Vector2(335.1, 204.1)
-scale = Vector2(0.76, 0.76)
 
 [node name="Valance" type="Sprite2D" parent="."]
 editor_description = "Lies exactly over the one in the backdrop, and only ever hangs lower."

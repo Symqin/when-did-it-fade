@@ -11,7 +11,8 @@ var archivist_line: String
 ## Said by both when either of them looks, in place of the two lines above.
 var lines: Array[DialogueLine] = []
 ## What the photo shows when it is not simply this part of the room.
-var closeup: Texture2D
+## The file of a drawing, or empty.
+var closeup_path: String
 
 
 static func from_dict(data: Dictionary, plan: RoomPlan) -> Spot:
@@ -22,5 +23,5 @@ static func from_dict(data: Dictionary, plan: RoomPlan) -> Spot:
 	spot.photographer_line = data.get("photographer", "")
 	spot.archivist_line = data.get("archivist", "")
 	spot.lines = DialogueLine.list_from(data.get("lines", []))
-	spot.closeup = plan.closeups.get(spot.id)
+	spot.closeup_path = plan.closeups.get(spot.id, "")
 	return spot

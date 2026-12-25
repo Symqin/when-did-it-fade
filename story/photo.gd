@@ -18,7 +18,10 @@ var room: StringName
 ## Part of the room that is visible, in room units.
 var region: Rect2
 ## Shown in place of that part of the room, when there is one.
-var closeup: Texture2D
+var closeup: Texture2D:
+	get:
+		return load(closeup_path) if has_closeup() else null
+var closeup_path: String
 ## Name of the room for the player.
 var room_title: String
 
@@ -30,7 +33,7 @@ static func of_spot(chapter: Chapter, spot: Spot) -> Photo:
 	photo.kind = Kind.SPOT
 	photo.room = chapter.room
 	photo.region = _region_around(spot.area)
-	photo.closeup = spot.closeup
+	photo.closeup_path = spot.closeup_path
 	photo.room_title = chapter.short_title()
 	return photo
 
@@ -42,7 +45,7 @@ static func of_shadow(chapter: Chapter) -> Photo:
 	photo.kind = Kind.SHADOW
 	photo.room = chapter.room
 	photo.room_title = chapter.short_title()
-	photo.closeup = chapter.shadow.closeup
+	photo.closeup_path = chapter.shadow.closeup_path
 	photo.region = _region_around(chapter.shadow.area)
 	return photo
 
@@ -55,6 +58,10 @@ static func of_the_last(room_id: StringName) -> Photo:
 	photo.room = room_id
 	photo.region = Rect2(250, 160, 150, 150 / ASPECT)
 	return photo
+
+
+func has_closeup() -> bool:
+	return not closeup_path.is_empty()
 
 
 ## A little more than the area itself, and all of it inside the room.

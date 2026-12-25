@@ -12,7 +12,7 @@ config_version=5
 
 config/name="When Did It Fade"
 config/version="0.9.0"
-config/icon="res://assets/art/props/captain.webp"
+config/icon="res://assets/art/icon/icon.webp"
 config/description="Two detectives. One missing person nobody will name. Find the hour."
 run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

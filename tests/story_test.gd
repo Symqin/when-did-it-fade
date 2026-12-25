@@ -40,7 +40,7 @@ func _test_other_questions(check: Check, story: StoryLibrary) -> void:
 	check.is_true(careful.statements.right_option().text in careful.question.question,
 			"the untrue sentence is quoted when the photo is asked for")
 	var note := (careful.question as ChoiceQuestion).right_option()
-	check.are_equal(note.text, story.find_notes([&"wet_window"])[0], "an answer is a note")
+	check.are_equal(note.text, story.find_notes([&"wet_window"])[0].words(), "an answer is a note")
 	check.are_equal(story.chapters[1].note_ids().size(), 3, "notes the kitchen asks for")
 	var applause: PhotoQuestion = story.chapters[3].suspects[0].question
 	check.is_true(applause.is_solved_by([&"shadow_school_hall"]) and applause.is_solved_by([&"snapshot"]),

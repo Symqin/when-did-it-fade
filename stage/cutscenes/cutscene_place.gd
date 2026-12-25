@@ -4,8 +4,8 @@ extends Control
 ## that says so is seen: the first press brings it, so that nobody loses a scene by mistake.
 ## At the first cutscene it comes by itself.
 
-## Every cutscene by its id.
-@export var scenes: Dictionary[StringName, PackedScene] = {}
+## Every cutscene has a scene with its id as the name.
+const _SCENE := "res://stage/cutscenes/%s.tscn"
 
 ## Null while there is none.
 var _scene: Cutscene
@@ -30,15 +30,15 @@ func _gui_input(event: InputEvent) -> void:
 			_ask_to_skip()
 
 
-## Whether the story may name this cutscene. Its file has the name of its id.
+## Whether the story may name this cutscene.
 static func has_scene(id: StringName) -> bool:
-	return ResourceLoader.exists("res://stage/cutscenes/%s.tscn" % id)
+	return ResourceLoader.exists(_SCENE % id)
 
 
-## Await it. The ids are in the scene of this script.
+## Await it.
 func play(id: StringName) -> void:
 	clear()
-	_scene = scenes[id].instantiate()
+	_scene = (load(_SCENE % id) as PackedScene).instantiate()
 	_picture.add_child(_scene)
 	_is_playing = true
 	show()

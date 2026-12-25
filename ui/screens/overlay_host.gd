@@ -21,6 +21,8 @@ var _focus_before: Array[Control] = []
 @onready var _photo_board: PhotoBoard = %PhotoBoard
 @onready var _choice_board: ChoiceBoard = %ChoiceBoard
 @onready var _order_board: OrderBoard = %OrderBoard
+@onready var _settings: SettingsScreen = %SettingsScreen
+@onready var _credits: CreditsScreen = %CreditsScreen
 
 
 func _ready() -> void:
@@ -28,6 +30,7 @@ func _ready() -> void:
 	for screen: OverlayScreen in find_children("*", "OverlayScreen", true, false):
 		screen.settings_requested.connect(settings_requested.emit)
 		screen.case_file_requested.connect(case_file_requested.emit)
+	_settings.credits_requested.connect(show_until.bind(_credits, _credits.closed))
 
 
 func set_wall_color(color: Color) -> void:

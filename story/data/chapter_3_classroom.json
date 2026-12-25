@@ -66,6 +66,11 @@
 	},
 	"game": {
 		"tip": "She is playing hopscotch. Press the square she should land on.",
+		"wrong": [
+			{ "who": "photographer", "mood": "shock", "text": "Not that one! You'd need legs like a giraffe!" },
+			{ "who": "archivist", "mood": "tired", "text": "There are rules. I did not make them." },
+			{ "who": "photographer", "mood": "happy", "text": "The nearest one she hasn't been on. Come on, hop!" }
+		],
 		"steps": [
 			{
 				"id": "hop_one",

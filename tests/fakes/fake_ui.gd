@@ -23,7 +23,7 @@ var cards: Array[String] = []
 var last_status: InvestigationStatus
 var shown_photo_count := 0
 var shown_hours: Array[String] = []
-var shown_notes: Array[String] = []
+var shown_notes: Array[CaseNote] = []
 var shown_heading: String
 ## Things a player could not have answered.
 var problems: Array[String] = []
@@ -141,7 +141,7 @@ func write_message(text: PhoneText) -> void:
 
 
 func show_case_file(
-		photos: Array[Photo], hours: Array[String], notes: Array[String]) -> void:
+		photos: Array[Photo], hours: Array[String], notes: Array[CaseNote]) -> void:
 	shown_notes = notes
 	shown_photo_count = photos.size()
 	shown_hours = hours

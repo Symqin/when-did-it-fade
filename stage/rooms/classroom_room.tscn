@@ -46,17 +46,17 @@ id = &"hop_one"
 
 [node name="SecondHop" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
-offset_left = 440
+offset_left = 432.0
 offset_top = 316
-offset_right = 524
+offset_right = 511.0
 offset_bottom = 372
 id = &"hop_two"
 
 [node name="LastHop" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
-offset_left = 498
+offset_left = 511.0
 offset_top = 322
-offset_right = 584
+offset_right = 590.0
 offset_bottom = 384
 id = &"hop_three"
 
@@ -114,7 +114,7 @@ layout_mode = 0
 offset_left = 482
 offset_top = 62
 offset_right = 560
-offset_bottom = 172
+offset_bottom = 222.0
 id = &"window2"
 closeup = ExtResource("closeup_schoolyard")
 

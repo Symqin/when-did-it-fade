@@ -9,17 +9,21 @@ const CHOSEN_CAPTION := &"PhotoCaptionChosen"
 @export var chosen_pin: Texture2D
 
 var photo: Photo
-
-@onready var _view: PhotoView = %PhotoView
 ## In the case file, where photos of all rooms lie together.
 var names_the_room := false
 
+@onready var _view: PhotoView = %PhotoView
 @onready var _caption: Label = %Caption
 @onready var _pin: TextureRect = %Pin
 
 
 func _ready() -> void:
 	toggled.connect(_show_choice)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and photo != null:
+		_write_caption()
 
 
 func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
@@ -29,10 +33,14 @@ func show_photo(new_photo: Photo, can_be_chosen: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS if can_be_chosen else Control.MOUSE_FILTER_IGNORE
 	mouse_default_cursor_shape = (
 			Control.CURSOR_POINTING_HAND if can_be_chosen else Control.CURSOR_ARROW)
-	accessibility_name = tr(photo.label)
 	_view.photo = photo
+	_write_caption()
+
+
+func _write_caption() -> void:
+	accessibility_name = tr(photo.label)
 	_caption.text = tr(photo.label)
-	if not can_be_chosen and names_the_room:
+	if names_the_room:
 		_caption.text += "\n" + photo.room_title
 
 

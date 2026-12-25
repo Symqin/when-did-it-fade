@@ -75,14 +75,40 @@
 		{
 			"id": "question_1",
 			"kind": "order",
-			"question": "These four windows are all in the same place. Put them in order, from the most children to none.",
+			"question": "These four windows are all in the same place. Put them in order, from the earliest to the latest.",
 			"windows": ["win", "friends", "far_friend", "window2"],
 			"answer": ["friends", "window2", "far_friend", "win"],
-			"nudge": "Forget the rooms. Only count the children.",
+			"nudge": "Look at who is outside. In the beginning everybody came out to play.",
+			"second_nudge": "Count the children. First comes the window with the most.",
 			"after": [
 				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. Four, two, one, none." },
-				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "They didn't disappear, silly! They grew up." },
-				{ "who": "archivist", "mood": "think", "text": "There was one afternoon, after the school and before the station. The five of them played hide and seek, and she was the seeker." },
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "They didn't disappear, silly! They grew up." }
+			]
+		},
+		{
+			"id": "question_waiting",
+			"kind": "choice",
+			"question": "The girl in yellow is in both windows, and M. kept writing: \"You're still it!!\" What was M. waiting for?",
+			"photos": ["friends", "far_friend"],
+			"options": [
+				{
+					"text": "For a train",
+					"reply": { "who": "archivist", "mood": "think", "text": "She is standing outside. The trains stop in here." }
+				},
+				{
+					"text": "For the rain to stop",
+					"reply": { "who": "photographer", "mood": "happy", "text": "It isn't raining! She's waving!" }
+				},
+				{ "text": "For somebody to find her", "is_right": true },
+				{
+					"text": "For her turn",
+					"reply": { "who": "archivist", "mood": "think", "text": "It is not her turn. She says so: \"You're still it.\"" }
+				}
+			],
+			"nudge": "\"It\" is the one who counts. What do the others do?",
+			"second_nudge": "The others hide, until somebody finds them.",
+			"after": [
+				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
 				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. At seven she remembered that there was a test, and she went home." },
 				{ "who": "photographer", "mood": "think", "text": "...Did she tell the others?" },
 				{ "who": "archivist", "mood": "tired", "text": "No." },
@@ -103,6 +129,10 @@
 				{
 					"note": "box",
 					"reply": { "who": "photographer", "mood": "soft", "text": "So somebody misses the bear. But it doesn't say who!" }
+				},
+				{
+					"note": "notes",
+					"reply": { "who": "archivist", "mood": "think", "text": "Somebody wrote the same report again and again. It does not say who." }
 				}
 			],
 			"nudge": "One of the notes is about me.",

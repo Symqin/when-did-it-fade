@@ -167,6 +167,10 @@
 				{
 					"note": "suitcase",
 					"reply": { "who": "photographer", "mood": "think", "text": "That is about her suitcase. We need a note about her friend." }
+				},
+				{
+					"note": "bench",
+					"reply": { "who": "archivist", "mood": "think", "text": "That is about who waited. We want to know who kept asking." }
 				}
 			],
 			"nudge": "Did her friend really always ask again? Count the messages.",
@@ -175,12 +179,10 @@
 				{ "who": "suspect", "text": "The eighth message is only delayed." },
 				{ "who": "archivist", "mood": "soft", "text": "It is not delayed. It is not coming." },
 				{ "who": "suspect", "text": "...I do not have a word for that. The only word I know is \"later\"." },
-				{ "who": "photographer", "mood": "happy", "text": "But she can still write back! \"Later\" means yes. It's just a slow yes!" },
-				{ "who": "archivist", "mood": "shock", "text": "Seven times, and she never went. Are you listening to yourself?" },
-				{ "who": "photographer", "mood": "shock", "text": "I was only trying to..." },
-				{ "who": "archivist", "mood": "soft", "text": "You were trying to cheer me up. You always do." },
 				{ "who": "suspect", "text": "If it helps, I meant it every time I said \"later\"." },
-				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." }
+				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." },
+				{ "who": "photographer", "mood": "happy", "text": "But she can still write back! \"Later\" means yes. It's just a slow yes!" },
+				{ "who": "archivist", "mood": "shock", "text": "Seven times, and she never went. Are you listening to yourself?" }
 			]
 		}
 	]

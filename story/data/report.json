@@ -59,8 +59,8 @@
 	"decision": {
 		"text": "How does this case end?",
 		"options": [
-			{ "value": "freeze", "text": "Freeze time" },
-			{ "value": "close", "text": "Close the case" }
+			{ "value": "freeze", "text": "Freeze time, and stay here" },
+			{ "value": "close", "text": "Close the case, and let time go on" }
 		]
 	}
 }

@@ -6,6 +6,7 @@ var _chapter: Chapter
 var _stage: StageView
 var _ui: GameUi
 var _steps_done := 0
+var _wrong_presses := 0
 
 
 func _init(chapter: Chapter, stage: StageView, ui: GameUi) -> void:
@@ -31,12 +32,29 @@ func next_spot() -> Spot:
 	return _chapter.shadow.as_spot() if is_over() else _chapter.game.steps[_steps_done]
 
 
+## What can be pressed: the next step, and in some rooms the wrong places as well.
+func spots() -> Array[Spot]:
+	if is_over() or _chapter.game.wrong.is_empty():
+		return [next_spot()]
+	return _chapter.game.steps
+
+
 func tip(tip_when_over: String) -> String:
 	return tip_when_over if is_over() else _chapter.game.tip
 
 
 ## Await it.
-func play_next() -> void:
+func press(spot_id: StringName) -> void:
+	if spot_id == next_spot().id:
+		await _play_next()
+		return
+	var replies := _chapter.game.wrong
+	_stage.clear_spots()
+	await _ui.say([replies[_wrong_presses % replies.size()]] as Array[DialogueLine])
+	_wrong_presses += 1
+
+
+func _play_next() -> void:
 	var step := _chapter.game.steps[_steps_done]
 	_steps_done += 1
 	_stage.clear_spots()

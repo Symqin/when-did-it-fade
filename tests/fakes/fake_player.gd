@@ -44,6 +44,9 @@ func _explore_with_photographer(chapter: Chapter) -> void:
 func _play_child_game(chapter: Chapter) -> void:
 	if chapter.game == null or _stage.shown_spots[0].id == chapter.shadow.id:
 		return
+	# In some rooms every place can be pressed, and the wrong ones have answers.
+	for wrong in chapter.game.wrong:
+		await _press(chapter.game.steps.back())
 	for step in chapter.game.steps:
 		await _press(step)
 

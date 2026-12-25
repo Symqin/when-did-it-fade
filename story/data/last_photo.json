@@ -28,8 +28,6 @@
 	"after": [
 		{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "The photo is wrong. She's holding your umbrella, but she's got my camera too." },
 		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
-		{ "who": "photographer", "mood": "think", "text": "The mirror in the classroom only saw one person. So did the board at the station." },
-		{ "who": "archivist", "mood": "tired", "text": "They were both right." },
 		{ "who": "photographer", "mood": "think", "text": "So which one of us is that?" },
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },

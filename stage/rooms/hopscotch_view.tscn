@@ -1,13 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stage/rooms/child_view.gd" id="child_view"]
-[ext_resource type="Texture2D" path="res://assets/art/props/hopscotch_floor.webp" id="hopscotch_floor"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hopscotch_classroom.webp" id="hopscotch_classroom"]
 [ext_resource type="Texture2D" path="res://assets/art/props/crayon_sun.webp" id="crayon_sun"]
 [ext_resource type="Texture2D" path="res://assets/art/props/child_hop.webp" id="child_hop"]
 [ext_resource type="Texture2D" path="res://assets/art/props/child_still.webp" id="child_still"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_1.webp" id="chalk_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_7.webp" id="chalk_7"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_3.webp" id="chalk_3"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -171,6 +172,30 @@ tracks/4/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Child/Shadow:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0.0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Child/Shadow:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7)]
+}
 
 [sub_resource type="Animation" id="step_1"]
 resource_name = "step_1"
@@ -222,6 +247,30 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Child/Shadow:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91, 1.03, 1.06, 1.09, 1.12, 1.15, 1.18, 1.21, 1.24, 1.27, 1.3, 1.33, 1.36, 1.39, 1.42, 1.45, 1.53, 1.65, 1.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 6.37), Vector2(0, 11.75), Vector2(0, 16.16), Vector2(0, 19.59), Vector2(0, 22.04), Vector2(0, 23.51), Vector2(0, 24.0), Vector2(0, 23.51), Vector2(0, 22.04), Vector2(0, 19.59), Vector2(0, 16.16), Vector2(0, 11.76), Vector2(0, 6.37), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 6.37), Vector2(0, 11.76), Vector2(0, 16.16), Vector2(0, 19.59), Vector2(0, 22.04), Vector2(0, 23.51), Vector2(0, 24.0), Vector2(0, 23.51), Vector2(0, 22.04), Vector2(0, 19.59), Vector2(0, 16.16), Vector2(0, 11.76), Vector2(0, 6.37), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Child/Shadow:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91, 1.03, 1.06, 1.09, 1.12, 1.15, 1.18, 1.21, 1.24, 1.27, 1.3, 1.33, 1.36, 1.39, 1.42, 1.45, 1.53, 1.65, 1.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
 }
 
 [sub_resource type="Animation" id="step_2"]
@@ -275,6 +324,30 @@ tracks/3/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Child/Shadow:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91, 1.03, 1.06, 1.09, 1.12, 1.15, 1.18, 1.21, 1.24, 1.27, 1.3, 1.33, 1.36, 1.39, 1.42, 1.45, 1.53, 1.65, 1.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 6.37), Vector2(0, 11.76), Vector2(0, 16.16), Vector2(0, 19.59), Vector2(0, 22.04), Vector2(0, 23.51), Vector2(0, 24.0), Vector2(0, 23.51), Vector2(0, 22.04), Vector2(0, 19.59), Vector2(0, 16.16), Vector2(0, 11.76), Vector2(0, 6.37), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 6.37), Vector2(0, 11.76), Vector2(0, 16.16), Vector2(0, 19.59), Vector2(0, 22.04), Vector2(0, 23.51), Vector2(0, 24.0), Vector2(0, 23.51), Vector2(0, 22.04), Vector2(0, 19.59), Vector2(0, 16.16), Vector2(0, 11.76), Vector2(0, 6.37), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Child/Shadow:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91, 1.03, 1.06, 1.09, 1.12, 1.15, 1.18, 1.21, 1.24, 1.27, 1.3, 1.33, 1.36, 1.39, 1.42, 1.45, 1.53, 1.65, 1.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
+}
 
 [sub_resource type="Animation" id="step_3"]
 resource_name = "step_3"
@@ -298,10 +371,10 @@ tracks/1/path = NodePath("Child:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91, 0.94, 1.08, 1.21, 1.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.08, 0.9), Vector2(0.989, 1.013), Vector2(0.978, 1.026), Vector2(0.969, 1.037), Vector2(0.961, 1.047), Vector2(0.955, 1.054), Vector2(0.951, 1.058), Vector2(0.95, 1.06), Vector2(0.951, 1.058), Vector2(0.955, 1.054), Vector2(0.961, 1.047), Vector2(0.969, 1.037), Vector2(0.978, 1.026), Vector2(0.989, 1.013), Vector2(1.0, 1.0), Vector2(1.09, 0.9), Vector2(0.98, 1.03), Vector2(1, 1)]
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.08, 0.9), Vector2(0.989, 1.013), Vector2(0.978, 1.026), Vector2(0.969, 1.037), Vector2(0.961, 1.047), Vector2(0.955, 1.054), Vector2(0.951, 1.058), Vector2(0.95, 1.06), Vector2(0.951, 1.058), Vector2(0.955, 1.054), Vector2(0.961, 1.047), Vector2(0.969, 1.037), Vector2(0.978, 1.026), Vector2(0.989, 1.013), Vector2(1.0, 1.0), Vector2(1.09, 0.9), Vector2(0.98, 1.03), Vector2(1, 1), Vector2(1, 1), Vector2(1.07, 0.9), Vector2(0.98, 1.03), Vector2(1, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -310,7 +383,7 @@ tracks/2/path = NodePath("Child/Hop:visible")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.96),
+"times": PackedFloat32Array(0, 1.08),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -322,7 +395,7 @@ tracks/3/path = NodePath("Child/Still:visible")
 tracks/3/interp = 0
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.96),
+"times": PackedFloat32Array(0, 1.08),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -363,6 +436,30 @@ tracks/6/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.35)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Child/Shadow:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 6.37), Vector2(0, 11.76), Vector2(0, 16.16), Vector2(0, 19.59), Vector2(0, 22.04), Vector2(0, 23.51), Vector2(0, 24.0), Vector2(0, 23.51), Vector2(0, 22.04), Vector2(0, 19.59), Vector2(0, 16.16), Vector2(0, 11.76), Vector2(0, 6.37), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0), Vector2(0, 0.0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Child/Shadow:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.67, 0.79, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
+}
 
 [sub_resource type="AnimationLibrary" id="drawing"]
 _data = {
@@ -395,7 +492,7 @@ texture = SubResource("glow_picture")
 [node name="Squares" type="Sprite2D" parent="."]
 position = Vector2(312.5, 300)
 scale = Vector2(0.312, 0.312)
-texture = ExtResource("hopscotch_floor")
+texture = ExtResource("hopscotch_classroom")
 centered = false
 offset = Vector2(0, 0)
 
@@ -431,6 +528,12 @@ offset = Vector2(-60, -80)
 
 [node name="Child" type="Node2D" parent="."]
 position = Vector2(302, 372)
+
+[node name="Shadow" type="Sprite2D" parent="Child"]
+self_modulate = Color(1, 1, 1, 0.7)
+position = Vector2(4, 0)
+scale = Vector2(0.3, 0.055)
+texture = ExtResource("contact_shadow")
 
 [node name="Hop" type="Sprite2D" parent="Child"]
 position = Vector2(0, 0)

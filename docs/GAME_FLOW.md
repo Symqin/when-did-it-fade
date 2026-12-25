@@ -42,7 +42,8 @@ These nodes stay for the whole game and help the steps. The first three are in `
 ## The child and her games
 
 While time is frozen a room shows what the child saw (`ChildView`), and she can be played with.
-`"game"` in the chapter file lists the places to press, in order; only the next one can be pressed.
+`"game"` in the chapter file lists the places to press, in order. With `"wrong"` all of them can be
+pressed, and these lines answer a press on the wrong one; without it only the next one is there.
 After the last step she can be photographed. In the chapter with `"alone_until"` the Archivist is
 alone, and takes the photo herself. At the very end `CloseEnding` turns this round: the player
 looks into the wardrobe, counts (`CountScreen`), and finds her.
@@ -52,6 +53,9 @@ looks into the wardrobe, counts (`CountScreen`), and finds her.
 The Photographer takes photos, the Archivist writes notes. Every look of hers is kept in the case
 file, but a room only waits for the notes that one of its questions asks for: an answer of the form
 `{ "note": "bear" }`. `RoomProgress` counts both. Her words stand once, in the spot itself.
+Who looks at something stands where the least is hidden of what nobody has seen yet (`Detectives.keep_clear`).
+
+A wrong answer brings a reply, the second one also the `"nudge"`, and from the third on the `"second_nudge"`.
 
 ## Saving
 
@@ -79,6 +83,7 @@ are in `CutscenePlace`. A press while "Press to skip" is seen skips it; the firs
 
 An `"echo"` in `corridors.json` names an earlier corridor (`"after"`) and what is said for each choice
 there. `"lines_again"` and the texts ending in `_again` are for the second round, after "Freeze time".
+That round is shorter: only questions with `"after_again"` are asked, and no suspect comes.
 
 ## Builds
 

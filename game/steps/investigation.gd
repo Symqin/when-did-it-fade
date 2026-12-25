@@ -82,7 +82,7 @@ func _on_spot_pressed(spot_id: StringName) -> void:
 	if spot_id == _chapter.shadow.id:
 		await _visit_shadow()
 	elif _is_frozen:
-		await _child_game.play_next()
+		await _child_game.press(spot_id)
 	else:
 		await _visit(spot)
 	_show_things_to_press()
@@ -121,9 +121,10 @@ func _on_hint_requested() -> void:
 ## Walks up to a thing and photographs or examines it.
 func _visit(spot: Spot) -> void:
 	var middle := spot.area.get_center().x
-	var side := -1 if middle > Photo.ROOM_SIZE.x / 2.0 else 1
-	await detectives.lead(_detective, middle + side * (spot.area.size.x / 2.0 + looking_distance))
-	detectives.face(_detective, -side)
+	detectives.keep_clear = _progress.unseen_areas(spot.id)
+	var x := detectives.place_before(spot.area, looking_distance)
+	await detectives.lead(_detective, x)
+	detectives.face(_detective, 1 if middle > x else -1)
 	if _detective == Actor.PHOTOGRAPHER or _progress.is_alone:
 		await detectives.take_photo(false, _detective)
 		GameState.take_photo(spot.id)
@@ -166,7 +167,7 @@ func _set_frozen(is_frozen: bool) -> void:
 func _show_things_to_press() -> void:
 	if _is_frozen:
 		_child_game.show_child()
-		stage.show_spots([_child_game.next_spot()] as Array[Spot], GameState.photos)
+		stage.show_spots(_child_game.spots(), GameState.photos)
 	else:
 		stage.show_shadow(null)
 		stage.show_spots(_chapter.spots, _progress.done_spots(_detective))
@@ -203,7 +204,7 @@ func _tip_after_a_look(spot: Spot) -> String:
 		return story.investigation.tip_complete
 	if _progress.is_alone:
 		return _tip_for_a_change()
-	if _detective == Actor.ARCHIVIST and spot != null and not spot.id in _chapter.note_ids():
+	if _detective == Actor.ARCHIVIST and spot != null and not spot.id in _progress.wanted_notes():
 		return (story.investigation.tip_nothing_noted if spot.archivist_line.is_empty()
 				else story.investigation.tip_noted_as_well)
 	if _progress.missing_photos().is_empty():

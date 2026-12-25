@@ -2,14 +2,14 @@
 
 Two detectives. One missing person nobody will name. Find the hour.
 
-![The two detectives in the childhood room](docs/images/childhood_room.jpg)
+![Time has stopped: the child sails a cardboard box through the childhood room](docs/images/childhood_room.jpg)
 
 A cheerful Photographer and a quiet Archivist are given a form with one empty line: *last seen at*.
 Take photos, look closer, and stop time to play along with the child who is hiding in every room.
-Then connect the evidence on the deduction board. Seven rooms, six suspects, two endings, drawn in
+Then connect the evidence on the deduction board. Seven rooms, six suspects, three endings, drawn in
 coloured pencil.
 
-![Questioning a suspect in the office](docs/images/office.jpg)
+![The two detectives question a suspect in the waiting room](docs/images/waiting_room.jpg)
 
 A short story game made with Godot 4.7 (GL Compatibility renderer, no add-ons).
 Which scene to open for which wish, and the house rules: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -31,13 +31,13 @@ Sounds and fonts: [CREDITS.md](CREDITS.md).
   `godot --headless --path . --import` first.
 - **Play the real scenes automatically:** `godot --path . res://tests/playthrough_real.tscn`
   It takes about two minutes, needs a window, saves pictures in `user://playthrough` and lists
-  all errors. Two halves can run at the same time: `-- --until=4` and `-- --from=5`.
+  all errors. Parts can run at the same time, such as `-- --until=4` and `-- --from=5`.
 - **Try real clicks and keys at any window size:**
   `godot --path . --resolution 812x375 res://tests/manual/real_input.tscn`
   It reports what is missing or covered; pictures go to `user://real_input`. The other scenes in `tests/manual/` show every character
   pose, room and panel.
-- **Export:** *Project > Export*, add a preset for your platform, put `tests/*` in the exclude
-  filter, and export into `export/` (ignored by git).
+- **Export:** *Project > Export* has presets for Windows, Web and Android; export into `export/`
+  (ignored by git).
 
 The player's progress and settings are kept in `user://`; only `game/game_state.gd` touches them.
 

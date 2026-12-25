@@ -5,6 +5,8 @@ extends QuestionBoard
 const BEGINNING_RIGHT := "The first %d are right."
 const ONLY_FIRST_RIGHT := "The first one is right."
 const ANSWER_TEXT := "This is the order"
+## Stands on that button for as long as something has no number.
+const HOW_TO := "Tap them one by one"
 ## Windows show which rooms they belong to before the story goes on.
 const GO_ON_TEXT := "Go on"
 const WINDOW_NAMES: Array[String] = ["A", "B", "C", "D", "E", "F"]
@@ -40,7 +42,6 @@ func first_focus() -> Control:
 func _lay_out(photos: Array[Photo]) -> void:
 	_question = _asked
 	_is_solved = false
-	_answer.text = ANSWER_TEXT
 	for old in _cards.get_children():
 		_cards.remove_child(old)
 		old.queue_free()
@@ -73,35 +74,37 @@ func _show_numbers() -> void:
 	for card: OrderCard in _cards.get_children():
 		card.show_number(_chosen.find(card.id) + 1)
 	_answer.disabled = _chosen.size() != _question.ids.size()
+	_answer.text = HOW_TO if _answer.disabled else ANSWER_TEXT
 
 
 func _on_answer_pressed() -> void:
 	if _is_solved:
 		solved.emit()
 	elif _chosen != _question.answer:
-		_reject(_wrong_reply())
+		_reject_beginning()
 	elif _question.has_windows():
 		_reveal_rooms()
 	else:
 		_accept()
 
 
-func _wrong_reply() -> String:
+func _reject_beginning() -> void:
 	var right := 0
 	while _chosen[right] == _question.answer[right]:
 		right += 1
 	match right:
 		0:
-			return WRONG_REPLY
+			_reject(WRONG_REPLY)
 		1:
-			return ONLY_FIRST_RIGHT
-	return tr(BEGINNING_RIGHT) % right
+			_reject(ONLY_FIRST_RIGHT)
+		_:
+			_reject(BEGINNING_RIGHT, DialogueLine.ARCHIVIST, right)
 
 
 func _reveal_rooms() -> void:
 	_is_solved = true
 	Sound.play(Sound.Effect.RIGHT)
-	_show_reply("")
+	_clear_reply()
 	for card: OrderCard in _cards.get_children():
 		card.reveal_room()
 	_answer.text = GO_ON_TEXT

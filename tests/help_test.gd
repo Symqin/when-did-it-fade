@@ -68,10 +68,12 @@ func _test_second_hint(check: Check) -> void:
 	var wrong: PhotoCard = board.first_focus()
 	wrong.pressed.emit()
 	(board.get_node("%Answer") as Button).pressed.emit()
-	check.is_true(question.nudge in reply.text, "the first wrong answer brings a hint")
+	check.is_true(not question.nudge in reply.text, "the first wrong answer brings no hint")
+	(board.get_node("%Answer") as Button).pressed.emit()
+	check.is_true(question.nudge in reply.text, "the second one brings a hint")
 	(board.get_node("%Answer") as Button).pressed.emit()
 	check.is_true(question.second_nudge != question.nudge and question.second_nudge in reply.text,
-			"the second one brings a clearer hint")
+			"the third one brings a clearer hint")
 
 
 func _test_beginning_of_an_order(check: Check) -> void:
@@ -111,7 +113,7 @@ func _test_steps_of_suspects(check: Check) -> void:
 	stage.footstep.connect(heard.append)
 	await stage.show_suspect(&"clockman")
 	check.are_equal(heard.count(&"clockman"), 4, "four stiff steps")
-	for id: StringName in stage.suspect_scenes:
+	for id: StringName in [&"careful", &"mirror", &"applause", &"later", &"clockman", &"trophy"]:
 		check.is_true(id in Sound.footstep_players, "'%s' has a sound for steps" % id)
 	stage.queue_free()
 	await get_tree().process_frame

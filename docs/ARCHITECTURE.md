@@ -32,6 +32,10 @@ drawings, sounds and fonts, `tests` the checks.
 | the case in another language (the menu stays English) | `story/translations/dialogue.<locale>.po`, named in `PlayerSettings.LANGUAGES` |
 | where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
 | how a character looks or moves | `stage/characters/<name>.tscn` |
+| how pale people turn at a hint | `stage/look/stage_look.gd` |
+| the shadow under the child | Shadow in `stage/rooms/*_view.tscn`, moved by the steps of her game |
+| the credits | `assets/credits.txt`; the licences of fonts and engine are added by `credits_screen.gd` |
+| the icon of the game | `assets/art/icon/`, named in `project.godot` and `export_presets.cfg` |
 | how a suspect looks | `stage/suspects/<name>.tscn` |
 | the eyes when a feeling has just come up | `peak_eyes` in `*_expressions.tres`, `peaks` in `ui/portraits/*_face.tscn` |
 | how mouths move while talking | `stage/characters/speaking.tres`, pictures in `*_expressions.tres` |
@@ -66,6 +70,9 @@ drawings, sounds and fonts, `tests` the checks.
 
 In the interface an ink outline means "this can be pressed"; paper that is only read has a soft
 shadow and no outline. The yellow button is the one that goes on.
+
+Rooms, close-ups, suspects and cutscenes are loaded when they are needed, by the path of their file, so
+a phone never holds all of them at once.
 
 Positions on the stage are in room units: a room is 640 x 400 and people stand at y 386.
 Numbers you can tune are in the Inspector; hold the mouse over a name to read what it does.

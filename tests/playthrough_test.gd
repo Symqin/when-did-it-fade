@@ -59,7 +59,7 @@ func _test_all_endings(check: Check) -> void:
 	check.are_equal(_ui.cards.count("Last seen at: 3:00"), 1, "hours filed")
 	check.are_equal(_stage.events.count("leave_camera"), 1, "the Archivist was alone")
 	check.are_equal(_stage.events.count("cutscene opening"), 2, "openings")
-	check.are_equal(_stage.events.count("cutscene snapshot"), 3, "scenes in the school hall")
+	check.are_equal(_stage.events.count("cutscene snapshot"), 2, "not a third time after Freeze time")
 	check.are_equal(_stage.events.count("cutscene your_turn"), 2, "last scenes")
 	check.are_equal(_ui.cards.count("Office"), 3, "visits to the office")
 	check.are_equal(_stage.events.count("corridor 6"), 3, "walks through the last corridor")
@@ -94,7 +94,7 @@ func _test_continue(check: Check) -> void:
 	check.is_true(second.intro[0].text not in _ui.said, "the greeting is not repeated")
 	_ui.case_file_requested.emit()
 	check.are_equal(_ui.shown_photo_count, 8, "photos in the case file")
-	check.is_true(second.spots[0].archivist_line in _ui.shown_notes[0], "a note in the case file")
+	check.are_equal(_ui.shown_notes[0].text, second.spots[0].archivist_line, "a note in the case file")
 	check.are_equal(_ui.shown_hours, ["3:00"] as Array[String], "hours in the case file")
 	await _tear_down()
 

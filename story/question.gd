@@ -16,7 +16,8 @@ var nudge: String
 ## Shown from the second one on. Without it the first is said again.
 var second_nudge: String
 var after: Array[DialogueLine] = []
-## Said instead when the case is investigated again after "Freeze time". Mostly empty.
+## Said instead when the case is investigated again after "Freeze time". Without it the
+## question is not asked a second time.
 var after_again: Array[DialogueLine] = []
 ## A scene without words behind all that; see CutscenePlace. Mostly empty.
 var cutscene: StringName
@@ -47,6 +48,12 @@ static func from_dict(data: Dictionary) -> Question:
 	asked.after_suspect = StringName(data.get("after_suspect", ""))
 	asked._read(data)
 	return asked
+
+
+## After "Freeze time" the detectives still know most answers. They ask only where there is
+## something new to say.
+func is_asked_again() -> bool:
+	return not after_again.is_empty()
 
 
 ## The photos on the board. taken are those of the room in which it is asked.

@@ -91,9 +91,12 @@ func photo_ids() -> Array[StringName]:
 
 
 ## Ids of the spots whose notes the questions ask for. The Archivist has to look at these.
-func note_ids() -> Array[StringName]:
+## is_again: only those that are asked again after "Freeze time".
+func note_ids(is_again := false) -> Array[StringName]:
 	var ids: Array[StringName] = []
 	for asked in _choice_questions():
+		if is_again and not asked.is_asked_again():
+			continue
 		for id in asked.note_ids():
 			if id not in ids:
 				ids.append(id)

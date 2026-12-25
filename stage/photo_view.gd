@@ -31,7 +31,7 @@ func _show_photo() -> void:
 	_backdrop.texture = RoomPlan.of(photo.room).backdrop
 	_backdrop.show_part(photo.region)
 	match photo.kind:
-		Photo.Kind.SPOT, Photo.Kind.SHADOW when photo.closeup != null:
+		Photo.Kind.SPOT, Photo.Kind.SHADOW when photo.has_closeup():
 			_lay_closeup_over(photo.region)
 		Photo.Kind.SPOT when photo.room == StageView.PRESENT_ROOM:
 			_curtain.show_part(photo.region)
@@ -43,7 +43,7 @@ func _show_photo() -> void:
 func _lay_closeup_over(region: Rect2) -> void:
 	_closeup.texture = photo.closeup
 	_closeup.position = region.position
-	_closeup.scale = region.size / photo.closeup.get_size()
+	_closeup.scale = region.size / _closeup.texture.get_size()
 	_closeup.show()
 
 

@@ -43,7 +43,8 @@ static func find_all() -> Array[String]:
 	var texts: Array[String] = [
 		QuestionBoard.WRONG_REPLY, PhotoBoard.HALF_RIGHT_REPLY, OrderBoard.ONLY_FIRST_RIGHT,
 		OrderBoard.BEGINNING_RIGHT, OrderBoard.ANSWER_TEXT, PhotoBoard.USE_TEXT,
-		PhotoBoard.CONNECT_TEXT, CaseFile.SUMMARY, CaseFile.NOTES, CaseFile.NO_HOURS]
+		PhotoBoard.CONNECT_TEXT, OrderBoard.HOW_TO,
+		CaseFile.SUMMARY, CaseFile.NO_HOURS]
 	for file_name in DirAccess.get_files_at(StoryLibrary.FOLDER):
 		if file_name not in _MENU_FILES:
 			var content := FileAccess.get_file_as_string(StoryLibrary.FOLDER + file_name)

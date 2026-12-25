@@ -67,14 +67,14 @@ func find_photos(photo_ids: Array[StringName]) -> Array[Photo]:
 	return photos
 
 
-## What the Archivist wrote about these spots, with the name of each.
-func find_notes(spot_ids: Array[StringName]) -> Array[String]:
-	var notes: Array[String] = []
+## What the Archivist wrote about these spots.
+func find_notes(spot_ids: Array[StringName]) -> Array[CaseNote]:
+	var notes: Array[CaseNote] = []
 	for spot_id in spot_ids:
 		for chapter in chapters:
 			var spot := chapter.find_spot(spot_id)
 			if spot != null and spot.archivist_line != "":
-				notes.append(ChoiceQuestion.NOTE % [tr(spot.label), tr(spot.archivist_line)])
+				notes.append(CaseNote.of_spot(chapter, spot))
 	return notes
 
 

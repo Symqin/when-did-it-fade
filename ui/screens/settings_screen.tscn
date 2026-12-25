@@ -41,7 +41,7 @@ text = "Settings"
 [node name="Fields" type="GridContainer" parent="Scroll/Margins/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 0
+theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 0
 columns = 2
 
@@ -51,7 +51,7 @@ layout_mode = 2
 size_flags_vertical = 1
 theme_type_variation = &"ReportField"
 vertical_alignment = 1
-text = "Dialog"
+text = "Language"
 
 [node name="LanguageCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
@@ -213,3 +213,9 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Back to the title"
+
+[node name="Credits" parent="Scroll/Margins/Sheet/Padding/Lines/Buttons" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Credits"

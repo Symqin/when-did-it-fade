@@ -13,6 +13,8 @@ const SEEN_SECONDS := 0.8
 var _asked: Question
 var _is_right := false
 var _wrong_answers := 0
+## Puts the last reply together, in the language of that moment.
+var _say_reply := func() -> String: return ""
 var _keeps_reply_place := true
 ## On a phone the title, the suspect and the answer do not fit below each other.
 var _hides_head_for_reply := false
@@ -33,6 +35,14 @@ var _hides_head_for_reply := false
 func _ready() -> void:
 	(%Settings as Button).pressed.connect(settings_requested.emit)
 	(%CaseFileButton as Button).pressed.connect(case_file_requested.emit)
+
+
+## The settings can be opened over a board, and the language is changed there.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and _asked != null:
+		_question_slip.text = _asked.question
+		_show_reply(_say_reply.call())
+		_translate_again()
 
 
 func apply_layout(layout: ScreenLayout) -> void:
@@ -57,7 +67,7 @@ func fill(question: Question, photos: Array[Photo]) -> void:
 	_question_slip.text = question.question
 	if not question.suspect_id.is_empty():
 		_suspect_face.show_face(question.suspect_id)
-	_show_reply("")
+	_clear_reply()
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"excited")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"think")
 	_lay_out(photos)
@@ -70,21 +80,43 @@ func _lay_out(_photos: Array[Photo]) -> void:
 	pass
 
 
-## A detective answers, and the Archivist adds her hint.
-func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
+## For words on the board that are put together from several.
+func _translate_again() -> void:
+	pass
+
+
+## A detective answers. The Archivist helps only somebody who has been wrong before: the second
+## time with a direction, and from the third time on with the answer.
+## count: the number that belongs into the reply at its %d, or 0.
+func _reject(reply: String, speaker := DialogueLine.ARCHIVIST, count := 0) -> void:
 	if _is_right:
 		return
 	Sound.play(Sound.Effect.WRONG)
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"think")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
 	_wrong_answers += 1
-	var hint := tr(_asked.nudge if _wrong_answers == 1 else _asked.second_nudge)
-	var archivist := DialoguePanel.NAMES[DialogueLine.ARCHIVIST]
+	var hint := ""
+	if _wrong_answers == 2:
+		hint = _asked.nudge
+	elif _wrong_answers > 2:
+		hint = _asked.second_nudge
+	_say_reply = _put_together.bind(reply, speaker, count, hint)
+	_show_reply(_say_reply.call())
+
+
+func _put_together(reply: String, speaker: StringName, count: int, hint: String) -> String:
+	var words := tr(reply) % count if count > 0 else tr(reply)
+	var answer := REPLY % [DialoguePanel.NAMES[speaker], words]
+	if hint.is_empty():
+		return answer
 	if speaker == DialogueLine.ARCHIVIST:
-		_show_reply(REPLY % [archivist, tr(reply) + " " + hint])
-	else:
-		_show_reply(REPLY % [DialoguePanel.NAMES[speaker], tr(reply)]
-				+ "\n" + REPLY % [archivist, hint])
+		return answer + " " + tr(hint)
+	return answer + "\n" + REPLY % [DialoguePanel.NAMES[DialogueLine.ARCHIVIST], tr(hint)]
+
+
+func _clear_reply() -> void:
+	_say_reply = func() -> String: return ""
+	_show_reply("")
 
 
 func _accept() -> void:

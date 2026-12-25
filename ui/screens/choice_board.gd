@@ -30,6 +30,11 @@ func _lay_out(photos: Array[Photo]) -> void:
 		_options.add_child(button)
 
 
+func _translate_again() -> void:
+	for i in _options.get_child_count():
+		(_options.get_child(i) as Button).text = (_asked as ChoiceQuestion).options[i].text
+
+
 ## What was wrong once stays wrong, so it cannot be chosen again.
 func _choose(option: ChoiceQuestion.Option, button: Button) -> void:
 	button.icon = right_mark if option.is_right else wrong_mark

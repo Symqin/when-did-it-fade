@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/bubble_sunday.webp" id="bubble_sunday"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bubble_later.webp" id="bubble_later"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_5.webp" id="chalk_5"]
+[ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -517,6 +518,12 @@ offset = Vector2(0, -316)
 
 [node name="Child" type="Node2D" parent="."]
 position = Vector2(150, 336)
+
+[node name="Shadow" type="Sprite2D" parent="Child"]
+self_modulate = Color(1, 1, 1, 0.7)
+position = Vector2(0, 0)
+scale = Vector2(0.36, 0.055)
+texture = ExtResource("contact_shadow")
 
 [node name="Text" type="Sprite2D" parent="Child"]
 position = Vector2(0, 0)

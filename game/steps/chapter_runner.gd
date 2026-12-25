@@ -30,7 +30,7 @@ func perform() -> StringName:
 	if photos_taken == 0 and not (GameState.is_faded and chapter_index == 0):
 		await ui.say(_greeting())
 	for suspect in _chapter.suspects:
-		if not suspect.greeting.is_empty():
+		if not suspect.greeting.is_empty() and not GameState.is_faded:
 			await _once(suspect.id + "_greeting", _be_greeted_by.bind(suspect))
 	await _once("investigation", _investigate)
 	await _think_at_the_board(_chapter.questions_after(&""))
@@ -104,7 +104,7 @@ func _prepare_room() -> void:
 func _think_at_the_board(questions: Array[Question]) -> void:
 	for question in questions:
 		var step := StringName("%s/%s" % [_chapter.id, question.id])
-		if GameState.is_finished(step):
+		if GameState.is_finished(step) or (GameState.is_faded and not question.is_asked_again()):
 			continue
 		await _ask_and_discuss(question)
 		GameState.finish(step)
@@ -115,11 +115,13 @@ func _think_at_the_board(questions: Array[Question]) -> void:
 
 func _ask_and_discuss(question: Question) -> void:
 	await _ask(question)
-	var is_again := GameState.is_faded and not question.after_again.is_empty()
-	await ui.say(question.after_again if is_again else question.after)
+	await ui.say(question.after_again if GameState.is_faded else question.after)
 
 
+## After "Freeze time" nobody is questioned twice: they were not guilty the first time.
 func _question(suspect: Suspect) -> void:
+	if GameState.is_faded:
+		return
 	ui.hide_panel()
 	await detectives.walk_all(_questioning_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)

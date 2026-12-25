@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/screens/credits_screen.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/screens/three_parts.gd" id="2_parts"]
+[ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="3_button"]
+
+[node name="CreditsScreen" type="PanelContainer"]
+auto_translate_mode = 2
+theme_type_variation = &"PaperPanel"
+script = ExtResource("1_script")
+closes_with_escape = true
+lies_over_others = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_type_variation = &"ScreenPadding"
+
+[node name="Parts" type="BoxContainer" parent="Padding" node_paths=PackedStringArray("head", "middle", "foot")]
+layout_mode = 2
+theme_type_variation = &"ScreenParts"
+vertical = true
+script = ExtResource("2_parts")
+head = NodePath("Head")
+middle = NodePath("Scroll")
+foot = NodePath("Foot")
+side_column_width = 260.0
+
+[node name="Head" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+
+[node name="Heading" type="Label" parent="Padding/Parts/Head"]
+layout_mode = 2
+theme_type_variation = &"SheetHeading"
+text = "Credits"
+
+[node name="Scroll" type="ScrollContainer" parent="Padding/Parts"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Words" type="Label" parent="Padding/Parts/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Foot" type="VBoxContainer" parent="Padding/Parts"]
+layout_mode = 2
+theme_type_variation = &"ScreenHead"
+alignment = 1
+
+[node name="Done" parent="Padding/Parts/Foot" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Back"
+sound = 5

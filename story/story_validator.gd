@@ -9,11 +9,13 @@ const MOST_PHOTOS := 7
 const MOST_WINDOWS := 6
 
 var _problems: Array[String] = []
+var _all_photo_ids: Array[StringName] = []
 
 
 ## One sentence for each mistake; empty when all is well.
 static func find_problems(story: StoryLibrary) -> Array[String]:
 	var validator := StoryValidator.new()
+	validator._all_photo_ids = story.all_photo_ids()
 	validator._check_photo_ids(story)
 	for chapter in story.chapters:
 		validator._check_chapter(chapter)
@@ -113,7 +115,9 @@ func _check_suspect(place: String, suspect: Suspect, photo_ids: Array[StringName
 func _check_question(place: String, question: Question, photo_ids: Array[StringName]) -> void:
 	_expect(question.question != "" and question.nudge != "",
 			"%s: a question has no text or no nudge" % place)
-	for problem in question.find_problems(photo_ids):
+	# The photos beside a few sentences may come from any room.
+	var known := _all_photo_ids if question is ChoiceQuestion else photo_ids
+	for problem in question.find_problems(known):
 		_expect(false, "%s: %s" % [place, problem])
 	_expect(question.cutscene == &"" or CutscenePlace.has_scene(question.cutscene),
 			"%s: no cutscene '%s'" % [place, question.cutscene])

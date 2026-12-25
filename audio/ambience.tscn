@@ -10,6 +10,8 @@ script = ExtResource("ambience")
 players = {
 &"room_childhood": NodePath("Birds"),
 &"room_classroom": NodePath("BirdsFarAway"),
+&"room_corridor": NodePath("Lamps"),
+&"room_hall": NodePath("Lamps"),
 &"room_kitchen": NodePath("BirdsFarAway"),
 &"room_office": NodePath("OfficeFans"),
 &"room_station": NodePath("Rain")
@@ -40,5 +42,12 @@ playback_type = 1
 editor_description = "Computers that are never switched off."
 stream = ExtResource("hum")
 volume_db = -19.0
+bus = &"Effects"
+playback_type = 1
+
+[node name="Lamps" type="AudioStreamPlayer" parent="."]
+editor_description = "The lamps of the corridor and of the stage, when nobody else is there."
+stream = ExtResource("hum")
+volume_db = -23.0
 bus = &"Effects"
 playback_type = 1

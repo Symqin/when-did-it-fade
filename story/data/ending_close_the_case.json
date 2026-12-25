@@ -5,6 +5,8 @@
 	"decision": [
 		{ "who": "photographer", "mood": "soft", "text": "And the child? What do we write about her?" },
 		{ "who": "archivist", "mood": "soft", "text": "Not guilty." },
+		{ "who": "photographer", "mood": "soft", "text": "And the one who stopped counting?" },
+		{ "who": "archivist", "mood": "cry", "text": "...Not guilty." },
 		{ "who": "photographer", "mood": "cry", "text": "If we close the case, do I have to go?" },
 		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
@@ -39,7 +41,7 @@
 	},
 	"floor_drawing": {
 		"id": "floor_drawing",
-		"label": "Crayon drawing",
+		"label": "Folded drawing",
 		"prompt": "The drawing is on the floor. The face is still crossed out."
 	},
 	"phone": {
@@ -51,7 +53,7 @@
 		"message_after_cheering": "Ready or not! Am I still it?",
 		"send": "Send",
 		"sent": "Sent",
-		"reply": "You're STILL it!!"
+		"reply": "You took ages. You're STILL it!!"
 	},
 	"card_none_recorded": { "title": "Last seen at: none recorded", "subtitle": "" },
 	"page": {

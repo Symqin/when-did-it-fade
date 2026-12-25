@@ -231,7 +231,6 @@
 	"friend_jump": { "file": "res://assets/art/props/friend_jump.webp", "x": 0, "y": 0, "w": 168, "h": 252 },
 	"friend_left": { "file": "res://assets/art/props/friend_left.webp", "x": 0, "y": 0, "w": 168, "h": 252 },
 	"friend_right": { "file": "res://assets/art/props/friend_right.webp", "x": 0, "y": 0, "w": 168, "h": 252 },
-	"hopscotch_floor": { "file": "res://assets/art/props/hopscotch_floor.webp", "x": 0, "y": 0, "w": 960, "h": 300 },
 	"red_pin": { "file": "res://assets/art/props/red_pin.webp", "x": 0, "y": 0, "w": 160, "h": 160 },
 	"ship_hull": { "file": "res://assets/art/props/ship_hull.webp", "x": 0, "y": 0, "w": 560, "h": 290 },
 	"ship_sails": { "file": "res://assets/art/props/ship_sails.webp", "x": 0, "y": 0, "w": 560, "h": 860 },
@@ -255,5 +254,11 @@
 	"room_street": { "file": "res://assets/art/rooms/room_street.webp", "x": 0, "y": 0, "w": 2048, "h": 1280 },
 	"friend_collar": { "file": "res://assets/art/characters/friend_collar.webp", "x": 0, "y": 0, "w": 221, "h": 140 },
 	"friend_shoe": { "file": "res://assets/art/characters/friend_shoe.webp", "x": 0, "y": 0, "w": 172, "h": 81 },
-	"friend_skirt": { "file": "res://assets/art/characters/friend_skirt.webp", "x": 0, "y": 0, "w": 272, "h": 292 }
+	"friend_skirt": { "file": "res://assets/art/characters/friend_skirt.webp", "x": 0, "y": 0, "w": 272, "h": 292 },
+	"hopscotch_classroom": { "file": "res://assets/art/props/hopscotch_classroom.webp", "x": 0, "y": 0, "w": 960, "h": 300 },
+	"hopscotch_office": { "file": "res://assets/art/props/hopscotch_office.webp", "x": 0, "y": 0, "w": 960, "h": 300 },
+	"icon": { "file": "res://assets/art/icon/icon.webp", "x": 0, "y": 0, "w": 512, "h": 512 },
+	"icon_background": { "file": "res://assets/art/icon/icon_background.webp", "x": 0, "y": 0, "w": 432, "h": 432 },
+	"icon_front": { "file": "res://assets/art/icon/icon_front.webp", "x": 0, "y": 0, "w": 432, "h": 432 },
+	"icon_small": { "file": "res://assets/art/icon/icon_small.webp", "x": 0, "y": 0, "w": 192, "h": 192 }
 }

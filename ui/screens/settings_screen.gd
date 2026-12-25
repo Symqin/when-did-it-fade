@@ -3,6 +3,7 @@ extends OverlayScreen
 ## Language, sound, picture and movement. Every change can be heard or seen at once.
 
 signal changed(settings: PlayerSettings)
+signal credits_requested
 
 const ON := "On"
 const OFF := "Off"
@@ -22,6 +23,7 @@ var _settings := PlayerSettings.new()
 @onready var _less_motion: Button = %LessMotion
 @onready var _saved_note: Label = %SavedNote
 @onready var _leave: Button = %LeaveCase
+@onready var _credits: Button = %Credits
 @onready var _done: Button = %Done
 
 
@@ -34,6 +36,7 @@ func _ready() -> void:
 	_voices.drag_ended.connect(_let_hear_voice)
 	_language.pressed.connect(_on_language_pressed)
 	_done.pressed.connect(closed.emit)
+	_credits.pressed.connect(credits_requested.emit)
 	_leave.pressed.connect(_on_leave_pressed)
 	if OS.has_feature("web") or OS.has_feature("mobile"):
 		(_fields.get_node("FullScreenField") as Control).hide()
@@ -56,6 +59,8 @@ func fill(settings: PlayerSettings, can_leave: bool) -> void:
 	_effects.set_value_no_signal(settings.effects_volume)
 	_voices.set_value_no_signal(settings.voice_volume)
 	_leave.visible = can_leave
+	# In the middle of a case nobody wants to read them, and the place is needed.
+	_credits.visible = not can_leave
 	_saved_note.visible = can_leave
 
 

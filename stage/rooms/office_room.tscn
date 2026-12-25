@@ -94,7 +94,7 @@ layout_mode = 0
 offset_left = 482
 offset_top = 62
 offset_right = 560
-offset_bottom = 172
+offset_bottom = 222.0
 id = &"win"
 closeup = ExtResource("closeup_pavement")
 

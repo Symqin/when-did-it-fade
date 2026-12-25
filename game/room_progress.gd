@@ -19,7 +19,7 @@ func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 	status.is_alone = is_alone
 	status.photos_needed = _chapter.photo_ids().size()
 	status.photos_taken = status.photos_needed - missing_photos().size()
-	status.notes_needed = _chapter.note_ids().size()
+	status.notes_needed = wanted_notes().size()
 	status.notes_taken = status.notes_needed - missing_notes().size()
 	status.tip = tip
 	return status
@@ -31,8 +31,22 @@ func missing_photos() -> Array[StringName]:
 
 
 ## Only the notes that a question will ask for. Others are kept, but nobody waits for them.
+## The places of what still has to be photographed or written down, but for this one.
+func unseen_areas(but_for: StringName) -> Array[Rect2]:
+	var missing := missing_photos() + missing_notes()
+	var areas: Array[Rect2] = []
+	for spot in _chapter.spots:
+		if spot.id in missing and spot.id != but_for:
+			areas.append(spot.area)
+	return areas
+
+
+func wanted_notes() -> Array[StringName]:
+	return _chapter.note_ids(GameState.is_faded)
+
+
 func missing_notes() -> Array[StringName]:
-	return _chapter.note_ids().filter(
+	return wanted_notes().filter(
 			func(id: StringName) -> bool: return not GameState.has_note(id))
 
 

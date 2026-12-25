@@ -172,7 +172,7 @@ func ask_board(question: Question, photos: Array[Photo]) -> void:
 
 ## await: all photos, hours and notes so far. Returns when closed.
 func show_case_file(
-		photos: Array[Photo], hours: Array[String], notes: Array[String]) -> void:
+		photos: Array[Photo], hours: Array[String], notes: Array[CaseNote]) -> void:
 	_case_file.fill(photos, hours, notes)
 	await _overlays.show_until(_case_file, _case_file.closed)
 

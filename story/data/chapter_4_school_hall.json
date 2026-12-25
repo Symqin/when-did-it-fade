@@ -109,6 +109,10 @@
 				{
 					"note": "programme",
 					"reply": { "who": "archivist", "mood": "think", "text": "That is about the play. We need a note about photos." }
+				},
+				{
+					"note": "snapshot",
+					"reply": { "who": "photographer", "mood": "think", "text": "Somebody else took that one! It doesn't say why the others stopped." }
 				}
 			],
 			"nudge": "Somebody gave her a present. After that, she took the photos herself.",
@@ -165,7 +169,7 @@
 			"statements": [
 				{ "text": "She was at her happiest up here, in my light.", "is_untrue": true },
 				{
-					"text": "I only ever clapped. Is clapping a crime?",
+					"text": "I clapped for her every evening. Is clapping a crime?",
 					"reply": { "who": "archivist", "mood": "tired", "text": "That is true. Clapping is not a crime. I checked." }
 				},
 				{

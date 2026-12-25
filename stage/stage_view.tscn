@@ -11,12 +11,6 @@
 [ext_resource type="PackedScene" path="res://stage/characters/photographer.tscn" id="photographer"]
 [ext_resource type="PackedScene" path="res://stage/characters/archivist.tscn" id="archivist"]
 [ext_resource type="PackedScene" path="res://stage/characters/woman.tscn" id="woman"]
-[ext_resource type="PackedScene" path="res://stage/suspects/mirror.tscn" id="mirror"]
-[ext_resource type="PackedScene" path="res://stage/suspects/clockman.tscn" id="clockman"]
-[ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="trophy"]
-[ext_resource type="PackedScene" path="res://stage/suspects/careful.tscn" id="careful"]
-[ext_resource type="PackedScene" path="res://stage/suspects/applause.tscn" id="applause"]
-[ext_resource type="PackedScene" path="res://stage/suspects/later.tscn" id="later"]
 
 [sub_resource type="ShaderMaterial" id="paleness"]
 resource_local_to_scene = true
@@ -238,14 +232,6 @@ anchors_preset = 0
 offset_right = 1264.0
 offset_bottom = 790.0
 script = ExtResource("stage")
-suspect_scenes = Dictionary[StringName, PackedScene]({
-&"mirror": ExtResource("mirror"),
-&"clockman": ExtResource("clockman"),
-&"trophy": ExtResource("trophy"),
-&"careful": ExtResource("careful"),
-&"applause": ExtResource("applause"),
-&"later": ExtResource("later")
-})
 
 [node name="Shape" type="AspectRatioContainer" parent="."]
 layout_mode = 1

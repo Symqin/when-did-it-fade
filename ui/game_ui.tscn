@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/screens/credits_screen.tscn" id="credits"]
 [ext_resource type="PackedScene" path="res://ui/screens/count_screen.tscn" id="count"]
 [ext_resource type="PackedScene" path="res://ui/screens/ending_screen.tscn" id="ending"]
 [ext_resource type="PackedScene" path="res://ui/panels/bar_buttons.tscn" id="bar_buttons"]
@@ -279,6 +280,11 @@ visible = false
 layout_mode = 2
 
 [node name="SettingsScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CreditsScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("credits")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

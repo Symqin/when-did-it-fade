@@ -19,6 +19,15 @@ func _on_requested() -> void:
 		return
 	_is_open = true
 	await _ui.show_case_file(
-			_story.find_photos(GameState.photos), _story.hours_on(GameState.photos),
-			_story.find_notes(GameState.notes()))
+			_story.find_photos(_this_room_first(GameState.photos)),
+			_story.hours_on(GameState.photos),
+			_story.find_notes(_this_room_first(GameState.notes())))
 	_is_open = false
+
+
+func _this_room_first(spot_ids: Array[StringName]) -> Array[StringName]:
+	var here := _story.chapters[GameState.chapter_index].photo_ids()
+	var sorted: Array[StringName] = spot_ids.filter(
+			func(id: StringName) -> bool: return id in here)
+	sorted.append_array(spot_ids.filter(func(id: StringName) -> bool: return id not in here))
+	return sorted

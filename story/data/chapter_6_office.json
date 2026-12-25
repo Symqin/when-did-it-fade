@@ -100,12 +100,10 @@
 			"nudge": "One is in the bin. The other hangs on the wall.",
 			"second_nudge": "The waste bin, and the monthly target.",
 			"after": [
-				{ "who": "photographer", "mood": "tired", "text": "She didn't throw it away by accident, did she?" },
-				{ "who": "archivist", "mood": "soft", "text": "No. But she folded it first." },
+				{ "who": "photographer", "mood": "think", "text": "\"Me when I grow up.\" She has a magnifying glass! ...Who crossed out her face?" },
+				{ "who": "archivist", "mood": "soft", "text": "Look at the folds. She was very careful with it." },
 				{ "who": "photographer", "mood": "soft", "text": "Can we take it with us?" },
-				{ "who": "archivist", "mood": "soft", "text": "It is evidence. So, yes." },
-				{ "who": "photographer", "mood": "think", "text": "You're being nice to me." },
-				{ "who": "archivist", "mood": "think", "text": "I am only saying what is true." }
+				{ "who": "archivist", "mood": "soft", "text": "It is evidence. So, yes." }
 			],
 			"after_suspect": "clockman"
 		}
@@ -165,8 +163,8 @@
 			"notes": [
 				{ "note": "cal", "is_right": true },
 				{
-					"note": "clock3",
-					"reply": { "who": "photographer", "mood": "tired", "text": "That's one day. We need all of them." }
+					"note": "bin",
+					"reply": { "who": "photographer", "mood": "tired", "text": "She threw that away on one day. We need all of them." }
 				},
 				{
 					"note": "target",
@@ -175,16 +173,15 @@
 			],
 			"nudge": "Look for something with a mark for every day.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "This is her calendar." },
-				{ "who": "suspect", "text": "Every day is... crossed out." },
+				{ "who": "archivist", "mood": "think", "text": "This is her calendar. Every day is crossed out." },
 				{ "who": "photographer", "mood": "think", "text": "You cross out days when you want them to be over." },
+				{ "who": "suspect", "text": "But she found so many people!" },
+				{ "who": "archivist", "mood": "soft", "text": "She did. That part was good. I will write that down, too." },
 				{ "who": "suspect", "text": "Could you look inside my cup? I have always wondered what is in there." },
 				{ "who": "photographer", "mood": "tired", "text": "It's empty." },
 				{ "who": "suspect", "text": "I thought so. It echoes." },
 				{ "who": "photographer", "mood": "soft", "text": "That's all right. You can keep things in there now. Not guilty." },
 				{ "who": "archivist", "mood": "shock", "text": "That is my line." },
-				{ "who": "photographer", "mood": "soft", "text": "You looked tired." },
-				{ "who": "archivist", "mood": "soft", "text": "...Then we have asked everyone." },
 				{ "who": "photographer", "mood": "happy", "text": "So nobody did it! Great! Case... case closed?" },
 				{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "There is one more room." }
 			]

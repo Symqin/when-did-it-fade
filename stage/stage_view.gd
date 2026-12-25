@@ -18,13 +18,14 @@ const MAX_X := WalkCourse.MAX_X
 
 const PRESENT_ROOM := &"room_present"
 
+## Everybody who can be questioned has a scene with their id as its name.
+const _SUSPECT := "res://stage/suspects/%s.tscn"
+
 ## The part of the room that is seen; the drawn edge around it stays hidden.
 const _VISIBLE_PART := Rect2(4, 4, 632, 395)
 ## Easing never quite arrives; when the rate is this close, it does.
 const _CLOSE_ENOUGH := 0.004
 
-## Everybody who can be questioned, by id.
-@export var suspect_scenes: Dictionary[StringName, PackedScene] = {}
 ## How fast time slows down and picks up again; higher is faster.
 @export_range(1.0, 20.0, 0.5) var time_easing := 7.0
 
@@ -90,7 +91,7 @@ func show_title() -> void:
 func show_room(room: StringName) -> void:
 	_leave_room()
 	_title.hide()
-	_room = RoomPlan.SCENES[room].instantiate()
+	_room = (load(RoomPlan.SCENES[room]) as PackedScene).instantiate()
 	_room_place.add_child(_room)
 	_room.set_time_rate(_time_rate)
 	_people.material = _room.light_on_people
@@ -143,12 +144,13 @@ func clear_spots() -> void:
 ## Marks these spots for a moment, unless they are done.
 func hint_spots(ids: Array[StringName]) -> void:
 	_spots.hint(ids)
-	_cast.let_through()
+	_look.let_through()
 
 
 ## Shows once, quietly, what can be pressed.
 func glimpse_spots() -> void:
 	_spots.glimpse()
+	_look.let_through()
 
 
 ## What the child saw, and she herself; only while time is frozen. Null hides it.
@@ -160,10 +162,10 @@ func show_shadow(shadow: ShadowSpot, steps_done := 0) -> void:
 
 # --- suspects ---
 
-## The suspect enters; await it. The ids are in suspect_scenes.
+## The suspect enters; await it. The ids are the names in stage/suspects.
 func show_suspect(id: StringName) -> void:
 	hide_suspect()
-	_suspect = suspect_scenes[id].instantiate()
+	_suspect = (load(_SUSPECT % id) as PackedScene).instantiate()
 	_suspect.stepped.connect(footstep.emit.bind(id))
 	_suspect_place.add_child(_suspect)
 	_suspect.set_time_rate(_time_rate)
