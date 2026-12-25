@@ -200,7 +200,7 @@ func _first_tip() -> String:
 	if _progress.is_complete():
 		return story.investigation.tip_complete
 	return (story.investigation.tip_first_room if chapter_index == 0
-			else story.investigation.tip_photographer)
+			else _tip_for_a_change())
 
 
 ## spot: null after the small shadow.
@@ -213,7 +213,7 @@ func _tip_after_a_look(spot: Spot) -> String:
 	if _progress.missing_photos().is_empty():
 		return story.investigation.tip_notes_missing
 	if _progress.is_only_shadow_missing() and _progress.missing_notes().is_empty():
-		return story.investigation.tip_shadow_missing
+		return story.investigation.tip_without_shadow(chapter_index)
 	if _detective == Actor.PHOTOGRAPHER:
 		return story.investigation.tip_after_a_look
 	return (story.investigation.tip_needs_photographer if _progress.missing_notes().is_empty()
@@ -236,7 +236,7 @@ func _hint_tip() -> String:
 	if _detective == Actor.ARCHIVIST and not _progress.missing_notes().is_empty():
 		return story.investigation.tip_worth_noting
 	if _progress.is_only_shadow_missing():
-		return story.investigation.tip_shadow_missing
+		return story.investigation.tip_without_shadow(chapter_index)
 	if _progress.missing_photos().is_empty():
 		return story.investigation.tip_notes_missing
 	return (story.investigation.tip_photographer if _detective == Actor.PHOTOGRAPHER

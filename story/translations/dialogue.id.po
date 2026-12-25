@@ -1,0 +1,1683 @@
+# What is said in "Time of Death", in Indonesian. Everything else in the game stays English.
+# msgid is the sentence as it stands in story/data; when it changes there, change it here.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Knock knock! Detectives! Oh wow, look at the size of that train!"
+msgstr "Tok tok! Detektif datang! Wah, lihat, keretanya gede banget!"
+
+msgid "Someone died. We were asked for the hour."
+msgstr "Ada yang meninggal. Kita disuruh cari tahu jam berapa."
+
+msgid "Right, right. Who was it?"
+msgstr "Iya, iya. Siapa yang meninggal?"
+
+msgid "The form does not say."
+msgstr "Di formulir nggak ada."
+
+msgid "Then who is asking?"
+msgstr "Terus yang minta siapa?"
+
+msgid "It does not say that either."
+msgstr "Itu juga nggak ada."
+
+msgid "A mystery! I take the photos, you do the frowning. Deal?"
+msgstr "Misteri! Aku yang motret, kamu yang cemberut. Setuju?"
+
+msgid "Oops, you're in the shot. I'll go around you."
+msgstr "Ups, kamu masuk foto. Aku geser sedikit, ya."
+
+msgid "People do."
+msgstr "Orang emang suka gitu."
+
+msgid "Smile, sir! ...He's a professional. Look at that face."
+msgstr "Senyum, Pak Beruang! ...Profesional, nih. Lihat tuh mukanya."
+
+msgid "One ear is worn flat. She slept on that side."
+msgstr "Satu telinganya udah tipis. Dia tidur di sisi itu."
+
+msgid "A person, holding a kite! Museum quality."
+msgstr "Orang pegang layang-layang! Layak masuk museum."
+
+msgid "She pressed so hard that the paper is dented."
+msgstr "Dia nekan krayonnya keras banget sampai kertasnya penyok."
+
+msgid "It's right outside! Somebody must be holding the string."
+msgstr "Itu dia di luar! Pasti ada yang pegang talinya."
+
+msgid "I followed the string down. It ends inside this room."
+msgstr "Aku ikutin talinya ke bawah. Ujungnya di dalam kamar ini."
+
+msgid "Three on the dot. Snack time!"
+msgstr "Pas jam tiga. Waktunya ngemil!"
+
+msgid "It is not ticking. The hands have dust on them."
+msgstr "Jamnya mati. Jarumnya berdebu."
+
+msgid "Four, five, six, seven! She was shooting up!"
+msgstr "Empat, lima, enam, tujuh! Cepat banget tingginya!"
+
+msgid "There is plenty of wall above seven."
+msgstr "Di atas angka tujuh, dindingnya masih panjang."
+
+msgid "All aboard! Next stop: under the bed!"
+msgstr "Semua naik! Stasiun berikutnya: kolong tempat tidur!"
+
+msgid "One wheel has been glued back on. More than once."
+msgstr "Satu rodanya pernah dilem lagi. Lebih dari sekali."
+
+msgid "Did you see that? A tiny ghost! She was laughing!"
+msgstr "Kamu lihat nggak? Hantu kecil! Dia ketawa!"
+
+msgid "Ghosts are dead. That one was only hiding."
+msgstr "Yang namanya hantu itu udah mati. Yang tadi cuma sembunyi."
+
+msgid "That is all of them. Give me the photos."
+msgstr "Udah semua. Mana fotonya."
+
+msgid "Three o'clock. I will write it in pencil."
+msgstr "Jam tiga. Kutulis pakai pensil."
+
+msgid "That one says where she slept. It does not say where she went."
+msgstr "Itu soal dia tidur di mana. Bukan dia pergi ke mana."
+
+msgid "That's a when! We need a where!"
+msgstr "Itu soal kapan! Kita cari yang soal di mana!"
+
+msgid "So the tiny ghost is flying it! From in here!"
+msgstr "Jadi hantu kecil itu yang menerbangkannya! Dari dalam sini!"
+
+msgid "Or somebody would like us to think of a ghost."
+msgstr "Atau ada yang mau kita ngira itu hantu."
+
+msgid "She drew it and then she got one. Best day ever!"
+msgstr "Dia menggambarnya, terus dia dapat beneran. Hari terbaik sedunia!"
+
+msgid "Or the other way round. Next room."
+msgstr "Atau kebalikannya. Lanjut ke ruangan berikutnya."
+
+msgid "Mm! Something is baking. Something was baking."
+msgstr "Mmm! Ada yang lagi dipanggang. Tadinya ada."
+
+msgid "The window is in the same place."
+msgstr "Jendelanya di tempat yang sama."
+
+msgid "Windows usually are."
+msgstr "Jendela kan emang gitu."
+
+msgid "It was raining here."
+msgstr "Di sini habis hujan."
+
+msgid "Then it's lucky you brought your umbrella!"
+msgstr "Untung kamu bawa payung!"
+
+msgid "I always bring it."
+msgstr "Aku selalu bawa."
+
+msgid "You said that last time."
+msgstr "Waktu itu kamu juga bilang gitu."
+
+msgid "It smelled better last time."
+msgstr "Waktu itu wanginya lebih enak."
+
+msgid "There it is! All wrapped up! What are you doing up there, silly?"
+msgstr "Itu dia! Dibungkus rapi! Ngapain kamu di atas situ, hei?"
+
+msgid "The string is wound very neatly. Small hands did that."
+msgstr "Talinya digulung rapi banget. Itu kerjaan tangan kecil."
+
+msgid "Blue sky! The drops are just sitting there. Lazy!"
+msgstr "Langitnya biru! Tetesannya cuma nongkrong di kaca. Pemalas!"
+
+msgid "They are not falling any more. They are only left over."
+msgstr "Tetesannya udah nggak jatuh. Cuma sisa."
+
+msgid "A chair, right by the cupboard. Somebody had a plan!"
+msgstr "Ada kursi, pas di dekat lemari. Ada yang punya rencana!"
+
+msgid "There are two small footprints on the seat. From up there, she could reach it."
+msgstr "Ada dua jejak kaki kecil di dudukannya. Dari situ dia bisa sampai ke atas."
+
+msgid "\"When it stops raining.\" See? It's a promise!"
+msgstr "\"Kalau hujannya udah reda.\" Tuh, kan? Itu janji!"
+
+msgid "It does not say who decides that it has stopped."
+msgstr "Nggak ditulis siapa yang nentuin kapan hujannya reda."
+
+msgid "Half past five! Biscuit o'clock."
+msgstr "Setengah enam! Jamnya makan biskuit."
+
+msgid "The biscuits were done at four."
+msgstr "Biskuitnya udah matang dari jam empat."
+
+msgid "She's almost got it! Come on, up you go!"
+msgstr "Dikit lagi sampai! Ayo, naik!"
+
+msgid "She is not reaching for it."
+msgstr "Dia bukan lagi ngambil itu."
+
+msgid "She's not?"
+msgstr "Bukan?"
+
+msgid "So she got it down, all by herself. And then she put it back?"
+msgstr "Jadi dia turunkan sendiri. Terus dia taruh lagi?"
+
+msgid "Yes. By then she had stopped asking."
+msgstr "Iya. Waktu itu dia udah berhenti minta."
+
+msgid "Oh, come in, come in, you will get wet! Shoes off, dear."
+msgstr "Aduh, masuk, masuk, nanti kehujanan! Sepatunya dilepas ya, Nak."
+
+msgid "It's lovely and sunny out!"
+msgstr "Di luar cerah banget, kok!"
+
+msgid "For now, dear. For now."
+msgstr "Sekarang iya, Nak. Sekarang."
+
+msgid "We are asking the questions."
+msgstr "Di sini kami yang nanya."
+
+msgid "That is true. It only ever asked for a little."
+msgstr "Itu bener. Mintanya emang cuma sebentar."
+
+msgid "No. I believe that one. That is what makes it difficult."
+msgstr "Bukan. Yang itu aku percaya. Justru itu yang bikin susah."
+
+msgid "That's about biscuits! I like it, but no."
+msgstr "Itu soal biskuit! Aku suka, tapi bukan."
+
+msgid "A fair complaint. But it is not about the weather."
+msgstr "Keluhannya masuk akal. Tapi itu bukan soal cuaca."
+
+msgid "It stopped raining at half past five."
+msgstr "Hujannya reda jam setengah enam."
+
+msgid "Did it? I never closed myself to check."
+msgstr "Masa? Aku nggak pernah menguncup buat ngecek."
+
+msgid "She was already on the chair, putting it back."
+msgstr "Waktu itu dia udah di atas kursi, naruh layang-layangnya lagi."
+
+msgid "She did not cry, you know. She said, \"It is fine. It might rain again.\" I was so proud of her."
+msgstr "Dia nggak nangis, lho. Katanya, \"Nggak apa-apa. Nanti bisa hujan lagi.\" Aku bangga banget."
+
+msgid "That's a very grown-up thing to say."
+msgstr "Omongannya dewasa banget, ya."
+
+msgid "She was nine."
+msgstr "Umurnya sembilan tahun."
+
+msgid "I gave her one of my own to carry, so that she would never be caught out again."
+msgstr "Kukasih dia satu payungku buat dibawa, biar dia nggak pernah kehujanan lagi."
+
+msgid "That was... kind of you."
+msgstr "Itu... baik banget."
+
+msgid "Thank you, dear. Nobody ever says so."
+msgstr "Makasih, Nak. Nggak pernah ada yang bilang gitu."
+
+msgid "It was kind. That is what I will write. Next room."
+msgstr "Itu emang baik. Itu yang bakal kutulis. Lanjut ke ruangan berikutnya."
+
+msgid "School! Quick, look like you did the reading."
+msgstr "Sekolah! Cepat, pasang muka udah belajar."
+
+msgid "The window has not moved."
+msgstr "Jendelanya nggak pindah."
+
+msgid "Give it time! Maybe one day it will."
+msgstr "Sabar! Siapa tahu suatu hari nanti."
+
+msgid "Seventeenth. I knew that before I looked."
+msgstr "Ketujuh belas. Aku udah tahu sebelum lihat."
+
+msgid "So did I."
+msgstr "Aku juga."
+
+msgid "See? We're getting good at this!"
+msgstr "Tuh, kan? Kita makin jago!"
+
+msgid "Hey, there's that kite again! Hello!"
+msgstr "Eh, layang-layang itu lagi! Halo!"
+
+msgid "The string goes down behind the houses. I cannot see who has it."
+msgstr "Talinya turun ke balik rumah-rumah. Nggak kelihatan siapa yang pegang."
+
+msgid "Seventeenth! That's almost sixteenth!"
+msgstr "Ketujuh belas! Itu hampir keenam belas!"
+
+msgid "A little staircase. For little winners!"
+msgstr "Tangga mini. Buat juara mini!"
+
+msgid "Three steps. There were more than three children."
+msgstr "Tiga anak tangga. Muridnya lebih dari tiga."
+
+msgid "Every answer filled in! And in the corner, a tiny kite."
+msgstr "Semua jawaban diisi! Terus di pojoknya, ada layang-layang mungil."
+
+msgid "Every answer is right. The mark was taken off for the kite."
+msgstr "Jawabannya bener semua. Nilainya dikurangi gara-gara layang-layang itu."
+
+msgid "Red bag, red kite clip. She has taste!"
+msgstr "Tas merah, gantungan layang-layang merah. Seleranya bagus!"
+
+msgid "It is packed. She was ready to leave all day."
+msgstr "Isinya udah rapi. Seharian dia siap pergi."
+
+msgid "Seven minutes past ten. Is it time to play yet?"
+msgstr "Jam sepuluh lewat tujuh. Udah boleh main belum?"
+
+msgid "Another hour. The same silence."
+msgstr "Beda jam. Sepinya sama."
+
+msgid "She's in the middle seat. She's sitting very straight."
+msgstr "Dia duduk di kursi tengah. Duduknya tegak banget."
+
+msgid "She is trying to take up less room."
+msgstr "Dia berusaha nggak makan tempat."
+
+msgid "Seven. Let me see. There is a corner of my cape in this one."
+msgstr "Tujuh. Coba lihat. Di foto ini ada ujung jubahku."
+
+msgid "Sorry! I'll cut it off. Nobody will know you were here."
+msgstr "Maaf! Nanti aku potong. Nggak ada yang bakal tahu kamu di sini."
+
+msgid "A tiny kite, and a tiny her!"
+msgstr "Layang-layang mungil, sama dia yang mungil!"
+
+msgid "She made both of them as small as she could. That is worth noting."
+msgstr "Dua-duanya dia bikin sekecil mungkin. Itu perlu dicatat."
+
+msgid "It's her, isn't it? The one on the form."
+msgstr "Itu dia, kan? Yang ada di formulir."
+
+msgid "Somebody is. And she is in every room."
+msgstr "Ada seseorang di formulir itu. Dan dia ada di setiap ruangan."
+
+msgid "But she's only hiding! You said so yourself."
+msgstr "Tapi dia cuma sembunyi! Kamu sendiri yang bilang."
+
+msgid "...I did say that."
+msgstr "...Emang aku bilang gitu."
+
+msgid "Stand up straight. Hm. Shorter than the last one. You came alone?"
+msgstr "Berdiri yang tegak. Hm. Lebih pendek dari yang tadi. Kamu sendirian?"
+
+msgid "Alone? I brought my best friend!"
+msgstr "Sendirian? Aku bawa sahabatku!"
+
+msgid "I see one of you. I always count."
+msgstr "Yang kulihat cuma satu. Aku selalu ngitung."
+
+msgid "Keep it talking."
+msgstr "Ajak dia ngobrol terus."
+
+msgid "I only hold the tape. I never wrote a single thing about that child."
+msgstr "Aku cuma pegang meteran. Aku nggak pernah nulis apa pun soal anak itu."
+
+msgid "That's only the staircase. Nobody wrote on that."
+msgstr "Itu cuma tangganya. Nggak ada yang nulis di situ."
+
+msgid "A teacher wrote that mark. I want to know who wrote the other one."
+msgstr "Nilai itu guru yang nulis. Aku mau tahu siapa yang nulis satunya lagi."
+
+msgid "Somebody wrote \"17. me\"."
+msgstr "Ada yang nulis \"17. me\"."
+
+msgid "Yes. Read it again. Is that my handwriting?"
+msgstr "Iya. Baca lagi. Itu tulisanku?"
+
+msgid "...No. It is hers."
+msgstr "...Bukan. Itu tulisan dia sendiri."
+
+msgid "I held the tape. She did the reading."
+msgstr "Aku yang pegang meteran. Dia yang baca angkanya."
+
+msgid "Is that why the marks in the first room stop at seven?"
+msgstr "Makanya tanda di kamar pertama berhenti di angka tujuh?"
+
+msgid "At seven she asked how tall the others were. After that, nobody measured her for fun."
+msgstr "Umur tujuh dia nanya anak-anak lain setinggi apa. Habis itu, nggak ada lagi yang ngukur dia cuma buat seru-seruan."
+
+msgid "Not guilty. Write that down."
+msgstr "Tidak bersalah. Tulis itu."
+
+msgid "It has nice posture, though!"
+msgstr "Tapi posturnya bagus, lho!"
+
+msgid "A stage! A real stage! Is my hat straight? Do I look all right?"
+msgstr "Panggung! Panggung beneran! Topiku lurus nggak? Aku udah rapi belum?"
+
+msgid "There is nobody here."
+msgstr "Nggak ada siapa-siapa di sini."
+
+msgid "There could be! Smile, just in case."
+msgstr "Siapa tahu ada! Senyum aja dulu."
+
+msgid "You know where the steps are."
+msgstr "Kamu tahu tangganya di mana."
+
+msgid "All stages have steps!"
+msgstr "Semua panggung kan ada tangganya!"
+
+msgid "You did not look down."
+msgstr "Kamu nggak lihat ke bawah."
+
+msgid "My hat's straight. I didn't even have to ask!"
+msgstr "Topiku lurus. Aku bahkan nggak perlu nanya!"
+
+msgid "It was straight last time."
+msgstr "Waktu itu juga lurus."
+
+msgid "...You looked?"
+msgstr "...Kamu lihat?"
+
+msgid "It's on a stick! Clever. It can never fly off."
+msgstr "Dipasang di tongkat! Pintar. Jadi nggak bakal terbang."
+
+msgid "The string is painted on."
+msgstr "Talinya cuma gambar."
+
+msgid "Look how many parts she had. Tree. Second tree. The one who claps."
+msgstr "Lihat, perannya banyak banget. Pohon. Pohon kedua. Yang tepuk tangan."
+
+msgid "She has ticked every name except her own."
+msgstr "Semua nama dia centang, kecuali namanya sendiri."
+
+msgid "Nine photos, and she's smiling in all of them! What a pro."
+msgstr "Sembilan foto, dan dia senyum di semuanya! Jago banget."
+
+msgid "I laid one over the other. It is the same smile."
+msgstr "Aku tumpuk satu di atas yang lain. Senyumnya persis sama."
+
+msgid "Ooh, a secret one! Nobody said \"cheese\"."
+msgstr "Ooh, yang ini rahasia! Nggak ada yang bilang \"cheese\"."
+
+msgid "Nobody told her it was being taken."
+msgstr "Nggak ada yang bilang ke dia kalau dia lagi difoto."
+
+msgid "\"To our brightest smile.\" Aw. What a lovely present."
+msgstr "\"Untuk senyum kami yang paling cerah.\" Aw. Hadiahnya manis banget."
+
+msgid "Quarter past seven. Curtain up."
+msgstr "Jam tujuh lewat seperempat. Tirai dibuka."
+
+msgid "Everyone was looking at the stage. Nobody was looking at the time."
+msgstr "Semua orang lihat ke panggung. Nggak ada yang lihat jam."
+
+msgid "She's backstage! What's so funny back there?"
+msgstr "Dia di belakang panggung! Apanya yang lucu di sana?"
+
+msgid "I do not know. It is not in the programme."
+msgstr "Aku nggak tahu. Itu nggak ada di susunan acara."
+
+msgid "I'd have liked to hear it."
+msgstr "Aku pengin dengar ketawanya."
+
+msgid "That is what she did while she was in them. It is not why she stopped."
+msgstr "Itu yang dia lakuin waktu masih ada di foto. Bukan kenapa dia berhenti."
+
+msgid "She noticed everybody else. We are close. But it is not about photos."
+msgstr "Dia merhatiin semua orang lain. Udah dekat. Tapi itu bukan soal foto."
+
+msgid "Well, somebody has to take them!"
+msgstr "Ya, kan harus ada yang motret!"
+
+msgid "Yes. And nobody asks where that somebody is."
+msgstr "Iya. Dan nggak ada yang nanya orang itu di mana."
+
+msgid "Behind the camera! Obviously!"
+msgstr "Di belakang kamera! Jelas, dong!"
+
+msgid "The mouth is the same in both. A mouth can be told to smile."
+msgstr "Mulutnya sama di dua-duanya. Mulut bisa disuruh senyum."
+
+msgid "Not a hair is different. I checked."
+msgstr "Rambutnya sama persis, sampai helai terakhir. Udah kucek."
+
+msgid "She's a tree in both. A very good tree!"
+msgstr "Dia jadi pohon di dua-duanya. Pohon yang bagus banget!"
+
+msgid "They're shut. She's laughing so hard that she can't even see."
+msgstr "Matanya merem. Ketawanya sampai nggak bisa lihat apa-apa."
+
+msgid "In the other nine she is watching us. She is checking whether we like it."
+msgstr "Di sembilan foto lainnya dia merhatiin kita. Dia ngecek kita suka atau nggak."
+
+msgid "Well, I do! I like all ten!"
+msgstr "Aku suka, kok! Aku suka sepuluh-sepuluhnya!"
+
+msgid "Yes. You would."
+msgstr "Iya. Kamu pasti suka."
+
+msgid "Who took this one?"
+msgstr "Yang ini siapa yang motret?"
+
+msgid "It only says \"M.\" on the back."
+msgstr "Di belakangnya cuma ditulis \"M.\""
+
+msgid "There she is! The star! Turn to me, sweetheart. A little to the left. Lovely!"
+msgstr "Itu dia! Bintangnya! Lihat sini, sayang. Ke kiri dikit. Cantik!"
+
+msgid "Like this?"
+msgstr "Begini?"
+
+msgid "You have not lost it!"
+msgstr "Kamu masih jago!"
+
+msgid "You have met?"
+msgstr "Kalian pernah ketemu?"
+
+msgid "Never! It just has a friendly face. Lamp. Face."
+msgstr "Nggak pernah! Mukanya ramah aja. Lampu. Muka."
+
+msgid "It is not a crime. I looked it up."
+msgstr "Itu bukan kejahatan. Udah kucek."
+
+msgid "That's true! That's just lamps for you."
+msgstr "Itu bener! Lampu emang gitu."
+
+msgid "That one is true. I checked it twice, because I did not like it."
+msgstr "Yang itu bener. Kucek dua kali, soalnya aku nggak suka."
+
+msgid "This was taken in the dark. Behind you."
+msgstr "Ini difoto waktu gelap. Di belakangmu."
+
+msgid "Behind me? But there is nothing behind me."
+msgstr "Di belakangku? Tapi di belakangku nggak ada apa-apa."
+
+msgid "There was a girl. She was laughing."
+msgstr "Ada anak perempuan. Dia ketawa."
+
+msgid "Without me?"
+msgstr "Tanpa aku?"
+
+msgid "It's not your fault. You're very bright. You have to be pointed somewhere."
+msgstr "Bukan salahmu, kok. Kamu terang banget. Kamu cuma perlu diarahkan."
+
+msgid "Then who was she smiling at, all those evenings?"
+msgstr "Terus selama ini dia senyum ke siapa, tiap malam?"
+
+msgid "Everybody! That's the job. If you smile first, nobody asks."
+msgstr "Semua orang! Kan emang tugasnya. Kalau kita senyum duluan, nggak ada yang nanya."
+
+msgid "Asks what?"
+msgstr "Nanya apa?"
+
+msgid "...Ooh, look, a trapdoor!"
+msgstr "...Ooh, lihat, ada pintu rahasia!"
+
+msgid "Not guilty. Write it down. Please."
+msgstr "Tidak bersalah. Tulis. Tolong."
+
+msgid "Trains! Big ones, this time!"
+msgstr "Kereta! Kali ini yang gede!"
+
+msgid "There are no trains. Read the board."
+msgstr "Nggak ada kereta. Baca papannya."
+
+msgid "Delayed. Delayed. Delayed. Delayed... Well, it's a popular choice!"
+msgstr "Tertunda. Tertunda. Tertunda. Tertunda... Wah, pilihan favorit!"
+
+msgid "It is eight minutes to midnight."
+msgstr "Dua belas malam kurang delapan menit."
+
+msgid "Eight whole minutes! Plenty of time."
+msgstr "Delapan menit penuh! Masih banyak waktu."
+
+msgid "Yes. That is what everybody says in here."
+msgstr "Iya. Di sini semua orang bilang gitu."
+
+msgid "Eight minutes to midnight."
+msgstr "Tengah malam kurang delapan menit."
+
+msgid "Still? You'd think one of them would have gone by now."
+msgstr "Masih? Harusnya udah ada satu yang berangkat, dong."
+
+msgid "Nobody in here has moved. Why should it?"
+msgstr "Di sini nggak ada yang gerak. Buat apa jamnya gerak?"
+
+msgid "All packed! I love a girl with a plan."
+msgstr "Udah siap semua! Aku suka cewek yang punya rencana."
+
+msgid "The label has seven dates on it. Six are crossed out."
+msgstr "Di labelnya ada tujuh tanggal. Enam udah dicoret."
+
+msgid "Room for two. Sit, sit!"
+msgstr "Cukup buat berdua. Duduk, duduk!"
+
+msgid "Only the left side is worn."
+msgstr "Yang aus cuma sisi kirinya."
+
+msgid "Two tickets to the seaside! Windy there. Good and windy."
+msgstr "Dua tiket ke pantai! Di sana banyak angin. Anginnya mantap."
+
+msgid "They were bought by somebody else, and sent to her. They have not been stamped."
+msgstr "Orang lain yang beli, terus dikirim ke dia. Belum pernah dipakai."
+
+msgid "Seven messages! Somebody is popular!"
+msgstr "Tujuh pesan! Ada yang laris, nih!"
+
+msgid "Seven messages from one person. Then none."
+msgstr "Tujuh pesan dari satu orang. Habis itu nggak ada lagi."
+
+msgid "A star! No, a lamp! No... it's the kite! It's so small now."
+msgstr "Bintang! Eh, lampu! Eh... layang-layangnya! Sekarang kecil banget."
+
+msgid "It is a long way off. It is still on a string."
+msgstr "Jauh banget. Tapi masih ada talinya."
+
+msgid "Eight to twelve. Nearly a new day."
+msgstr "Dua belas kurang delapan. Bentar lagi hari baru."
+
+msgid "It has been nearly a new day for a while."
+msgstr "\"Bentar lagi hari baru\"-nya udah lama banget."
+
+msgid "There you are! Were you waiting for the train too?"
+msgstr "Ketemu! Kamu lagi nunggu kereta juga?"
+
+msgid "No. She is not looking at the trains."
+msgstr "Bukan. Dia nggak lihat ke arah kereta."
+
+msgid "She's looking at the empty side."
+msgstr "Dia lihat ke sisi yang kosong."
+
+msgid "M.! Like on the back of the photo!"
+msgstr "M.! Kayak yang di belakang foto!"
+
+msgid "And she answered five! That's polite!"
+msgstr "Dan dia balas lima! Sopan, kan!"
+
+msgid "Now count the words."
+msgstr "Sekarang hitung kata-katanya."
+
+msgid "...It's like watching somebody walk away."
+msgstr "...Kayak lihat orang jalan menjauh."
+
+msgid "She did not move. She was sitting right here."
+msgstr "Dia nggak gerak. Dia duduk di sini terus."
+
+msgid "One side for her. One side for M."
+msgstr "Satu sisi buat dia. Satu sisi buat M."
+
+msgid "And M.?"
+msgstr "Terus M.?"
+
+msgid "I think M. went anyway. Every Sunday."
+msgstr "Kayaknya M. tetap berangkat. Tiap hari Minggu."
+
+msgid "Good evening. I will be with you shortly."
+msgstr "Selamat malam. Sebentar lagi kulayani."
+
+msgid "You are with us now."
+msgstr "Kamu udah ketemu kami."
+
+msgid "Am I? How unusual. One passenger?"
+msgstr "Oh ya? Tumben. Penumpangnya satu?"
+
+msgid "Two passengers!"
+msgstr "Dua penumpang!"
+
+msgid "One seat is taken. I do keep records."
+msgstr "Yang terisi cuma satu kursi. Ada catatannya."
+
+msgid "It did. It is the only thing it has to give."
+msgstr "Emang. Cuma itu yang bisa dia kasih."
+
+msgid "That's true. They're all still coming. That's sort of worse."
+msgstr "Itu bener. Semuanya masih bakal datang. Malah lebih sedih, ya."
+
+msgid "That is one invitation. The board said \"always\"."
+msgstr "Itu cuma satu ajakan. Papannya bilang \"selalu\"."
+
+msgid "Those are her dates. What about M.'s?"
+msgstr "Itu tanggal-tanggal dia. Kalau tanggalnya M.?"
+
+msgid "There were seven. Then there were none."
+msgstr "Ada tujuh. Habis itu nggak ada lagi."
+
+msgid "The eighth is delayed."
+msgstr "Yang kedelapan ditunda."
+
+msgid "It is not delayed."
+msgstr "Itu bukan ditunda."
+
+msgid "...I do not have a word for that. I have only the one word."
+msgstr "...Aku nggak punya kata buat itu. Kataku cuma satu."
+
+msgid "She still could! Write back, I mean! Later is a yes. It's only a slow one!"
+msgstr "Dia masih bisa! Balas pesannya, maksudku! \"Nanti\" itu artinya iya. Cuma iya yang lambat!"
+
+msgid "Seven of them. Seven. Are you listening to yourself?"
+msgstr "Tujuh. Tujuh kali. Kamu dengar nggak omonganmu sendiri?"
+
+msgid "I was only trying to..."
+msgstr "Aku cuma mau..."
+
+msgid "If it helps, I meant every one of them."
+msgstr "Kalau ini ngebantu, tiap \"nanti\" itu aku serius."
+
+msgid "I know. So did she."
+msgstr "Aku tahu. Dia juga."
+
+msgid "An office."
+msgstr "Kantor."
+
+msgid "You did not say anything about free pens."
+msgstr "Kok kamu nggak bilang soal pulpen gratis."
+
+msgid "...Are there free pens?"
+msgstr "...Ada pulpen gratis?"
+
+msgid "Four."
+msgstr "Empat."
+
+msgid "That's a lot of pens."
+msgstr "Banyak banget pulpennya."
+
+msgid "Four pens."
+msgstr "Empat pulpen."
+
+msgid "We could just stay in the room with the train, you know. Every time."
+msgstr "Kita bisa aja diam di kamar yang ada keretanya, lho. Setiap kali."
+
+msgid "That is what we are doing."
+msgstr "Itu yang lagi kita lakuin."
+
+msgid "X, X, X. Is it a treasure map? Oh. It's every single day."
+msgstr "X, X, X. Peta harta karun? Oh. Itu setiap hari."
+
+msgid "Every day is crossed out. Including tomorrow."
+msgstr "Tiap hari dicoret. Besok juga."
+
+msgid "\"Monthly target\". There's a pale square behind it. Something else used to hang here."
+msgstr "\"Target bulanan\". Di belakangnya ada bekas kotak yang lebih pucat. Dulu di sini digantung yang lain."
+
+msgid "There is no number on it. It only says that there is one."
+msgstr "Nggak ada angkanya. Cuma ditulis ada target."
+
+msgid "It's the crayon drawing! Somebody dropped it by mistake. And crossed out the face. By mistake."
+msgstr "Itu gambar krayonnya! Ada yang nggak sengaja jatuhin. Terus mukanya dicoret. Nggak sengaja."
+
+msgid "It was folded first, very carefully. Then it was dropped."
+msgstr "Dilipat dulu, hati-hati banget. Baru dibuang."
+
+msgid "Almost seven. Morning or evening?"
+msgstr "Hampir jam tujuh. Pagi atau malam?"
+
+msgid "Fourteen minutes to seven. I do not think she knew if it was morning or evening."
+msgstr "Tujuh kurang empat belas menit. Kayaknya dia nggak tahu itu pagi atau malam."
+
+msgid "Buildings. More buildings."
+msgstr "Gedung. Gedung lagi."
+
+msgid "Higher. There."
+msgstr "Lebih tinggi. Di sana."
+
+msgid "It's still flying!"
+msgstr "Masih terbang!"
+
+msgid "...You found the nice thing."
+msgstr "...Kamu yang nemuin hal bagusnya."
+
+msgid "The chair is turned towards it. Anybody would have."
+msgstr "Kursinya ngadep ke sana. Siapa pun pasti lihat."
+
+msgid "She followed us to work?"
+msgstr "Dia ngikutin kita ke kantor?"
+
+msgid "She was here before us. She is under the desk."
+msgstr "Dia duluan yang di sini. Dia di bawah meja."
+
+msgid "...Good hiding place!"
+msgstr "...Tempat sembunyi yang bagus!"
+
+msgid "Enough. On the table."
+msgstr "Cukup. Taruh di meja."
+
+msgid "It wasn't a mistake, was it?"
+msgstr "Itu bukan nggak sengaja, ya?"
+
+msgid "No. But she folded it first."
+msgstr "Bukan. Tapi dia lipat dulu."
+
+msgid "Can we take it with us?"
+msgstr "Boleh kita bawa nggak?"
+
+msgid "It is evidence. So, yes."
+msgstr "Itu barang bukti. Jadi, boleh."
+
+msgid "You're being nice to me."
+msgstr "Kamu lagi baik sama aku."
+
+msgid "I am being accurate."
+msgstr "Aku cuma akurat."
+
+msgid "Sit. Or stand. It makes no difference."
+msgstr "Duduk. Atau berdiri. Sama aja."
+
+msgid "He's fun."
+msgstr "Seru ya orangnya."
+
+msgid "I am accurate."
+msgstr "Aku akurat."
+
+msgid "That is true of most kites."
+msgstr "Layang-layang emang kebanyakan gitu."
+
+msgid "She did. She agrees with everybody."
+msgstr "Iya, bener. Dia emang setuju sama semua orang."
+
+msgid "True. He is very rarely wrong. She put it down herself."
+msgstr "Bener. Dia jarang banget salah. Tapi yang naruh layang-layangnya itu dia sendiri."
+
+msgid "Look at her chair."
+msgstr "Lihat kursinya."
+
+msgid "It is facing the window."
+msgstr "Ngadep jendela."
+
+msgid "And from there, the kite's right in front of you."
+msgstr "Dan dari situ, layang-layangnya pas di depan mata."
+
+msgid "...The whole time?"
+msgstr "...Selama ini?"
+
+msgid "The whole time."
+msgstr "Selama ini."
+
+msgid "Then I never closed the window. I was only bad weather."
+msgstr "Berarti aku nggak pernah nutup jendelanya. Aku cuma cuaca buruk."
+
+msgid "I will write \"weather\"."
+msgstr "Bakal kutulis \"cuaca\"."
+
+msgid "Darling! At last, somebody who matters!"
+msgstr "Sayang! Akhirnya, ada orang penting!"
+
+msgid "I bet it says that to everybody."
+msgstr "Pasti dia bilang gitu ke semua orang."
+
+msgid "I do! And I mean it for almost a minute!"
+msgstr "Emang! Dan aku serius, hampir semenit penuh!"
+
+msgid "Tell us about her."
+msgstr "Cerita soal dia."
+
+msgid "I gave her a badge with her name on it! She treasured every single day with me."
+msgstr "Kukasih dia lencana yang ada namanya! Dia sayang banget sama tiap hari bareng aku."
+
+msgid "That's one day. We need all of them."
+msgstr "Itu cuma sehari. Kita butuh semuanya."
+
+msgid "That is what was asked of her. Look for what she did with the days."
+msgstr "Itu yang diminta dari dia. Cari apa yang dia lakuin ke hari-harinya."
+
+msgid "These are the days."
+msgstr "Ini hari-harinya."
+
+msgid "They are... crossed out."
+msgstr "Semuanya... dicoret."
+
+msgid "You cross out the ones you want to be over."
+msgstr "Yang dicoret itu hari yang kita mau cepat selesai."
+
+msgid "Could you look inside my head? I have always wondered."
+msgstr "Tolong lihatin isi kepalaku, dong? Dari dulu aku penasaran."
+
+msgid "It's empty."
+msgstr "Kosong."
+
+msgid "I thought so. It echoes."
+msgstr "Udah kuduga. Ada gemanya."
+
+msgid "That's all right. You can keep things in there now. Not guilty."
+msgstr "Nggak apa-apa. Sekarang kamu bisa simpan barang di situ. Tidak bersalah."
+
+msgid "That is my line."
+msgstr "Itu kalimatku."
+
+msgid "You looked tired."
+msgstr "Kamu kelihatan capek."
+
+msgid "...That is everyone, then."
+msgstr "...Berarti udah semua."
+
+msgid "So nobody did it! Great! Case... case closed?"
+msgstr "Jadi nggak ada pelakunya! Asyik! Kasus... kasus ditutup?"
+
+msgid "There is one more room."
+msgstr "Masih ada satu ruangan lagi."
+
+msgid "Oh. I don't like this one. Can we do the room with the little train again?"
+msgstr "Oh. Aku nggak suka yang ini. Balik ke kamar yang ada kereta kecilnya aja, yuk?"
+
+msgid "You told me you had never seen this one in your life."
+msgstr "Katamu kamu belum pernah lihat ruangan ini seumur hidup."
+
+msgid "I said that? Funny! Let me get the camera."
+msgstr "Aku bilang gitu? Lucu! Bentar, aku ambil kamera."
+
+msgid "This one is always last."
+msgstr "Yang ini selalu terakhir."
+
+msgid "You remember it now."
+msgstr "Sekarang kamu ingat."
+
+msgid "I remember not wanting to."
+msgstr "Aku ingat aku nggak mau."
+
+msgid "Somebody was already on this case. With string and everything!"
+msgstr "Udah ada yang nyelidikin kasus ini. Lengkap sama benangnya!"
+
+msgid "The string is knotted the way I knot it."
+msgstr "Simpul benangnya sama kayak simpulku."
+
+msgid "Nice bed! Very... used."
+msgstr "Kasurnya bagus! Udah... sering banget dipakai."
+
+msgid "It is still warm."
+msgstr "Masih hangat."
+
+msgid "It's sir! Hello, sir! Why are you in a box?"
+msgstr "Itu Pak Beruang! Halo, Pak! Kok di dalam kardus?"
+
+msgid "The tape has been opened and closed many times."
+msgstr "Lakbannya udah berkali-kali dibuka tutup."
+
+msgid "Four, five, six, seven. Same as... a lot of walls, probably."
+msgstr "Empat, lima, enam, tujuh. Sama kayak... banyak dinding, mungkin."
+
+msgid "The seven has a small tail. I know who writes it like that."
+msgstr "Angka tujuhnya ada ekor kecilnya. Aku tahu siapa yang nulis gitu."
+
+msgid "Case notes! Terrible handwriting. Like mine, ha."
+msgstr "Catatan kasus! Tulisannya jelek banget. Kayak tulisanku, ha."
+
+msgid "They are all the same report. The last line is always empty."
+msgstr "Laporannya sama semua. Baris terakhirnya selalu kosong."
+
+msgid "Wait. That's where we're standing."
+msgstr "Tunggu. Itu kan tempat kita berdiri."
+
+msgid "Where are our shadows?"
+msgstr "Bayangan kita mana?"
+
+msgid "Keep the photo."
+msgstr "Simpan fotonya."
+
+msgid "Six photos. One left in the camera. Sit down with me for this."
+msgstr "Enam foto. Sisa satu di kamera. Duduk dulu sini sama aku."
+
+msgid "Same bear. Same ear. Somebody just... moved it all here."
+msgstr "Bonekanya sama. Telinganya sama. Ada yang... mindahin semuanya ke sini."
+
+msgid "Nobody moved anything. Look at the window."
+msgstr "Nggak ada yang mindahin apa-apa. Lihat jendelanya."
+
+msgid "Childhood. School. The station. The office. It gets smaller every year."
+msgstr "Masa kecil. Sekolah. Stasiun. Kantor. Tiap tahun makin kecil."
+
+msgid "Kites don't shrink, silly!"
+msgstr "Layang-layang nggak bisa menyusut, dong!"
+
+msgid "...It didn't go anywhere. She just kept walking."
+msgstr "...Layang-layangnya nggak ke mana-mana. Dianya yang jalan terus."
+
+msgid "I never thought of that."
+msgstr "Aku nggak pernah kepikiran."
+
+msgid "All these reports. I never once thought of that."
+msgstr "Laporan sebanyak ini. Sekali pun nggak pernah kepikiran."
+
+msgid "That one says when. Not very long ago."
+msgstr "Itu soal kapan. Belum lama."
+
+msgid "Somebody misses sir. But who?"
+msgstr "Ada yang kangen sama Pak Beruang. Tapi siapa?"
+
+msgid "That's your knot."
+msgstr "Itu simpulmu."
+
+msgid "And the reports on the floor are in my handwriting. Read the last page."
+msgstr "Dan laporan di lantai itu tulisanku. Baca halaman terakhir."
+
+msgid "...This one's mine. That's my seven. It's got the little tail."
+msgstr "...Yang ini punyaku. Itu angka tujuhku. Ada ekor kecilnya."
+
+msgid "The last line is still empty."
+msgstr "Baris terakhirnya masih kosong."
+
+msgid "So nobody sent us the form. We did."
+msgstr "Jadi nggak ada yang ngirim formulirnya ke kita. Kita sendiri."
+
+msgid "We keep asking. Somebody has to."
+msgstr "Kita nanya terus. Harus ada yang nanya."
+
+msgid "It never left the kitchen."
+msgstr "Dia nggak pernah keluar dari dapur."
+
+msgid "M. wasn't in the office. I wish she had been."
+msgstr "M. nggak ada di kantor. Coba aja dia ada."
+
+msgid "You were in every room. You knew which side she slept on. You knew the knot."
+msgstr "Kamu ada di setiap ruangan. Kamu tahu dia tidur di sisi mana. Kamu tahu simpulnya."
+
+msgid "Yes."
+msgstr "Iya."
+
+msgid "That makes you a suspect. That makes you the seventh!"
+msgstr "Berarti kamu tersangka. Berarti kamu yang ketujuh!"
+
+msgid "It makes me the witness. That is harder."
+msgstr "Berarti aku saksinya. Itu lebih berat."
+
+msgid "One down! How many rooms does this house have?"
+msgstr "Satu beres! Rumah ini ada berapa ruangan, sih?"
+
+msgid "It is not on the form."
+msgstr "Nggak ada di formulir."
+
+msgid "You really love that form."
+msgstr "Kamu cinta banget sama formulir itu."
+
+msgid "You said she slept on that side. How did you know?"
+msgstr "Tadi kamu bilang dia tidur di sisi itu. Kok kamu tahu?"
+
+msgid "The fur was worn."
+msgstr "Bulunya udah tipis."
+
+msgid "You're good!"
+msgstr "Kamu jago!"
+
+msgid "I have had practice."
+msgstr "Aku udah biasa."
+
+msgid "What do you call a bear with no ears?"
+msgstr "Beruang yang nggak punya telinga dipanggil apa?"
+
+msgid "What."
+msgstr "Apa."
+
+msgid "Anything you like, he can't hear you!"
+msgstr "Terserah kamu, dia kan nggak bisa dengar!"
+
+msgid "...Next room."
+msgstr "...Ruangan berikutnya."
+
+msgid "So. Nice umbrella."
+msgstr "Eh. Payungnya bagus."
+
+msgid "It is an umbrella."
+msgstr "Ini payung."
+
+msgid "It hasn't rained since we got here."
+msgstr "Dari tadi nggak hujan, lho."
+
+msgid "It might."
+msgstr "Bisa aja nanti."
+
+msgid "I do not remember being given it."
+msgstr "Aku nggak ingat pernah dikasih payung ini."
+
+msgid "That's a funny way to put it."
+msgstr "Aneh ya, cara ngomongnya."
+
+msgid "I remember not being able to put it down."
+msgstr "Yang kuingat, aku nggak bisa ngelepasnya."
+
+msgid "It suits you! It's the only cheerful thing you own."
+msgstr "Cocok sama kamu! Itu satu-satunya barangmu yang ceria."
+
+msgid "...Is it?"
+msgstr "...Masa?"
+
+msgid "It's very yellow!"
+msgstr "Kuning banget!"
+
+msgid "You asked how I knew about the bear."
+msgstr "Tadi kamu nanya dari mana aku tahu soal beruang itu."
+
+msgid "And you said practice!"
+msgstr "Terus kamu bilang udah biasa!"
+
+msgid "That was not the whole answer."
+msgstr "Itu bukan jawaban lengkapnya."
+
+msgid "Anything you like."
+msgstr "Terserah kamu."
+
+msgid "What?"
+msgstr "Apa?"
+
+msgid "The bear with no ears. I understood it in the kitchen."
+msgstr "Beruang yang nggak punya telinga. Aku baru ngerti pas di dapur."
+
+msgid "Seventeenth out of how many, do you think?"
+msgstr "Ketujuh belas dari berapa, menurutmu?"
+
+msgid "It does not matter."
+msgstr "Nggak penting."
+
+msgid "It matters if it's out of seventeen!"
+msgstr "Penting, kalau semuanya cuma tujuh belas!"
+
+msgid "Nobody wrote down who was first. Only who was \"me\"."
+msgstr "Nggak ada yang nyatat siapa yang pertama. Cuma siapa yang \"me\"."
+
+msgid "I do not compete."
+msgstr "Aku nggak ikut lomba."
+
+msgid "Everybody has a number!"
+msgstr "Semua orang punya nomor!"
+
+msgid "I was told mine once."
+msgstr "Aku pernah dikasih tahu nomorku."
+
+msgid "Ooh, what was it?"
+msgstr "Ooh, berapa?"
+
+msgid "You would not like it."
+msgstr "Kamu nggak akan suka."
+
+msgid "First: ginger. Second: ginger, but warm."
+msgstr "Pertama: biskuit jahe. Kedua: biskuit jahe, tapi hangat."
+
+msgid "Third: the broken ones. Nobody counts those."
+msgstr "Ketiga: yang patah. Yang itu nggak ada yang ngitung."
+
+msgid "Ha! She plays!"
+msgstr "Ha! Dia ikutan main!"
+
+msgid "You still have that umbrella."
+msgstr "Payung itu masih kamu bawa."
+
+msgid "I tried to put it down in there. I counted instead."
+msgstr "Tadi kucoba lepas. Eh, malah ngitung."
+
+msgid "Your yellow thing matched the stage light!"
+msgstr "Kuningmu tadi serasi sama lampu panggung!"
+
+msgid "You are the first to say anything matches it."
+msgstr "Baru kamu yang bilang ini serasi sama sesuatu."
+
+msgid "You were very good in there."
+msgstr "Tadi kamu jago banget di dalam."
+
+msgid "Thank you! I..."
+msgstr "Makasih! Aku..."
+
+msgid "It was not a compliment."
+msgstr "Itu bukan pujian."
+
+msgid "Oh."
+msgstr "Oh."
+
+msgid "Who gave you that camera?"
+msgstr "Siapa yang ngasih kamu kamera itu?"
+
+msgid "Somebody said, \"Here, you take them.\" So I did! It was a present."
+msgstr "Ada yang bilang, \"Nih, kamu yang motret.\" Ya aku motret! Itu hadiah."
+
+msgid "And after that, who took you?"
+msgstr "Terus habis itu, siapa yang motret kamu?"
+
+msgid "...Nobody asked."
+msgstr "...Nggak ada yang nanya."
+
+msgid "You smiled at that lamp before you knew who it was."
+msgstr "Kamu udah senyum ke lampu itu sebelum tahu dia siapa."
+
+msgid "That's called being friendly."
+msgstr "Itu namanya ramah."
+
+msgid "When do you stop?"
+msgstr "Kapan kamu berhenti?"
+
+msgid "...When somebody else starts."
+msgstr "...Kalau ada orang lain yang mulai."
+
+msgid "Your turn! Say cheese!"
+msgstr "Giliranmu! Bilang cheese!"
+
+msgid "You always go around me."
+msgstr "Kamu selalu geser biar aku nggak kefoto."
+
+msgid "You never smile! It ruins the light."
+msgstr "Kamu nggak pernah senyum! Cahayanya jadi rusak."
+
+msgid "Then save me for the last one."
+msgstr "Ya udah, foto terakhir buat aku."
+
+msgid "You didn't have to shout."
+msgstr "Nggak usah teriak juga, kan."
+
+msgid "I did not shout."
+msgstr "Aku nggak teriak."
+
+msgid "You did it quietly. It's worse."
+msgstr "Kamu ngomongnya pelan. Itu lebih parah."
+
+msgid "Every room, you find the one nice thing and stand in front of the rest."
+msgstr "Tiap ruangan kamu cari satu hal bagus, terus kamu berdiri nutupin sisanya."
+
+msgid "And you find the one sad thing and write it down in ink!"
+msgstr "Dan kamu cari satu hal sedih, terus kamu tulis pakai tinta!"
+
+msgid "In pencil."
+msgstr "Pakai pensil."
+
+msgid "Somebody has to like it here!"
+msgstr "Harus ada yang suka di sini!"
+
+msgid "And somebody has to stay awake!"
+msgstr "Dan harus ada yang melek!"
+
+msgid "I'm sorry I didn't count them."
+msgstr "Maaf ya, aku nggak ngitung mereka."
+
+msgid "I am sorry that I did."
+msgstr "Maaf aku ngitung."
+
+msgid "You're still walking next to me."
+msgstr "Kamu masih jalan di sebelahku."
+
+msgid "There is only one corridor."
+msgstr "Lorongnya cuma satu."
+
+msgid "Last one. Have we been in there before?"
+msgstr "Yang terakhir. Kita pernah masuk ke situ belum, sih?"
+
+msgid "What do you think?"
+msgstr "Menurutmu?"
+
+msgid "I think the door was a brighter colour."
+msgstr "Kayaknya dulu warna pintunya lebih cerah."
+
+msgid "It was."
+msgstr "Emang."
+
+msgid "You asked me when I stop. Smiling."
+msgstr "Kamu pernah tanya kapan aku berhenti. Senyum."
+
+msgid "You may stop in there, if you like."
+msgstr "Di dalam sana kamu boleh berhenti, kalau mau."
+
+msgid "You said to save you for the last one."
+msgstr "Katamu, foto terakhir buat kamu."
+
+msgid "I did say that."
+msgstr "Emang aku bilang gitu."
+
+msgid "Last one! I've never been in there. Never seen it in my life."
+msgstr "Yang terakhir! Aku belum pernah ke situ. Belum pernah lihat seumur hidup."
+
+msgid "You have not looked at the door yet."
+msgstr "Pintunya aja belum kamu lihat."
+
+msgid "Does it have to be tonight?"
+msgstr "Harus malam ini, ya?"
+
+msgid "It has been tonight for a long time."
+msgstr "\"Malam ini\"-nya udah lama banget."
+
+msgid "Nothing dangerous."
+msgstr "Nggak ada yang bahaya."
+
+msgid "Then why are you holding my sleeve?"
+msgstr "Terus kenapa kamu pegang lengan bajuku?"
+
+msgid "...Am I?"
+msgstr "...Masa?"
+
+msgid "I always go first. You always say it was fun."
+msgstr "Aku selalu masuk duluan. Kamu selalu bilang tadi seru."
+
+msgid "Together, then."
+msgstr "Kalau gitu, bareng."
+
+msgid "It is a narrow door."
+msgstr "Pintunya sempit."
+
+msgid "We'll fit."
+msgstr "Muat, kok."
+
+msgid "So. No killer. No hour. One very full camera."
+msgstr "Oke. Nggak ada pembunuhnya. Nggak ada jamnya. Cuma satu kamera penuh."
+
+msgid "You have one left. You always went around me."
+msgstr "Sisa satu. Kamu selalu geser biar aku nggak kefoto."
+
+msgid "You were the sad bit of every room. I only take the nice bits."
+msgstr "Kamu bagian sedihnya setiap ruangan. Aku cuma motret yang bagus-bagus."
+
+msgid "I know."
+msgstr "Aku tahu."
+
+msgid "...Not this time. Stand still."
+msgstr "...Kali ini nggak. Diam di situ."
+
+msgid "So. No killer. No hour. Again."
+msgstr "Oke. Nggak ada pembunuhnya. Nggak ada jamnya. Lagi."
+
+msgid "You have one photo left."
+msgstr "Sisa satu foto."
+
+msgid "I know what it shows, don't I?"
+msgstr "Aku tahu nanti hasilnya apa, kan?"
+
+msgid "Take it anyway."
+msgstr "Foto aja."
+
+msgid "Got it! Here it comes. Shake, shake, shake."
+msgstr "Dapat! Nih, keluar. Kocok, kocok, kocok."
+
+msgid "It's broken. She's holding your umbrella. And she's got my camera."
+msgstr "Rusak, nih. Dia pegang payungmu. Terus kameraku ada di dia."
+
+msgid "It is a good camera."
+msgstr "Kameranya bagus."
+
+msgid "The mirror only counted one of us. So did the train board."
+msgstr "Cermin itu cuma ngitung satu orang. Papan kereta juga."
+
+msgid "They keep very good records."
+msgstr "Catatan mereka rapi banget."
+
+msgid "Which one of us is that?"
+msgstr "Yang itu kita yang mana?"
+
+msgid "I hoped you would not ask."
+msgstr "Aku berharap kamu nggak nanya."
+
+msgid "How long have you known?"
+msgstr "Udah berapa lama kamu tahu?"
+
+msgid "Since the little train."
+msgstr "Sejak kereta kecil itu."
+
+msgid "There she is. Your umbrella. My camera."
+msgstr "Itu dia. Payungmu. Kameraku."
+
+msgid "How often have I asked you which one of us that is?"
+msgstr "Udah berapa kali aku nanya, itu kita yang mana?"
+
+msgid "I stopped writing it down."
+msgstr "Udah nggak kucatat lagi."
+
+msgid "I kept asking you things. All the way down that corridor."
+msgstr "Aku nanya terus ke kamu. Sepanjang lorong itu."
+
+msgid "I noticed. Nobody had in a while."
+msgstr "Aku sadar kok. Udah lama nggak ada yang nanya."
+
+msgid "I kept trying to cheer you up. All the way down that corridor."
+msgstr "Aku menghibur kamu terus. Sepanjang lorong itu."
+
+msgid "I know. It worked twice."
+msgstr "Aku tahu. Dua kali berhasil."
+
+msgid "You said sorry for counting them."
+msgstr "Kamu minta maaf udah ngitung mereka."
+
+msgid "I would count them again. I am sorry about that too."
+msgstr "Aku bakal ngitung lagi. Buat itu aku juga minta maaf."
+
+msgid "You kept walking next to me. Even then."
+msgstr "Kamu tetap jalan di sebelahku. Waktu itu juga."
+
+msgid "I do not know another way to walk."
+msgstr "Aku nggak tahu cara jalan yang lain."
+
+msgid "You could have said."
+msgstr "Kamu bisa bilang, kan."
+
+msgid "You were laughing. I did not want to be the one who stopped it."
+msgstr "Kamu lagi ketawa. Aku nggak mau jadi orang yang bikin berhenti."
+
+msgid "...The form still needs an hour."
+msgstr "...Formulirnya masih butuh jamnya."
+
+msgid "At three she was laughing. I have the photo. It can't be three."
+msgstr "Jam tiga dia lagi ketawa. Aku punya fotonya. Nggak mungkin jam tiga."
+
+msgid "At half past five she put the kite back, very carefully. Nobody is that careful with a thing they have finished with."
+msgstr "Jam setengah enam dia naruh layang-layangnya lagi, hati-hati banget. Orang nggak bakal sehati-hati itu sama barang yang udah nggak dia mau."
+
+msgid "At 10:07 she was seventeenth. She still drew a kite. No."
+msgstr "Jam 10:07 dia nomor tujuh belas. Dia tetap gambar layang-layang. Bukan."
+
+msgid "At quarter past seven she was backstage, laughing. Nobody was even looking. No."
+msgstr "Jam tujuh lewat seperempat dia di belakang panggung, ketawa. Padahal nggak ada yang lihat. Bukan."
+
+msgid "At 11:52 she still kept half of the bench free. No."
+msgstr "Jam 11:52 separuh bangkunya masih dia kosongin. Bukan."
+
+msgid "At 6:46 she looked out of the window. The dead do not do that."
+msgstr "Jam 6:46 dia lihat ke luar jendela. Orang mati nggak gitu."
+
+msgid "Empty? We had six hours to choose from."
+msgstr "Kosong? Padahal ada enam jam yang bisa dipilih."
+
+msgid "She was there at every one of them."
+msgstr "Di semua jam itu, dia ada."
+
+msgid "Then she isn't dead. She's only..."
+msgstr "Berarti dia nggak mati. Dia cuma..."
+
+msgid "Hiding. I said that in the first room."
+msgstr "Sembunyi. Udah kubilang di kamar pertama."
+
+msgid "You can't file it like that. There's nothing in the box."
+msgstr "Nggak bisa dikumpulin gitu. Kotaknya kosong."
+
+msgid "That is what we found."
+msgstr "Ya itu yang kita temuin."
+
+msgid "Six hours, and she was there at every one. She isn't dead at all."
+msgstr "Enam jam, dan dia ada di semuanya. Dia sama sekali nggak mati."
+
+msgid "No. She is only hiding. I said that in the first room."
+msgstr "Nggak. Dia cuma sembunyi. Udah kubilang di kamar pertama."
+
+msgid "Or! We could just not. We could go back to the little train."
+msgstr "Atau! Nggak usah aja. Kita balik ke kereta kecil itu."
+
+msgid "...If you like."
+msgstr "...Kalau kamu mau."
+
+msgid "Was it always this pale in here?"
+msgstr "Dari dulu di sini sepucat ini, ya?"
+
+msgid "Wasn't the kite red?"
+msgstr "Bukannya layang-layangnya merah?"
+
+msgid "I do not remember."
+msgstr "Aku nggak ingat."
+
+msgid "It is fine. Take your photo."
+msgstr "Nggak apa-apa. Foto aja."
+
+msgid "But it isn't true. We just said why."
+msgstr "Tapi itu nggak bener. Barusan kita bilang kenapa."
+
+msgid "The form does not ask if it is true. It asks for an hour."
+msgstr "Formulirnya nggak nanya itu bener atau nggak. Dia cuma minta jam berapa."
+
+msgid "And when it has one?"
+msgstr "Terus kalau udah diisi?"
+
+msgid "Then it is quiet."
+msgstr "Habis itu sepi."
+
+msgid "I'm no good at quiet."
+msgstr "Aku nggak jago kalau sepi."
+
+msgid "There. Accepted."
+msgstr "Udah. Diterima."
+
+msgid "This is where you say something."
+msgstr "Biasanya di sini kamu ngomong sesuatu."
+
+msgid "No photos left. I am in the last one."
+msgstr "Fotonya habis. Yang terakhir itu aku."
+
+msgid "There is nobody here to show it to."
+msgstr "Di sini nggak ada siapa-siapa buat dikasih lihat."
+
+msgid "And her? What do we write for her?"
+msgstr "Terus dia? Kita tulis apa buat dia?"
+
+msgid "Not guilty."
+msgstr "Tidak bersalah."
+
+msgid "If we file it, do I have to go?"
+msgstr "Kalau laporannya kita kumpulin, aku harus pergi?"
+
+msgid "No. You have to stay. That is the difficult part."
+msgstr "Nggak. Kamu harus tetap di sini. Itu yang susah."
+
+msgid "Will you frown less?"
+msgstr "Kamu mau nggak, cemberutnya dikurangin?"
+
+msgid "Will you frown a little?"
+msgstr "Kamu mau nggak, cemberut dikit?"
+
+msgid "Oh. There it is."
+msgstr "Oh. Ini dia."
+
+msgid "Windy on Sunday! Bring the kite?"
+msgstr "Minggu anginnya kencang! Bawa layang-layang, ya?"
+
+msgid "later"
+msgstr "nanti"
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Windy on Sunday. I still have the kite."
+msgstr "Minggu anginnya kencang. Layang-layangnya masih kusimpan."
+
+msgid "Windy on Sunday! Guess who still has the kite."
+msgstr "Minggu anginnya kencang! Tebak siapa yang masih punya layang-layangnya."
+
+msgid "Don't go without me!!"
+msgstr "Jangan berangkat tanpa aku!!"
+
+msgid "I would rather you took this one."
+msgstr "Yang ini mending kamu yang foto."
+
+msgid "Something in here with hands, and no pulse."
+msgstr "Ada sesuatu di sini yang punya jarum, tapi udah nggak berdetak."
+
+msgid "The clock on the wall. It has stopped at an hour."
+msgstr "Jam di dinding. Jarumnya berhenti di satu jam."
+
+msgid "Follow the string, not the kite."
+msgstr "Ikutin talinya, bukan layang-layangnya."
+
+msgid "One is on the wall. One is in the sky."
+msgstr "Satu ada di dinding. Satu ada di langit."
+
+msgid "Look for the kite, twice."
+msgstr "Cari layang-layang, dua kali."
+
+msgid "She only holds still when everything else does. And she is standing on something."
+msgstr "Dia cuma diam kalau semuanya diam. Dan dia berdiri di atas sesuatu."
+
+msgid "The shadow, and the chair she climbed."
+msgstr "Bayangannya, sama kursi yang dia naiki."
+
+msgid "That kite is perfectly safe up there, dear."
+msgstr "Layang-layang itu aman banget di atas sana, Nak."
+
+msgid "She cannot go out yet, dear. It is still raining."
+msgstr "Dia belum boleh keluar, Nak. Masih hujan."
+
+msgid "I only asked her to wait a little."
+msgstr "Aku cuma minta dia nunggu sebentar."
+
+msgid "I would never, ever want her to be sad."
+msgstr "Aku nggak pernah mau dia sedih, sekali pun nggak."
+
+msgid "Three of these are kind. One of them is only about the sky."
+msgstr "Tiga di antaranya kalimat yang baik. Satu lagi cuma soal langit."
+
+msgid "Look for the drops."
+msgstr "Cari tetesan airnya."
+
+msgid "The window. The drops are on it, and none are falling."
+msgstr "Jendelanya. Ada tetesannya, dan nggak ada yang jatuh."
+
+msgid "One is drawn very small. One only shows when time stands still."
+msgstr "Satu digambar kecil banget. Satu lagi baru kelihatan kalau waktu berhenti."
+
+msgid "The drawing on her desk, and her shadow."
+msgstr "Gambar di mejanya, sama bayangannya."
+
+msgid "Somebody wrote a number. Read what stands beside it."
+msgstr "Ada yang nulis angka. Baca apa yang ada di sebelahnya."
+
+msgid "Somebody gave her a present. Look at what she did with it."
+msgstr "Ada yang ngasih dia hadiah. Lihat hadiahnya dia pakai buat apa."
+
+msgid "Look for the part of a smile that nobody can practise."
+msgstr "Cari bagian senyum yang nggak bisa dilatih."
+
+msgid "She was at her happiest up here, in my light."
+msgstr "Dia paling bahagia di atas sini, di bawah cahayaku."
+
+msgid "I only ever clapped. Is clapping a crime?"
+msgstr "Aku cuma tepuk tangan. Emang itu kejahatan?"
+
+msgid "I cannot see what I am not pointing at. That is simply how a lamp works."
+msgstr "Yang nggak kusorot ya nggak kelihatan. Lampu emang gitu cara kerjanya."
+
+msgid "She never once asked me to stop."
+msgstr "Dia nggak pernah minta aku berhenti. Sekali pun nggak."
+
+msgid "It knows what it did. It is only guessing how she felt."
+msgstr "Dia tahu apa yang dia lakuin. Soal perasaan anak itu, dia cuma nebak."
+
+msgid "It cannot see what it is not pointing at. Look there."
+msgstr "Yang nggak dia sorot, dia nggak lihat. Cari di situ."
+
+msgid "The smile that nobody was meant to see."
+msgstr "Senyum yang harusnya nggak dilihat siapa-siapa."
+
+msgid "Sorry. Later this month?"
+msgstr "Maaf. Nanti ya, akhir bulan?"
+
+msgid "I'd LOVE to!! This week is mad, but next Sunday, I promise! Don't go without me!!"
+msgstr "MAU BANGET!! Minggu ini lagi ribet, tapi hari Minggu depan, janji! Jangan berangkat tanpa aku!!"
+
+msgid "Later, sorry!"
+msgstr "Nanti ya, maaf!"
+
+msgid "So sorry! Next Sunday for sure!"
+msgstr "Maaf banget! Hari Minggu depan pasti!"
+
+msgid "Start with the longest one."
+msgstr "Mulai dari yang paling panjang."
+
+msgid "Only one side of it is worn. She is looking at the other one."
+msgstr "Yang aus cuma satu sisinya. Dia lihat ke sisi satunya."
+
+msgid "The bench, and the shadow that sits on it."
+msgstr "Bangkunya, sama bayangan yang duduk di situ."
+
+msgid "I never said no to her. Not a single time."
+msgstr "Aku nggak pernah nolak dia. Sekali pun nggak."
+
+msgid "She asked for a little more time, and I gave it to her."
+msgstr "Dia minta waktu sebentar lagi, ya kukasih."
+
+msgid "And her friend did not mind. There was always another invitation."
+msgstr "Dan temannya nggak keberatan. Selalu ada ajakan berikutnya."
+
+msgid "I have never cancelled a train. Not one. Please write that down."
+msgstr "Aku nggak pernah batalin kereta. Satu pun nggak. Tolong dicatat."
+
+msgid "It is exact about trains. Listen to what it says about people."
+msgstr "Soal kereta dia tepat. Dengerin apa katanya soal orang."
+
+msgid "\"Always\" is a large number. It is larger than seven."
+msgstr "\"Selalu\" itu angka yang gede. Lebih gede dari tujuh."
+
+msgid "One of them is covering a pale square on the wall."
+msgstr "Salah satunya nutupin kotak pucat di dinding."
+
+msgid "I told her that a kite does not pay rent."
+msgstr "Aku bilang ke dia, layang-layang nggak bisa buat bayar sewa."
+
+msgid "She thought about it, and she agreed with me."
+msgstr "Dia pikirin, terus dia setuju sama aku."
+
+msgid "I never took anything out of her hands."
+msgstr "Aku nggak pernah ngambil apa pun dari tangannya."
+
+msgid "After that, she never looked up again."
+msgstr "Habis itu, dia nggak pernah lihat ke atas lagi."
+
+msgid "He is exact about that day. He can only guess about every day after it."
+msgstr "Soal hari itu dia tepat. Soal hari-hari sesudahnya, dia cuma bisa nebak."
+
+msgid "He is wrong about where she was looking."
+msgstr "Dia salah soal ke mana gadis itu lihat."
+
+msgid "Somebody did look up. Out of the window."
+msgstr "Ada yang tetap lihat ke atas. Ke luar jendela."
+
+msgid "It slept beside her then. Look where it sleeps now."
+msgstr "Dulu dia tidur di samping gadis itu. Lihat sekarang dia tidur di mana."
+
+msgid "The bear from the first room, and the box it is in now."
+msgstr "Beruang dari kamar pertama, sama kardus tempatnya sekarang."
+
+msgid "Forget the rooms. Look only at the red."
+msgstr "Lupain ruangannya. Lihat merahnya aja."
+
+msgid "One of them is about me."
+msgstr "Salah satunya soal aku."
+
+msgid "No. Look again."
+msgstr "Bukan. Lihat lagi."
+
+msgid "Half of that is right."
+msgstr "Setengahnya bener."
+
+msgid "The first one is right."
+msgstr "Yang bener baru yang pertama."
+
+msgid "The first %d are right."
+msgstr "%d yang pertama udah bener."
+
+msgid "She treasured every single day with me."
+msgstr "Dia sayang banget sama tiap hari bareng aku."
+
+msgid "No, that one is true. That kite has never been safer in its life."
+msgstr "Bukan, yang itu bener. Layang-layang itu nggak pernah seaman sekarang."
+
+msgid "It says \"me\", and the seven has a small tail. The teacher would have written a name."
+msgstr "Tulisannya \"me\", artinya \"aku\". Angka tujuhnya ada ekor kecilnya. Kalau guru, pasti nulis nama."
+
+msgid "The box is as old as the ninth photo. The camera is not in it."
+msgstr "Kotaknya setua foto kesembilan. Kameranya nggak ada di dalam."
+
+msgid "Yes. The same M."
+msgstr "Iya. M. yang sama."
+
+msgid "No, that one is true, unfortunately. It is a very accurate board."
+msgstr "Bukan, sayangnya yang itu bener. Papannya akurat banget."
+
+msgid "Your knot. My seven."
+msgstr "Simpulmu. Angka tujuhku."
+
+msgid "Yes. Still."
+msgstr "Iya. Masih."
+
+msgid "I'm the one who cut it off."
+msgstr "Kan aku yang motong."
+
+msgid "The witness. Again."
+msgstr "Saksinya. Lagi."
+
+msgid "I have not moved."
+msgstr "Aku nggak ke mana-mana."
+
+msgid "And \"Last seen by\" is still empty. A witness cannot fill in her own name."
+msgstr "Dan kotak \"Last seen by\" masih kosong. Saksi nggak bisa nulis namanya sendiri."
+
+msgid "Then we need a photo. Of you."
+msgstr "Berarti kita butuh foto. Fotomu."
+
+msgid "The drawing in the bin, and the frame that hangs over the pale square."
+msgstr "Gambar di tempat sampah, sama bingkai yang nutupin kotak pucat itu."
+
+msgid "It has a mark for every day."
+msgstr "Di situ ada tanda buat setiap hari."
+
+msgid "Think of the classroom, and the corner of a cape."
+msgstr "Ingat ruang kelas, sama ujung jubah di foto."

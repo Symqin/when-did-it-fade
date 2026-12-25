@@ -65,6 +65,22 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Not stated"
 
+[node name="LastSeenField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Last seen by"
+
+[node name="LastSeenValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"ReportValue"
+vertical_alignment = 1
+text = "See the last photo"
+
 [node name="CarefulField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2

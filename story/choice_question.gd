@@ -7,7 +7,11 @@ const NOTE := "%s: %s"
 
 ## One of the answers.
 class Option:
-	var text: String
+	var text: String:
+		get:
+			return text if note_label.is_empty() else NOTE % [note_label, tr(text)]
+	## Name of the thing when the answer is a note about it, or empty.
+	var note_label := ""
 	## Id of a spot when the answer is what the Archivist wrote about it, or empty.
 	var note_id: StringName
 	var is_right: bool
@@ -23,7 +27,7 @@ var photo_ids: Array[StringName] = []
 ## statements as in the story file of a suspect; the true ones have a reply.
 static func about_statements(statements: Array) -> ChoiceQuestion:
 	var asked := ChoiceQuestion.new()
-	asked.question = "Which of these is not true?"
+	asked.question = "One of these is not true. Which one?"
 	for statement: Dictionary in statements:
 		asked._add_option(statement, statement.get("is_untrue", false))
 	return asked
@@ -43,7 +47,8 @@ func fill_in_notes(spots: Array[Spot]) -> void:
 	for option in options:
 		for spot in spots:
 			if spot.id == option.note_id and spot.archivist_line != "":
-				option.text = NOTE % [spot.label, spot.archivist_line]
+				option.text = spot.archivist_line
+				option.note_label = spot.label
 
 
 func right_option() -> Option:

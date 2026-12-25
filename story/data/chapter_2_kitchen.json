@@ -88,7 +88,7 @@
 			"statements": [
 				{
 					"text": "That kite is perfectly safe up there, dear.",
-					"reply": { "who": "archivist", "mood": "tired", "text": "It is. That kite has never been safer in its life." }
+					"reply": { "who": "archivist", "mood": "tired", "text": "No, that one is true. That kite has never been safer in its life." }
 				},
 				{ "text": "She cannot go out yet, dear. It is still raining.", "is_untrue": true },
 				{
@@ -102,6 +102,7 @@
 			],
 			"statement_nudge": "Three of these are kind. One of them is only about the sky.",
 			"notes": [
+				{ "note": "wet_window", "is_right": true },
 				{
 					"note": "clock_kitchen",
 					"reply": { "who": "photographer", "mood": "happy", "text": "That's about biscuits! I like it, but no." }
@@ -109,8 +110,7 @@
 				{
 					"note": "fridge_note",
 					"reply": { "who": "archivist", "mood": "tired", "text": "A fair complaint. But it is not about the weather." }
-				},
-				{ "note": "wet_window", "is_right": true }
+				}
 			],
 			"nudge": "Look for the drops.",
 			"second_nudge": "The window. The drops are on it, and none are falling.",

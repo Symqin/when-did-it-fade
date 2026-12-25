@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stage/characters/woman.tscn" id="woman"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_torso.webp" id="torso"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_sleeve_left.webp" id="sleeve_left"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_sleeve_right.webp" id="sleeve_right"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_shoulder_left.webp" id="shoulder_left"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_shoulder_right.webp" id="shoulder_right"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_shoulder_line.webp" id="shoulder_line"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_cuff.webp" id="cuff"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_crown.webp" id="crown"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/girl_collar.webp" id="collar"]
+
+[node name="Girl" instance=ExtResource("woman")]
+id = &"girl"
+
+[node name="Figure" parent="." index="1"]
+scale = Vector2(-0.225, 0.225)
+
+[node name="Torso" parent="Figure/Drawing" index="3"]
+texture = ExtResource("torso")
+
+[node name="Sleeve" parent="Figure/Drawing/ArmRight" index="0"]
+texture = ExtResource("sleeve_right")
+
+[node name="Picture" parent="Figure/Drawing/ArmRight/Shoulder" index="0"]
+texture = ExtResource("shoulder_right")
+
+[node name="Cuff" parent="Figure/Drawing/ArmRight/Hand" index="1"]
+texture = ExtResource("cuff")
+
+[node name="Sleeve" parent="Figure/Drawing/ArmLeft" index="0"]
+texture = ExtResource("sleeve_left")
+
+[node name="SleeveRaised" parent="Figure/Drawing/ArmLeft" index="1"]
+texture = ExtResource("sleeve_right")
+
+[node name="Picture" parent="Figure/Drawing/ArmLeft/Shoulder" index="0"]
+texture = ExtResource("shoulder_left")
+
+[node name="Picture" parent="Figure/Drawing/ArmLeft/ShoulderLine" index="0"]
+texture = ExtResource("shoulder_line")
+
+[node name="Cuff" parent="Figure/Drawing/ArmLeft/Hand" index="2"]
+texture = ExtResource("cuff")
+
+[node name="Cuff" parent="Figure/Drawing/ArmLeft/HandOpen" index="2"]
+texture = ExtResource("cuff")
+
+[node name="Head" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck" index="0"]
+position = Vector2(-7, -72)
+scale = Vector2(1.14, 1.14)
+
+[node name="Collar" type="Node2D" parent="Figure/Drawing"]
+use_parent_material = true
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Collar"]
+use_parent_material = true
+position = Vector2(0, 6)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("collar")
+
+[node name="MovesCollar" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck"]
+remote_path = NodePath("../../../../../../Drawing/Collar")
+
+[node name="Crown" type="Node2D" parent="Figure/Drawing"]
+use_parent_material = true
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Crown"]
+use_parent_material = true
+position = Vector2(2, -74)
+scale = Vector2(-0.44, 0.44)
+texture = ExtResource("crown")
+
+[node name="MovesCrown" type="RemoteTransform2D" parent="Figure/Skeleton/Body/Pelvis/Chest/Neck/Head"]
+remote_path = NodePath("../../../../../../../Drawing/Crown")

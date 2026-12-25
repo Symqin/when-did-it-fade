@@ -10,6 +10,7 @@ signal pencil_arrived
 
 ## The umbrella and the camera. Nobody says a word about them.
 @onready var _left_behind: Node2D = %LeftBehind
+@onready var _umbrella: Sprite2D = %Umbrella
 @onready var _floor_drawing: Sprite2D = %FloorDrawing
 @onready var _pinned_drawing: PinnedDrawing = %PinnedDrawing
 @onready var _pencil: Sprite2D = %Pencil
@@ -36,6 +37,12 @@ func show_floor_drawing(is_shown: bool) -> void:
 	_floor_drawing.visible = is_shown
 	if is_shown:
 		_left_behind.show()
+
+
+## The Archivist is alone, and only the camera is left of the other one.
+func show_camera_left() -> void:
+	_left_behind.show()
+	_umbrella.hide()
 
 
 ## Await it.

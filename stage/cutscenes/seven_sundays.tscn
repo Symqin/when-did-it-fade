@@ -1,0 +1,771 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/cutscenes/cutscene.gd" id="cutscene"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="room_station"]
+[ext_resource type="PackedScene" path="res://stage/characters/girl.tscn" id="girl"]
+[ext_resource type="Texture2D" path="res://assets/art/props/kite.webp" id="kite"]
+[ext_resource type="Texture2D" path="res://assets/art/props/message_slip.webp" id="message_slip"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/paper_place.ogg" id="paper_place"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pencil_stroke.ogg" id="pencil_stroke"]
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 10.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 10.3, 10.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Messages/Sunday1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(1.4, 1.74, 2.02),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Messages/Sunday1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(1.4, 1.9),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(95, 158), Vector2(95, 140)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Messages/Answer1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(1.8, 2.14, 2.4),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.06, 1.06), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Messages/Sunday2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(2.75, 3.09, 3.37),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Messages/Sunday2:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(2.75, 3.25),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(170, 158), Vector2(170, 140)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Messages/Answer2:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(3.24, 3.58, 3.84),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.8904, 0.8904), Vector2(0.84, 0.84)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Messages/Sunday3:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(4, 4.34, 4.62),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Messages/Sunday3:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(4, 4.5),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(245, 158), Vector2(245, 140)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Messages/Answer3:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(4.58, 4.92, 5.18),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.7208, 0.7208), Vector2(0.68, 0.68)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Messages/Sunday4:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(4.85, 5.19, 5.47),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Messages/Sunday4:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(4.85, 5.35),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(320, 158), Vector2(320, 140)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Messages/Answer4:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(5.52, 5.86, 6.12),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.5724, 0.5724), Vector2(0.54, 0.54)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Messages/Sunday5:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(5.6, 5.94, 6.22),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Messages/Sunday5:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(5.6, 6.1),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(395, 158), Vector2(395, 140)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Messages/Answer5:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(6.36, 6.7, 6.96),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.4452, 0.4452), Vector2(0.42, 0.42)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Messages/Sunday6:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(6.3, 6.64, 6.92),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Messages/Sunday6:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(6.3, 6.8),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(470, 158), Vector2(470, 140)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Messages/Sunday7:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(7, 7.34, 7.62),
+"transitions": PackedFloat32Array(0.35, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Messages/Sunday7:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(7, 7.5),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(545, 158), Vector2(545, 140)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Sunlight:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1, 1.45, 2.15, 2.35, 2.8, 3.5, 3.6, 4.05, 4.43, 4.45, 4.9, 5.18, 5.2, 5.65, 5.88, 5.9, 6.35, 6.58, 6.6, 7.05, 7.75),
+"transitions": PackedFloat32Array(1, -2, -2, 1, -2, -2, 1, -2, -2, 1, -2, -2, 1, -2, -2, 1, -2, -2, 1, -2, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.2), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.18), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.14), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.08), Color(1, 1, 1, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("View/Station/Kite:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(1, 8.7),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(0.16, 0.16), Vector2(0.047, 0.047)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("View/Station/Kite:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(1, 8.7),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(436, 96), Vector2(530, 72)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("View/Station/Kite:rotation")
+tracks/23/interp = 2
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.16, -0.16, 0.16, -0.16, 0.16, -0.16, 0.16, -0.16, 0.16, -0.16, 0.16]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("View/Station:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = false
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 6.7, 9.1),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Color(0.8, 0.8, 0.88, 1), Color(0.62, 0.62, 0.76, 1), Color(0.4, 0.4, 0.55, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("View/Station/Girl/Actor:facing")
+tracks/25/interp = 1
+tracks/25/loop_wrap = false
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 6.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, -1]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("View/Station/Girl/Actor:pose")
+tracks/26/interp = 1
+tracks/26/loop_wrap = false
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 7.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 5]
+}
+tracks/27/type = "method"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("View/Station/Girl/Actor")
+tracks/27/interp = 1
+tracks/27/loop_wrap = false
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 4.4, 5.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [&"soft"],
+"method": &"set_mood"
+}, {
+"args": [&"think"],
+"method": &"set_mood"
+}, {
+"args": [&"tired"],
+"method": &"set_mood"
+}]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("View/Station/Girl/Actor/Figure/Drawing/Crown:visible")
+tracks/28/interp = 1
+tracks/28/loop_wrap = false
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("View/Station/Girl/Actor/Figure/Drawing/Collar:visible")
+tracks/29/interp = 1
+tracks/29/loop_wrap = false
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/30/type = "method"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Message")
+tracks/30/interp = 1
+tracks/30/loop_wrap = false
+tracks/30/keys = {
+"times": PackedFloat32Array(1.4, 2.75, 4, 4.85, 5.6, 6.3, 7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/31/type = "method"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Answer")
+tracks/31/interp = 1
+tracks/31/loop_wrap = false
+tracks/31/keys = {
+"times": PackedFloat32Array(1.8, 3.24, 4.58, 5.52, 6.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Cover:modulate")
+tracks/32/interp = 1
+tracks/32/loop_wrap = false
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 9.7, 10.3),
+"transitions": PackedFloat32Array(1, -2, 1, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("View:visible")
+tracks/33/interp = 1
+tracks/33/loop_wrap = false
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.6, 10.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Sunlight:visible")
+tracks/34/interp = 1
+tracks/34/loop_wrap = false
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.6, 10.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Messages:visible")
+tracks/35/interp = 1
+tracks/35/loop_wrap = false
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.6, 10.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="SevenSundays" type="Control" groups=["cutscenes"]]
+clip_contents = true
+custom_minimum_size = Vector2(640, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("cutscene")
+
+[node name="View" type="Node2D" parent="."]
+position = Vector2(320, 200)
+scale = Vector2(1.12, 1.12)
+
+[node name="Station" type="Node2D" parent="View"]
+position = Vector2(-326, -212)
+modulate = Color(0.72, 0.72, 0.84, 1)
+
+[node name="Backdrop" type="Sprite2D" parent="View/Station"]
+position = Vector2(0, 0)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("room_station")
+centered = false
+
+[node name="Girl" type="Node2D" parent="View/Station"]
+position = Vector2(462, 330)
+scale = Vector2(0.84, 0.84)
+
+[node name="Actor" parent="View/Station/Girl" instance=ExtResource("girl")]
+modulate = Color(0.86, 0.86, 0.94, 1)
+
+[node name="Kite" type="Sprite2D" parent="View/Station"]
+position = Vector2(436, 96)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("kite")
+
+[node name="Sunlight" type="Polygon2D" parent="."]
+color = Color(1, 0.86, 0.5, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 400, 0, 400)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Messages" type="Node2D" parent="."]
+
+[node name="Sunday1" type="Node2D" parent="Messages"]
+position = Vector2(95, 140)
+scale = Vector2(0, 0)
+rotation = -0.05
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday1"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday1"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Answer1" type="Node2D" parent="Messages"]
+position = Vector2(95, 178)
+scale = Vector2(0, 0)
+rotation = 0.04
+
+[node name="Slip" type="Sprite2D" parent="Messages/Answer1"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, -0.205)
+texture = ExtResource("message_slip")
+modulate = Color(0.93, 0.9, 0.8, 1)
+
+[node name="Line1" type="Polygon2D" parent="Messages/Answer1"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-17.0, -5, 17.0, -5, 17.0, -3.4, -17.0, -3.4)
+
+[node name="Line2" type="Polygon2D" parent="Messages/Answer1"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-11.899999999999999, 1, 11.899999999999999, 1, 11.899999999999999, 2.6, -11.899999999999999, 2.6)
+
+[node name="Line3" type="Polygon2D" parent="Messages/Answer1"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-11.899999999999999, 7, 11.899999999999999, 7, 11.899999999999999, 8.6, -11.899999999999999, 8.6)
+
+[node name="Sunday2" type="Node2D" parent="Messages"]
+position = Vector2(170, 140)
+scale = Vector2(0, 0)
+rotation = 0.04
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday2"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday2"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Answer2" type="Node2D" parent="Messages"]
+position = Vector2(170, 178)
+scale = Vector2(0, 0)
+rotation = -0.05
+
+[node name="Slip" type="Sprite2D" parent="Messages/Answer2"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, -0.205)
+texture = ExtResource("message_slip")
+modulate = Color(0.93, 0.9, 0.8, 1)
+
+[node name="Line1" type="Polygon2D" parent="Messages/Answer2"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-13.0, -5, 13.0, -5, 13.0, -3.4, -13.0, -3.4)
+
+[node name="Line2" type="Polygon2D" parent="Messages/Answer2"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-9.1, 1, 9.1, 1, 9.1, 2.6, -9.1, 2.6)
+
+[node name="Line3" type="Polygon2D" parent="Messages/Answer2"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-9.1, 7, 9.1, 7, 9.1, 8.6, -9.1, 8.6)
+
+[node name="Sunday3" type="Node2D" parent="Messages"]
+position = Vector2(245, 140)
+scale = Vector2(0, 0)
+rotation = -0.02
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday3"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday3"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Answer3" type="Node2D" parent="Messages"]
+position = Vector2(245, 178)
+scale = Vector2(0, 0)
+rotation = 0.03
+
+[node name="Slip" type="Sprite2D" parent="Messages/Answer3"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, -0.205)
+texture = ExtResource("message_slip")
+modulate = Color(0.93, 0.9, 0.8, 1)
+
+[node name="Line1" type="Polygon2D" parent="Messages/Answer3"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-10.0, -5, 10.0, -5, 10.0, -3.4, -10.0, -3.4)
+
+[node name="Line2" type="Polygon2D" parent="Messages/Answer3"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-7.0, 1, 7.0, 1, 7.0, 2.6, -7.0, 2.6)
+
+[node name="Sunday4" type="Node2D" parent="Messages"]
+position = Vector2(320, 140)
+scale = Vector2(0, 0)
+rotation = 0.06
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday4"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday4"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Answer4" type="Node2D" parent="Messages"]
+position = Vector2(320, 178)
+scale = Vector2(0, 0)
+rotation = -0.04
+
+[node name="Slip" type="Sprite2D" parent="Messages/Answer4"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, -0.205)
+texture = ExtResource("message_slip")
+modulate = Color(0.93, 0.9, 0.8, 1)
+
+[node name="Line1" type="Polygon2D" parent="Messages/Answer4"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-7.5, -5, 7.5, -5, 7.5, -3.4, -7.5, -3.4)
+
+[node name="Line2" type="Polygon2D" parent="Messages/Answer4"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-5.25, 1, 5.25, 1, 5.25, 2.6, -5.25, 2.6)
+
+[node name="Sunday5" type="Node2D" parent="Messages"]
+position = Vector2(395, 140)
+scale = Vector2(0, 0)
+rotation = -0.04
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday5"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday5"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Answer5" type="Node2D" parent="Messages"]
+position = Vector2(395, 178)
+scale = Vector2(0, 0)
+rotation = 0.06
+
+[node name="Slip" type="Sprite2D" parent="Messages/Answer5"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, -0.205)
+texture = ExtResource("message_slip")
+modulate = Color(0.93, 0.9, 0.8, 1)
+
+[node name="Line1" type="Polygon2D" parent="Messages/Answer5"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-4.5, -3, 4.5, -3, 4.5, -1.4, -4.5, -1.4)
+
+[node name="Sunday6" type="Node2D" parent="Messages"]
+position = Vector2(470, 140)
+scale = Vector2(0, 0)
+rotation = 0.03
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday6"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday6"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Sunday7" type="Node2D" parent="Messages"]
+position = Vector2(545, 140)
+scale = Vector2(0, 0)
+rotation = -0.06
+
+[node name="Slip" type="Sprite2D" parent="Messages/Sunday7"]
+position = Vector2(0, 0)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("message_slip")
+
+[node name="Kite" type="Sprite2D" parent="Messages/Sunday7"]
+position = Vector2(0, -3)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("kite")
+rotation = 0.3
+
+[node name="Message" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("paper_place")
+volume_db = -7.0
+pitch_scale = 1.15
+bus = &"Effects"
+
+[node name="Answer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pencil_stroke")
+volume_db = -9.0
+pitch_scale = 1.0
+bus = &"Effects"
+
+[node name="Cover" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.18, 0.176, 0.2, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

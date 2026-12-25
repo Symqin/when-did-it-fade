@@ -74,6 +74,7 @@ func _check_room_scenes(story: StoryLibrary) -> void:
 		told.get_or_add(chapter.room, []).append_array(chapter.photo_ids())
 	var ending := story.close_ending
 	told.get_or_add(story.last_photo.room, []).append(story.last_photo.take_photo.spot.id)
+	told.get_or_add(story.file_ending.room, []).append(story.file_ending.camera.spot.id)
 	told.get_or_add(ending.room, []).append_array(
 			[ending.curtain.spot.id, ending.pencil.spot.id, ending.floor_drawing.spot.id,
 			ending.string.spot.id])
@@ -102,6 +103,8 @@ func _check_question(place: String, question: Question, photo_ids: Array[StringN
 			"%s: a question has no text or no nudge" % place)
 	for problem in question.find_problems(photo_ids):
 		_expect(false, "%s: %s" % [place, problem])
+	_expect(question.cutscene == &"" or CutscenePlace.has_scene(question.cutscene),
+			"%s: no cutscene '%s'" % [place, question.cutscene])
 	if not question.after.is_empty():
 		_check_lines(place, question.after)
 
@@ -146,6 +149,8 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 		"report": [story.report.left_empty_at_once, story.report.left_empty_after_an_hour],
 		"ending_freeze_time": [
 			story.freeze_ending.decision, story.freeze_ending.first_room_again],
+		"ending_file_an_hour": [
+			story.file_ending.decision, story.file_ending.alone, story.file_ending.camera_found],
 		"ending_close_the_case": [
 			story.close_ending.decision, story.close_ending.curtain_open],
 	}
@@ -153,6 +158,7 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 		for lines: Array[DialogueLine] in scenes[place]:
 			_check_lines(place, lines)
 	_check_spot("last_photo", story.last_photo.take_photo.spot)
+	_check_spot("ending_file_an_hour", story.file_ending.camera.spot)
 	for prompted: PromptedSpot in [
 			story.close_ending.curtain, story.close_ending.pencil,
 			story.close_ending.floor_drawing, story.close_ending.string]:

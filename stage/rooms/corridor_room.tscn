@@ -340,12 +340,14 @@ modulate = Color(1, 1, 1, 0.8)
 position = Vector2(150, 74)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("archivist")
+flip_h = true
 centered = false
 
 [node name="Photographer" type="Sprite2D" parent="WallShadows" index="1"]
 position = Vector2(410, 74)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("photographer")
+flip_h = true
 centered = false
 
 [node name="Dim" type="ColorRect" parent="." index="7"]

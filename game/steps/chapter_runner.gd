@@ -73,12 +73,20 @@ func _prepare_room() -> void:
 
 func _think_at_the_board(questions: Array[Question]) -> void:
 	for question in questions:
-		await _once(question.id, _ask_and_discuss.bind(question))
+		var step := StringName("%s/%s" % [_chapter.id, question.id])
+		if GameState.is_finished(step):
+			continue
+		await _ask_and_discuss(question)
+		GameState.finish(step)
+		if question.cutscene != &"":
+			ui.hide_panel()
+			await stage.play_cutscene(question.cutscene)
 
 
 func _ask_and_discuss(question: Question) -> void:
 	await _ask(question)
-	await ui.say(question.after)
+	var is_again := GameState.is_faded and not question.after_again.is_empty()
+	await ui.say(question.after_again if is_again else question.after)
 
 
 func _question(suspect: Suspect) -> void:

@@ -12,6 +12,7 @@ Director
 ├─ Corridor           after each chapter but the last: a talk and one choice
 ├─ LastPhoto
 ├─ Report             leads to one of the endings
+├─ FileEnding         an hour that is not true: back to the report, or to the title
 ├─ FreezeEnding       back to the report, or through all chapters again
 └─ CloseEnding        back to the title
 ```
@@ -26,7 +27,7 @@ are scenes in `game/places/`, so moving a marker there changes both:
 | Scene | Used by |
 | --- | --- |
 | `door.tscn`, `first_places.tscn` | `ChapterRunner`, `FreezeEnding` |
-| `last_photo_places.tscn` | `LastPhoto`, `FreezeEnding` |
+| `last_photo_places.tscn` | `LastPhoto`, `FreezeEnding`, `FileEnding` |
 
 These nodes stay for the whole game and help the steps. The first three are in `game/director.tscn`:
 
@@ -47,11 +48,24 @@ file, but a room only waits for the notes that one of its questions asks for: an
 ## Saving
 
 The game is saved after every photo, look, question, suspect and corridor choice. The endings save nothing:
-after either of them the case can be opened again at the report.
+after any of them the case can be opened again at the report.
 `GameState.finished` holds the names of the parts that are over, for example
 `kitchen/question_0`; `ChapterRunner` and `Director` leave those out when the player continues.
 The name of a question is its `"id"` in the chapter file. Questions can be moved and new ones can be put
 between them, but an `"id"` never changes: saved cases would ask that question once more.
+
+## Cutscenes
+
+A cutscene is a scene without words in `stage/cutscenes/`. Its animation `play` is all there is to it,
+sounds included, so it is retimed in the Animation panel. `await stage.play_cutscene(id)` shows one; the ids
+are in `CutscenePlace`. A press while "Press to skip" is seen skips it; the first press shows that note. Nothing depends on having seen one.
+
+| Id | Shown |
+| --- | --- |
+| `opening` | by `Director`, before a new case |
+| `snapshot`, `seven_sundays` | by `ChapterRunner`, after the question that has the entry `"cutscene"` |
+| `developing` | by `LastPhoto`, before the photo is shown |
+| `sunday_on_the_hill` | by `CloseEnding`, after the string is in her hand |
 
 ## What the detectives remember
 

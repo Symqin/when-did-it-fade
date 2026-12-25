@@ -95,7 +95,7 @@ func _wrong_reply() -> String:
 			return WRONG_REPLY
 		1:
 			return ONLY_FIRST_RIGHT
-	return BEGINNING_RIGHT % right
+	return tr(BEGINNING_RIGHT) % right
 
 
 func _reveal_rooms() -> void:

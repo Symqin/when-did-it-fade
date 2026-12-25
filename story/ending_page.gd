@@ -1,6 +1,6 @@
 class_name EndingPage
 extends RefCounted
-## The last page of the case file, after either ending.
+## The last page of the case file, after any of the endings.
 
 var heading: String
 var stamp: String
@@ -15,4 +15,15 @@ static func from_dict(data: Dictionary) -> EndingPage:
 	page.stamp = data["stamp"]
 	page.fields.assign(data["fields"])
 	page.menu = StoryMenu.from_dict(data["menu"])
+	return page
+
+
+## The same page with this hour wherever a field leaves room for it.
+func with_hour(hour: String) -> EndingPage:
+	var page := EndingPage.new()
+	page.heading = heading
+	page.stamp = stamp
+	page.menu = menu
+	for field in fields:
+		page.fields[field] = fields[field].replace("%s", hour)
 	return page

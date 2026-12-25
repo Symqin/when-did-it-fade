@@ -6,12 +6,20 @@ extends RefCounted
 ## Its name in the saved cases. Never change it, or players have to answer once more.
 var id: StringName
 var title: String
-var question: String
+var question: String:
+	get:
+		return question if quote.is_empty() else question % tr(quote)
+## A sentence of the suspect that the question repeats at its %s, or empty.
+var quote := ""
 ## Shown at the first wrong answer.
 var nudge: String
 ## Shown from the second one on. Without it the first is said again.
 var second_nudge: String
 var after: Array[DialogueLine] = []
+## Said instead when the case is investigated again after "Freeze time". Mostly empty.
+var after_again: Array[DialogueLine] = []
+## A scene without words behind all that; see CutscenePlace. Mostly empty.
+var cutscene: StringName
 ## Id of the suspect after whom the question is asked. Empty: before all of them.
 var after_suspect: StringName
 ## Id of the suspect who is being questioned. Empty: a question the detectives ask themselves.
@@ -34,6 +42,8 @@ static func from_dict(data: Dictionary) -> Question:
 	asked.nudge = data["nudge"]
 	asked.second_nudge = data.get("second_nudge", asked.nudge)
 	asked.after = DialogueLine.list_from(data["after"])
+	asked.after_again = DialogueLine.list_from(data.get("after_again", []))
+	asked.cutscene = StringName(data.get("cutscene", ""))
 	asked.after_suspect = StringName(data.get("after_suspect", ""))
 	asked._read(data)
 	return asked

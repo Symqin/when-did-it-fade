@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/steps/file_ending.gd" id="file_ending_gd"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present_webp"]
+[ext_resource type="Script" path="res://game/places/room_guide.gd" id="room_guide_gd"]
+[ext_resource type="PackedScene" path="res://game/places/last_photo_places.tscn" id="last_photo_places_tscn"]
+
+[node name="FileEnding" type="Node"]
+script = ExtResource("file_ending_gd")
+
+[node name="RoomGuide" type="Sprite2D" parent="."]
+z_index = -1
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("room_present_webp")
+centered = false
+script = ExtResource("room_guide_gd")
+
+[node name="Entrance" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(470, 386)
+gizmo_extents = 24.0
+
+[node name="Alone" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(372, 386)
+gizmo_extents = 24.0
+
+[node name="AtTheCamera" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(222, 386)
+gizmo_extents = 24.0
+
+[node name="LastPhotoPlaces" parent="." instance=ExtResource("last_photo_places_tscn")]
+unique_name_in_owner = true
+visible = false
+editor_description = "For the way back to the report. Edit it in its own scene."

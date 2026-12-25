@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://stage/stage_view.gd" id="stage"]
 [ext_resource type="Script" path="res://stage/cast.gd" id="cast"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/cutscene_place.tscn" id="cutscene_place"]
 [ext_resource type="Script" path="res://stage/look/stage_look.gd" id="look_script"]
 [ext_resource type="Script" path="res://stage/rooms/spot_layer.gd" id="spot_layer"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/title.webp" id="title"]
@@ -340,6 +341,11 @@ offset_right = 640.0
 offset_bottom = 400.0
 mouse_filter = 2
 script = ExtResource("spot_layer")
+
+[node name="CutscenePlace" parent="Shape/Frame/Picture" instance=ExtResource("cutscene_place")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
 
 [node name="Flash" type="ColorRect" parent="Shape/Frame"]
 modulate = Color(1, 1, 1, 0)

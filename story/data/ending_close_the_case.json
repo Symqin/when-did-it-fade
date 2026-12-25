@@ -34,6 +34,7 @@
 		"last_answer": "later",
 		"first_try": "Later",
 		"message": "Windy on Sunday. I still have the kite.",
+		"message_after_cheering": "Windy on Sunday! Guess who still has the kite.",
 		"send": "Send",
 		"sent": "Sent",
 		"reply": "Don't go without me!!"
@@ -55,7 +56,7 @@
 			"Time of death": "None recorded",
 			"Suspects": "Six, not guilty",
 			"The child": "Not guilty",
-			"Last seen": "With a kite"
+			"Last seen by": "Me, with a kite"
 		},
 		"menu": {
 			"text": "Thank you for playing.",

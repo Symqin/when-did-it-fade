@@ -28,7 +28,9 @@ const _CLOSE_ENOUGH := 0.004
 ## How fast time slows down and picks up again; higher is faster.
 @export_range(1.0, 20.0, 0.5) var time_easing := 7.0
 
-var _time_scale := 1.0
+## 1 is normal speed. Used by the animation viewer.
+var time_scale := 1.0
+
 ## What time_scale has eased to; 0 while time is frozen.
 var _time_rate := 1.0
 var _is_frozen := false
@@ -44,6 +46,7 @@ var _room: Room
 @onready var _suspect_place: Node2D = %SuspectPlace
 @onready var _cast: Cast = %Cast
 @onready var _spots: SpotLayer = %SpotPlace
+@onready var _cutscenes: CutscenePlace = %CutscenePlace
 @onready var _look: StageLook = %LookPlayer
 @onready var _flash_player: AnimationPlayer = %FlashPlayer
 
@@ -56,10 +59,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var wanted := 0.0 if _is_frozen else _time_scale
+	var wanted := 0.0 if _is_frozen else time_scale
 	var rate := lerpf(_time_rate, wanted, 1.0 - exp(-time_easing * delta))
-	if absf(rate - wanted) < _CLOSE_ENOUGH:
-		rate = wanted
+	rate = wanted if absf(rate - wanted) < _CLOSE_ENOUGH else rate
 	if rate != _time_rate:
 		_time_rate = rate
 		_pass_time_rate_on()
@@ -70,12 +72,10 @@ func _gui_input(event: InputEvent) -> void:
 	if not click or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 		return
 	var place := get_global_transform() * click.position
-	var is_in_frame := Rect2(Vector2.ZERO, _frame.size).has_point(
-			_frame.get_global_transform().affine_inverse() * place)
-	if _is_frozen or not _room or not is_in_frame:
-		return
-	accept_event()
-	floor_pressed.emit((_picture.get_global_transform().affine_inverse() * place).x)
+	var is_in_frame := _frame.get_global_rect().has_point(place)
+	if is_in_frame and _room and not _is_frozen:
+		accept_event()
+		floor_pressed.emit((_picture.get_global_transform().affine_inverse() * place).x)
 
 
 ## The painting behind the title menu; no characters.
@@ -110,11 +110,6 @@ func set_frozen(is_frozen: bool) -> void:
 	if _room:
 		_room.set_frozen(is_frozen)
 	_look.is_frozen = is_frozen
-
-
-## 1 is normal speed. Used by the animation viewer.
-func set_time_scale(time_scale: float) -> void:
-	_time_scale = time_scale
 
 
 ## White flash of the camera.
@@ -188,45 +183,50 @@ func set_suspect_talking(is_talking: bool) -> void:
 		_suspect.is_talking = is_talking
 
 
+## Await it: a short scene without words in front of everything. The ids are in CutscenePlace.
+func play_cutscene(id: StringName) -> void:
+	await _cutscenes.play(id)
+
+
 # --- the corridor and the last room; other rooms ignore these ---
 
 ## number: 1 for the corridor after the first chapter.
 func show_corridor_progress(number: int) -> void:
-	if _room is CorridorRoom:
-		(_room as CorridorRoom).show_progress(number)
+	_room.show_progress(number)
 
 
 ## The crossed-out drawing on the floor; with it appears what the detectives left behind.
 func show_floor_drawing(is_shown := true) -> void:
-	if _room is PresentRoom:
-		(_room as PresentRoom).show_floor_drawing(is_shown)
+	_room.show_floor_drawing(is_shown)
+
+
+## The camera lies on the bed, and nobody is there to carry it.
+func show_camera_left() -> void:
+	_room.show_camera_left()
 
 
 ## Draws the curtain aside; daylight grows over the room and the kite appears. Await it.
 func open_curtain() -> void:
-	if _room is PresentRoom:
-		await (_room as PresentRoom).open_curtain()
+	await _room.open_curtain()
 
 
 ## The red pencil rolls out from behind the curtain. Await it.
 func roll_pencil_in() -> void:
-	if _room is PresentRoom:
-		await (_room as PresentRoom).roll_pencil_in()
+	await _room.roll_pencil_in()
 
 
 ## The pencil disappears from the floor; the string of the kite goes into her hand.
 func take(id: StringName) -> void:
-	if _room is PresentRoom:
-		(_room as PresentRoom).take(id)
+	_room.take(id)
 
 
 ## Pins the drawing to the board. Strokes are in its own units (300 x 210).
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
-	if _room is PresentRoom:
-		(_room as PresentRoom).pin_drawing(strokes)
+	_room.pin_drawing(strokes)
 
 
 func _leave_room() -> void:
+	_cutscenes.clear()
 	hide_suspect()
 	set_frozen(false)
 	_spots.clear()

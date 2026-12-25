@@ -12,7 +12,11 @@
 		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone died. We were asked for the hour." },
 		{ "who": "photographer", "mood": "happy", "reaction": "okay", "text": "Right, right. Who was it?" },
 		{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "The form does not say." },
-		{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A mystery victim! I take the photos, you do the frowning. Deal?" }
+		{ "who": "photographer", "mood": "think", "text": "Then who is asking?" },
+		{ "who": "archivist", "mood": "tired", "text": "It does not say that either." },
+		{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A mystery! I take the photos, you do the frowning. Deal?" },
+		{ "who": "photographer", "mood": "happy", "text": "Oops, you're in the shot. I'll go around you." },
+		{ "who": "archivist", "mood": "tired", "text": "People do." }
 	],
 	"spots": [
 		{

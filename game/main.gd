@@ -55,6 +55,7 @@ func _quit() -> void:
 
 
 func _apply_settings(settings: PlayerSettings) -> void:
+	TranslationServer.set_locale(settings.language)
 	Sound.set_enabled(settings.is_sound_on)
 	Sound.set_volumes(settings.music_volume, settings.effects_volume, settings.voice_volume)
 	Motion.is_reduced = settings.has_less_motion

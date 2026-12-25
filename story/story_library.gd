@@ -21,6 +21,7 @@ var corridors: CorridorsText
 var last_photo: LastPhotoText
 var report: ReportText
 var freeze_ending: FreezeEndingText
+var file_ending: FileEndingText
 var close_ending: CloseEndingText
 var animation_viewer: AnimationViewerText
 
@@ -35,6 +36,7 @@ static func load_all() -> StoryLibrary:
 	story.last_photo = LastPhotoText.from_dict(_read("last_photo.json"))
 	story.report = ReportText.from_dict(_read("report.json"))
 	story.freeze_ending = FreezeEndingText.from_dict(_read("ending_freeze_time.json"))
+	story.file_ending = FileEndingText.from_dict(_read("ending_file_an_hour.json"))
 	story.close_ending = CloseEndingText.from_dict(_read("ending_close_the_case.json"))
 	story.animation_viewer = AnimationViewerText.from_dict(_read("animation_viewer.json"))
 	if OS.is_debug_build():
@@ -72,7 +74,7 @@ func find_notes(spot_ids: Array[StringName]) -> Array[String]:
 		for chapter in chapters:
 			var spot := chapter.find_spot(spot_id)
 			if spot != null and spot.archivist_line != "":
-				notes.append(ChoiceQuestion.NOTE % [spot.label, spot.archivist_line])
+				notes.append(ChoiceQuestion.NOTE % [spot.label, tr(spot.archivist_line)])
 	return notes
 
 

@@ -77,10 +77,12 @@
 			"question": "Nobody folds a drawing neatly and throws it away for fun. Which two photos show what she threw away, and what was put in its place?",
 			"answer": ["bin", "target"],
 			"nudge": "One of them is covering a pale square on the wall.",
-			"second_nudge": "The paper in the bin, and the paper with the numbers.",
+			"second_nudge": "The drawing in the bin, and the frame that hangs over the pale square.",
 			"after": [
 				{ "who": "photographer", "mood": "tired", "text": "It wasn't a mistake, was it?" },
 				{ "who": "archivist", "mood": "soft", "text": "No. But she folded it first." },
+				{ "who": "photographer", "mood": "soft", "text": "Can we take it with us?" },
+				{ "who": "archivist", "mood": "soft", "text": "It is evidence. So, yes." },
 				{ "who": "photographer", "mood": "think", "text": "You're being nice to me." },
 				{ "who": "archivist", "mood": "think", "text": "I am being accurate." }
 			],
@@ -135,8 +137,10 @@
 				{ "who": "archivist", "mood": "think", "text": "Tell us about her." },
 				{ "who": "suspect", "text": "I gave her a badge with her name on it! She treasured every single day with me." }
 			],
-			"question": "\"She treasured every single day with me.\" Which note says how she counted them?",
+			"question": "\"%s\" Which note says how she counted them?",
+			"quote": "She treasured every single day with me.",
 			"notes": [
+				{ "note": "cal", "is_right": true },
 				{
 					"note": "clock3",
 					"reply": { "who": "photographer", "mood": "tired", "text": "That's one day. We need all of them." }
@@ -144,10 +148,9 @@
 				{
 					"note": "target",
 					"reply": { "who": "archivist", "mood": "tired", "text": "That is what was asked of her. Look for what she did with the days." }
-				},
-				{ "note": "cal", "is_right": true }
+				}
 			],
-			"nudge": "Look at how she counted the days.",
+			"nudge": "It has a mark for every day.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "These are the days." },
 				{ "who": "suspect", "text": "They are... crossed out." },

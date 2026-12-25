@@ -12,6 +12,7 @@ func run(check: Check) -> void:
 	_test_windows(check, story)
 	_test_validator_notices(check, story)
 	_test_validator_compares_with_rooms(check)
+	_test_translations(check)
 
 
 func _test_photos(check: Check, story: StoryLibrary) -> void:
@@ -99,3 +100,16 @@ func _expect_one_problem(check: Check, story: StoryLibrary, words: String) -> vo
 	var problems := StoryValidator.find_problems(story)
 	check.is_true(problems.size() == 1 and words in problems[0],
 			"the validator says \"%s\": %s" % [words, problems])
+
+
+## Everything that is said exists in every language, and nothing that is said no longer.
+func _test_translations(check: Check) -> void:
+	var said := SpokenTexts.find_all()
+	for locale: String in PlayerSettings.LANGUAGES:
+		if locale == "en":
+			continue
+		var translated := TranslationServer.get_translation_object(locale).get_message_list()
+		for text in said:
+			check.is_true(text in translated or text == "...", "%s: missing: %s" % [locale, text])
+		for text in translated:
+			check.is_true(text in said, "%s: nobody says: %s" % [locale, text])

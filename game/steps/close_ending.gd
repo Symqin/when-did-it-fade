@@ -3,6 +3,8 @@ extends StoryStep
 ## Ending "Close the case": one woman opens the curtain and gives the drawing a face.
 ## The saved case stays at the report, so that the other ending can be seen as well.
 
+const ON_THE_HILL := &"sunday_on_the_hill"
+
 @export_group("Cards")
 @export_range(0.0, 10.0, 0.1, "suffix:s") var empty_card_seconds := 0.7
 @export_range(0.0, 10.0, 0.1, "suffix:s") var last_card_seconds := 3.0
@@ -121,7 +123,8 @@ func _answer_the_phone() -> void:
 	ui.hide_panel()
 	_turn_to_drawing()
 	await wait(look_at_drawing_seconds)
-	await ui.write_message(_text.phone)
+	var has_asked := CorridorText.has_mostly_asked(GameState.corridor_choices.values())
+	await ui.write_message(_text.phone if has_asked else _text.phone.with_cheerful_message())
 
 
 ## The kite has been outside since the first chapter. Now somebody holds it.
@@ -137,6 +140,7 @@ func _take_the_string() -> void:
 
 
 func _finish() -> void:
+	await stage.play_cutscene(ON_THE_HILL)
 	var card := _text.card_none_recorded
 	await ui.title_card(card.title, card.subtitle, last_card_seconds)
 	Sound.set_clock_ticking(false)

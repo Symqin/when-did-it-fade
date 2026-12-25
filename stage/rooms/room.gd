@@ -53,3 +53,33 @@ func hand_over_spots(new_parent: Control) -> Array[SpotButton]:
 	var spots: Array[SpotButton] = []
 	spots.assign(_spots.get_children())
 	return spots
+
+
+# --- what only the corridor or the last room can do; see CorridorRoom and PresentRoom ---
+
+func show_progress(_number: int) -> void:
+	pass
+
+
+func show_floor_drawing(_is_shown: bool) -> void:
+	pass
+
+
+func show_camera_left() -> void:
+	pass
+
+
+func open_curtain() -> void:
+	await get_tree().process_frame
+
+
+func roll_pencil_in() -> void:
+	await get_tree().process_frame
+
+
+func take(_id: StringName) -> void:
+	pass
+
+
+func pin_drawing(_strokes: Array[PackedVector2Array]) -> void:
+	pass

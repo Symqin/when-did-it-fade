@@ -76,12 +76,12 @@ func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"think")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
 	_wrong_answers += 1
-	var hint := _asked.nudge if _wrong_answers == 1 else _asked.second_nudge
+	var hint := tr(_asked.nudge if _wrong_answers == 1 else _asked.second_nudge)
 	var archivist := DialoguePanel.NAMES[DialogueLine.ARCHIVIST]
 	if speaker == DialogueLine.ARCHIVIST:
-		_show_reply(REPLY % [archivist, reply + " " + hint])
+		_show_reply(REPLY % [archivist, tr(reply) + " " + hint])
 	else:
-		_show_reply(REPLY % [DialoguePanel.NAMES[speaker], reply]
+		_show_reply(REPLY % [DialoguePanel.NAMES[speaker], tr(reply)]
 				+ "\n" + REPLY % [archivist, hint])
 
 

@@ -49,7 +49,7 @@
 			"id": "camera_box",
 			"label": "Empty camera box",
 			"photographer": "\"To our brightest smile.\" Aw. What a lovely present.",
-			"archivist": "From then on she held the camera. She is not in any photo after this one."
+			"archivist": "The box is as old as the ninth photo. The camera is not in it."
 		},
 		{
 			"id": "clock_hall",
@@ -78,11 +78,11 @@
 					"note": "photo_row",
 					"reply": { "who": "archivist", "mood": "think", "text": "That is what she did while she was in them. It is not why she stopped." }
 				},
+				{ "note": "camera_box", "is_right": true },
 				{
 					"note": "programme",
 					"reply": { "who": "archivist", "mood": "think", "text": "She noticed everybody else. We are close. But it is not about photos." }
-				},
-				{ "note": "camera_box", "is_right": true }
+				}
 			],
 			"nudge": "Somebody gave her a present. Look at what she did with it.",
 			"after": [
@@ -93,6 +93,8 @@
 		},
 		{
 			"id": "question_1",
+			"after_suspect": "applause",
+			"cutscene": "snapshot",
 			"kind": "choice",
 			"question": "Two photos of the same girl, on the same evening. One smile was for us. The other was not. What gives it away?",
 			"photos": ["photo_row", "snapshot"],

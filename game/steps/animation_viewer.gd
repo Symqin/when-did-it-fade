@@ -29,10 +29,10 @@ func perform() -> StringName:
 			break
 		if choice == CHANGE_SPEED:
 			_is_slow = not _is_slow
-			stage.set_time_scale(slow_motion_speed if _is_slow else 1.0)
+			stage.time_scale = slow_motion_speed if _is_slow else 1.0
 		else:
 			_show(choice)
-	stage.set_time_scale(1.0)
+	stage.time_scale = 1.0
 	return DONE
 
 

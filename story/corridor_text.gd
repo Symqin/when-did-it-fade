@@ -37,6 +37,11 @@ static func from_dict(data: Dictionary) -> CorridorText:
 	return corridor
 
 
+## True when the player asked her more often than cheered her up. choices: one for each corridor.
+static func has_mostly_asked(choices: Array[StringName]) -> bool:
+	return choices.count(ASK) > choices.count(CHEER)
+
+
 func answer_to(choice: StringName) -> Array[DialogueLine]:
 	return _answers[choice]
 

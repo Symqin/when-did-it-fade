@@ -28,7 +28,7 @@
 			"id": "rank",
 			"label": "Class ranking",
 			"photographer": "Seventeenth! That's almost sixteenth!",
-			"archivist": "It says \"me\". The teacher would have written a name."
+			"archivist": "It says \"me\", and the seven has a small tail. The teacher would have written a name."
 		},
 		{
 			"id": "chart",
@@ -64,7 +64,8 @@
 		]
 	},
 	"photos_done": [
-		{ "who": "archivist", "mood": "tired", "text": "Seven. Let me see." }
+		{ "who": "archivist", "mood": "tired", "text": "Seven. Let me see. There is a corner of my cape in this one." },
+		{ "who": "photographer", "mood": "happy", "text": "Sorry! I'll cut it off. Nobody will know you were here." }
 	],
 	"board": [
 		{
@@ -75,7 +76,11 @@
 			"second_nudge": "The drawing on her desk, and her shadow.",
 			"after": [
 				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny kite, and a tiny her!" },
-				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." }
+				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." },
+				{ "who": "photographer", "mood": "think", "text": "It's her, isn't it? The one on the form." },
+				{ "who": "archivist", "mood": "tired", "text": "Somebody is. And she is in every room." },
+				{ "who": "photographer", "mood": "happy", "text": "But she's only hiding! You said so yourself." },
+				{ "who": "archivist", "mood": "think", "text": "...I did say that." }
 			]
 		}
 	],
@@ -108,6 +113,8 @@
 				{ "who": "suspect", "text": "Yes. Read it again. Is that my handwriting?" },
 				{ "who": "archivist", "mood": "think", "text": "...No. It is hers." },
 				{ "who": "suspect", "text": "I held the tape. She did the reading." },
+				{ "who": "photographer", "mood": "think", "text": "Is that why the marks in the first room stop at seven?" },
+				{ "who": "suspect", "text": "At seven she asked how tall the others were. After that, nobody measured her for fun." },
 				{ "who": "archivist", "mood": "tired", "text": "Not guilty. Write that down." },
 				{ "who": "photographer", "mood": "happy", "text": "It has nice posture, though!" }
 			]

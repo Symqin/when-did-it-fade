@@ -5,6 +5,7 @@
 		"archivist": "Tap anything interesting. She writes down what she notices.",
 		"after_a_look": "Switch detectives to hear another side of the same thing.",
 		"shadow_missing": "One photo is missing, and it is not in the room. Try Freeze time.",
+		"shadow_missing_later": "One photo is missing. Nothing in the room is hiding it.",
 		"frozen": "Nothing moves. Look for what was hiding in the movement.",
 		"frozen_later": "Nothing moves.",
 		"noted": "She wrote that down. It is in the case file.",

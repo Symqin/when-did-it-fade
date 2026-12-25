@@ -1,9 +1,11 @@
 class_name PlaythroughTest
 extends Node
 ## Plays the whole game with a fake picture and a fake interface, much faster than real time:
-## both endings, the way back to the report, a second case, the animations and a saved case.
+## all three endings, the way back to the report, a second case, the animations and a saved case.
 
 const SPEED := 100.0
+## Answer to the question what to do with an hour that does not fit.
+const REFUSED := &"cross"
 const DIRECTOR := preload("res://game/director.tscn")
 
 var _story := StoryLibrary.load_all()
@@ -15,21 +17,24 @@ var _is_exploring := false
 
 func run(check: Check) -> void:
 	Engine.time_scale = SPEED
-	await _test_both_endings(check)
+	await _test_all_endings(check)
 	await _test_continue(check)
 	await _test_continue_in_corridor(check)
 	await _test_continue_at_report(check)
 	await _test_quit_after_freezing(check)
+	await _test_quit_after_filing(check)
 	await _test_abandon(check)
 	Engine.time_scale = 1.0
 
 
-func _test_both_endings(check: Check) -> void:
+func _test_all_endings(check: Check) -> void:
 	_set_up()
 	_ui.choices = [TitleMenu.NEW_CASE]
 	_ui.choices.append_array(_choices_in_corridors(0))
 	_ui.choices.append_array([
+		REFUSED, REFUSED, REFUSED, REFUSED, REFUSED, REFUSED,
 		Report.FREEZE_TIME, FreezeEnding.BACK_TO_REPORT,
+		Report.FILE_ANYWAY, FileEnding.BACK_TO_REPORT,
 		Report.CLOSE_CASE, &"title",
 		TitleMenu.WATCH_ANIMATIONS, &"walk", &"aim", AnimationViewer.CHANGE_SPEED, &"think",
 		&"surprise", &"stand", &"sad", &"walk", &"talk", AnimationViewer.BACK,
@@ -41,7 +46,7 @@ func _test_both_endings(check: Check) -> void:
 	_ui.choices.append_array([Report.CLOSE_CASE, &"title"] as Array[StringName])
 	_ui.report_answers = [
 		&"3:00", &"5:30", &"10:07", &"7:15", &"11:52", &"6:46", Report.BLANK,
-		Report.BLANK,
+		&"3:00", Report.BLANK,
 		Report.FREEZE_TIME,
 		Report.BLANK,
 	]
@@ -51,6 +56,11 @@ func _test_both_endings(check: Check) -> void:
 	check.are_equal(_ui.problems, [] as Array[String], "problems on the way")
 	check.are_equal(_ui.cards.count("Time of death: none recorded"), 2, "cases closed")
 	check.are_equal(_ui.cards.count("Case reopened"), 2, "times frozen")
+	check.are_equal(_ui.cards.count("Time of death: 3:00"), 1, "hours filed")
+	check.are_equal(_stage.events.count("camera left"), 1, "the Archivist was alone")
+	check.are_equal(_stage.events.count("cutscene opening"), 2, "openings")
+	check.are_equal(_stage.events.count("cutscene snapshot"), 3, "scenes in the school hall")
+	check.are_equal(_stage.events.count("cutscene sunday_on_the_hill"), 2, "Sundays")
 	check.are_equal(_ui.cards.count("Office"), 3, "visits to the office")
 	check.are_equal(_stage.events.count("corridor 6"), 3, "walks through the last corridor")
 	check.are_equal(_stage.events.count("pinned 1"), 2, "drawings pinned")
@@ -104,36 +114,42 @@ func _test_continue_in_corridor(check: Check) -> void:
 
 
 func _test_continue_at_report(check: Check) -> void:
-	_save_at_the_report()
-	_set_up()
-	_ui.choices = [TitleMenu.CONTINUE_CASE]
-	_ui.report_answers = [Report.BLANK]
-	_director.begin(_stage, _ui)
-	await _ui.choices_used_up
+	await _play_from_the_report(Report.BLANK, [])
 	check.are_equal(_ui.said, _texts_of(_story.report.left_empty_at_once), "only the report is left")
 	await _tear_down()
 
 
-func _save_at_the_report() -> void:
+## Continues a case saved at the report, and gives these answers there.
+func _play_from_the_report(answer: StringName, choices: Array[StringName]) -> void:
 	GameState.start_new_case()
 	GameState.chapter_index = _story.chapters.size() - 1
 	GameState.photos = _story.all_photo_ids()
-	for part: String in ["investigation", "question_0", "question_1", "question_2"]:
-		GameState.finish(StringName("%s/%s" % [_story.last_chapter().id, part]))
+	GameState.finish(StringName("%s/investigation" % _story.last_chapter().id))
+	for question in _story.last_chapter().questions_after(&""):
+		GameState.finish(StringName("%s/%s" % [_story.last_chapter().id, question.id]))
 	GameState.finish(LastPhoto.FINISHED)
+	_set_up()
+	_ui.choices = [TitleMenu.CONTINUE_CASE]
+	_ui.choices.append_array(choices)
+	_ui.report_answers = [answer]
+	_director.begin(_stage, _ui)
+	await _ui.choices_used_up
 
 
 ## The menu after "Case reopened" is a natural place to stop playing.
 func _test_quit_after_freezing(check: Check) -> void:
-	_save_at_the_report()
-	_set_up()
-	_ui.choices = [TitleMenu.CONTINUE_CASE]
-	_ui.report_answers = [Report.FREEZE_TIME]
-	_director.begin(_stage, _ui)
-	await _ui.choices_used_up
+	await _play_from_the_report(Report.FREEZE_TIME, [])
 	check.is_true("Case reopened" in _ui.cards, "time was frozen")
 	check.is_true(GameState.load_progress(_story.chapters.size()), "the case is still saved")
 	check.is_true(GameState.is_finished(LastPhoto.FINISHED), "with everything up to the report")
+	await _tear_down()
+
+
+## Filing an hour ends the game too, and the case can still be opened again.
+func _test_quit_after_filing(check: Check) -> void:
+	await _play_from_the_report(&"5:30", [Report.FILE_ANYWAY, FileEnding.LEAVE])
+	check.are_equal(_stage.shown_room, &"title", "back at the title after filing an hour")
+	check.is_true(GameState.load_progress(_story.chapters.size()), "the filed case is still saved")
 	await _tear_down()
 
 

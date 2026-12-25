@@ -37,7 +37,7 @@ func _on_line_started(line: DialogueLine) -> void:
 		actor.is_talking = id == _actor_of(line.speaker)
 		actor.is_listening = not actor.is_talking
 		if actor.is_talking:
-			actor.speak(minf(line.text.length() * seconds_per_letter, longest_speech))
+			actor.speak(minf(tr(line.text).length() * seconds_per_letter, longest_speech))
 		else:
 			actor.be_quiet()
 		if actor.is_talking and line.mood != &"":

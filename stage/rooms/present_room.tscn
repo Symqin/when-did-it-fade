@@ -451,6 +451,7 @@ unique_name_in_owner = true
 editor_description = "The umbrella leans on the wall and the camera lies on the bed, once she is alone."
 
 [node name="Umbrella" type="Sprite2D" parent="LeftBehind"]
+unique_name_in_owner = true
 material = SubResource("light_on_people")
 position = Vector2(354, 245)
 rotation = 0.16
@@ -559,6 +560,14 @@ offset_top = 58
 offset_right = 558
 offset_bottom = 220
 id = &"string"
+
+[node name="CameraLeft" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 106
+offset_top = 296
+offset_right = 164
+offset_bottom = 344
+id = &"camera_left"
 
 [node name="CurtainPlayer" type="AnimationPlayer" parent="." index="12"]
 unique_name_in_owner = true

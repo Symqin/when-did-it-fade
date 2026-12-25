@@ -10,6 +10,7 @@ var tip_photographer: String
 var tip_archivist: String
 var tip_after_a_look: String
 var tip_shadow_missing: String
+var tip_shadow_missing_later: String
 var tip_frozen: String
 ## From LATER on the player knows what to look for.
 var tip_frozen_later: String
@@ -34,6 +35,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_archivist = tips["archivist"]
 	investigation.tip_after_a_look = tips["after_a_look"]
 	investigation.tip_shadow_missing = tips["shadow_missing"]
+	investigation.tip_shadow_missing_later = tips["shadow_missing_later"]
 	investigation.tip_frozen = tips["frozen"]
 	investigation.tip_frozen_later = tips["frozen_later"]
 	investigation.tip_needs_photographer = tips["needs_photographer"]
@@ -49,3 +51,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 
 func tip_while_frozen(chapter_index: int) -> String:
 	return tip_frozen if chapter_index < LATER else tip_frozen_later
+
+
+func tip_without_shadow(chapter_index: int) -> String:
+	return tip_shadow_missing if chapter_index < LATER else tip_shadow_missing_later

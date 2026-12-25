@@ -29,6 +29,7 @@ drawings, sounds and fonts, `tests` the checks.
 | Wish | Open |
 | --- | --- |
 | words, tips, questions, answers | `story/data/*.json` |
+| what is said in another language | `story/translations/dialogue.<locale>.po`, named in `PlayerSettings.LANGUAGES` |
 | where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
 | how a character looks or moves | `stage/characters/<name>.tscn` |
 | how a suspect looks | `stage/suspects/<name>.tscn` |
@@ -50,6 +51,9 @@ drawings, sounds and fonts, `tests` the checks.
 | how the message on the phone is typed | `ui/screens/phone_screen.tscn` |
 | where people stand while a suspect is questioned | `game/steps/chapter_runner.tscn` |
 | where the woman walks at the end, and the waits | `game/steps/close_ending.tscn` |
+| where the Archivist walks when she is alone | `game/steps/file_ending.tscn` |
+| the scenes without words | `stage/cutscenes/*.tscn`, animation `play` |
+| the girl in them | `stage/characters/girl.tscn`, the woman's scene with other proportions and another jumper; `play` sets her `pose`, `facing` and mood |
 | distances and camera timing of the detectives | `Detectives` in `game/director.tscn` |
 | a sound: file, volume, pitch | `audio/sound.tscn` |
 | how the music sounds in a chapter | `audio/moods/*.tres` |

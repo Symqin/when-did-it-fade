@@ -1,6 +1,6 @@
 class_name SettingsScreen
 extends OverlayScreen
-## Sound, picture and movement. Every change can be heard or seen at once.
+## Language, sound, picture and movement. Every change can be heard or seen at once.
 
 signal changed(settings: PlayerSettings)
 
@@ -13,6 +13,7 @@ var wants_title := false
 var _settings := PlayerSettings.new()
 
 @onready var _fields: GridContainer = %Fields
+@onready var _language: Button = %Language
 @onready var _sound: Button = %SoundSwitch
 @onready var _music: Slider = %MusicVolume
 @onready var _effects: Slider = %EffectsVolume
@@ -31,6 +32,7 @@ func _ready() -> void:
 		slider.value_changed.connect(_on_slid)
 	_effects.drag_ended.connect(_let_hear)
 	_voices.drag_ended.connect(_let_hear_voice)
+	_language.pressed.connect(_on_language_pressed)
 	_done.pressed.connect(closed.emit)
 	_leave.pressed.connect(_on_leave_pressed)
 	if OS.has_feature("web") or OS.has_feature("mobile"):
@@ -46,6 +48,7 @@ func apply_layout(layout: ScreenLayout) -> void:
 func fill(settings: PlayerSettings, can_leave: bool) -> void:
 	wants_title = false
 	_settings = settings
+	_language.text = PlayerSettings.LANGUAGES[settings.language]
 	_show_switch(_sound, settings.is_sound_on)
 	_show_switch(_full_screen, settings.is_full_screen)
 	_show_switch(_less_motion, settings.has_less_motion)
@@ -68,6 +71,14 @@ func _show_switch(switch: Button, is_on: bool) -> void:
 func _on_switched(is_on: bool, switch: Button) -> void:
 	_show_switch(switch, is_on)
 	_take_over()
+
+
+## The next one in the list, and after the last the first.
+func _on_language_pressed() -> void:
+	var all := PlayerSettings.LANGUAGES.keys()
+	_settings.language = all[(all.find(_settings.language) + 1) % all.size()]
+	_language.text = PlayerSettings.LANGUAGES[_settings.language]
+	changed.emit(_settings)
 
 
 func _on_slid(_value: float) -> void:

@@ -44,6 +44,26 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 
+[node name="LanguageField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"ReportField"
+vertical_alignment = 1
+text = "Dialog"
+
+[node name="LanguageCell" type="PanelContainer" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ReportCell"
+
+[node name="Language" parent="Scroll/Margins/Sheet/Padding/Lines/Fields/LanguageCell" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "English"
+
 [node name="SoundSwitchField" type="Label" parent="Scroll/Margins/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2

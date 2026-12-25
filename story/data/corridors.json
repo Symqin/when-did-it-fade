@@ -119,7 +119,11 @@
 				{ "who": "archivist", "mood": "tired", "text": "You were very good in there." },
 				{ "who": "photographer", "mood": "happy", "reaction": "thanks", "text": "Thank you! I..." },
 				{ "who": "archivist", "mood": "tired", "text": "It was not a compliment." },
-				{ "who": "photographer", "mood": "think", "text": "Oh." }
+				{ "who": "photographer", "mood": "think", "text": "Oh." },
+				{ "who": "archivist", "mood": "think", "text": "Who gave you that camera?" },
+				{ "who": "photographer", "mood": "happy", "text": "Somebody said, \"Here, you take them.\" So I did! It was a present." },
+				{ "who": "archivist", "mood": "think", "text": "And after that, who took you?" },
+				{ "who": "photographer", "mood": "tired", "text": "...Nobody asked." }
 			],
 			"choices": [
 				{
@@ -137,9 +141,9 @@
 					"text": "Offer to take her picture",
 					"lines": [
 						{ "who": "photographer", "mood": "happy", "text": "Your turn! Say cheese!" },
-						{ "who": "archivist", "mood": "shock", "text": "No." },
-						{ "who": "photographer", "mood": "think", "text": "You've never let me. Not once." },
-						{ "who": "archivist", "mood": "tired", "text": "Save me for the last one." }
+						{ "who": "archivist", "mood": "shock", "text": "You always go around me." },
+						{ "who": "photographer", "mood": "think", "text": "You never smile! It ruins the light." },
+						{ "who": "archivist", "mood": "tired", "text": "Then save me for the last one." }
 					]
 				}
 			]

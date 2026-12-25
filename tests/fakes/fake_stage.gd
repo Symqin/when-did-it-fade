@@ -42,10 +42,6 @@ func set_frozen(p_is_frozen: bool) -> void:
 	shown_frozen = p_is_frozen
 
 
-func set_time_scale(scale_value: float) -> void:
-	events.append("speed %s" % scale_value)
-
-
 func flash() -> void:
 	events.append("flash")
 
@@ -99,6 +95,14 @@ func show_corridor_progress(number: int) -> void:
 
 func show_floor_drawing(is_shown := true) -> void:
 	events.append("floor drawing" if is_shown else "drawing taken")
+
+
+func show_camera_left() -> void:
+	events.append("camera left")
+
+
+func play_cutscene(id: StringName) -> void:
+	events.append("cutscene %s" % id)
 
 
 func open_curtain() -> void:

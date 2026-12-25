@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/cutscenes/cutscene_place.gd" id="place"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/opening.tscn" id="opening"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/snapshot.tscn" id="snapshot"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/seven_sundays.tscn" id="seven_sundays"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/developing.tscn" id="developing"]
+[ext_resource type="PackedScene" path="res://stage/cutscenes/sunday_on_the_hill.tscn" id="sunday_on_the_hill"]
+[ext_resource type="FontFile" path="res://assets/fonts/patrick_hand.ttf" id="patrick_hand"]
+
+[sub_resource type="Animation" id="reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SkipNote:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="show"]
+resource_name = "show"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SkipNote:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 2.1, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"RESET": SubResource("reset"),
+&"show": SubResource("show")
+}
+
+[node name="CutscenePlace" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 400.0
+script = ExtResource("place")
+scenes = Dictionary[StringName, PackedScene]({
+&"opening": ExtResource("opening"),
+&"snapshot": ExtResource("snapshot"),
+&"seven_sundays": ExtResource("seven_sundays"),
+&"developing": ExtResource("developing"),
+&"sunday_on_the_hill": ExtResource("sunday_on_the_hill")
+})
+
+[node name="CutscenePicture" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="SkipNote" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 360.0
+offset_top = 360.0
+offset_right = 622.0
+offset_bottom = 390.0
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.176, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("patrick_hand")
+theme_override_font_sizes/font_size = 21
+text = "Press to skip"
+horizontal_alignment = 2
+
+[node name="SkipNotePlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("library")

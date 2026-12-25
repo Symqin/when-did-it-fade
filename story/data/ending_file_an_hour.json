@@ -1,0 +1,45 @@
+{
+	"room": "room_present",
+	"decision": [
+		{ "who": "photographer", "mood": "think", "text": "But it isn't true. We just said why." },
+		{ "who": "archivist", "mood": "tired", "text": "The form does not ask if it is true. It asks for an hour." },
+		{ "who": "photographer", "mood": "tired", "text": "And when it has one?" },
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Then it is quiet." },
+		{ "who": "photographer", "mood": "soft", "text": "I'm no good at quiet." },
+		{ "who": "archivist", "mood": "soft", "text": "I know." }
+	],
+	"card_filed": { "title": "Time of death: %s", "subtitle": "Case filed" },
+	"alone": [
+		{ "who": "archivist", "mood": "tired", "text": "There. Accepted." },
+		{ "who": "archivist", "mood": "think", "text": "This is where you say something." },
+		{ "who": "archivist", "mood": "tired", "text": "..." }
+	],
+	"camera": {
+		"id": "camera_left",
+		"label": "Camera",
+		"prompt": "The camera is still on the bed."
+	},
+	"camera_found": [
+		{ "who": "archivist", "mood": "think", "text": "No photos left. I am in the last one." },
+		{ "who": "archivist", "mood": "cry", "text": "There is nobody here to show it to." }
+	],
+	"card_torn": { "title": "Present room", "subtitle": "" },
+	"page": {
+		"heading": "Report",
+		"stamp": "Case filed",
+		"fields": {
+			"Victim": "Not stated",
+			"Time of death": "%s",
+			"Suspects": "Six, dismissed",
+			"The child": "Not mentioned",
+			"Last seen by": "Nobody asked"
+		},
+		"menu": {
+			"text": "The form was accepted. Nobody laughed.",
+			"options": [
+				{ "value": "tear", "text": "Tear it up", "primary": true },
+				{ "value": "title", "text": "Back to the title" }
+			]
+		}
+	}
+}

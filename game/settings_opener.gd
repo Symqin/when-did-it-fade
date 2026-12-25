@@ -4,6 +4,9 @@ extends Node
 
 signal title_requested
 
+## Everything in this group stands still while the settings are open.
+const CUTSCENES := &"cutscenes"
+
 var _ui: GameUi
 var _is_open := false
 
@@ -18,8 +21,10 @@ func open() -> void:
 	if _is_open:
 		return
 	_is_open = true
+	get_tree().set_group(CUTSCENES, &"process_mode", PROCESS_MODE_DISABLED)
 	var wants_title := await _ui.show_settings(GameState.settings, true)
 	_is_open = false
+	get_tree().set_group(CUTSCENES, &"process_mode", PROCESS_MODE_INHERIT)
 	GameState.save_settings()
 	if wants_title:
 		title_requested.emit()

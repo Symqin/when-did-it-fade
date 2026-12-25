@@ -39,12 +39,23 @@
 	],
 	"left_empty_at_once": [
 		{ "who": "photographer", "mood": "tired", "text": "Empty? We had six hours to choose from." },
-		{ "who": "archivist", "mood": "soft", "text": "She was there at every one of them." }
+		{ "who": "archivist", "mood": "soft", "text": "She was there at every one of them." },
+		{ "who": "photographer", "mood": "think", "text": "Then she isn't dead. She's only..." },
+		{ "who": "archivist", "mood": "soft", "text": "Hiding. I said that in the first room." }
 	],
 	"left_empty_after_an_hour": [
 		{ "who": "photographer", "mood": "tired", "text": "You can't file it like that. There's nothing in the box." },
-		{ "who": "archivist", "mood": "soft", "text": "That is what we found." }
+		{ "who": "archivist", "mood": "soft", "text": "That is what we found." },
+		{ "who": "photographer", "mood": "think", "text": "Six hours, and she was there at every one. She isn't dead at all." },
+		{ "who": "archivist", "mood": "soft", "text": "No. She is only hiding. I said that in the first room." }
 	],
+	"ruled_out": {
+		"text": "This hour does not fit. What do we do with it?",
+		"options": [
+			{ "value": "cross", "text": "Cross it out" },
+			{ "value": "file", "text": "File it anyway" }
+		]
+	},
 	"decision": {
 		"text": "The pen is waiting.",
 		"options": [

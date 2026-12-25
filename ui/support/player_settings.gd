@@ -2,6 +2,11 @@ class_name PlayerSettings
 extends RefCounted
 ## What the player can change on the settings screen, and how it is written to a file.
 
+## What can be spoken: the locale, and its name on the button. Every language but English has
+## a file in story/translations. The rest of the game is always English.
+const LANGUAGES: Dictionary[String, String] = { "en": "English", "id": "Bahasa Indonesia" }
+
+var language := "en"
 var is_sound_on := true
 ## From 0 to 1.
 var music_volume := 1.0
@@ -13,6 +18,7 @@ var has_less_motion := Motion.is_reduced
 
 
 func write_to(file: ConfigFile) -> void:
+	file.set_value("dialogue", "language", language)
 	file.set_value("sound", "is_on", is_sound_on)
 	file.set_value("sound", "music", music_volume)
 	file.set_value("sound", "effects", effects_volume)
@@ -23,6 +29,9 @@ func write_to(file: ConfigFile) -> void:
 
 ## Whatever is missing or makes no sense in the file keeps its value.
 func read_from(file: ConfigFile) -> void:
+	var saved_language: Variant = file.get_value("dialogue", "language", language)
+	if saved_language is String and LANGUAGES.has(saved_language):
+		language = saved_language
 	is_sound_on = _bool_in(file, "sound", "is_on", is_sound_on)
 	music_volume = _volume_in(file, "music", music_volume)
 	effects_volume = _volume_in(file, "effects", effects_volume)

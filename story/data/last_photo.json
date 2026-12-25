@@ -2,9 +2,12 @@
 	"room": "room_present",
 	"before": [
 		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. One very full camera." },
-		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
-		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
-		{ "who": "archivist", "mood": "soft", "text": "You have never taken one of me." }
+		{ "who": "archivist", "mood": "tired", "text": "And \"Last seen by\" is still empty. A witness cannot fill in her own name." },
+		{ "who": "photographer", "mood": "soft", "text": "Then we need a photo. Of you." },
+		{ "who": "archivist", "mood": "tired", "text": "You have one left. You always went around me." },
+		{ "who": "photographer", "mood": "tired", "text": "You were the sad bit of every room. I only take the nice bits." },
+		{ "who": "archivist", "mood": "soft", "text": "I know." },
+		{ "who": "photographer", "mood": "soft", "text": "...Not this time. Stand still." }
 	],
 	"before_again": [
 		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. Again." },
@@ -25,6 +28,8 @@
 	"after": [
 		{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "It's broken. She's holding your umbrella. And she's got my camera." },
 		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
+		{ "who": "photographer", "mood": "think", "text": "The mirror only counted one of us. So did the train board." },
+		{ "who": "archivist", "mood": "tired", "text": "They keep very good records." },
 		{ "who": "photographer", "mood": "think", "text": "Which one of us is that?" },
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },

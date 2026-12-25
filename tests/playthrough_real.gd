@@ -1,5 +1,5 @@
 extends Node
-## Plays the real scenes from the title to both endings, takes pictures and reports errors.
+## Plays the real scenes from the title to all three endings, takes pictures and reports errors.
 ## Needs a window; the pictures go to user://playthrough.
 ##
 ## godot --path . res://tests/playthrough_real.tscn
@@ -65,10 +65,7 @@ func _save_progress_before(chapter_number: int) -> void:
 
 
 func _play() -> void:
-	if _first_chapter > 1:
-		await _press(_story.title.continue_case)
-	else:
-		await _press(_story.title.new_case)
+	await _press(_story.title.continue_case if _first_chapter > 1 else _story.title.new_case)
 	for index in range(_first_chapter - 1, _last_chapter):
 		await _play_chapter(_story.chapters[index])
 		if index < _story.corridors.corridors.size():
@@ -79,21 +76,22 @@ func _play() -> void:
 
 func _play_endings() -> void:
 	await _press_prompted(_story.last_photo.take_photo)
-	await _press(_story.last_photo.photo_button)
-	await _press(_story.report.hours[0])
+	await _press_all([_story.last_photo.photo_button, _story.report.hours[0]])
 	await _look_at(_story.report.why_not(_story.report.hours[0])[0].text, "hour_ruled_out")
-	await _press(LEAVE_EMPTY)
-	await _press(_story.report.decision.options[0].text)
+	await _press_all([_story.report.ruled_out.options[0].text, LEAVE_EMPTY,
+			_story.report.decision.options[0].text])
 	await _look_at(_story.freeze_ending.first_room_again[2].text, "first_room_again")
 	await _look_at(_story.freeze_ending.page.menu.text, "case_reopened")
-	await _press(_story.freeze_ending.page.menu.options[1].text)
-	await _press(LEAVE_EMPTY)
-	await _press(_story.report.decision.options[1].text)
+	await _press_all([_story.freeze_ending.page.menu.options[1].text, _story.report.hours[1],
+			_story.report.ruled_out.options[1].text])
+	await _press_prompted(_story.file_ending.camera)
+	await _look_at(_story.file_ending.page.menu.text, "hour_filed")
+	await _press_all([_story.file_ending.page.menu.options[0].text, LEAVE_EMPTY,
+			_story.report.decision.options[1].text])
 	var ending := _story.close_ending
 	for prompted: PromptedSpot in [ending.curtain, ending.pencil, ending.floor_drawing]:
 		await _press_prompted(prompted)
-	await _press(SMALL_SMILE)
-	await _press(PIN)
+	await _press_all([SMALL_SMILE, PIN])
 	await _pictures.add("pinned")
 	await _wait_until(_robot.is_text_visible.bind(_story.close_ending.phone.contact), "the phone")
 	await _press(_story.close_ending.phone.send)
@@ -117,24 +115,21 @@ func _play_chapter(chapter: Chapter) -> void:
 	await _pictures.add(chapter.id + "_frozen")
 	await _photograph(chapter.shadow.id)
 	await _press(DONE_HERE)
-	await _answer_all(chapter.questions_after(&""))
+	for question in chapter.questions_after(&""):
+		await _answer(question)
 	for suspect in chapter.suspects:
 		await _look_at(suspect.testimony[0].text, suspect.id)
 		if suspect.statements != null:
 			await _answer(suspect.statements)
 		await _answer(suspect.question)
-		await _answer_all(chapter.questions_after(suspect.id))
+		for question in chapter.questions_after(suspect.id):
+			await _answer(question)
 
 
 func _walk_corridor(index: int) -> void:
 	var corridor := _story.corridors.corridors[index]
 	await _look_at(corridor.lines[1].text, "corridor_%d" % (index + 1))
 	await _press(corridor.options[index % 2].text)
-
-
-func _answer_all(questions: Array[Question]) -> void:
-	for question in questions:
-		await _answer(question)
 
 
 func _write_notes(chapter: Chapter) -> void:
@@ -213,6 +208,11 @@ func _press(text: String) -> void:
 	if await _wait_until(is_there, "button '%s'" % text):
 		_robot.press(_robot.find_button(text))
 		await _pause(0.1)
+
+
+func _press_all(texts: Array[String]) -> void:
+	for text in texts:
+		await _press(text)
 
 
 ## Reads on through the dialogue while it waits. False when the thing never came.
