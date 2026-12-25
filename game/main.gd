@@ -39,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## The back button of a phone does the same as Escape, and leaves the game at the title.
 func _go_back() -> void:
-	if not _director.is_case_open and not _ui.is_screen_open():
+	if not _director.is_case_open and not _ui.has_way_back():
 		_quit()
 		return
 	var escape := InputEventAction.new()

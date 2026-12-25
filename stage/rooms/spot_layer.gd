@@ -33,10 +33,15 @@ func withdraw() -> void:
 		spot.withdraw()
 
 
-func hint(ids: Array[StringName], is_quiet: bool) -> void:
+func hint(ids: Array[StringName]) -> void:
 	for spot in _spots:
-		if ids.is_empty() or spot.id in ids:
-			spot.hint(is_quiet)
+		if spot.id in ids:
+			spot.hint(false)
+
+
+func glimpse() -> void:
+	for spot in _spots:
+		spot.hint(true)
 
 
 func clear() -> void:

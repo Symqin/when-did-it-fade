@@ -47,7 +47,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			is_faded = not is_faded
 			stage.set_faded(is_faded)
 		KEY_H:
-			stage.hint_spots()
+			stage.glimpse_spots()
 		KEY_L:
 			play_last_scene()
 

@@ -58,14 +58,13 @@
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "text": "She's almost got it! Come on, up you go!" },
 			{ "who": "archivist", "mood": "think", "text": "She is not reaching for it." },
-			{ "who": "photographer", "mood": "think", "text": "She's not?" },
-			{ "who": "archivist", "mood": "soft", "text": "She is putting it back." }
+			{ "who": "photographer", "mood": "think", "text": "She's not?" }
 		]
 	},
 	"photos_done": [],
 	"board": [
 		{
-			"question": "The string was wound by small hands. Which two photos show who put the kite back up there, and how she reached?",
+			"question": "The string was wound by small hands. Which two photos show whose, and how she got up there?",
 			"answer": ["shadow_kitchen", "chair"],
 			"nudge": "She only holds still when everything else does. And she is standing on something.",
 			"after": [
@@ -86,8 +85,8 @@
 			],
 			"statements": [
 				{
-					"text": "I put the kite somewhere safe.",
-					"reply": { "who": "archivist", "mood": "tired", "text": "It did. That kite was never safer in its life." }
+					"text": "That kite is perfectly safe up there, dear.",
+					"reply": { "who": "archivist", "mood": "tired", "text": "It is. That kite has never been safer in its life." }
 				},
 				{ "text": "She cannot go out yet, dear. It is still raining.", "is_untrue": true },
 				{
@@ -115,7 +114,7 @@
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "It stopped raining at half past five." },
 				{ "who": "suspect", "text": "Did it? I never closed myself to check." },
-				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair. She was putting it back." },
+				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair, putting it back." },
 				{ "who": "suspect", "text": "She did not cry, you know. She said, \"It is fine. It might rain again.\" I was so proud of her." },
 				{ "who": "photographer", "mood": "think", "text": "That's a very grown-up thing to say." },
 				{ "who": "suspect", "text": "She was nine." },

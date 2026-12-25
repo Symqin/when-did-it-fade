@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/curtain_tied.webp" id="curtain_tied"]
 [ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="floor_drawing"]
 [ext_resource type="Texture2D" path="res://assets/art/props/red_pencil.webp" id="pencil"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/archivist_umbrella.webp" id="umbrella"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/photographer_camera.webp" id="camera"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
 [ext_resource type="Shader" path="res://stage/props/cloth.gdshader" id="cloth_shader"]
 [ext_resource type="Script" path="res://stage/props/cloth.gd" id="cloth"]
@@ -402,6 +404,24 @@ scale = Vector2(0.17279, 0.17222)
 texture = ExtResource("pencil")
 centered = false
 offset = Vector2(-14.35, -36)
+
+[node name="LeftBehind" type="Node2D" parent="."]
+unique_name_in_owner = true
+editor_description = "The umbrella leans on the wall and the camera lies on the bed, once she is alone."
+
+[node name="Umbrella" type="Sprite2D" parent="LeftBehind"]
+material = SubResource("light_on_people")
+position = Vector2(354, 245)
+rotation = 0.16
+scale = Vector2(0.2088, 0.2074)
+texture = ExtResource("umbrella")
+
+[node name="Camera" type="Sprite2D" parent="LeftBehind"]
+material = SubResource("light_on_people")
+position = Vector2(134, 321)
+rotation = -0.06
+scale = Vector2(0.2078, 0.2084)
+texture = ExtResource("camera")
 
 [node name="Kite" parent="Window" index="1"]
 position = Vector2(47, 47)

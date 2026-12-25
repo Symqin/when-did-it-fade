@@ -3,7 +3,6 @@ extends Control
 ## The picture: a room, the people in it, and the things that can be pressed.
 ##
 ## Positions are in room units (640 x 400), whatever size the picture has on screen.
-## This class places the picture, runs its time and passes orders on to its parts.
 ## CONTRACT: other folders use only what is declared here.
 
 signal spot_pressed(spot_id: StringName)
@@ -88,8 +87,7 @@ func show_title() -> void:
 	room_shown.emit(&"")
 
 
-## Shows a room and resets everything in it: spots, shadow, suspect, props, frozen time.
-## Characters stay.
+## Shows a room and resets everything in it, also frozen time. Characters stay.
 func show_room(room: StringName) -> void:
 	_leave_room()
 	_title.hide()
@@ -140,8 +138,7 @@ func actor(id: StringName) -> Actor:
 
 # --- things to press ---
 
-## Photographed ones are listed in done_ids and look finished. The places come from the
-## scene of the room; a spot that is not in it cannot be shown.
+## Those in done_ids look finished. The places come from the scene of the room.
 func show_spots(spots: Array[Spot], done_ids: Array[StringName] = []) -> void:
 	_spots.offer(spots, done_ids)
 
@@ -150,9 +147,14 @@ func clear_spots() -> void:
 	_spots.withdraw()
 
 
-## Marks spots for a moment: these, or all that are not done. Quietly: once, without a pulse.
-func hint_spots(ids: Array[StringName] = [], is_quiet := false) -> void:
-	_spots.hint(ids, is_quiet)
+## Marks these spots for a moment, unless they are done.
+func hint_spots(ids: Array[StringName]) -> void:
+	_spots.hint(ids)
+
+
+## Shows once, quietly, what can be pressed.
+func glimpse_spots() -> void:
+	_spots.glimpse()
 
 
 ## The small shadow, seen only while time is frozen. Null hides it.
@@ -193,7 +195,7 @@ func show_corridor_progress(number: int) -> void:
 		(_room as CorridorRoom).show_progress(number)
 
 
-## The drawing with the crossed-out face, lying on the floor until somebody takes it.
+## The crossed-out drawing on the floor; with it appears what the detectives left behind.
 func show_floor_drawing(is_shown := true) -> void:
 	if _room is PresentRoom:
 		(_room as PresentRoom).show_floor_drawing(is_shown)
@@ -216,8 +218,7 @@ func remove_pencil() -> void:
 		(_room as PresentRoom).remove_pencil()
 
 
-## Pins the drawing, with the player's lines, to the board.
-## Strokes are in the drawing's own units (300 x 210).
+## Pins the drawing to the board. Strokes are in its own units (300 x 210).
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
 	if _room is PresentRoom:
 		(_room as PresentRoom).pin_drawing(strokes)
@@ -243,7 +244,6 @@ func _pass_time_rate_on() -> void:
 	_cast.set_time_rate(_time_rate)
 
 
-## The container keeps the shape of the frame; the picture fills it.
 func _fit_picture() -> void:
 	_picture.scale = _frame.size / _VISIBLE_PART.size
 	_picture.position = -_VISIBLE_PART.position * _picture.scale

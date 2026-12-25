@@ -1,8 +1,10 @@
 {
 	"room": "room_present",
 	"heading": "Time of Death",
-	"wall_color": "#c9564a",
+	"wall_color": "#f2c98a",
 	"decision": [
+		{ "who": "photographer", "mood": "soft", "text": "And her? What do we write for her?" },
+		{ "who": "archivist", "mood": "soft", "text": "Not guilty." },
 		{ "who": "photographer", "mood": "cry", "text": "If we file it, do I have to go?" },
 		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },

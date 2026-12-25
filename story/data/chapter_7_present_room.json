@@ -48,7 +48,7 @@
 	],
 	"shadow": {
 		"id": "shadow_present_room",
-		"label": "Small shadow",
+		"label": "Shadow",
 		"lines": [
 			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "Wait. That's where we're standing." },
 			{ "who": "photographer", "mood": "think", "text": "Where are our shadows?" },
@@ -100,7 +100,8 @@
 			"after": [
 				{ "who": "photographer", "mood": "shock", "text": "That's your knot." },
 				{ "who": "archivist", "mood": "soft", "text": "And the reports on the floor are in my handwriting. Read the last page." },
-				{ "who": "photographer", "mood": "think", "text": "...Who wrote this one?" }
+				{ "who": "photographer", "mood": "think", "text": "...This one's mine." },
+				{ "who": "archivist", "mood": "soft", "text": "The last line is still empty." }
 			]
 		}
 	],

@@ -8,6 +8,8 @@ signal curtain_opened
 ## Emitted by the animation "roll_in".
 signal pencil_arrived
 
+## The umbrella and the camera. Nobody says a word about them.
+@onready var _left_behind: Node2D = %LeftBehind
 @onready var _floor_drawing: Sprite2D = %FloorDrawing
 @onready var _pinned_drawing: PinnedDrawing = %PinnedDrawing
 @onready var _pencil: Sprite2D = %Pencil
@@ -17,6 +19,7 @@ signal pencil_arrived
 
 func _ready() -> void:
 	super()
+	_left_behind.hide()
 	_floor_drawing.hide()
 	_pinned_drawing.hide()
 	_pencil.hide()
@@ -31,6 +34,8 @@ func _exit_tree() -> void:
 
 func show_floor_drawing(is_shown: bool) -> void:
 	_floor_drawing.visible = is_shown
+	if is_shown:
+		_left_behind.show()
 
 
 ## Await it.

@@ -9,6 +9,7 @@ func run(check: Check) -> void:
 	GameState.slot = 1
 	_test_nothing_saved(check)
 	_test_round_trip(check)
+	_test_photo_is_safe_at_once(check)
 	_test_broken_files(check)
 	_test_unreadable_file_is_kept(check)
 	_test_slots(check)
@@ -20,6 +21,14 @@ func run(check: Check) -> void:
 func _test_nothing_saved(check: Check) -> void:
 	GameState.delete_progress()
 	check.is_true(not GameState.load_progress(CHAPTER_COUNT), "nothing to load at first")
+
+
+func _test_photo_is_safe_at_once(check: Check) -> void:
+	GameState.start_new_case()
+	GameState.take_photo(&"bear")
+	GameState.start_new_case()
+	GameState.load_progress(CHAPTER_COUNT)
+	check.is_true(GameState.has_photo(&"bear"), "a photo is saved before anybody talks about it")
 
 
 func _test_round_trip(check: Check) -> void:

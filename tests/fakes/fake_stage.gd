@@ -68,7 +68,11 @@ func clear_spots() -> void:
 	shown_spots.clear()
 
 
-func hint_spots(_ids: Array[StringName] = [], _is_quiet := false) -> void:
+func hint_spots(_ids: Array[StringName]) -> void:
+	pass
+
+
+func glimpse_spots() -> void:
 	events.append("hint")
 
 

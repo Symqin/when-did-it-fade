@@ -22,13 +22,15 @@ func _test_main_menu(check: Check) -> void:
 		GameState.chapter_index = slot
 		GameState.save_progress()
 	_set_up()
+	Sound.set_clock_ticking(true)
 	_ui.choices = [
-		TitleMenu.SETTINGS, TitleMenu.NEW_CASE, TitleMenu.NEW_CASE, TitleMenu.KEEP_CASE,
+		TitleMenu.SETTINGS, TitleMenu.NEW_CASE, TitleMenu.NEW_CASE, CaseFolders.KEEP_CASE,
 		TitleMenu.LOAD_CASE, TitleMenu.LOAD_CASE,
 	]
 	_ui.shelf_answers = [CaseShelf.NONE, 1, CaseShelf.NONE, 3]
 	_director.begin(_stage, _ui)
 	await _case_opened()
+	check.is_true(not _is_clock_ticking(), "the clock of a case that was left is silent")
 	check.are_equal(_ui.settings_count, 1, "settings were shown")
 	check.are_equal(_ui.shown_folders.size(), GameState.SLOT_COUNT, "a folder for every slot")
 	check.are_equal(GameState.slot, 3, "the picked case is played")
@@ -52,6 +54,10 @@ func _test_main_menu(check: Check) -> void:
 func _case_opened() -> void:
 	while _ui.cards.is_empty():
 		await get_tree().process_frame
+
+
+func _is_clock_ticking() -> bool:
+	return (Sound.find_child("Ticking", true, false) as AudioStreamPlayer).playing
 
 
 func _set_up() -> void:

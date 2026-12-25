@@ -127,6 +127,7 @@
 	"child": { "file": "res://assets/art/props/child.webp", "x": -6, "y": -4, "w": 162, "h": 280 },
 	"child_shadow": { "file": "res://assets/art/props/child_shadow.webp", "x": -6, "y": -4, "w": 162, "h": 280 },
 	"drawing_crossed_out": { "file": "res://assets/art/props/drawing_crossed_out.webp", "x": -4, "y": -4, "w": 308, "h": 218 },
+	"drawing_back": { "file": "res://assets/art/props/drawing_back.webp", "x": -4, "y": -4, "w": 308, "h": 218 },
 	"drawing_empty_face": { "file": "res://assets/art/props/drawing_empty_face.webp", "x": -4, "y": -4, "w": 308, "h": 218 },
 	"red_pencil": { "file": "res://assets/art/props/red_pencil.webp", "x": -4, "y": -10, "w": 68, "h": 20 },
 	"mirror_body": { "file": "res://assets/art/props/mirror_body.webp", "x": -12, "y": 118, "w": 224, "h": 350 },

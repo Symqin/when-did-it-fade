@@ -8,7 +8,6 @@ signal freeze_toggled(is_frozen: bool)
 signal case_file_requested
 signal settings_requested
 signal settings_changed(settings: PlayerSettings)
-## Actor.PHOTOGRAPHER or Actor.ARCHIVIST
 signal detective_selected(id: StringName)
 signal hint_requested
 signal investigation_finished
@@ -67,7 +66,11 @@ func is_screen_open() -> bool:
 	return _overlays.is_open()
 
 
-## Puts the picture into its place in the layout. Called once.
+## True while Escape has something to do on the page or on a screen.
+func has_way_back() -> bool:
+	return is_screen_open() or _menu.has_way_back() or _action_buttons.has_way_back()
+
+
 func mount_stage(stage: Control) -> void:
 	_picture.add_child(stage)
 	stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -77,7 +80,6 @@ func set_heading(text: String) -> void:
 	_heading.text = text
 
 
-## The colour behind everything changes softly to this one.
 func set_wall_color(color: Color) -> void:
 	_wall.change_color(color)
 	_overlays.set_wall_color(color)
@@ -87,7 +89,7 @@ func set_freeze_visible(should_show: bool) -> void:
 	_bar.set_freeze_visible(should_show)
 
 
-## Shows the button's state without sending freeze_toggled.
+## Without sending freeze_toggled.
 func set_freeze_pressed(is_pressed: bool) -> void:
 	_bar.set_freeze_pressed(is_pressed)
 
@@ -97,7 +99,6 @@ func set_case_file_visible(should_show: bool) -> void:
 	_bar.set_case_file_visible(should_show)
 
 
-## Quiet moments have no buttons beside the picture.
 func set_bar_visible(should_show: bool) -> void:
 	_bar.visible = should_show
 
@@ -118,6 +119,7 @@ func show_investigation(status: InvestigationStatus) -> void:
 	var is_new := not _investigation.is_visible_in_tree()
 	_show(_strip, _investigation)
 	_investigation.show_status(status)
+	_bar.hint_freeze(status.hints_freeze)
 	if is_new:
 		_investigation.take_focus()
 
@@ -129,7 +131,6 @@ func show_prompt(text: String) -> void:
 
 
 ## await: a sentence (may be empty) with buttons. Returns the value of the chosen one.
-## Buttons without a sentence do something in the picture, so they do not lie over it.
 func choose(text: String, options: Array[MenuOption]) -> StringName:
 	if text.is_empty():
 		_show(_strip, _action_buttons)

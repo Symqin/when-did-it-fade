@@ -20,7 +20,11 @@ func run(check: Check) -> void:
 	await _test_long_reply(check)
 	await _test_order_board(check)
 	await _test_settings_over_a_board(check)
+	await _test_story_waits_for_settings(check)
 	await _test_menu_waits(check)
+	await _test_way_back(check)
+	await _test_double_click(check)
+	await _test_turned_phone(check)
 	_test_safe_area(check)
 	_ui.free()
 	await _test_small_spots(check)
@@ -109,6 +113,65 @@ func _test_settings_over_a_board(check: Check) -> void:
 	check.is_true(_ui.is_screen_open(), "and still covers the page")
 	board.solved.emit()
 	check.is_true(_is_answered and not _ui.is_screen_open(), "until it is answered")
+
+
+## Settings used to be shut by the next board, and the phone typed its message behind them.
+func _test_story_waits_for_settings(check: Check) -> void:
+	var settings: SettingsScreen = _ui.get_node("%SettingsScreen")
+	var phone: PhoneScreen = _ui.get_node("%PhoneScreen")
+	var typing: AnimationPlayer = phone.get_node("%AnimationPlayer")
+	_ui.show_settings(PlayerSettings.new(), true)
+	_ui.write_message(_story.close_ending.phone)
+	await get_tree().create_timer(0.2).timeout
+	check.is_true(settings.is_visible_in_tree(), "the settings stay open")
+	check.are_equal(typing.current_animation_position, 0.0, "nothing is typed unseen")
+	settings.closed.emit()
+	await get_tree().create_timer(0.2).timeout
+	check.is_true(phone.is_visible_in_tree(), "then the phone has its turn")
+	check.is_true(typing.current_animation_position > 0.0, "and the typing starts")
+	phone.closed.emit()
+
+
+## Escape, and the back button of a phone, go back where a menu offers it.
+func _test_way_back(check: Check) -> void:
+	check.is_true(not _ui.has_way_back(), "a choice in the story has to be made")
+	var start_over := _story.title.start_over
+	var answers: Array[StringName] = []
+	var ask := func() -> void: answers.append(await _ui.choose("", start_over.options))
+	ask.call()
+	await get_tree().process_frame
+	check.is_true(_ui.has_way_back(), "nobody has to replace a case")
+	Robot.press_action(&"ui_cancel")
+	await get_tree().process_frame
+	check.are_equal(answers, [CaseFolders.KEEP_CASE] as Array[StringName], "Escape keeps it")
+
+
+## The second click of a double click must not skip a line that nobody has read.
+func _test_double_click(check: Check) -> void:
+	var lines := _story.last_photo.before
+	var next: Button = _ui.get_node("%DialoguePanel").get_node("%Next")
+	var words: Label = _ui.get_node("%DialoguePanel").get_node("%Line")
+	_ui.say(lines)
+	await get_tree().create_timer(0.35).timeout
+	next.pressed.emit()
+	next.pressed.emit()
+	check.are_equal(words.text, lines[1].text, "a double click is one click")
+	await get_tree().create_timer(0.35).timeout
+	next.pressed.emit()
+	check.are_equal(words.text, lines[2].text, "the next click goes on")
+
+
+## The paper used to stay as high as it was for the narrow screen, with Next out of sight.
+func _test_turned_phone(check: Check) -> void:
+	var window := get_window()
+	var old_size := window.size
+	window.size = Vector2i(375, 667)
+	await get_tree().create_timer(0.2).timeout
+	window.size = Vector2i(667, 375)
+	await get_tree().create_timer(0.2).timeout
+	var next: Button = _ui.get_node("%DialoguePanel").get_node("%Next")
+	check.is_true(_ui.get_global_rect().encloses(next.get_global_rect()), "Next stays in sight")
+	window.size = old_size
 
 
 ## Enter that was meant for the dialogue must not choose.

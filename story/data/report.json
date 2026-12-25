@@ -49,7 +49,7 @@
 		"text": "The pen is waiting.",
 		"options": [
 			{ "value": "freeze", "text": "Freeze time" },
-			{ "value": "close", "text": "Close the case", "primary": true }
+			{ "value": "close", "text": "Close the case" }
 		]
 	}
 }

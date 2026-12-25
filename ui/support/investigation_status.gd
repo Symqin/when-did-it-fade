@@ -7,6 +7,9 @@ var photos_taken: int
 var photos_needed: int
 var notes_taken: int
 var notes_needed: int
+## Buttons to point at, when the player asked for a hint and the room has nothing left.
+var hints_freeze := false
+var hinted_detective: StringName
 var tip: String
 
 

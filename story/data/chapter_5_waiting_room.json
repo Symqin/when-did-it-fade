@@ -64,8 +64,7 @@
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "reaction": "hello", "text": "There you are! Were you waiting for the train too?" },
 			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the trains." },
-			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side." },
-			{ "who": "archivist", "mood": "soft", "reaction": "long_sigh", "text": "She was waiting for somebody to stay." }
+			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side." }
 		]
 	},
 	"photos_done": [],
@@ -76,15 +75,17 @@
 			"items": [
 				{ "id": "this_month", "text": "Sorry. Later this month?" },
 				{ "id": "later", "text": "later" },
-				{ "id": "promise", "text": "I would LOVE to!! This week is mad, but next Sunday, I promise! Do not let go without me!!" },
+				{ "id": "promise", "text": "I'd LOVE to!! This week is mad, but next Sunday, I promise! Don't go without me!!" },
 				{ "id": "later_sorry", "text": "Later, sorry!" },
 				{ "id": "next_sunday", "text": "So sorry! Next Sunday for sure!" }
 			],
 			"answer": ["promise", "next_sunday", "this_month", "later_sorry", "later"],
 			"nudge": "Start with the longest one.",
 			"after": [
-				{ "who": "photographer", "mood": "happy", "text": "She answered five times! That's polite!" },
-				{ "who": "archivist", "mood": "think", "text": "Out of seven. Now count the words." },
+				{ "who": "photographer", "mood": "happy", "text": "M.! Like on the back of the photo!" },
+				{ "who": "archivist", "mood": "think", "text": "Yes. Seven times." },
+				{ "who": "photographer", "mood": "happy", "text": "And she answered five! That's polite!" },
+				{ "who": "archivist", "mood": "think", "text": "Now count the words." },
 				{ "who": "photographer", "mood": "think", "text": "...It's like watching somebody walk away." },
 				{ "who": "archivist", "mood": "tired", "text": "She did not move. She was sitting right here." }
 			]

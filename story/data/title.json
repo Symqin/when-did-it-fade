@@ -13,7 +13,7 @@
 	"start_over": {
 		"text": "Case %d will be gone for good.",
 		"options": [
-			{ "value": "keep", "text": "Keep it", "primary": true },
+			{ "value": "keep", "text": "Keep it", "primary": true, "way_back": true },
 			{ "value": "start_over", "text": "Replace it" }
 		]
 	}

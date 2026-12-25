@@ -33,10 +33,14 @@ func perform() -> StringName:
 	var second_card := text.card_case_reopened
 	await ui.title_card(second_card.title, second_card.subtitle, reopened_card_seconds)
 	# Saved is still the case at the report, until the player investigates again.
-	var outcome := await ui.choose(text.menu.text, text.menu.options)
-	if outcome == BACK_TO_REPORT:
-		await _return_to_report()
-	return outcome
+	while true:
+		if await ui.choose(text.menu.text, text.menu.options) == BACK_TO_REPORT:
+			await _return_to_report()
+			return BACK_TO_REPORT
+		# The finished case stays in its folder, so that the other ending can still be seen.
+		if await CaseFolders.new(ui, story).find_place_for_new_case():
+			return INVESTIGATE_AGAIN
+	return DONE
 
 
 func _return_to_first_room() -> void:

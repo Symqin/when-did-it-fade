@@ -11,9 +11,23 @@ const PRIMARY_BUTTON := &"PrimaryButton"
 @export var button_scene: PackedScene
 
 var _layout: ScreenLayout
+## Null in a menu that has to be answered.
+var _way_back: MenuOption
 
 @onready var _prompt: Label = %Prompt
 @onready var _options: HFlowContainer = %Options
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if has_way_back() and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		option_chosen.emit(_way_back.value)
+
+
+## True while Escape can answer this menu. One that has been put away has no use for it.
+func has_way_back() -> bool:
+	return (_way_back != null and is_visible_in_tree()
+			and _first_choice().get_focus_mode_with_override() != FOCUS_NONE)
 
 
 func apply_layout(layout: ScreenLayout) -> void:
@@ -25,8 +39,11 @@ func show_menu(text: String, options: Array[MenuOption]) -> void:
 	for old_button in _options.get_children():
 		_options.remove_child(old_button)
 		old_button.queue_free()
+	_way_back = null
 	for option in options:
 		_add_button(option)
+		if option.is_way_back:
+			_way_back = option
 	_prompt.visible = not text.is_empty()
 	_prompt.text = text
 	_fit_options()

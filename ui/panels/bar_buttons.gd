@@ -30,6 +30,12 @@ func set_freeze_pressed(is_pressed: bool) -> void:
 	_freeze.text = UNFREEZE_TEXT if is_pressed else FREEZE_TEXT
 
 
+## Points at the button that stops time.
+func hint_freeze(is_needed: bool) -> void:
+	if is_needed:
+		Motion.beckon(_freeze)
+
+
 func set_case_file_visible(should_show: bool) -> void:
 	_case_file.visible = should_show
 

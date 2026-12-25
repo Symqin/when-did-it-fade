@@ -10,9 +10,9 @@ script = ExtResource("ambience")
 players = {
 &"room_childhood": NodePath("Birds"),
 &"room_classroom": NodePath("BirdsFarAway"),
-&"room_kitchen": NodePath("Rain"),
+&"room_kitchen": NodePath("BirdsFarAway"),
 &"room_office": NodePath("OfficeFans"),
-&"room_station": NodePath("StationFans")
+&"room_station": NodePath("Rain")
 }
 
 [node name="Birds" type="AudioStreamPlayer" parent="."]
@@ -23,23 +23,16 @@ bus = &"Effects"
 playback_type = 1
 
 [node name="BirdsFarAway" type="AudioStreamPlayer" parent="."]
-editor_description = "Outside, while everybody sits in class."
+editor_description = "Outside, while everybody sits in class; and in the kitchen, where the rain has stopped."
 stream = ExtResource("birds")
 volume_db = -27.0
 bus = &"Effects"
 playback_type = 1
 
 [node name="Rain" type="AudioStreamPlayer" parent="."]
-editor_description = "It rains until half past five."
+editor_description = "On the window of the waiting room. Never in the kitchen: there the rain has stopped."
 stream = ExtResource("rain")
-volume_db = -19.0
-bus = &"Effects"
-playback_type = 1
-
-[node name="StationFans" type="AudioStreamPlayer" parent="."]
-editor_description = "An empty waiting room at night."
-stream = ExtResource("hum")
-volume_db = -25.0
+volume_db = -21.0
 bus = &"Effects"
 playback_type = 1
 

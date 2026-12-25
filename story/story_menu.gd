@@ -16,6 +16,8 @@ static func from_dict(data: Dictionary) -> StoryMenu:
 static func options_from(items: Array) -> Array[MenuOption]:
 	var list: Array[MenuOption] = []
 	for item: Dictionary in items:
-		list.append(MenuOption.new(
-				item["text"], StringName(item["value"]), item.get("primary", false)))
+		var option := MenuOption.new(
+				item["text"], StringName(item["value"]), item.get("primary", false))
+		option.is_way_back = item.get("way_back", false)
+		list.append(option)
 	return list

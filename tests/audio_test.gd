@@ -90,11 +90,12 @@ func _test_ambience(check: Check) -> void:
 		_test_player(check, player, room)
 	ambience.fade_seconds = 0.05
 	ambience.freeze_seconds = 0.05
-	var rain := ambience.players[&"room_kitchen"]
+	var rain := ambience.players[&"room_station"]
 	var wanted := rain.volume_db
-	Sound.enter_room(&"room_kitchen")
+	Sound.enter_room(&"room_station")
 	await get_tree().create_timer(0.2).timeout
-	check.is_true(rain.playing and is_equal_approx(rain.volume_db, wanted), "it rains in the kitchen")
+	check.is_true(rain.playing and is_equal_approx(rain.volume_db, wanted), "it rains at the waiting room")
+	check.is_true(ambience.players[&"room_kitchen"] != rain, "but no longer in the kitchen")
 	Sound.set_frozen(true)
 	await get_tree().create_timer(0.2).timeout
 	check.is_true(not rain.playing, "the rain is not heard while time is frozen")

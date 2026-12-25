@@ -55,6 +55,12 @@ func add_photo(photo_id: StringName) -> void:
 		photos.append(photo_id)
 
 
+## The photo is safe at once, also when the player leaves while somebody talks about it.
+func take_photo(photo_id: StringName) -> void:
+	add_photo(photo_id)
+	save_progress()
+
+
 func is_finished(step: StringName) -> bool:
 	return step in finished
 
@@ -115,8 +121,11 @@ func save_progress() -> void:
 	if file == null:
 		push_warning("Progress not saved: %s" % error_string(FileAccess.get_open_error()))
 		return
-	file.store_string(JSON.stringify(snapshot(), "\t"))
+	var is_complete := file.store_string(JSON.stringify(snapshot(), "\t"))
 	file.close()
+	if not is_complete:
+		push_warning("Progress not saved: there is no room for it")
+		return
 	var error := DirAccess.rename_absolute(path + UNFINISHED, path)
 	if error != OK:
 		push_warning("Progress not saved: %s" % error_string(error))

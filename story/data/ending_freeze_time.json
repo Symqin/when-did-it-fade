@@ -23,7 +23,7 @@
 	"menu": {
 		"text": "Ending: Freeze time. The case starts over, with a little less colour.",
 		"options": [
-			{ "value": "again", "text": "Investigate again", "primary": true },
+			{ "value": "again", "text": "Investigate again" },
 			{ "value": "back", "text": "Go back to the report" }
 		]
 	}

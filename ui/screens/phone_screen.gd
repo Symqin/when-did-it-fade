@@ -19,6 +19,8 @@ extends OverlayScreen
 func _ready() -> void:
 	_send.pressed.connect(_on_send_pressed)
 	_player.animation_finished.connect(_on_animation_finished)
+	visibility_changed.connect(_on_visibility_changed)
+	_on_visibility_changed()
 
 
 func fill(text: PhoneText) -> void:
@@ -33,6 +35,11 @@ func fill(text: PhoneText) -> void:
 	_send.text = text.send
 	_send.disabled = true
 	_player.play(&"write")
+
+
+## Nothing is typed while the settings lie over the phone.
+func _on_visibility_changed() -> void:
+	_player.speed_scale = 1.0 if is_visible_in_tree() else 0.0
 
 
 func _on_send_pressed() -> void:

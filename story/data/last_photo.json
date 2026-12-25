@@ -1,7 +1,7 @@
 {
 	"room": "room_present",
 	"before": [
-		{ "who": "photographer", "mood": "happy", "text": "So! No killer. No hour. One very full camera." },
+		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. One very full camera." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
 		{ "who": "photographer", "mood": "happy", "text": "Of what?" },
 		{ "who": "archivist", "mood": "soft", "text": "You have never taken one of me." }

@@ -32,6 +32,23 @@ func missing_notes() -> Array[StringName]:
 			func(id: StringName) -> bool: return not GameState.has_note(id))
 
 
+## What this detective can still do in the room itself, without the small shadow.
+func missing_spots(detective: StringName) -> Array[StringName]:
+	if detective == Actor.ARCHIVIST:
+		return missing_notes()
+	return missing_photos().filter(func(id: StringName) -> bool: return id != _chapter.shadow.id)
+
+
+## For a hint, when this detective has nothing left to do in the room.
+func point_at_buttons(status: InvestigationStatus) -> void:
+	if not missing_spots(status.detective).is_empty():
+		return
+	status.hints_freeze = is_only_shadow_missing()
+	if not status.hints_freeze:
+		status.hinted_detective = (Actor.PHOTOGRAPHER if status.detective == Actor.ARCHIVIST
+				else Actor.ARCHIVIST)
+
+
 func is_complete() -> bool:
 	return missing_photos().is_empty() and missing_notes().is_empty()
 

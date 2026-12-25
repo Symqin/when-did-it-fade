@@ -77,6 +77,7 @@ func _pick_up_pencil() -> void:
 	await _walk_to(_at_the_pencil)
 	await _bend_down(bend_to_pencil_seconds)
 	stage.remove_pencil()
+	Sound.play(Sound.Effect.PENCIL)
 	_woman.pose = Actor.Pose.NONE
 	await wait(after_pencil_seconds)
 
@@ -89,6 +90,7 @@ func _give_drawing_a_face() -> void:
 	ui.hide_panel()
 	stage.show_floor_drawing(false)
 	_woman.hold(true)
+	Sound.play(Sound.Effect.PAPER_PLACE)
 	_woman.pose = Actor.Pose.NONE
 	await wait(pick_up_seconds)
 	await _pin_up(strokes)

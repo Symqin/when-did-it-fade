@@ -38,7 +38,7 @@ func wait(seconds: float) -> void:
 ## Shows a single thing to press and waits until the player has pressed it.
 func wait_for_press(prompted: PromptedSpot) -> void:
 	stage.show_spots([prompted.spot] as Array[Spot])
-	stage.hint_spots()
+	stage.hint_spots([prompted.spot.id] as Array[StringName])
 	ui.show_prompt(prompted.prompt)
 	while await stage.spot_pressed != prompted.spot.id:
 		pass

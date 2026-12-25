@@ -100,8 +100,8 @@
 					"reply": { "who": "archivist", "mood": "think", "text": "The mouth is the same in both. A mouth can be told to smile." }
 				},
 				{
-					"text": "Her hands",
-					"reply": { "who": "archivist", "mood": "think", "text": "Hands do what they are told. Look for something that does not." }
+					"text": "Her hair",
+					"reply": { "who": "archivist", "mood": "think", "text": "Not a hair is different. I checked." }
 				},
 				{
 					"text": "Her costume",
@@ -114,9 +114,10 @@
 				{ "who": "photographer", "mood": "think", "text": "They're shut. She's laughing so hard that she can't even see." },
 				{ "who": "archivist", "mood": "think", "text": "In the other nine she is watching us. She is checking whether we like it." },
 				{ "who": "photographer", "mood": "excited", "text": "Well, I do! I like all ten!" },
-				{ "who": "archivist", "mood": "think", "text": "Yes. You would." }
-			],
-			"after_suspect": "applause"
+				{ "who": "archivist", "mood": "think", "text": "Yes. You would." },
+				{ "who": "photographer", "mood": "think", "text": "Who took this one?" },
+				{ "who": "archivist", "mood": "think", "text": "It only says \"M.\" on the back." }
+			]
 		}
 	],
 	"suspects": [

@@ -25,10 +25,12 @@ const TAGS: Dictionary[StringName, StringName] = {
 @onready var _name_tag: Label = %NameTag
 @onready var _line: Label = %Line
 @onready var _next: Button = %Next
+## Runs while a line is so new that nobody can have read it: a double click is one click.
+@onready var _too_soon: Timer = %TooSoon
 
 
 func _ready() -> void:
-	_next.pressed.connect(next_pressed.emit)
+	_next.pressed.connect(_on_next_pressed)
 
 
 ## Wide: portrait, name, words and Next in a row, so that the feet in the picture stay visible.
@@ -58,3 +60,9 @@ func show_line(line: DialogueLine, suspect: Suspect) -> void:
 	Motion.fade_in(_portrait, APPEAR_SECONDS)
 	Motion.fade_in(_line, APPEAR_SECONDS)
 	KeyboardFocus.give(_next)
+	_too_soon.start()
+
+
+func _on_next_pressed() -> void:
+	if _too_soon.is_stopped():
+		next_pressed.emit()

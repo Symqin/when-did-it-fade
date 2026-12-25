@@ -13,6 +13,9 @@ var tip_needs_photographer: String
 var tip_notes_missing: String
 var tip_worth_noting: String
 var tip_noted: String
+## She wrote about something that no question needs, or about nothing at all.
+var tip_noted_as_well: String
+var tip_nothing_noted: String
 var tip_complete: String
 ## Said when the Archivist is sent to the small shadow.
 var archivist_leaves_shadow: Array[DialogueLine] = []
@@ -31,6 +34,8 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_notes_missing = tips["notes_missing"]
 	investigation.tip_worth_noting = tips["worth_noting"]
 	investigation.tip_noted = tips["noted"]
+	investigation.tip_noted_as_well = tips["noted_as_well"]
+	investigation.tip_nothing_noted = tips["nothing_noted"]
 	investigation.tip_complete = tips["complete"]
 	investigation.archivist_leaves_shadow = DialogueLine.list_from(data["archivist_leaves_shadow"])
 	return investigation

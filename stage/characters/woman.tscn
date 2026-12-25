@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/drawing_back.webp" id="drawing_back"]
 [ext_resource type="Script" path="res://stage/actor.gd" id="1_sbpjp"]
 [ext_resource type="Texture2D" path="res://stage/rig/soft_shadow.tres" id="2_o0mfr"]
 [ext_resource type="Script" path="res://stage/rig/ground_shadow.gd" id="3_0cugn"]
@@ -479,22 +480,13 @@ centered = false
 [node name="Hand" type="Node2D" parent="Figure/Drawing/ArmLeft" unique_id=272409594]
 use_parent_material = true
 
-[node name="Sheet" type="Polygon2D" parent="Figure/Drawing/ArmLeft/Hand"]
+[node name="Sheet" type="Sprite2D" parent="Figure/Drawing/ArmLeft/Hand"]
 visible = false
 use_parent_material = true
 position = Vector2(10, 120)
 rotation = 0.12
-color = Color(0.955, 0.93, 0.87, 1)
-polygon = PackedVector2Array(-112, -78, 112, -82, 114, 78, -110, 82)
-
-[node name="Edge" type="Line2D" parent="Figure/Drawing/ArmLeft/Hand/Sheet"]
-use_parent_material = true
-points = PackedVector2Array(-112, -78, 112, -82, 114, 78, -110, 82)
-closed = true
-width = 6.0
-default_color = Color(0.23, 0.17, 0.2, 1)
-joint_mode = 2
-antialiased = true
+scale = Vector2(0.5227, 0.5227)
+texture = ExtResource("drawing_back")
 
 [node name="Hanging" type="Sprite2D" parent="Figure/Drawing/ArmLeft/Hand" unique_id=1363638500]
 use_parent_material = true
@@ -514,22 +506,13 @@ centered = false
 visible = false
 use_parent_material = true
 
-[node name="Sheet" type="Polygon2D" parent="Figure/Drawing/ArmLeft/HandOpen"]
+[node name="Sheet" type="Sprite2D" parent="Figure/Drawing/ArmLeft/HandOpen"]
 visible = false
 use_parent_material = true
-position = Vector2(-6, -120)
-rotation = 0
-color = Color(0.955, 0.93, 0.87, 1)
-polygon = PackedVector2Array(-112, -78, 112, -82, 114, 78, -110, 82)
-
-[node name="Edge" type="Line2D" parent="Figure/Drawing/ArmLeft/HandOpen/Sheet"]
-use_parent_material = true
-points = PackedVector2Array(-112, -78, 112, -82, 114, 78, -110, 82)
-closed = true
-width = 6.0
-default_color = Color(0.23, 0.17, 0.2, 1)
-joint_mode = 2
-antialiased = true
+position = Vector2(10, 120)
+rotation = 0.12
+scale = Vector2(0.5227, 0.5227)
+texture = ExtResource("drawing_back")
 
 [node name="Open" type="Sprite2D" parent="Figure/Drawing/ArmLeft/HandOpen" unique_id=1075905833]
 use_parent_material = true
