@@ -17,6 +17,7 @@ shows_listeners = false
 detective_face = Vector2(60, 72)
 option_width = 220.0
 bare_option_width = 160.0
+slip_width = 440.0
 has_side_column = false
 board_face_size = Vector2(90, 95)
 has_reply_below = false

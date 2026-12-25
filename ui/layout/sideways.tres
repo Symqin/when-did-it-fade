@@ -9,6 +9,7 @@ script = ExtResource("1_layout")
 page = ExtResource("2_page")
 theme = ExtResource("3_theme")
 is_sideways = true
+slip_width = 300.0
 words_min_height = 88.0
 portrait_size = Vector2(88, 93)
 portrait_zoom = 1.0

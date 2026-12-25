@@ -8,6 +8,8 @@ extends BoxContainer
 signal step_chosen(step: int)
 
 const APPEAR_SECONDS := 0.28
+## Above the words, half on the paper and half on the picture.
+const TAG_POSITION := Vector2(0, -62)
 const NAMES: Dictionary[StringName, String] = {
 	DialogueLine.PHOTOGRAPHER: "The Photographer",
 	DialogueLine.ARCHIVIST: "The Archivist",
@@ -22,7 +24,7 @@ const TAGS: Dictionary[StringName, StringName] = {
 @onready var _head: BoxContainer = %Head
 @onready var _portrait_paper: PanelContainer = %PortraitPaper
 @onready var _portrait: Portrait = %Portrait
-@onready var _words: BoxContainer = %Words
+@onready var _tag_holder: Control = %TagHolder
 @onready var _name_tag: Label = %NameTag
 @onready var _line: Label = %Line
 @onready var _next: Button = %Next
@@ -44,15 +46,13 @@ func _gui_input(event: InputEvent) -> void:
 		_on_next_pressed()
 
 
-## Wide: portrait, name, words and Next in a row, so that the feet in the picture stay visible.
+## Wide: portrait, words and Next in a row, so that the feet in the picture stay visible. The
+## name stands on the upper edge of the paper, and the words have the whole width.
 ## Stacked: all below each other, the name beside the portrait.
 func apply_layout(layout: ScreenLayout) -> void:
 	vertical = layout.is_stacked
-	_name_tag.reparent(_head if layout.is_stacked else _words, false)
-	if not layout.is_stacked:
-		_words.move_child(_name_tag, 0)
-	# Beside the words the name stands on their first line.
-	_name_tag.size_flags_vertical = SIZE_SHRINK_CENTER if layout.is_stacked else SIZE_SHRINK_BEGIN
+	_name_tag.reparent(_head if layout.is_stacked else _tag_holder, false)
+	_name_tag.position = TAG_POSITION
 	_portrait_paper.custom_minimum_size = layout.portrait_size
 	_portrait_paper.offset_transform_scale = Vector2.ONE * layout.portrait_zoom
 	_line.custom_minimum_size.y = layout.words_min_height

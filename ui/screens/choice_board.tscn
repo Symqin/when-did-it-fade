@@ -4,10 +4,14 @@
 [ext_resource type="Script" path="res://ui/screens/choice_board.gd" id="script"]
 [ext_resource type="PackedScene" path="res://ui/parts/photo_grid.tscn" id="photo_grid"]
 [ext_resource type="PackedScene" path="res://ui/parts/statement_button.tscn" id="statement_button"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/box_right.svg" id="box_right"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/box_wrong.svg" id="box_wrong"]
 
 [node name="ChoiceBoard" instance=ExtResource("base")]
 script = ExtResource("script")
 option_scene = ExtResource("statement_button")
+right_mark = ExtResource("box_right")
+wrong_mark = ExtResource("box_wrong")
 
 [node name="Rows" type="VBoxContainer" parent="Padding/Parts/Middle/Scroll/Pinned" index="0"]
 layout_mode = 2
@@ -20,8 +24,12 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Options" type="GridContainer" parent="Padding/Parts/Middle/Scroll/Pinned/Rows" index="1"]
+[node name="NotebookPage" type="PanelContainer" parent="Padding/Parts/Middle/Scroll/Pinned/Rows" index="1"]
+layout_mode = 2
+theme_type_variation = &"NotebookPage"
+
+[node name="Options" type="GridContainer" parent="Padding/Parts/Middle/Scroll/Pinned/Rows/NotebookPage" index="0"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 22
-theme_override_constants/v_separation = 22
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 0

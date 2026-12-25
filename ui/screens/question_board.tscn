@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://ui/screens/three_parts.gd" id="2_parts"]
 [ext_resource type="PackedScene" path="res://ui/portraits/portrait.tscn" id="3_portrait"]
 [ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="4_button"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/icon_folder.svg" id="icon_folder"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/icon_settings.svg" id="icon_settings"]
 
 [node name="QuestionBoard" type="PanelContainer"]
 theme_type_variation = &"CorkPanel"
@@ -139,9 +141,15 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Case file"
+theme_type_variation = &"BarFile"
+alignment = 0
+icon = ExtResource("icon_folder")
 
 [node name="Settings" parent="Padding/Parts/Foot/Buttons" instance=ExtResource("4_button")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Settings"
+theme_type_variation = &"BarButton"
+alignment = 0
+icon = ExtResource("icon_settings")

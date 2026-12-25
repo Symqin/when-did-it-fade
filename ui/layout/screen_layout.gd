@@ -38,6 +38,8 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export_range(0.0, 600.0) var option_width := 0.0
 ## The same for a menu without a sentence, which has many buttons.
 @export_range(0.0, 600.0) var bare_option_width := 0.0
+## The same for a few answers that fill the paper together; see MenuPanel.
+@export_range(0.0, 600.0) var slip_width := 260.0
 
 @export_group("Saved cases")
 ## The photo on the folder of a saved case.

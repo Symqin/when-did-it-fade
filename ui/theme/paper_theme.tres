@@ -96,17 +96,6 @@ outline = ExtResource("5_tucad")
 outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
 edge = 16.0
 
-[sub_resource type="StyleBox" id="detective"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-script = ExtResource("3_kq1td")
-fill = ExtResource("1_ha0he")
-fill_color = Color(0.9843137, 0.972549, 0.93333334, 1)
-outline = ExtResource("2_bm0ti")
-outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
-
 [sub_resource type="StyleBox" id="file_panel"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -336,7 +325,7 @@ content_margin_right = 6.0
 content_margin_bottom = 0.0
 script = ExtResource("11_ruled")
 has_top_line = true
-line_height = 50.0
+line_height = 58.0
 
 [sub_resource type="StyleBoxFlat" id="caption_chosen"]
 draw_center = false
@@ -432,13 +421,179 @@ fill_color = Color(1, 0.99, 0.97, 0.22)
 outline = ExtResource("9_4gnnp")
 outline_color = Color(0.18, 0.176, 0.2, 0.35)
 
+[sub_resource type="StyleBox" id="bar_plain"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.972, 0.961, 0.918, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="bar_file"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.918, 0.851, 0.651, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="bar_time"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.776, 0.847, 0.91, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="bar_time_stopped"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.95, 0.72, 0.62, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="bar_hover"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(1, 0.929, 0.69, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="detective_photographer"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.776, 0.847, 0.91, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="detective_archivist"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.749, 0.855, 0.784, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="detective_away"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.93, 0.915, 0.87, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="detective_hover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(1, 0.929, 0.69, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="choice_slip"]
+content_margin_left = 26.0
+content_margin_top = 11.0
+content_margin_right = 26.0
+content_margin_bottom = 13.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(1, 0.992, 0.969, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="choice_slip_hover"]
+content_margin_left = 26.0
+content_margin_top = 11.0
+content_margin_right = 26.0
+content_margin_bottom = 13.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(1, 0.929, 0.69, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBox" id="notebook_page"]
+content_margin_left = 26.0
+content_margin_top = 30.0
+content_margin_right = 26.0
+content_margin_bottom = 30.0
+script = ExtResource("3_kq1td")
+fill = ExtResource("8_f0its")
+fill_color = Color(0.973, 0.961, 0.918, 1)
+outline = ExtResource("9_4gnnp")
+outline_color = Color(0.18039216, 0.1764706, 0.2, 1)
+pattern = ExtResource("7_8wfx7")
+shadow_color = Color(0.13, 0.1, 0.12, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="statement"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+draw_center = false
+border_width_bottom = 2
+border_color = Color(0.7372549, 0.8117647, 0.8392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="statement_hover"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 0.929, 0.69, 1)
+border_width_bottom = 2
+border_color = Color(0.7372549, 0.8117647, 0.8392157, 1)
+
 [resource]
 default_font = ExtResource("10_sy17l")
 default_font_size = 30
 BarePanel/base_type = &"PanelContainer"
 BarePanel/styles/panel = SubResource("bare_panel")
 BarButton/base_type = &"Button"
-BarButton/font_sizes/font_size = 25
+BarButton/constants/h_separation = 8
+BarButton/constants/icon_max_width = 30
+BarButton/font_sizes/font_size = 26
+BarButton/styles/hover = SubResource("bar_hover")
+BarButton/styles/hover_pressed = SubResource("bar_hover")
+BarButton/styles/normal = SubResource("bar_plain")
+BarButton/styles/pressed = SubResource("bar_hover")
+BarFile/base_type = &"BarButton"
+BarFile/styles/normal = SubResource("bar_file")
+BarTime/base_type = &"BarButton"
+BarTime/styles/normal = SubResource("bar_time")
+BarTime/styles/pressed = SubResource("bar_time_stopped")
 Button/colors/font_color = Color(0.18039216, 0.1764706, 0.2, 1)
 Button/colors/font_disabled_color = Color(0.3529412, 0.34901962, 0.3764706, 1)
 Button/colors/font_focus_color = Color(0.18039216, 0.1764706, 0.2, 1)
@@ -467,14 +622,18 @@ CorkPanel/styles/panel = SubResource("cork_panel")
 Count/base_type = &"Label"
 Count/font_sizes/font_size = 32
 DetectiveButton/base_type = &"Button"
-DetectiveButton/styles/normal = SubResource("detective")
+DetectiveButton/styles/hover = SubResource("detective_hover")
+DetectiveButton/styles/hover_pressed = SubResource("detective_photographer")
+DetectiveButton/styles/normal = SubResource("detective_away")
+DetectiveButton/styles/pressed = SubResource("detective_photographer")
+DetectiveArchivist/base_type = &"DetectiveButton"
+DetectiveArchivist/styles/hover_pressed = SubResource("detective_archivist")
+DetectiveArchivist/styles/pressed = SubResource("detective_archivist")
 DetectiveName/base_type = &"Label"
 DetectiveName/font_sizes/font_size = 31
 DetectiveName/fonts/font = ExtResource("4_gviqy")
-DetectiveTask/base_type = &"Label"
-DetectiveTask/font_sizes/font_size = 26
 DialogueParts/base_type = &"BoxContainer"
-DialogueParts/constants/separation = 28
+DialogueParts/constants/separation = 56
 FilePanel/base_type = &"PanelContainer"
 FilePanel/styles/panel = SubResource("file_panel")
 HSlider/icons/grabber = ExtResource("12_pin")
@@ -594,7 +753,7 @@ RuledOutHour/base_type = &"Label"
 RuledOutHour/font_sizes/font_size = 36
 RuledOutHour/styles/normal = SubResource("ruled_out_margins")
 RuledText/base_type = &"Label"
-RuledText/font_sizes/font_size = 36
+RuledText/font_sizes/font_size = 42
 RuledText/styles/normal = SubResource("ruled_card")
 ScreenMargins/base_type = &"MarginContainer"
 ScreenMargins/constants/margin_bottom = 20
@@ -632,10 +791,10 @@ StampButton/styles/hover_pressed = SubResource("button_hover")
 StampButton/styles/normal = SubResource("stamp_button")
 StampButton/styles/pressed = SubResource("button_hover")
 StripPadding/base_type = &"MarginContainer"
-StripPadding/constants/margin_bottom = 5
-StripPadding/constants/margin_left = 10
-StripPadding/constants/margin_right = 14
-StripPadding/constants/margin_top = 5
+StripPadding/constants/margin_bottom = 10
+StripPadding/constants/margin_left = 20
+StripPadding/constants/margin_right = 20
+StripPadding/constants/margin_top = 10
 StripParts/base_type = &"BoxContainer"
 StripParts/constants/separation = 20
 Tip/base_type = &"Label"
@@ -658,3 +817,19 @@ CaseFolder/styles/normal = SubResource("slip")
 CaseFolder/styles/pressed = SubResource("slip_hover")
 SheetLines/base_type = &"VBoxContainer"
 SheetLines/constants/separation = 20
+ChoiceSlip/base_type = &"Button"
+ChoiceSlip/font_sizes/font_size = 34
+ChoiceSlip/styles/hover = SubResource("choice_slip_hover")
+ChoiceSlip/styles/normal = SubResource("choice_slip")
+ChoiceSlip/styles/pressed = SubResource("choice_slip_hover")
+NotebookPage/base_type = &"PanelContainer"
+NotebookPage/styles/panel = SubResource("notebook_page")
+StatementLine/base_type = &"Button"
+StatementLine/colors/icon_disabled_color = Color(1, 1, 1, 1)
+StatementLine/constants/h_separation = 22
+StatementLine/constants/icon_max_width = 40
+StatementLine/font_sizes/font_size = 42
+StatementLine/styles/disabled = SubResource("statement")
+StatementLine/styles/hover = SubResource("statement_hover")
+StatementLine/styles/normal = SubResource("statement")
+StatementLine/styles/pressed = SubResource("statement_hover")

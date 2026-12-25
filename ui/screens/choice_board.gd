@@ -3,6 +3,9 @@ extends QuestionBoard
 ## The player answers a ChoiceQuestion by pressing one of a few sentences.
 
 @export var option_scene: PackedScene
+## Take the place of the empty box beside an answer.
+@export var right_mark: Texture2D
+@export var wrong_mark: Texture2D
 
 @onready var _grid: PhotoGrid = %PhotoGrid
 @onready var _options: GridContainer = %Options
@@ -29,6 +32,7 @@ func _lay_out(photos: Array[Photo]) -> void:
 
 ## What was wrong once stays wrong, so it cannot be chosen again.
 func _choose(option: ChoiceQuestion.Option, button: Button) -> void:
+	button.icon = right_mark if option.is_right else wrong_mark
 	if option.is_right:
 		_accept()
 		return

@@ -7,10 +7,14 @@ signal option_chosen(value: StringName)
 ## How long a menu without a recommended answer waits before Enter can choose one.
 const READING_SECONDS := 0.6
 const PRIMARY_BUTTON := &"PrimaryButton"
+## An answer in a menu without a sentence: the answers are all there is, so they fill the paper.
+const CHOICE_SLIP := &"ChoiceSlip"
+const MOST_SLIPS := 3
 
 @export var button_scene: PackedScene
 
 var _layout: ScreenLayout
+var _has_slips := false
 ## Null in a menu that has to be answered.
 var _way_back: MenuOption
 
@@ -46,6 +50,12 @@ func show_menu(text: String, options: Array[MenuOption]) -> void:
 			_way_back = option
 	_prompt.visible = not text.is_empty()
 	_prompt.text = text
+	_has_slips = text.is_empty() and options.size() <= MOST_SLIPS
+	if _has_slips:
+		for button: Button in _options.get_children():
+			if button.theme_type_variation.is_empty():
+				button.theme_type_variation = CHOICE_SLIP
+				button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_fit_options()
 	if not options.any(func(option: MenuOption) -> bool: return option.is_primary):
 		# Whoever pressed Enter through the dialogue must not choose without having read.
@@ -70,8 +80,11 @@ func _first_choice() -> Button:
 
 
 func _fit_options() -> void:
+	var width := _layout.option_width if _prompt.visible else _layout.bare_option_width
+	if _has_slips:
+		width = _layout.slip_width
+	var fills_the_row := _layout.is_stacked or _has_slips
 	for button: Button in _options.get_children():
-		button.custom_minimum_size.x = (
-				_layout.option_width if _prompt.visible else _layout.bare_option_width)
+		button.custom_minimum_size.x = width
 		button.size_flags_horizontal = (
-				Control.SIZE_EXPAND_FILL if _layout.is_stacked else Control.SIZE_FILL)
+				Control.SIZE_EXPAND_FILL if fills_the_row else Control.SIZE_FILL)

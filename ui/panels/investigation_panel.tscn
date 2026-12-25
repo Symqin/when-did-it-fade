@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://ui/panels/investigation_panel.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://ui/parts/detective_button.tscn" id="2_detective"]
 [ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="3_button"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/mark_photo.svg" id="mark_photo"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/mark_photo_empty.svg" id="mark_photo_empty"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/mark_note.svg" id="mark_note"]
+[ext_resource type="Texture2D" path="res://ui/theme/paper/mark_note_empty.svg" id="mark_note_empty"]
 
 [sub_resource type="ButtonGroup" id="one_detective"]
 
@@ -23,14 +27,19 @@ button_group = SubResource("one_detective")
 detective = &"photographer"
 mood = &"happy"
 short_name = "Photographer"
+empty_mark = ExtResource("mark_photo_empty")
+mark = ExtResource("mark_photo")
 
 [node name="Archivist" parent="Detectives" instance=ExtResource("2_detective")]
 unique_name_in_owner = true
 layout_mode = 2
 button_group = SubResource("one_detective")
+theme_type_variation = &"DetectiveArchivist"
 detective = &"archivist"
 mood = &"tired"
 short_name = "Archivist"
+empty_mark = ExtResource("mark_note_empty")
+mark = ExtResource("mark_note")
 
 [node name="Tip" type="Label" parent="."]
 unique_name_in_owner = true

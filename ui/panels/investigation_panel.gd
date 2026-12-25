@@ -44,8 +44,10 @@ func show_status(status: InvestigationStatus) -> void:
 		button.set_working(button.detective == status.detective)
 		if button.detective == status.hinted_detective:
 			Motion.beckon(button)
-	_photographer.show_task(PHOTOS % [status.photos_taken, status.photos_needed])
-	_archivist.show_task(NOTES % [status.notes_taken, status.notes_needed])
+	_photographer.show_task(status.photos_taken, status.photos_needed,
+			PHOTOS % [status.photos_taken, status.photos_needed])
+	_archivist.show_task(status.notes_taken, status.notes_needed,
+			NOTES % [status.notes_taken, status.notes_needed])
 	_tip.text = status.tip
 	_finish.visible = status.is_complete()
 	_hint.visible = not status.is_complete()
