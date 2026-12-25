@@ -2850,6 +2850,46 @@ tracks/15/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_stop"]
+resource_name = "stop"
+length = 0.72
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Figure/Skeleton/Body:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1728, 0.3744, 0.5616, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -294), Vector2(0, -286), Vector2(0, -296.4), Vector2(0, -293.2), Vector2(0, -294)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Figure/Skeleton/Body/Pelvis/Chest:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.144, 0.36, 0.576, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.045, -0.0203, 0.0045, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Figure/Skeleton/Body/Pelvis/Chest/Neck:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0864, 0.2304, 0.4608, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.018, 0.045, -0.0158, 0]
+}
+
 [resource]
 _data = {
 &"RESET": SubResource("Animation_t0hhs"),
@@ -2864,6 +2904,7 @@ _data = {
 &"pull": SubResource("Animation_pull"),
 &"reach": SubResource("Animation_m5gcn"),
 &"sad": SubResource("Animation_d3ker"),
+&"stop": SubResource("Animation_stop"),
 &"startle": SubResource("Animation_k8ix7"),
 &"talk": SubResource("Animation_t8g7q"),
 &"think": SubResource("Animation_hnm6m"),

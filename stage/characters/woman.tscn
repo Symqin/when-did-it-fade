@@ -187,8 +187,14 @@ animation = &"walk"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_listen"]
 animation = &"listen"
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_stop"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_stop"]
+animation = &"stop"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a8k25"]
-nodes/output/position = Vector2(1600, 0)
+nodes/output/position = Vector2(2120, 0)
 nodes/Posture/node = SubResource("AnimationNodeTransition_m6t7u")
 nodes/Posture/position = Vector2(300, 0)
 nodes/MoodSoft/node = SubResource("AnimationNodeAnimation_hyvst")
@@ -237,7 +243,11 @@ nodes/Talk/node = SubResource("AnimationNodeAdd2_mhlal")
 nodes/Talk/position = Vector2(1340, 0)
 nodes/TalkCycle/node = SubResource("AnimationNodeAnimation_80pwy")
 nodes/TalkCycle/position = Vector2(1080, 580)
-node_connections = [&"output", 0, &"Listen", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodSoft", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodShock", &"Posture", 3, &"MoodThink", &"Posture", 4, &"MoodTired", &"Posture", 5, &"Think", &"Posture", 6, &"Startle", &"Posture", 7, &"Sad", &"Posture", 8, &"Reach", &"Posture", 9, &"Bend", &"Posture", 10, &"Pull", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Idle", 0, &"Walk", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
+nodes/Stop/node = SubResource("AnimationNodeOneShot_stop")
+nodes/Stop/position = Vector2(1860, 0)
+nodes/StopOnce/node = SubResource("AnimationNodeAnimation_stop")
+nodes/StopOnce/position = Vector2(1600, 580)
+node_connections = [&"output", 0, &"Stop", &"Stop", 0, &"Listen", &"Stop", 1, &"StopOnce", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodSoft", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodShock", &"Posture", 3, &"MoodThink", &"Posture", 4, &"MoodTired", &"Posture", 5, &"Think", &"Posture", 6, &"Startle", &"Posture", 7, &"Sad", &"Posture", 8, &"Reach", &"Posture", 9, &"Bend", &"Posture", 10, &"Pull", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Idle", 0, &"Walk", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
 
 [node name="Woman" type="Node2D" unique_id=1138645435 node_paths=PackedStringArray("held_things")]
 use_parent_material = true
@@ -1250,6 +1260,9 @@ parameters/PostureInWalk/blend_amount = 0.0
 parameters/Walk/blend_amount = 0.0
 parameters/WalkSpeed/scale = 1.0
 parameters/Idle/add_amount = 0.0
+parameters/Stop/active = false
+parameters/Stop/internal_active = false
+parameters/Stop/request = 0
 parameters/IdleStart/seek_request = -1.0
 parameters/Listen/add_amount = 0.0
 parameters/Talk/add_amount = 0.0

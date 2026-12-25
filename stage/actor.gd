@@ -87,6 +87,8 @@ var _moving_parts: Array[Node] = []
 
 func _ready() -> void:
 	_course.arrived.connect(arrived.emit)
+	_course.stopping.connect(_tree.set.bind(
+			&"parameters/Stop/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE))
 	_cycle_length = _measure_walk_cycle()
 	_swinging.assign(find_children("*", "SwingingChain"))
 	_moving_parts = find_children("*").filter(

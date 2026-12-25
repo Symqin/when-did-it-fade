@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="backdrop"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="PackedScene" path="res://stage/props/window_rain.tscn" id="window_rain"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -90,3 +91,6 @@ id = &"shadow_waiting_room"
 visible = true
 position = Vector2(340.2, 78.2)
 scale = Vector2(0.95, 0.95)
+
+[node name="WindowRain" parent="." instance=ExtResource("window_rain")]
+layout_mode = 0

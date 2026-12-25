@@ -121,6 +121,7 @@
 	"cloth_sandy": { "file": "res://assets/art/characters/cloth_sandy.webp", "x": 0, "y": 0, "w": 90, "h": 220 },
 	"cloth_skirt": { "file": "res://assets/art/characters/cloth_skirt.webp", "x": 0, "y": 0, "w": 260, "h": 350 },
 	"curtain_shut": { "file": "res://assets/art/props/curtain_shut.webp", "x": 376, "y": 32, "w": 72, "h": 192 },
+	"kitchen_valance": { "file": "res://assets/art/props/kitchen_valance.webp", "x": 375.938, "y": 35.9375, "w": 215.938, "h": 50.9375 },
 	"kite": { "file": "res://assets/art/props/kite.webp", "x": -46, "y": -66, "w": 92, "h": 176 },
 	"kite_body": { "file": "res://assets/art/props/kite_body.webp", "x": -46, "y": -66, "w": 92, "h": 132 },
 	"child": { "file": "res://assets/art/props/child.webp", "x": -6, "y": -4, "w": 162, "h": 280 },

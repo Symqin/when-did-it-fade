@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/drawing_crossed_out.webp" id="floor_drawing"]
 [ext_resource type="Texture2D" path="res://assets/art/props/red_pencil.webp" id="pencil"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="Shader" path="res://stage/props/cloth.gdshader" id="cloth_shader"]
+[ext_resource type="Script" path="res://stage/props/cloth.gd" id="cloth"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -324,6 +326,20 @@ _data = {
 &"roll_in": SubResource("roll_in")
 }
 
+[sub_resource type="ShaderMaterial" id="curtain_shut"]
+resource_local_to_scene = true
+shader = ExtResource("cloth_shader")
+shader_parameter/sway = 0.028
+shader_parameter/billow = 0.0
+shader_parameter/waves = 1.0
+
+[sub_resource type="ShaderMaterial" id="curtain_tied"]
+resource_local_to_scene = true
+shader = ExtResource("cloth_shader")
+shader_parameter/sway = 0.012
+shader_parameter/billow = 0.0
+shader_parameter/waves = 1.0
+
 [node name="PresentRoom" instance=ExtResource("base")]
 script = ExtResource("present")
 light_on_people = SubResource("light_on_people")
@@ -344,20 +360,24 @@ centered = false
 position = Vector2(384, 0)
 
 [node name="Cloth" type="Sprite2D" parent="CurtainShut" index="0"]
+material = SubResource("curtain_shut")
 position = Vector2(-8, 32)
 scale = Vector2(0.31304, 0.3127)
 texture = ExtResource("curtain_shut")
 centered = false
+script = ExtResource("cloth")
 
 [node name="CurtainTied" type="Node2D" parent="." index="3"]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(384, 0)
 
 [node name="Cloth" type="Sprite2D" parent="CurtainTied" index="0"]
+material = SubResource("curtain_tied")
 position = Vector2(-8.166, 31.917)
 scale = Vector2(0.42421, 0.42412)
 texture = ExtResource("curtain_tied")
 centered = false
+script = ExtResource("cloth")
 
 [node name="FloorDrawing" type="Sprite2D" parent="." index="4"]
 unique_name_in_owner = true

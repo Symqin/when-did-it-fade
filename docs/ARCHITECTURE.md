@@ -31,7 +31,7 @@ drawings, sounds and fonts, `tests` the checks.
 | words, tips, questions, answers | `story/data/*.json` |
 | where a room's things and pressable spots are | `stage/rooms/<room>_room.tscn` |
 | how a character looks or moves | `stage/characters/<name>.tscn` |
-| how a suspect looks or enters | `stage/suspects/<name>.tscn` |
+| how a suspect looks | `stage/suspects/<name>.tscn` |
 | the eyes when a feeling has just come up | `peak_eyes` in `*_expressions.tres`, `peaks` in `ui/portraits/*_face.tscn` |
 | how mouths move while talking | `stage/characters/speaking.tres`, pictures in `*_expressions.tres` |
 | the eyes in the middle of a blink | `closed_eyes` in `*_expressions.tres` |
@@ -39,8 +39,10 @@ drawings, sounds and fonts, `tests` the checks.
 | the hands of a suspect | animations `rest` and `talk` of the node Hands in `stage/suspects/*.tscn` |
 | where the detectives stop in a room | PlacesByRoom in `game/steps/chapter_runner.tscn` |
 | the second hand and the dust | SecondHand and Dust in `stage/rooms/*_room.tscn` |
-| how every suspect leaves | `stage/suspects/leaving.tres` |
+| how a suspect comes in and leaves | `stage/suspects/ways/<name>_ways.tres` |
 | the pencil line around things to press | `stage/rooms/pencil_frame.gdshader`, colours in `spot_theme.tres` |
+| rain, curtains, dust | `window_rain.tscn`, `cloth.gdshader`, `floating_bits.gd` in `stage/props` |
+| the weight when somebody stops walking | the animation `stop` of the character |
 | the kite, the pinned drawing | `stage/props/*.tscn` |
 | where people stand at the door, on arrival, for the last photo | `game/places/*.tscn` |
 | the corridor: doors, light and shadows after each chapter | `progress` in `stage/rooms/corridor_room.tscn` |

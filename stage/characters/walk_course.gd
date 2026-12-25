@@ -3,12 +3,16 @@ extends RefCounted
 ## Carries a character along the floor: starting, gliding, stopping and turning around.
 
 signal arrived
+## A walk at full speed is coming to its end: the body sinks into the knees.
+signal stopping
 
 ## Close and slow enough to count as arrived, in room units and room units per second.
 const ARRIVAL_DISTANCE := 2.5
 const ARRIVAL_SPEED := 16.0
 ## The character slows down when the target is nearer than top speed divided by this.
 const BRAKING := 5.0
+## Stopping is felt when the walk has slowed down to this part of full speed.
+const STOPPING_AMOUNT := 0.6
 ## How many times per second a turn would fit, from one side to the other and back.
 const TURN_SPEED := 11.0
 ## The narrowest a figure gets in a turn. Any less looks like a needle.
@@ -24,6 +28,7 @@ var turn := 1.0
 var _top_speed: float
 var _target_x := 0.0
 var _is_under_way := false
+var _is_striding := false
 
 
 func _init(top_speed: float) -> void:
@@ -36,6 +41,7 @@ func place_at(new_x: float, facing: int) -> void:
 	_target_x = new_x
 	velocity = 0.0
 	amount = 0.0
+	_is_striding = false
 
 
 func head_for(new_x: float) -> void:
@@ -60,6 +66,11 @@ func advance(delta: float, facing: int) -> void:
 	x += velocity * delta
 	var walking := clampf(absf(velocity) / _top_speed * 1.5, 0.0, 1.0)
 	amount += (walking - amount) * _part(delta, 11.0)
+	if amount > 0.95:
+		_is_striding = true
+	elif _is_striding and amount < STOPPING_AMOUNT:
+		_is_striding = false
+		stopping.emit()
 	turn = move_toward(turn, float(facing), delta * TURN_SPEED)
 	if _is_under_way and is_near(_target_x):
 		finish()

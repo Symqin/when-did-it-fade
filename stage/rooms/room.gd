@@ -8,26 +8,28 @@ extends Control
 ## The colour of the light in this room, as it falls on the people.
 @export var light_on_people: ShaderMaterial
 
+## The kite, the clock, dust, rain, curtains: everything that stops with time.
+var _moving_parts: Array[Node] = []
+
 ## Suspects stand here.
 @onready var suspect_place: Marker2D = %SuspectPlace
 
 @onready var _kite: Kite = %Kite
 @onready var _child_shadow: ChildShadow = %ChildShadow
 @onready var _spots: Control = %Spots
-@onready var _second_hand: SecondHand = %SecondHand
-@onready var _dust: CPUParticles2D = %Dust
 @onready var _look_player: AnimationPlayer = %LookPlayer
 
 
 func _ready() -> void:
 	_child_shadow.hide()
+	_moving_parts = find_children("*").filter(
+			func(part: Node) -> bool: return part.has_method(&"set_time_rate"))
 
 
 ## 1 is normal speed, 0 stops everything that moves by itself.
 func set_time_rate(rate: float) -> void:
-	_kite.set_time_rate(rate)
-	_second_hand.set_time_rate(rate)
-	_dust.speed_scale = rate
+	for part in _moving_parts:
+		part.call(&"set_time_rate", rate)
 
 
 ## The kite turns pale like the people while time is frozen.

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://stage/suspects/trophy.tscn" id="base"]
 [ext_resource type="Texture2D" path="res://assets/art/props/applause_body.webp" id="body"]
 [ext_resource type="Texture2D" path="res://assets/art/props/applause_head.webp" id="head"]
+[ext_resource type="AnimationLibrary" path="res://stage/suspects/ways/applause_ways.tres" id="ways"]
 
 [sub_resource type="Animation" id="hands_rest"]
 resource_name = "rest"
@@ -152,3 +153,6 @@ texture = ExtResource("head")
 
 [node name="Hands" parent="." index="3"]
 libraries/ = SubResource("hands")
+
+[node name="WayPlayer" parent="." index="4"]
+libraries/ = ExtResource("ways")

@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_kitchen.webp" id="backdrop"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="Shader" path="res://stage/props/cloth.gdshader" id="cloth_shader"]
+[ext_resource type="Script" path="res://stage/props/cloth.gd" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/art/props/kitchen_valance.webp" id="kitchen_valance"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -11,6 +14,13 @@ shader = ExtResource("room_light")
 shader_parameter/light = Color(1, 0.96, 0.86, 1)
 shader_parameter/shade = Color(0.88, 0.8, 0.76, 1)
 shader_parameter/exposure = 1.06
+
+[sub_resource type="ShaderMaterial" id="valance"]
+resource_local_to_scene = true
+shader = ExtResource("cloth_shader")
+shader_parameter/sway = 0.0
+shader_parameter/billow = 0.1
+shader_parameter/waves = 1.5
 
 [node name="KitchenRoom" instance=ExtResource("base")]
 light_on_people = SubResource("light_on_people")
@@ -77,3 +87,12 @@ id = &"shadow_kitchen"
 visible = true
 position = Vector2(335.1, 204.1)
 scale = Vector2(0.76, 0.76)
+
+[node name="Valance" type="Sprite2D" parent="."]
+editor_description = "Lies exactly over the one in the backdrop, and only ever hangs lower."
+material = SubResource("valance")
+position = Vector2(375.938, 35.9375)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("kitchen_valance")
+centered = false
+script = ExtResource("cloth")

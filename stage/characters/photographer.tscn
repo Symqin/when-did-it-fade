@@ -198,8 +198,14 @@ animation = &"wave"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_listen"]
 animation = &"listen"
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_stop"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_stop"]
+animation = &"stop"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jriws"]
-nodes/output/position = Vector2(1860, 0)
+nodes/output/position = Vector2(2120, 0)
 nodes/Posture/node = SubResource("AnimationNodeTransition_4gjf8")
 nodes/Posture/position = Vector2(300, 0)
 nodes/MoodExcited/node = SubResource("AnimationNodeAnimation_hdch3")
@@ -252,7 +258,11 @@ nodes/Talk/node = SubResource("AnimationNodeAdd2_07hjs")
 nodes/Talk/position = Vector2(1600, 0)
 nodes/TalkCycle/node = SubResource("AnimationNodeAnimation_62ps4")
 nodes/TalkCycle/position = Vector2(1340, 580)
-node_connections = [&"output", 0, &"Listen", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodExcited", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodHappy", &"Posture", 3, &"MoodShock", &"Posture", 4, &"MoodSoft", &"Posture", 5, &"MoodThink", &"Posture", 6, &"MoodTired", &"Posture", 7, &"Think", &"Posture", 8, &"Startle", &"Posture", 9, &"Sad", &"Posture", 10, &"Aim", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Wave", 0, &"Walk", &"Wave", 1, &"WaveCycle", &"Idle", 0, &"Wave", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
+nodes/Stop/node = SubResource("AnimationNodeOneShot_stop")
+nodes/Stop/position = Vector2(1860, 0)
+nodes/StopOnce/node = SubResource("AnimationNodeAnimation_stop")
+nodes/StopOnce/position = Vector2(1600, 580)
+node_connections = [&"output", 0, &"Stop", &"Stop", 0, &"Listen", &"Stop", 1, &"StopOnce", &"Listen", 0, &"Talk", &"Listen", 1, &"ListenCycle", &"Posture", 0, &"MoodExcited", &"Posture", 1, &"MoodCry", &"Posture", 2, &"MoodHappy", &"Posture", 3, &"MoodShock", &"Posture", 4, &"MoodSoft", &"Posture", 5, &"MoodThink", &"Posture", 6, &"MoodTired", &"Posture", 7, &"Think", &"Posture", 8, &"Startle", &"Posture", 9, &"Sad", &"Posture", 10, &"Aim", &"PostureInWalk", 0, &"Posture", &"PostureInWalk", 1, &"Upright", &"Walk", 0, &"PostureInWalk", &"Walk", 1, &"WalkSpeed", &"WalkSpeed", 0, &"WalkCycle", &"Wave", 0, &"Walk", &"Wave", 1, &"WaveCycle", &"Idle", 0, &"Wave", &"Idle", 1, &"IdleStart", &"IdleStart", 0, &"IdleCycle", &"Talk", 0, &"Idle", &"Talk", 1, &"TalkCycle"]
 
 [node name="Photographer" type="Node2D" unique_id=1138645435]
 use_parent_material = true
@@ -1388,6 +1398,9 @@ parameters/Walk/blend_amount = 0.0
 parameters/WalkSpeed/scale = 1.0
 parameters/Wave/blend_amount = 0.0
 parameters/Idle/add_amount = 0.0
+parameters/Stop/active = false
+parameters/Stop/internal_active = false
+parameters/Stop/request = 0
 parameters/IdleStart/seek_request = -1.0
 parameters/Listen/add_amount = 0.0
 parameters/Talk/add_amount = 0.0

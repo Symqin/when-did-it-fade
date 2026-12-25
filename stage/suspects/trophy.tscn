@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://stage/look/contact_shadow.tres" id="3_eub7t"]
 [ext_resource type="Texture2D" path="res://assets/art/props/trophy_body.webp" id="4_ej5vq"]
 [ext_resource type="Texture2D" path="res://assets/art/props/trophy_head.webp" id="5_raty6"]
-[ext_resource type="AnimationLibrary" path="res://stage/suspects/leaving.tres" id="leaving"]
+[ext_resource type="AnimationLibrary" path="res://stage/suspects/ways/trophy_ways.tres" id="ways"]
 
 [sub_resource type="Animation" id="Animation_dqr4y"]
 length = 0.001
@@ -140,117 +140,6 @@ tracks/10/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_ngrdp"]
-length = 0.56
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Figure:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.33333334, 1),
-"update": 0,
-"values": [Vector2(46, 0), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Figure:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Figure/Skeleton/Ground/Legs:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [0.043, 0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Figure/Skeleton/Ground/Legs/Waist:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [0.054, 0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Figure/Skeleton/Ground/Legs/Waist/Chest:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [0.043, 0.0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Figure/Skeleton/Ground/Legs/Waist/Chest/Head:rotation")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [0.108, 0.0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Figure/Skeleton/Ground/Legs/Waist/CapeTop:rotation")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [-0.0903, 0.0]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Figure/Skeleton/Ground/Legs/Waist/CapeTop/CapeMiddle:rotation")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [-0.027800000000000002, 0.0]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Figure/Skeleton/Ground/Legs/Waist/CapeTop/CapeMiddle/CapeEnd:rotation")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.56),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [-0.027800000000000002, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_b44sw"]
@@ -428,18 +317,11 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w14vy"]
 _data = {
 &"RESET": SubResource("Animation_dqr4y"),
-&"enter": SubResource("Animation_ngrdp"),
 &"habit": SubResource("Animation_b44sw"),
 &"idle": SubResource("Animation_kymnt"),
 &"loose_parts": SubResource("Animation_jp0yu"),
 &"talk": SubResource("Animation_b4fso")
 }
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k7ws4"]
-animation = &"enter"
-
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_3t6mn"]
-mix_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m2b61"]
 animation = &"habit"
@@ -473,8 +355,6 @@ nodes/Habit/node = SubResource("AnimationNodeAnimation_m2b61")
 nodes/Habit/position = Vector2(440, 200)
 nodes/Talk/node = SubResource("AnimationNodeAnimation_1ke61")
 nodes/Talk/position = Vector2(660, 200)
-nodes/Enter/node = SubResource("AnimationNodeAnimation_k7ws4")
-nodes/Enter/position = Vector2(880, 200)
 nodes/WithLooseParts/node = SubResource("AnimationNodeAdd2_jjt0g")
 nodes/WithLooseParts/position = Vector2(220, 0)
 nodes/WithHabit/node = SubResource("AnimationNodeAdd2_ewjmm")
@@ -483,11 +363,9 @@ nodes/Start/node = SubResource("AnimationNodeTimeSeek_2vin1")
 nodes/Start/position = Vector2(660, 0)
 nodes/Talking/node = SubResource("AnimationNodeAdd2_3k8ow")
 nodes/Talking/position = Vector2(880, 0)
-nodes/Entrance/node = SubResource("AnimationNodeOneShot_3t6mn")
-nodes/Entrance/position = Vector2(1100, 0)
 nodes/Time/node = SubResource("AnimationNodeTimeScale_u1skg")
 nodes/Time/position = Vector2(1320, 0)
-node_connections = [&"output", 0, &"Time", &"WithLooseParts", 0, &"Idle", &"WithLooseParts", 1, &"LooseParts", &"WithHabit", 0, &"WithLooseParts", &"WithHabit", 1, &"Habit", &"Start", 0, &"WithHabit", &"Talking", 0, &"Start", &"Talking", 1, &"Talk", &"Entrance", 0, &"Talking", &"Entrance", 1, &"Enter", &"Time", 0, &"Entrance"]
+node_connections = [&"output", 0, &"Time", &"WithLooseParts", 0, &"Idle", &"WithLooseParts", 1, &"LooseParts", &"WithHabit", 0, &"WithLooseParts", &"WithHabit", 1, &"Habit", &"Start", 0, &"WithHabit", &"Talking", 0, &"Start", &"Talking", 1, &"Talk", &"Time", 0, &"Talking"]
 
 [sub_resource type="Animation" id="hands_rest"]
 resource_name = "rest"
@@ -737,9 +615,6 @@ parameters/WithLooseParts/add_amount = 1.0
 parameters/WithHabit/add_amount = 1.0
 parameters/Start/seek_request = -1.0
 parameters/Talking/add_amount = 0.0
-parameters/Entrance/active = false
-parameters/Entrance/internal_active = false
-parameters/Entrance/request = 0
 parameters/Time/scale = 1.0
 
 [node name="Hands" type="AnimationPlayer" parent="."]
@@ -748,6 +623,6 @@ playback_default_blend_time = 0.35
 libraries/ = SubResource("hands")
 autoplay = &"rest"
 
-[node name="LeavePlayer" type="AnimationPlayer" parent="."]
+[node name="WayPlayer" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true
-libraries/ = ExtResource("leaving")
+libraries/ = ExtResource("ways")
