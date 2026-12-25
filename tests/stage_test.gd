@@ -151,6 +151,10 @@ func _test_mouth_moves_while_speaking() -> void:
 	woman.speak(0.4)
 	await _seconds(0.05)
 	_check(mouth.texture != closed, "the mouth moves while somebody speaks")
+	var brows: Sprite2D = woman.get_node("Figure/Drawing/Mouth/Brows")
+	var brows_before := brows.transform
+	(woman.get_node("%Face") as Face).mouth_opening = 0.6
+	_check(brows.transform == brows_before, "the brows stay while the mouth closes halfway")
 	await _seconds(0.6)
 	_check(mouth.texture == closed, "and rests when the line is said")
 

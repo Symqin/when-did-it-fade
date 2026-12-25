@@ -6,6 +6,8 @@ extends Node
 
 @export var expressions: Expressions
 @export var eyes: Sprite2D
+## Brows and mouth are parts of the same picture; each shows its own region of it.
+@export var brows: Sprite2D
 @export var mouth: Sprite2D
 ## Seconds between two blinks.
 @export_range(0.5, 20.0, 0.1) var shortest_pause := 1.6
@@ -25,7 +27,6 @@ var mouth_opening := 1.0:
 	set(value):
 		mouth_opening = value
 		mouth.scale.y = _mouth_height * value
-		mouth.position.y = _mouth_top + mouth.texture.get_height() * _mouth_height * (1.0 - value) / 2.0
 
 var _time_rate := 1.0
 var _until_blink := randf_range(1.0, 3.0)
@@ -37,7 +38,6 @@ var _last_feeling: StringName
 @onready var _blinking: AnimationPlayer = $Blinking
 @onready var _speaking: AnimationPlayer = $Speaking
 @onready var _mouth_height := mouth.scale.y
-@onready var _mouth_top := mouth.position.y
 
 
 func _process(delta: float) -> void:
@@ -111,6 +111,7 @@ func _show_mouth() -> void:
 	if mood:
 		var mouths := expressions.talking_mouths if is_mouth_talking else expressions.mouths
 		mouth.texture = mouths[mood]
+		brows.texture = mouths[mood]
 
 
 func _blink() -> void:

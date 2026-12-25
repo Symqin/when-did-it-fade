@@ -611,12 +611,25 @@ internal_vertex_count = 150
 [node name="Mouth" type="Node2D" parent="Figure/Drawing" unique_id=448068416]
 use_parent_material = true
 
-[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
+[node name="Brows" type="Sprite2D" parent="Figure/Drawing/Mouth"]
+editor_description = "The upper part of the same picture: it must not move with the mouth."
 use_parent_material = true
 position = Vector2(-40, -40)
 scale = Vector2(0.7432, 0.7436)
 texture = ExtResource("27_f58gm")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 148, 70)
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
+use_parent_material = true
+position = Vector2(-40, 40.3088)
+scale = Vector2(0.7432, 0.7436)
+texture = ExtResource("27_f58gm")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 70, 148, 86)
 
 [node name="Cap" type="Node2D" parent="Figure/Drawing" unique_id=1914443018]
 use_parent_material = true
@@ -1367,11 +1380,12 @@ lower_length = 66.0
 crossing = 1
 roundness = 36.0
 
-[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "mouth")]
+[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "brows", "mouth")]
 unique_name_in_owner = true
 script = ExtResource("32_jwee2")
 expressions = ExtResource("33_bdugv")
 eyes = NodePath("../Figure/Drawing/Head/Eyes/Picture")
+brows = NodePath("../Figure/Drawing/Mouth/Brows")
 mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 
 [node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]

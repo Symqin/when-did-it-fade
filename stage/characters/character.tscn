@@ -110,6 +110,9 @@ use_parent_material = true
 [node name="Mouth" type="Node2D" parent="Figure/Drawing" unique_id=448068416]
 use_parent_material = true
 
+[node name="Brows" type="Sprite2D" parent="Figure/Drawing/Mouth"]
+use_parent_material = true
+
 [node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
 use_parent_material = true
 
@@ -208,10 +211,11 @@ remote_path = NodePath("../../../../../../../Drawing/Mouth")
 
 [node name="Reaches" type="Node" parent="Figure" unique_id=1768470281]
 
-[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "mouth")]
+[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "brows", "mouth")]
 unique_name_in_owner = true
 script = ExtResource("6_l4mvk")
 eyes = NodePath("../Figure/Drawing/Head/Eyes/Picture")
+brows = NodePath("../Figure/Drawing/Mouth/Brows")
 mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 
 [node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]

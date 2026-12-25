@@ -447,12 +447,25 @@ centered = false
 [node name="Mouth" type="Node2D" parent="Figure/Drawing" unique_id=448068416]
 use_parent_material = true
 
-[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
+[node name="Brows" type="Sprite2D" parent="Figure/Drawing/Mouth"]
+editor_description = "The upper part of the same picture: it must not move with the mouth."
 use_parent_material = true
 position = Vector2(-62, -36)
 scale = Vector2(0.7432, 0.7413)
 texture = ExtResource("17_m3tlg")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 148, 70)
+
+[node name="Picture" type="Sprite2D" parent="Figure/Drawing/Mouth" unique_id=317479556]
+use_parent_material = true
+position = Vector2(-62, 44.0604)
+scale = Vector2(0.7432, 0.7413)
+texture = ExtResource("17_m3tlg")
+centered = false
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 70, 148, 73)
 
 [node name="Ponytail" type="Polygon2D" parent="Figure/Drawing" unique_id=807703973]
 use_parent_material = true
@@ -1261,11 +1274,12 @@ upper_length = 36.0
 lower_length = 125.0
 roundness = 24.0
 
-[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "mouth")]
+[node name="Face" type="Node" parent="." unique_id=1887822032 node_paths=PackedStringArray("eyes", "brows", "mouth")]
 unique_name_in_owner = true
 script = ExtResource("28_deiib")
 expressions = ExtResource("29_g36aj")
 eyes = NodePath("../Figure/Drawing/Head/Eyes/Picture")
+brows = NodePath("../Figure/Drawing/Mouth/Brows")
 mouth = NodePath("../Figure/Drawing/Mouth/Picture")
 
 [node name="Blinking" type="AnimationPlayer" parent="Face" unique_id=1598353268]
