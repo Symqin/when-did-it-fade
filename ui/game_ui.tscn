@@ -196,7 +196,7 @@ parts = [NodePath("Padding/MainMenu")]
 
 [node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/MenuSlot/MenuPaper"]
 layout_mode = 2
-theme_type_variation = &"PanelPadding"
+theme_type_variation = &"MenuPadding"
 
 [node name="MainMenu" parent="Screen/Page/WidePage/MenuSlot/MenuPaper/Padding" instance=ExtResource("main_menu")]
 unique_name_in_owner = true
