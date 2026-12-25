@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/manual/take_closeups.gd" id="script"]
+
+[node name="TakeCloseups" type="Node"]
+script = ExtResource("script")
+
+[node name="Viewport" type="SubViewport" parent="."]
+render_target_update_mode = 4

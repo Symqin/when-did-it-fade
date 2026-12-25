@@ -77,8 +77,7 @@
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
 				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
-				{ "who": "photographer", "mood": "happy", "text": "It matters if there were only seventeen!" },
-				{ "who": "archivist", "mood": "think", "text": "The board does not say who came first. It only says \"me\"." }
+				{ "who": "photographer", "mood": "happy", "text": "It matters if there were only seventeen!" }
 			],
 			"choices": [
 				{

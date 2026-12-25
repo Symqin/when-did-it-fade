@@ -85,8 +85,8 @@ func _translate_again() -> void:
 	pass
 
 
-## A detective answers. The Archivist helps only somebody who has been wrong before: the second
-## time with a direction, and from the third time on with the answer.
+## A detective answers. The Archivist helps only when the patience of the question is over: at
+## first with a direction, and from the next time on with the answer.
 ## count: the number that belongs into the reply at its %d, or 0.
 func _reject(reply: String, speaker := DialogueLine.ARCHIVIST, count := 0) -> void:
 	if _is_right:
@@ -96,9 +96,9 @@ func _reject(reply: String, speaker := DialogueLine.ARCHIVIST, count := 0) -> vo
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
 	_wrong_answers += 1
 	var hint := ""
-	if _wrong_answers == 2:
+	if _wrong_answers == _asked.patience() + 1:
 		hint = _asked.nudge
-	elif _wrong_answers > 2:
+	elif _wrong_answers > _asked.patience() + 1:
 		hint = _asked.second_nudge
 	_say_reply = _put_together.bind(reply, speaker, count, hint)
 	_show_reply(_say_reply.call())

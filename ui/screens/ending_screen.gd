@@ -17,6 +17,16 @@ func _ready() -> void:
 	_menu.option_chosen.connect(option_chosen.emit)
 
 
+## The picture is as large as the screen allows beside the form.
+func apply_layout(layout: ScreenLayout) -> void:
+	_pad.custom_minimum_size = layout.last_drawing_size
+	_crossed_out.custom_minimum_size = layout.last_drawing_size
+
+
+func first_focus() -> Control:
+	return _menu.first_choice()
+
+
 ## Without strokes the face is still crossed out.
 func fill(page: EndingPage, strokes: Array[PackedVector2Array]) -> void:
 	_heading.text = page.heading

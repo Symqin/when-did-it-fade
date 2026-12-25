@@ -14,9 +14,9 @@ const PRIMARY := &"MenuEntryPrimary"
 @onready var _note: Label = %Note
 
 
-## The narrow column of a phone held sideways has room for the entries only.
+## On a low screen there is room for the entries only.
 func apply_layout(layout: ScreenLayout) -> void:
-	_prompt.visible = not layout.is_sideways
+	_prompt.visible = not layout.is_low
 
 
 ## note: where the case was left; empty when there is none.

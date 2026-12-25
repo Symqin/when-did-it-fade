@@ -16,6 +16,8 @@ var tip_shadow_missing_later: String
 var tip_frozen: String
 ## From LATER on the player knows what to look for.
 var tip_frozen_later: String
+## The Archivist cannot photograph the child.
+var tip_frozen_needs_photographer: String
 var tip_needs_photographer: String
 ## The photos are complete, the notes are not.
 var tip_notes_missing: String
@@ -41,6 +43,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_shadow_missing_later = tips["shadow_missing_later"]
 	investigation.tip_frozen = tips["frozen"]
 	investigation.tip_frozen_later = tips["frozen_later"]
+	investigation.tip_frozen_needs_photographer = tips["frozen_needs_photographer"]
 	investigation.tip_needs_photographer = tips["needs_photographer"]
 	investigation.tip_notes_missing = tips["notes_missing"]
 	investigation.tip_worth_noting = tips["worth_noting"]

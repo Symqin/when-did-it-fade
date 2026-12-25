@@ -17,7 +17,7 @@ func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 	var status := InvestigationStatus.new()
 	status.detective = detective
 	status.is_alone = is_alone
-	status.photos_needed = _chapter.photo_ids().size()
+	status.photos_needed = wanted_photos().size()
 	status.photos_taken = status.photos_needed - missing_photos().size()
 	status.notes_needed = wanted_notes().size()
 	status.notes_taken = status.notes_needed - missing_notes().size()
@@ -25,12 +25,16 @@ func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 	return status
 
 
+## After "Freeze time" the clock and the child are enough: the rest was photographed before.
+func wanted_photos() -> Array[StringName]:
+	return _chapter.photo_ids(GameState.is_faded)
+
+
 func missing_photos() -> Array[StringName]:
-	return _chapter.photo_ids().filter(
+	return wanted_photos().filter(
 			func(id: StringName) -> bool: return not GameState.has_photo(id))
 
 
-## Only the notes that a question will ask for. Others are kept, but nobody waits for them.
 ## The places of what still has to be photographed or written down, but for this one.
 func unseen_areas(but_for: StringName) -> Array[Rect2]:
 	var missing := missing_photos() + missing_notes()
@@ -41,6 +45,7 @@ func unseen_areas(but_for: StringName) -> Array[Rect2]:
 	return areas
 
 
+## Only the notes that a question will ask for. Others are kept, but nobody waits for them.
 func wanted_notes() -> Array[StringName]:
 	return _chapter.note_ids(GameState.is_faded)
 

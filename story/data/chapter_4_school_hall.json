@@ -68,7 +68,7 @@
 		]
 	},
 	"game": {
-		"tip": "The lamp is on. Press her, so that she holds her smile.",
+		"tip": "The lamp is on. Press and hold her, so that she keeps smiling.",
 		"steps": [
 			{
 				"id": "smile_one",
@@ -79,6 +79,7 @@
 			},
 			{
 				"id": "smile_two",
+				"tip": "They are still clapping. Hold her smile a little longer.",
 				"label": "Smiling tree",
 				"lines": [
 					{ "who": "archivist", "mood": "think", "text": "Longer. They are still clapping." },
@@ -87,6 +88,7 @@
 			},
 			{
 				"id": "smile_three",
+				"tip": "That is long enough. Press her once, so that she can stop.",
 				"label": "Smiling tree",
 				"lines": [
 					{ "who": "photographer", "mood": "shock", "text": "The lamp's off! Where did she go?" }

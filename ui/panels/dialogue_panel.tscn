@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://ui/portraits/portrait.tscn" id="2_portrait"]
 [ext_resource type="PackedScene" path="res://ui/parts/paper_button.tscn" id="4_button"]
 [ext_resource type="Texture2D" path="res://ui/theme/paper/tape.svg" id="5_tape"]
+[ext_resource type="Script" path="res://ui/parts/web_corner.gd" id="web_corner"]
 
 [node name="DialoguePanel" type="BoxContainer"]
 propagate_maximum_size = false
@@ -101,6 +102,11 @@ size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
 text = "Next"
 sound = 3
+
+[node name="WebCorner" type="Control" parent="Buttons"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+script = ExtResource("web_corner")
 
 [node name="TooSoon" type="Timer" parent="."]
 unique_name_in_owner = true

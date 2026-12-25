@@ -18,6 +18,7 @@ var _screens: Array[OverlayScreen] = []
 var _focus_before: Array[Control] = []
 
 @onready var _wall: WallPaper = $Wall
+@onready var _shield: Control = $Shield
 @onready var _photo_board: PhotoBoard = %PhotoBoard
 @onready var _choice_board: ChoiceBoard = %ChoiceBoard
 @onready var _order_board: OrderBoard = %OrderBoard
@@ -58,6 +59,8 @@ func open(screen: OverlayScreen) -> void:
 		_screens.back().hide()
 	else:
 		Motion.fade_in(self, APPEAR_SECONDS)
+		_shield.show()
+		get_tree().create_timer(APPEAR_SECONDS).timeout.connect(_shield.hide)
 	_screens.append(screen)
 	_wall.visible = not screen.shows_the_room
 	screen.show()

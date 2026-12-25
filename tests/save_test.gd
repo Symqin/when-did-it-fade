@@ -12,6 +12,8 @@ func run(check: Check) -> void:
 	_test_photo_is_safe_at_once(check)
 	_test_broken_files(check)
 	_test_unreadable_file_is_kept(check)
+	_test_whole_new_file_is_used(check)
+	_test_failure_is_told(check)
 	_test_slots(check)
 	_test_settings(check)
 	GameState.delete_progress()
@@ -81,6 +83,32 @@ func _test_unreadable_file_is_kept(check: Check) -> void:
 	var unfinished := GameState.folder.path_join(GameState.PROGRESS_FILES[0] + GameState.UNFINISHED)
 	check.is_true(not FileAccess.file_exists(unfinished), "nothing half written is left")
 	DirAccess.remove_absolute(kept)
+
+
+## The app was closed between writing the new file and putting it in the place of the old one.
+func _test_whole_new_file_is_used(check: Check) -> void:
+	GameState.start_new_case()
+	GameState.chapter_index = 3
+	GameState.save_progress()
+	var file := GameState.folder.path_join(GameState.PROGRESS_FILES[0])
+	DirAccess.rename_absolute(file, file + GameState.UNFINISHED)
+	check.is_true(GameState.load_progress(CHAPTER_COUNT), "the new file is read")
+	check.are_equal(GameState.chapter_index, 3, "with all that is in it")
+	GameState.delete_progress()
+	check.is_true(not GameState.load_progress(CHAPTER_COUNT), "a closed case does not come back")
+
+
+func _test_failure_is_told(check: Check) -> void:
+	var told := [0]
+	var count := func() -> void: told[0] += 1
+	GameState.save_failed.connect(count)
+	GameState.start_new_case()
+	GameState.save_progress()
+	check.are_equal(told[0], 0, "saving works")
+	GameState.save_failed.emit()
+	check.are_equal(told[0], 1, "whoever shows the note hears about a failure")
+	GameState.save_failed.disconnect(count)
+	GameState.delete_progress()
 
 
 ## Every slot keeps its own case, and closing one leaves the others alone.

@@ -5,8 +5,9 @@ extends RefCounted
 
 ## In the order in which they are played. Each one says something when it is over, or nothing.
 var steps: Array[Spot] = []
-## What to do, for the panel below the picture.
+## What to do, for the panel below the picture. A step can have a tip of its own.
 var tip: String
+var _step_tips: Array[String] = []
 ## Said in turn when the wrong place was pressed. Empty: only the right one can be pressed.
 var wrong: Array[DialogueLine] = []
 
@@ -17,7 +18,13 @@ static func from_dict(data: Dictionary, plan: RoomPlan) -> ChildGame:
 	game.wrong = DialogueLine.list_from(data.get("wrong", []))
 	for item: Dictionary in data["steps"]:
 		game.steps.append(Spot.from_dict(item, plan))
+		game._step_tips.append(item.get("tip", game.tip))
 	return game
+
+
+## steps_done: how many are over.
+func tip_after(steps_done: int) -> String:
+	return _step_tips[steps_done]
 
 
 func has_step(id: StringName) -> bool:

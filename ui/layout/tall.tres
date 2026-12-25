@@ -9,6 +9,7 @@ script = ExtResource("1_layout")
 page = ExtResource("2_page")
 theme = ExtResource("3_theme")
 is_stacked = true
+last_drawing_size = Vector2(480, 336)
 case_photo_size = Vector2(150, 131)
 words_min_height = 141.0
 portrait_size = Vector2(190, 200)

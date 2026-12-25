@@ -1,0 +1,489 @@
+{
+	"room_childhood": {
+		"backdrop": "res://assets/art/rooms/room_childhood.webp",
+		"closeups": {
+			"friends": "res://assets/art/props/closeup_friends.webp",
+			"shadow_childhood_room": "res://assets/art/props/closeup_captain.webp"
+		},
+		"spots": {
+			"bear": [
+				122.0,
+				228.0,
+				52.0,
+				44.0
+			],
+			"clock1": [
+				156.0,
+				130.0,
+				52.0,
+				44.0
+			],
+			"drawing": [
+				80.0,
+				72.0,
+				54.0,
+				46.0
+			],
+			"friends": [
+				478.0,
+				150.0,
+				80.0,
+				72.0
+			],
+			"marks": [
+				582.0,
+				196.0,
+				52.0,
+				96.0
+			],
+			"peek_ship": [
+				366.0,
+				206.0,
+				96.0,
+				88.0
+			],
+			"peek_sill": [
+				402.0,
+				164.0,
+				72.0,
+				72.0
+			],
+			"peek_wave": [
+				198.0,
+				248.0,
+				78.0,
+				76.0
+			],
+			"shadow_childhood_room": [
+				360.0,
+				205.0,
+				110.0,
+				135.0
+			],
+			"train": [
+				474.0,
+				308.0,
+				138.0,
+				66.0
+			]
+		}
+	},
+	"room_classroom": {
+		"backdrop": "res://assets/art/rooms/room_classroom.webp",
+		"closeups": {
+			"shadow_classroom": "res://assets/art/props/closeup_seventeen.webp",
+			"window2": "res://assets/art/props/closeup_schoolyard.webp"
+		},
+		"spots": {
+			"bag": [
+				556.0,
+				306.0,
+				62.0,
+				76.0
+			],
+			"chart": [
+				210.0,
+				98.0,
+				100.0,
+				84.0
+			],
+			"clock2": [
+				184.0,
+				10.0,
+				52.0,
+				46.0
+			],
+			"desk": [
+				184.0,
+				290.0,
+				62.0,
+				30.0
+			],
+			"hop_one": [
+				346.0,
+				316.0,
+				84.0,
+				56.0
+			],
+			"hop_three": [
+				511.0,
+				322.0,
+				79.0,
+				62.0
+			],
+			"hop_two": [
+				432.0,
+				316.0,
+				79.0,
+				56.0
+			],
+			"rank": [
+				94.0,
+				160.0,
+				68.0,
+				30.0
+			],
+			"shadow_classroom": [
+				500.0,
+				226.0,
+				84.0,
+				142.0
+			],
+			"window2": [
+				482.0,
+				62.0,
+				78.0,
+				160.0
+			]
+		}
+	},
+	"room_corridor": {
+		"backdrop": "res://assets/art/rooms/room_corridor.webp",
+		"closeups": {},
+		"spots": {}
+	},
+	"room_hall": {
+		"backdrop": "res://assets/art/rooms/room_hall.webp",
+		"closeups": {
+			"photo_row": "res://assets/art/props/closeup_stage_smile.webp",
+			"shadow_school_hall": "res://assets/art/props/closeup_backstage.webp",
+			"snapshot": "res://assets/art/props/closeup_secret_smile.webp"
+		},
+		"spots": {
+			"camera_box": [
+				124.0,
+				232.0,
+				52.0,
+				38.0
+			],
+			"cardboard_sun": [
+				188.0,
+				147.0,
+				74.0,
+				121.0
+			],
+			"clock_hall": [
+				340.0,
+				69.0,
+				52.0,
+				46.0
+			],
+			"photo_row": [
+				144.0,
+				8.0,
+				254.0,
+				36.0
+			],
+			"programme": [
+				584.0,
+				102.0,
+				52.0,
+				66.0
+			],
+			"shadow_school_hall": [
+				6.0,
+				242.0,
+				86.0,
+				138.0
+			],
+			"smile_one": [
+				148.0,
+				138.0,
+				80.0,
+				132.0
+			],
+			"smile_three": [
+				148.0,
+				138.0,
+				80.0,
+				132.0
+			],
+			"smile_two": [
+				148.0,
+				138.0,
+				80.0,
+				132.0
+			],
+			"snapshot": [
+				10.0,
+				140.0,
+				52.0,
+				52.0
+			]
+		}
+	},
+	"room_kitchen": {
+		"backdrop": "res://assets/art/rooms/room_kitchen.webp",
+		"closeups": {
+			"shadow_kitchen": "res://assets/art/props/closeup_shoes.webp"
+		},
+		"spots": {
+			"chair": [
+				160.0,
+				234.0,
+				52.0,
+				114.0
+			],
+			"clock_kitchen": [
+				316.0,
+				186.0,
+				52.0,
+				36.0
+			],
+			"fridge_note": [
+				234.0,
+				196.0,
+				52.0,
+				42.0
+			],
+			"jump_to_chair": [
+				146.0,
+				234.0,
+				76.0,
+				78.0
+			],
+			"jump_to_fridge": [
+				212.0,
+				66.0,
+				78.0,
+				62.0
+			],
+			"jump_to_stove": [
+				290.0,
+				178.0,
+				88.0,
+				62.0
+			],
+			"shadow_kitchen": [
+				140.0,
+				146.0,
+				88.0,
+				150.0
+			],
+			"shoes_on_cupboard": [
+				76.0,
+				64.0,
+				82.0,
+				36.0
+			],
+			"wet_window": [
+				400.0,
+				60.0,
+				158.0,
+				160.0
+			]
+		}
+	},
+	"room_office": {
+		"backdrop": "res://assets/art/rooms/room_office.webp",
+		"closeups": {
+			"shadow_office": "res://assets/art/props/closeup_skipping.webp",
+			"win": "res://assets/art/props/closeup_pavement.webp"
+		},
+		"spots": {
+			"bin": [
+				384.0,
+				296.0,
+				54.0,
+				96.0
+			],
+			"cal": [
+				74.0,
+				76.0,
+				78.0,
+				70.0
+			],
+			"clock3": [
+				320.0,
+				68.0,
+				52.0,
+				46.0
+			],
+			"file_floor": [
+				338.0,
+				310.0,
+				134.0,
+				74.0
+			],
+			"file_paper": [
+				54.0,
+				210.0,
+				78.0,
+				84.0
+			],
+			"file_screen": [
+				138.0,
+				202.0,
+				96.0,
+				74.0
+			],
+			"shadow_office": [
+				388.0,
+				230.0,
+				86.0,
+				134.0
+			],
+			"target": [
+				176.0,
+				86.0,
+				114.0,
+				50.0
+			],
+			"win": [
+				482.0,
+				62.0,
+				78.0,
+				160.0
+			]
+		}
+	},
+	"room_present": {
+		"backdrop": "res://assets/art/rooms/room_present.webp",
+		"closeups": {
+			"shadow_present_room": "res://assets/art/props/closeup_wardrobe.webp"
+		},
+		"spots": {
+			"bed": [
+				28.0,
+				312.0,
+				228.0,
+				58.0
+			],
+			"box": [
+				500.0,
+				284.0,
+				92.0,
+				88.0
+			],
+			"camera_left": [
+				106.0,
+				296.0,
+				58.0,
+				48.0
+			],
+			"curtain": [
+				384.0,
+				40.0,
+				58.0,
+				176.0
+			],
+			"floor_drawing": [
+				262.0,
+				352.0,
+				98.0,
+				40.0
+			],
+			"marks4": [
+				582.0,
+				130.0,
+				52.0,
+				150.0
+			],
+			"notes": [
+				296.0,
+				348.0,
+				78.0,
+				50.0
+			],
+			"pencil": [
+				400.0,
+				354.0,
+				52.0,
+				30.0
+			],
+			"shadow_present_room": [
+				303.0,
+				88.0,
+				81.0,
+				214.0
+			],
+			"us": [
+				284.0,
+				178.0,
+				92.0,
+				208.0
+			],
+			"wallb": [
+				63.0,
+				50.0,
+				235.0,
+				154.0
+			],
+			"wardrobe": [
+				303.0,
+				88.0,
+				81.0,
+				214.0
+			]
+		}
+	},
+	"room_station": {
+		"backdrop": "res://assets/art/rooms/room_station.webp",
+		"closeups": {
+			"far_friend": "res://assets/art/props/closeup_far_friend.webp",
+			"shadow_waiting_room": "res://assets/art/props/closeup_waiting.webp"
+		},
+		"spots": {
+			"bench": [
+				96.0,
+				230.0,
+				228.0,
+				116.0
+			],
+			"clock_station": [
+				318.0,
+				56.0,
+				52.0,
+				46.0
+			],
+			"far_friend": [
+				482.0,
+				100.0,
+				78.0,
+				121.0
+			],
+			"message_one": [
+				108.0,
+				204.0,
+				86.0,
+				136.0
+			],
+			"message_three": [
+				108.0,
+				204.0,
+				86.0,
+				136.0
+			],
+			"message_two": [
+				108.0,
+				204.0,
+				86.0,
+				136.0
+			],
+			"phone": [
+				146.0,
+				276.0,
+				52.0,
+				30.0
+			],
+			"shadow_waiting_room": [
+				108.0,
+				204.0,
+				86.0,
+				136.0
+			],
+			"suitcase": [
+				328.0,
+				274.0,
+				70.0,
+				78.0
+			],
+			"tickets": [
+				250.0,
+				274.0,
+				52.0,
+				30.0
+			]
+		}
+	}
+}

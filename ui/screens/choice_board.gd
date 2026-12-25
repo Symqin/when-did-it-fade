@@ -37,6 +37,8 @@ func _translate_again() -> void:
 
 ## What was wrong once stays wrong, so it cannot be chosen again.
 func _choose(option: ChoiceQuestion.Option, button: Button) -> void:
+	if _is_right:
+		return
 	button.icon = right_mark if option.is_right else wrong_mark
 	if option.is_right:
 		_accept()

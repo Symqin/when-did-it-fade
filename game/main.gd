@@ -16,6 +16,7 @@ func _ready() -> void:
 	_stage.footstep.connect(Sound.play_footstep)
 	_stage.room_shown.connect(Sound.enter_room)
 	_ui.settings_changed.connect(_apply_settings)
+	GameState.save_failed.connect(($SaveNote as PaperNote).show_note)
 	_apply_settings(GameState.settings)
 	_settings_opener.begin(_ui)
 	_settings_opener.title_requested.connect(_start_again)

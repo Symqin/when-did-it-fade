@@ -63,7 +63,7 @@
 		"label": "Girl with a phone",
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "reaction": "hello", "text": "There you are! Were you waiting for the train too?" },
-			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the trains." },
+			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the board." },
 			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side of the bench." }
 		]
 	},
@@ -88,7 +88,7 @@
 				"id": "message_three",
 				"label": "Girl with a phone",
 				"lines": [
-					{ "who": "photographer", "mood": "soft", "text": "She used to write long answers. Now it is only one word." }
+					{ "who": "photographer", "mood": "soft", "text": "She used to write long answers. Now it's only one word." }
 				]
 			}
 		]
@@ -166,7 +166,7 @@
 				{ "note": "phone", "is_right": true },
 				{
 					"note": "suitcase",
-					"reply": { "who": "photographer", "mood": "think", "text": "That is about her suitcase. We need a note about her friend." }
+					"reply": { "who": "photographer", "mood": "think", "text": "That's about her suitcase. We need a note about her friend." }
 				},
 				{
 					"note": "bench",

@@ -9,6 +9,9 @@ extends Button
 ## two AnimationPlayers.
 ## It is a tool script only to show the id in the editor and to warn when there is none.
 
+## It was pressed, and held for as long as it asks for.
+signal chosen
+
 ## Fingers need this many units of the interface, however small the thing in the picture is.
 const TOUCH_SIZE := 77.0
 const _DONE := &"SpotDone"
@@ -26,12 +29,17 @@ const _FRAME_DONE := &"SpotFrameDone"
 ## What a photo of it shows, when that is more than this part of the room.
 @export var closeup: Texture2D
 
+## Has to be held down this long. Letting go early does nothing.
+@export_range(0.0, 5.0, 0.1, "suffix:s") var hold_seconds := 0.0
+
 var _is_done := false
+var _holding: Tween
 
 @onready var _frame: Panel = %Frame
 @onready var _done_mark: Node2D = %DoneMark
 @onready var _id_label: Label = %IdLabel
 @onready var _mark_player: AnimationPlayer = %MarkPlayer
+@onready var _held: ProgressBar = %Held
 @onready var _hint_player: AnimationPlayer = %HintPlayer
 
 
@@ -43,7 +51,26 @@ func _ready() -> void:
 	_frame.modulate.a = 0.0
 	mouse_entered.connect(_mark_player.play.bind(&"mark"))
 	mouse_exited.connect(_mark_player.play_backwards.bind(&"mark"))
+	if hold_seconds > 0.0:
+		button_down.connect(_start_holding)
+		button_up.connect(_let_go)
+	else:
+		pressed.connect(chosen.emit)
 	hide()
+
+
+func _start_holding() -> void:
+	_held.value = 0.0
+	_held.show()
+	_holding = create_tween()
+	_holding.tween_property(_held, "value", 1.0, hold_seconds)
+	_holding.tween_callback(_held.hide)
+	_holding.tween_callback(chosen.emit)
+
+
+func _let_go() -> void:
+	_holding.kill()
+	_held.hide()
 
 
 ## A small thing can also be pressed a little beside it, unless another one is nearer.
@@ -85,6 +112,8 @@ func offer(label: String, is_done: bool) -> void:
 
 
 func withdraw() -> void:
+	if _holding:
+		_let_go()
 	_hint_player.play(&"RESET")
 	hide()
 

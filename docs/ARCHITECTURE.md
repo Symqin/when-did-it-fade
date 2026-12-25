@@ -65,6 +65,7 @@ drawings, sounds and fonts, `tests` the checks.
 | the melodies, their order and the rest between them | `audio/music.tscn` |
 | what is heard in a room | `audio/ambience.tscn` |
 | colours, fonts, buttons | `ui/theme/` |
+| the four page layouts and their sizes | `ui/layout/*.tres`, chosen by `screen_layout.gd` |
 | a panel or a screen | `ui/panels/`, `ui/screens/` |
 | the order of events | `game/director.gd`, then the step it runs |
 
@@ -72,7 +73,10 @@ In the interface an ink outline means "this can be pressed"; paper that is only 
 shadow and no outline. The yellow button is the one that goes on.
 
 Rooms, close-ups, suspects and cutscenes are loaded when they are needed, by the path of their file, so
-a phone never holds all of them at once.
+a phone never holds all of them at once. The room behind the markers in `game/places/` and `game/steps/`
+(`RoomGuide`) is loaded in the editor only. Where the spots of all rooms are is also in
+`stage/rooms/room_plans.json`, because opening every room at the start takes seconds. Nobody edits that
+file: it is written by itself whenever the game or the tests run from the editor. Commit it with the room.
 
 Positions on the stage are in room units: a room is 640 x 400 and people stand at y 386.
 Numbers you can tune are in the Inspector; hold the mouse over a name to read what it does.
@@ -83,10 +87,15 @@ Numbers you can tune are in the Inspector; hold the mouse over a name to read wh
 the Animation panel at the bottom, and drag the keys. Press the play button there to look.
 
 **Move a thing that can be pressed.** Open the room scene, select the spot and drag or stretch
-it. The photo of it follows. Its `id` must be the one in the story file.
+it. The photo of it follows. Its `id` must be the one in the story file. With `hold_seconds` it has to be
+held down.
+
+**Change the child or the friends outside.** Then take their photos again with
+`tests/manual/take_closeups.tscn`; the script says how.
 
 **Add a room.** Right-click the base room scene in `stage/rooms/`, choose *New Inherited Scene*,
-set the backdrop and place the spots. Then add the chapter, see the README.
+set the backdrop and place the spots. Add the scene to `SCENES` in `stage/rooms/room_plan.gd`. Then add
+the chapter, see the README.
 
 **Add a character.** Duplicate the character scene that is most like the new one and swap the
 pictures. The root must stay an `Actor` with its origin on the floor between the feet. Add the

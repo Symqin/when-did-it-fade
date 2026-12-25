@@ -30,6 +30,7 @@ static func load_all() -> StoryLibrary:
 	var story := StoryLibrary.new()
 	for file_name in CHAPTER_FILES:
 		story.chapters.append(Chapter.from_dict(_read(file_name)))
+	story._write_notes_into_questions()
 	story.title = TitleText.from_dict(_read("title.json"))
 	story.investigation = InvestigationText.from_dict(_read("investigation.json"))
 	story.corridors = CorridorsText.from_dict(_read("corridors.json"))
@@ -39,7 +40,8 @@ static func load_all() -> StoryLibrary:
 	story.file_ending = FileEndingText.from_dict(_read("ending_file_an_hour.json"))
 	story.close_ending = CloseEndingText.from_dict(_read("ending_close_the_case.json"))
 	story.animation_viewer = AnimationViewerText.from_dict(_read("animation_viewer.json"))
-	if OS.is_debug_build():
+	if OS.has_feature("editor"):
+		RoomPlan.refresh_file()
 		for problem in StoryValidator.find_problems(story):
 			push_error("Story: " + problem)
 	return story
@@ -48,7 +50,7 @@ static func load_all() -> StoryLibrary:
 ## The photo with this id, or null when no chapter asks for it.
 func find_photo(photo_id: StringName) -> Photo:
 	if photo_id == last_photo.take_photo.spot.id:
-		return Photo.of_the_last(last_photo.room)
+		return Photo.of_the_last(last_photo)
 	for chapter in chapters:
 		if chapter.shadow.id == photo_id:
 			return Photo.of_shadow(chapter)
@@ -109,6 +111,15 @@ func hours_on(photo_ids: Array[StringName]) -> Array[String]:
 
 func last_chapter() -> Chapter:
 	return chapters.back()
+
+
+## A question may ask for what was noted in its own room or in one before it.
+func _write_notes_into_questions() -> void:
+	var spots: Array[Spot] = []
+	for chapter in chapters:
+		spots.append_array(chapter.spots)
+		for asked in chapter.choice_questions():
+			asked.fill_in_notes(spots)
 
 
 static func _read(file_name: String) -> Dictionary:

@@ -204,8 +204,9 @@ func _choose_option(question: ChoiceQuestion) -> void:
 
 
 func _press(text: String) -> void:
-	var is_there := func() -> bool: return _robot.find_button(text) != null
-	if await _wait_until(is_there, "button '%s'" % text):
+	if await _wait_until(func() -> bool: return _robot.find_button(text) != null, text):
+		# A menu without a recommended answer listens only after a moment.
+		await _pause(2.0 * MenuPanel.READING_SECONDS / SPEED)
 		_robot.press(_robot.find_button(text))
 		await _pause(0.1)
 
@@ -225,9 +226,8 @@ func _wait_until(is_true: Callable, description: String) -> bool:
 			_finish()
 			await get_tree().create_timer(INF).timeout
 			return false
-		var next := _robot.find_button(NEXT)
-		if next != null:
-			_robot.press(next)
+		if _robot.find_button(NEXT) != null:
+			_robot.press(_robot.find_button(NEXT))
 		await _pause(POLL_SECONDS)
 	return true
 

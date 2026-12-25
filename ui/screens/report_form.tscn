@@ -10,46 +10,47 @@ script = ExtResource("1_script")
 stamp_scene = ExtResource("3_button")
 crossed_hour_scene = ExtResource("4_crossed")
 
-[node name="Scroll" type="ScrollContainer" parent="."]
+[node name="Margins" type="MarginContainer" parent="."]
 layout_mode = 2
+theme_type_variation = &"SheetMargins"
+
+[node name="Rows" type="VBoxContainer" parent="Margins"]
+layout_mode = 2
+theme_type_variation = &"ScreenParts"
+
+[node name="Scroll" type="ScrollContainer" parent="Margins/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="Margins" type="MarginContainer" parent="Scroll"]
+[node name="Sheet" type="PanelContainer" parent="Margins/Rows/Scroll"]
 layout_mode = 2
-theme_type_variation = &"SheetMargins"
 size_flags_horizontal = 3
 size_flags_vertical = 6
-
-[node name="Rows" type="VBoxContainer" parent="Scroll/Margins"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Sheet" type="PanelContainer" parent="Scroll/Margins/Rows"]
-layout_mode = 2
 theme_type_variation = &"PaperPanel"
 
-[node name="Padding" type="MarginContainer" parent="Scroll/Margins/Rows/Sheet"]
+[node name="Padding" type="MarginContainer" parent="Margins/Rows/Scroll/Sheet"]
 layout_mode = 2
 theme_type_variation = &"ScreenPadding"
 
-[node name="Lines" type="VBoxContainer" parent="Scroll/Margins/Rows/Sheet/Padding"]
+[node name="Lines" type="VBoxContainer" parent="Margins/Rows/Scroll/Sheet/Padding"]
 layout_mode = 2
 theme_type_variation = &"SheetLines"
 
-[node name="Heading" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+[node name="Heading" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines"]
 layout_mode = 2
 theme_type_variation = &"SheetHeading"
 text = "Report"
 
-[node name="Fields" type="GridContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+[node name="Fields" type="GridContainer" parent="Margins/Rows/Scroll/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 
-[node name="MissingField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="MissingField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -57,7 +58,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "Missing"
 
-[node name="MissingValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="MissingValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -65,7 +66,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Not stated"
 
-[node name="LastSeenField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="LastSeenField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -73,7 +74,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "Last seen by"
 
-[node name="LastSeenValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="LastSeenValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -81,7 +82,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "See the last photo"
 
-[node name="CarefulField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="CarefulField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -89,7 +90,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Careful"
 
-[node name="CarefulValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="CarefulValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -97,7 +98,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Kind"
 
-[node name="ComparerField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="ComparerField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -105,7 +106,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Comparer"
 
-[node name="ComparerValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="ComparerValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -113,7 +114,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Not guilty"
 
-[node name="ApplauseField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="ApplauseField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -121,7 +122,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Applause"
 
-[node name="ApplauseValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="ApplauseValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -129,7 +130,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Not guilty"
 
-[node name="LaterField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="LaterField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -137,7 +138,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Later"
 
-[node name="LaterValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="LaterValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -145,7 +146,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Meant every word"
 
-[node name="RealistField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="RealistField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -153,7 +154,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Realist"
 
-[node name="RealistValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="RealistValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -161,7 +162,7 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Weather"
 
-[node name="SuccessField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="SuccessField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
@@ -169,7 +170,7 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "The Success"
 
-[node name="SuccessValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="SuccessValue" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -177,18 +178,18 @@ theme_type_variation = &"ReportValue"
 vertical_alignment = 1
 text = "Not guilty"
 
-[node name="Instruction" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+[node name="Instruction" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Choose an hour."
 
-[node name="TimeRow" type="BoxContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines"]
+[node name="TimeRow" type="BoxContainer" parent="Margins/Rows/Scroll/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 14
 
-[node name="TimeField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/TimeRow"]
+[node name="TimeField" type="Label" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/TimeRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
@@ -197,34 +198,34 @@ theme_type_variation = &"ReportField"
 vertical_alignment = 1
 text = "Last seen at"
 
-[node name="TimeValue" type="PanelContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/TimeRow"]
+[node name="TimeValue" type="PanelContainer" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/TimeRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportCell"
 
-[node name="Hours" type="HFlowContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/TimeRow/TimeValue"]
+[node name="Hours" type="HFlowContainer" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/TimeRow/TimeValue"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
 
-[node name="LeaveEmpty" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/TimeRow/TimeValue/Hours" instance=ExtResource("3_button")]
+[node name="LeaveEmpty" parent="Margins/Rows/Scroll/Sheet/Padding/Lines/TimeRow/TimeValue/Hours" instance=ExtResource("3_button")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StampButton"
 text = "Leave it empty"
 
-[node name="Below" type="HBoxContainer" parent="Scroll/Margins/Rows"]
+[node name="Below" type="HBoxContainer" parent="Margins/Rows"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Freeze" parent="Scroll/Margins/Rows/Below" instance=ExtResource("3_button")]
+[node name="Freeze" parent="Margins/Rows/Below" instance=ExtResource("3_button")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 text = "Freeze time"
 
-[node name="FreezeNote" type="Label" parent="Scroll/Margins/Rows/Below"]
+[node name="FreezeNote" type="Label" parent="Margins/Rows/Below"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4

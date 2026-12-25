@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="When Did It Fade"
-config/version="0.9.4"
+config/version="0.9.5"
 config/icon="res://assets/art/icon/icon.webp"
 config/description="Two detectives. One missing person nobody will name. Find the hour."
 run/main_scene="res://game/main.tscn"
@@ -59,6 +59,7 @@ locale/translations=PackedStringArray("res://story/translations/dialogue.id.po")
 
 [rendering]
 
+environment/defaults/default_clear_color=Color(0.64, 0.78, 0.81, 1)
 textures/canvas_textures/default_texture_filter=2
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

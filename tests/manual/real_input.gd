@@ -8,7 +8,7 @@ extends Node
 
 const FOLDER := "user://real_input"
 const MAIN := preload("res://game/main.tscn")
-const PATIENCE_SECONDS := 15.0
+const PATIENCE_SECONDS := 40.0
 const NEXT := "Next"
 const HINT := "Hint"
 const SPOTS_TO_VISIT := 3

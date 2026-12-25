@@ -111,7 +111,8 @@ func take_photo(is_frozen := false, taker := Actor.PHOTOGRAPHER) -> void:
 		await get_tree().create_timer(aim_seconds).timeout
 		_lower_camera()
 	Sound.play(Sound.Effect.SHUTTER)
-	_stage.flash()
+	if not Motion.is_reduced:
+		_stage.flash()
 	await get_tree().create_timer(after_flash_seconds).timeout
 
 

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/parts/paper_note.gd" id="script"]
+
+[node name="SaveNote" type="PanelContainer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 16.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"PaperPanel"
+script = ExtResource("script")
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PanelPadding"
+
+[node name="Text" type="Label" parent="Padding"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "This case could not be saved. Is there still room on the device?"
+horizontal_alignment = 1
+autowrap_mode = 3

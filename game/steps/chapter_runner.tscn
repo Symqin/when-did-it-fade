@@ -6,12 +6,6 @@
 [ext_resource type="PackedScene" path="res://game/places/first_places.tscn" id="first_places_tscn"]
 [ext_resource type="Script" path="res://game/places/standing_places.gd" id="standing_places_gd"]
 [ext_resource type="Script" path="res://game/places/standing_place.gd" id="standing_place_gd"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_kitchen.webp" id="room_kitchen"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_classroom.webp" id="room_classroom"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_hall.webp" id="room_hall"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="room_station"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_office.webp" id="room_office"]
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present"]
 
 [node name="ChapterRunner" type="Node"]
 script = ExtResource("chapter_runner_gd")
@@ -31,7 +25,7 @@ editor_description = "Where the detectives stop in a room when the usual places 
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomKitchen" index="0"]
-texture = ExtResource("room_kitchen")
+room = "res://assets/art/rooms/room_kitchen.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomKitchen" index="1"]
 position = Vector2(498, 386)
@@ -43,7 +37,7 @@ position = Vector2(412, 386)
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomClassroom" index="0"]
-texture = ExtResource("room_classroom")
+room = "res://assets/art/rooms/room_classroom.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomClassroom" index="1"]
 position = Vector2(382, 386)
@@ -55,7 +49,7 @@ position = Vector2(288, 386)
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomHall" index="0"]
-texture = ExtResource("room_hall")
+room = "res://assets/art/rooms/room_hall.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomHall" index="1"]
 position = Vector2(402, 386)
@@ -67,7 +61,7 @@ position = Vector2(304, 386)
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomStation" index="0"]
-texture = ExtResource("room_station")
+room = "res://assets/art/rooms/room_station.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomStation" index="1"]
 position = Vector2(446, 386)
@@ -79,7 +73,7 @@ position = Vector2(222, 386)
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomOffice" index="0"]
-texture = ExtResource("room_office")
+room = "res://assets/art/rooms/room_office.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomOffice" index="1"]
 position = Vector2(338, 386)
@@ -91,7 +85,7 @@ position = Vector2(212, 386)
 visible = false
 
 [node name="RoomGuide" parent="PlacesByRoom/RoomPresent" index="0"]
-texture = ExtResource("room_present")
+room = "res://assets/art/rooms/room_present.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomPresent" index="1"]
 position = Vector2(478, 386)

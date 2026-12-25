@@ -25,7 +25,7 @@ Sounds and fonts: [CREDITS.md](CREDITS.md).
   import has finished.
 - **Run:** press F5, or `godot --path .`
 - **Test:** `godot --headless --path . res://tests/run_tests.tscn`
-  runs everything in about 15 seconds. The exit code is 0 when all is well and 1 when something
+  runs everything in less than a minute. The exit code is 0 when all is well and 1 when something
   failed. Add names to run only some: `-- save story`. A new file `tests/<name>_test.gd` with a
   function `run(check)` is found by itself. On a fresh copy run
   `godot --headless --path . --import` first.
@@ -54,11 +54,12 @@ Tips and prompts are there as well. Words on fixed buttons, such as "Next", are 
 `stage/rooms/` and give the spots there the same ids. Add the file name to `CHAPTER_FILES` in
 `story/story_library.gd`; the last chapter in that list is where the story ends. Add a mood for the
 music to the list of the `Music` node in `audio/music.tscn`, the clock's hour to `report.json`,
-and the way to the next room to `corridors.json`.
+and the way to the next room to `corridors.json`. When the detectives would cover something,
+give the room its own places under `PlacesByRoom` in `game/steps/chapter_runner.tscn`.
 
 **A question.** `"kind"` in the chapter file says how it is answered: `photos` (the usual one,
 it can be left out), `choice` (one of a few sentences) or `order` (put things in order).
-In a `choice`, `{ "note": "bear" }` offers what the Archivist wrote about that spot. A new kind
+In a `choice`, `{ "note": "bear" }` offers what the Archivist wrote about that spot, also in an earlier room. A new kind
 needs a class that extends `Question` in `story/` and a board that inherits
 `ui/screens/question_board.tscn`; `GameUi` picks the board.
 

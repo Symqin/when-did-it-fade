@@ -6,6 +6,8 @@ const ROOM_SECONDS := 0.5
 
 @export var picture_slot: PictureSlot
 @export var heading_slot: Control
+## A phone held sideways has no line to spare. The card before each room says where we are.
+@export var has_heading := true
 @export var buttons_slot: Control
 ## For dialogue and menus.
 @export var panel_slot: Control
@@ -24,8 +26,8 @@ var _tween: Tween
 ## Without the strip, as on the title screen, the picture takes the whole height, and the
 ## heading makes way for the title that is painted in the picture.
 func set_strip_room(is_needed: bool, is_soft := true) -> void:
-	if not is_needed or not is_soft:
-		heading_slot.visible = is_needed
+	if not has_heading or not is_needed or not is_soft:
+		heading_slot.visible = has_heading and is_needed
 	elif not heading_slot.visible:
 		Motion.fade_in(heading_slot, ROOM_SECONDS)
 	if not strip_room:

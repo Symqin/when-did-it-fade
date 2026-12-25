@@ -22,6 +22,8 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with(SHOTS_ARGUMENT):
 			_shots_folder = argument.trim_prefix(SHOTS_ARGUMENT)
+		elif argument.begins_with("--language="):
+			TranslationServer.set_locale(argument.trim_prefix("--language="))
 	_ui.detective_selected.connect(func(id: StringName) -> void: print("detective: ", id))
 	_ui.freeze_toggled.connect(func(is_on: bool) -> void: print("freeze: ", is_on))
 	_walk_through()
@@ -48,7 +50,7 @@ func _show_menus() -> void:
 			"Ending: Close the case. Thank you for playing.", _options(["Play again"], 0)))
 	await _step(_ui.choose.bind(
 			"Ending: Freeze time. The case starts over, with a little less colour.",
-			_options(["Investigate again", "Go back to the report"], 0)))
+			_options(["Investigate again", "Back to the report"], 0)))
 	_ui.show_prompt("The drawing is on the floor. The face is still crossed out.")
 	await _pause("prompt")
 
@@ -122,13 +124,19 @@ func _show_endings(chapters: Array[Chapter]) -> void:
 	_ui.set_heading(chapters[-1].title)
 	_ui.set_freeze_visible(false)
 	await _step(_ui.show_photo.bind(
-			"The last photo", Photo.of_the_last(chapters[-1].room), "Put it down"))
+			"The last photo", StoryLibrary.load_all().find_photo(&"us"), "Put it down"))
 	var ruled_out: Array[String] = []
 	await _step(_ui.ask_report.bind(HOURS, ruled_out))
 	ruled_out = ["3:00", "6:46"]
 	await _step(_ui.ask_report.bind(HOURS, ruled_out))
 	await _step(_ui.draw_face)
 	await _step(_ui.write_message.bind(StoryLibrary.load_all().close_ending.phone))
+	await _step(_ui.show_ending.bind(StoryLibrary.load_all().freeze_ending.page, [] as Array[PackedVector2Array]))
+	var smile: Array[PackedVector2Array] = [SketchPad.LEFT_EYE, SketchPad.RIGHT_EYE, SketchPad.MOUTH]
+	var ending := _ui.find_child("EndingScreen", true, false) as EndingScreen
+	_ui.show_ending(StoryLibrary.load_all().close_ending.page, smile)
+	(ending.find_child("AnimationPlayer", true, false) as AnimationPlayer).advance(4.0)
+	await _pause("case_closed")
 
 
 ## Presses the first photo and one right photo, and gives that answer.
@@ -164,6 +172,7 @@ func _finish_open_screen() -> void:
 	(_ui.find_child("PhotoScreen", true, false) as PhotoScreen).closed.emit()
 	(_ui.find_child("ReportForm", true, false) as ReportForm).answered.emit(&"blank")
 	(_ui.find_child("SketchScreen", true, false) as SketchScreen).pinned.emit()
+	(_ui.find_child("EndingScreen", true, false) as EndingScreen).option_chosen.emit(&"")
 
 
 func _pause(shot_name: String) -> void:

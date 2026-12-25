@@ -7,7 +7,7 @@ const _MENU_FILES: Array[String] = ["title.json", "animation_viewer.json"]
 ## Scenes with texts of the case that are written nowhere else.
 const _SCENES: Array[String] = [
 	"res://ui/screens/report_form.tscn", "res://ui/screens/photo_screen.tscn",
-	"res://ui/screens/sketch_screen.tscn"]
+	"res://ui/screens/sketch_screen.tscn", "res://ui/parts/save_note.tscn"]
 ## Entries of the story files with ids, names and titles.
 const _NOT_READ: Array[String] = [
 	"title", "heading", "name", "id", "value", "room", "mood", "who", "kind", "note", "cutscene",

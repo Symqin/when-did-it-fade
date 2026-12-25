@@ -9,12 +9,15 @@ extends Resource
 ## All measures are in units, see ContentScale.
 
 const WIDE := "res://ui/layout/wide.tres"
+## A small window: wide, but only a few lines fit below each other.
+const LOW := "res://ui/layout/low.tres"
 const TALL := "res://ui/layout/tall.tres"
 const SHORT := "res://ui/layout/short.tres"
 const SIDEWAYS := "res://ui/layout/sideways.tres"
 
 const SHORT_MAX_HEIGHT := 1120.0
 const SIDEWAYS_MAX_HEIGHT := 760.0
+const LOW_MAX_HEIGHT := 960.0
 const SIDEWAYS_MIN_ASPECT := 1.4
 
 ## A PageShape: the places of the picture, the buttons and the papers.
@@ -24,6 +27,9 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export var is_stacked := false
 ## A phone held sideways: all papers are in a column beside the picture.
 @export var is_sideways := false
+
+## Few lines fit below each other: menus go without a sentence, forms have two pairs in a row.
+@export var is_low := false
 
 @export_group("Papers")
 @export var portrait_size := Vector2(92, 97)
@@ -40,6 +46,9 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export_range(0.0, 600.0) var bare_option_width := 0.0
 ## The same for a few answers that fill the paper together; see MenuPanel.
 @export_range(0.0, 600.0) var slip_width := 260.0
+
+## The drawing beside the report on the last page.
+@export var last_drawing_size := Vector2(620, 434)
 
 @export_group("Saved cases")
 ## The photo on the folder of a saved case.
@@ -74,4 +83,4 @@ static func _path_for_size(size: Vector2) -> String:
 		return SHORT if size.y <= SHORT_MAX_HEIGHT else TALL
 	if size.y <= SIDEWAYS_MAX_HEIGHT and size.aspect() >= SIDEWAYS_MIN_ASPECT:
 		return SIDEWAYS
-	return WIDE
+	return LOW if size.y <= LOW_MAX_HEIGHT else WIDE

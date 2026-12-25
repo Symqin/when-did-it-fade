@@ -63,6 +63,11 @@
 	},
 	"game": {
 		"tip": "The floor is lava. Press the place where she should jump next.",
+		"wrong": [
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "Too far! She'd land in the lava!" },
+			{ "who": "archivist", "mood": "think", "text": "She is seven. Try something closer to her." },
+			{ "who": "photographer", "mood": "happy", "text": "Not there! Which one is right next to her?" }
+		],
 		"steps": [
 			{
 				"id": "jump_to_stove",

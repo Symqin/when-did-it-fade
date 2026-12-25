@@ -15,6 +15,7 @@ mouse_filter = 2
 script = ExtResource("1_shape")
 picture_slot = NodePath("Row/PictureFit/PictureSlot")
 heading_slot = NodePath("Row/SideColumn/HeadingSlot")
+has_heading = false
 buttons_slot = NodePath("Row/SideColumn/ButtonsSlot")
 panel_slot = NodePath("Row/SideColumn/StripSlot")
 strip_slot = NodePath("Row/SideColumn/StripSlot")

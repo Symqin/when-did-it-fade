@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room"]
 [ext_resource type="Script" path="res://game/places/room_guide.gd" id="room_guide_gd"]
 [ext_resource type="Script" path="res://game/places/standing_places.gd" id="standing_places_gd"]
 [ext_resource type="Script" path="res://game/places/standing_place.gd" id="standing_place_gd"]
@@ -11,9 +10,9 @@ script = ExtResource("standing_places_gd")
 [node name="RoomGuide" type="Sprite2D" parent="."]
 z_index = -1
 scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("room")
 centered = false
 script = ExtResource("room_guide_gd")
+room = "res://assets/art/rooms/room_present.webp"
 
 [node name="Photographer" type="Marker2D" parent="."]
 position = Vector2(134, 386)

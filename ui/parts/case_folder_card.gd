@@ -4,7 +4,9 @@ extends Button
 
 const TITLE := "Case %d"
 const EMPTY := "Empty"
-const DETAILS := "%d photos, saved %s"
+const DETAILS := "%s, saved %s"
+const ONE_PHOTO := "1 photo"
+const PHOTOS := "%d photos"
 
 @onready var _row: BoxContainer = %Row
 @onready var _photo_paper: Control = %PhotoPaper
@@ -25,7 +27,8 @@ func show_folder(folder: CaseFolder) -> void:
 	disabled = folder.is_empty()
 	_title.text = TITLE % folder.slot
 	_room.text = EMPTY if folder.is_empty() else folder.chapter_title
-	_details.text = "" if folder.is_empty() else DETAILS % [folder.photos.size(), folder.saved_on]
+	var count := ONE_PHOTO if folder.photos.size() == 1 else PHOTOS % folder.photos.size()
+	_details.text = "" if folder.is_empty() else DETAILS % [count, folder.saved_on]
 	accessibility_name = "%s, %s" % [_title.text, _room.text]
 	_photo_paper.visible = false
 	_details.visible = not folder.is_empty()

@@ -8,9 +8,11 @@ extends Node2D
 ## one press to the next.
 
 const _START := &"start"
+const VANISH_SECONDS := 0.6
 
 ## False as soon as she begins to disappear.
 var _is_here := false
+var _fading: Tween
 
 ## Draws everything into the room, or takes it away again.
 @onready var _drawing_player: AnimationPlayer = %DrawingPlayer
@@ -25,6 +27,9 @@ func appear(steps_done: int) -> void:
 	if _is_here:
 		return
 	_is_here = true
+	if _fading:
+		_fading.kill()
+	modulate.a = 1.0
 	show()
 	var reached := _START if steps_done == 0 else StringName("step_%d" % steps_done)
 	if _game_player.has_animation(reached):
@@ -33,13 +38,14 @@ func appear(steps_done: int) -> void:
 	_drawing_player.play(&"appear")
 
 
+## Everything fades together, however far the game has come.
 func vanish() -> void:
 	if not _is_here:
 		return
 	_is_here = false
-	_drawing_player.play_backwards(&"appear")
-	await _drawing_player.animation_finished
-	visible = _drawing_player.current_animation_position > 0.0
+	_fading = create_tween()
+	_fading.tween_property(self, "modulate:a", 0.0, VANISH_SECONDS)
+	_fading.tween_callback(hide)
 
 
 ## Await it.

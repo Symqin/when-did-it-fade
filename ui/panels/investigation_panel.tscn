@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://ui/theme/paper/mark_photo_empty.svg" id="mark_photo_empty"]
 [ext_resource type="Texture2D" path="res://ui/theme/paper/mark_note.svg" id="mark_note"]
 [ext_resource type="Texture2D" path="res://ui/theme/paper/mark_note_empty.svg" id="mark_note_empty"]
+[ext_resource type="Script" path="res://ui/parts/web_corner.gd" id="web_corner"]
 
 [sub_resource type="ButtonGroup" id="one_detective"]
 
@@ -67,3 +68,8 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"PrimaryButton"
 text = "We are done here"
+
+[node name="WebCorner" type="Control" parent="Status"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+script = ExtResource("web_corner")

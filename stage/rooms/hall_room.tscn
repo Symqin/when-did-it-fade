@@ -40,6 +40,7 @@ offset_top = 138
 offset_right = 228
 offset_bottom = 270
 id = &"smile_one"
+hold_seconds = 0.8
 
 [node name="Smile2" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
@@ -48,6 +49,7 @@ offset_top = 138
 offset_right = 228
 offset_bottom = 270
 id = &"smile_two"
+hold_seconds = 1.6
 
 [node name="Smile3" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0

@@ -29,8 +29,8 @@ func _ready() -> void:
 
 
 func apply_layout(layout: ScreenLayout) -> void:
-	# A name and its value; a phone held sideways has room for two pairs.
-	_fields.columns = 4 if layout.is_sideways else 2
+	# A name and its value, or two pairs where few lines fit below each other.
+	_fields.columns = 4 if layout.is_low else 2
 	_time_row.vertical = layout.is_stacked
 	_time_field.theme_type_variation = FIELD_ABOVE if layout.is_stacked else FIELD
 

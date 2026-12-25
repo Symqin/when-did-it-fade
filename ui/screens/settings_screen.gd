@@ -44,7 +44,7 @@ func _ready() -> void:
 
 
 func apply_layout(layout: ScreenLayout) -> void:
-	_fields.columns = 4 if layout.is_sideways else 2
+	_fields.columns = 4 if layout.is_low else 2
 
 
 ## can_leave: a case is open, and the player may go back to the title.

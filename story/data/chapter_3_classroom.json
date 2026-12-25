@@ -127,7 +127,7 @@
 				{ "who": "suspect", "text": "Everybody does. Mostly they look at themselves." }
 			],
 			"testimony": [
-				{ "who": "suspect", "text": "Finished? You found eleven things. The last detective found twelve." },
+				{ "who": "suspect", "text": "Finished? You found seven things. The last detective found eight." },
 				{ "who": "photographer", "mood": "shock", "text": "There was a detective before us?" },
 				{ "who": "archivist", "mood": "tired", "text": "Never mind that. Let it talk." },
 				{ "who": "suspect", "text": "I only measure. I never wrote a single thing about that child." }
@@ -140,6 +140,10 @@
 				},
 				{ "note": "rank", "is_right": true },
 				{
+					"note": "fridge_note",
+					"reply": { "who": "photographer", "mood": "think", "text": "That one was on the fridge! We want to know who wrote on the board." }
+				},
+				{
 					"note": "desk",
 					"reply": { "who": "archivist", "mood": "think", "text": "The teacher marked that test. We want to know who wrote on the board." }
 				}
@@ -147,8 +151,7 @@
 			"nudge": "Read the last line of the class ranking.",
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "On the board it says \"17. me\"." },
-				{ "who": "suspect", "text": "Yes. Read it again. Is that my handwriting?" },
-				{ "who": "archivist", "mood": "think", "text": "...No. It is hers." },
+				{ "who": "archivist", "mood": "think", "text": "And it is her own handwriting." },
 				{ "who": "suspect", "text": "I only measured. She was the one who compared." },
 				{ "who": "photographer", "mood": "think", "text": "Is that why the marks in the first room stop at seven?" },
 				{ "who": "suspect", "text": "At seven she began to ask how tall the others were. After that, being measured was no fun." },

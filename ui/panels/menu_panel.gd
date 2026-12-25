@@ -4,7 +4,7 @@ extends VBoxContainer
 
 signal option_chosen(value: StringName)
 
-## How long a menu without a recommended answer waits before Enter can choose one.
+## How long a menu without a recommended answer waits before one can be chosen.
 const READING_SECONDS := 0.6
 const PRIMARY_BUTTON := &"PrimaryButton"
 ## An answer in a menu without a sentence: the answers are all there is, so they fill the paper.
@@ -15,6 +15,8 @@ const MOST_SLIPS := 3
 
 var _layout: ScreenLayout
 var _has_slips := false
+## Whoever taps through the dialogue must not choose without having read.
+var _can_choose := true
 ## Null in a menu that has to be answered.
 var _way_back: MenuOption
 
@@ -31,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## True while Escape can answer this menu. One that has been put away has no use for it.
 func has_way_back() -> bool:
 	return (_way_back != null and is_visible_in_tree()
-			and _first_choice().get_focus_mode_with_override() != FOCUS_NONE)
+			and first_choice().get_focus_mode_with_override() != FOCUS_NONE)
 
 
 func apply_layout(layout: ScreenLayout) -> void:
@@ -57,10 +59,11 @@ func show_menu(text: String, options: Array[MenuOption]) -> void:
 				button.theme_type_variation = CHOICE_SLIP
 				button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_fit_options()
-	if not options.any(func(option: MenuOption) -> bool: return option.is_primary):
-		# Whoever pressed Enter through the dialogue must not choose without having read.
+	_can_choose = options.any(func(option: MenuOption) -> bool: return option.is_primary)
+	if not _can_choose:
 		await get_tree().create_timer(READING_SECONDS).timeout
-	KeyboardFocus.give(_first_choice())
+		_can_choose = true
+	KeyboardFocus.give(first_choice())
 
 
 func _add_button(option: MenuOption) -> void:
@@ -68,11 +71,17 @@ func _add_button(option: MenuOption) -> void:
 	button.text = option.text
 	if option.is_primary:
 		button.theme_type_variation = PRIMARY_BUTTON
-	button.pressed.connect(option_chosen.emit.bind(option.value))
+	button.pressed.connect(_choose.bind(option.value))
 	_options.add_child(button)
 
 
-func _first_choice() -> Button:
+func _choose(value: StringName) -> void:
+	if _can_choose:
+		option_chosen.emit(value)
+
+
+## The recommended answer, or the first one.
+func first_choice() -> Button:
 	for button: Button in _options.get_children():
 		if button.theme_type_variation == PRIMARY_BUTTON:
 			return button

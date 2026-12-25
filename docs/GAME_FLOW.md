@@ -43,7 +43,8 @@ These nodes stay for the whole game and help the steps. The first three are in `
 
 While time is frozen a room shows what the child saw (`ChildView`), and she can be played with.
 `"game"` in the chapter file lists the places to press, in order. With `"wrong"` all of them can be
-pressed, and these lines answer a press on the wrong one; without it only the next one is there.
+pressed, and these lines answer a press on the wrong one; without it only the next one is there. A step can
+have a `"tip"` of its own; the others use the tip of the game. Every finished step is saved.
 After the last step she can be photographed. In the chapter with `"alone_until"` the Archivist is
 alone, and takes the photo herself. At the very end `CloseEnding` turns this round: the player
 looks into the wardrobe, counts (`CountScreen`), and finds her.
@@ -56,11 +57,13 @@ file, but a room only waits for the notes that one of its questions asks for: an
 Who looks at something stands where the least is hidden of what nobody has seen yet (`Detectives.keep_clear`).
 
 A wrong answer brings a reply, the second one also the `"nudge"`, and from the third on the `"second_nudge"`.
+In a `choice` the `"nudge"` comes with the first wrong answer; see `Question.patience()`.
 
 ## Saving
 
 The game is saved after every photo, look, question, suspect and corridor choice. The endings save nothing:
-after any of them the case can be opened again at the report.
+after any of them the case can be opened again at the report. When a file cannot be written, `GameState`
+emits `save_failed` and `Main` shows a note.
 `GameState.finished` holds the names of the parts that are over, for example
 `kitchen/question_0`; `ChapterRunner` and `Director` leave those out when the player continues.
 The name of a question is its `"id"` in the chapter file. Questions can be moved and new ones can be put
@@ -83,7 +86,7 @@ are in `CutscenePlace`. A press while "Press to skip" is seen skips it; the firs
 
 An `"echo"` in `corridors.json` names an earlier corridor (`"after"`) and what is said for each choice
 there. `"lines_again"` and the texts ending in `_again` are for the second round, after "Freeze time".
-That round is shorter: only questions with `"after_again"` are asked, and no suspect comes.
+That round is shorter: only the clock and the child have to be photographed, only questions with `"after_again"` are asked, and no suspect comes.
 
 ## Builds
 

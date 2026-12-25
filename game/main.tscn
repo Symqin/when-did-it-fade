@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://stage/stage_view.tscn" id="stage_view_tscn"]
 [ext_resource type="PackedScene" path="res://game/director.tscn" id="director_tscn"]
 [ext_resource type="Script" path="res://game/settings_opener.gd" id="settings_opener_gd"]
+[ext_resource type="PackedScene" path="res://ui/parts/save_note.tscn" id="save_note_tscn"]
 
 [node name="Main" type="Node"]
 script = ExtResource("main_gd")
@@ -26,3 +27,5 @@ grow_vertical = 2
 
 [node name="SettingsOpener" type="Node" parent="."]
 script = ExtResource("settings_opener_gd")
+
+[node name="SaveNote" parent="." instance=ExtResource("save_note_tscn")]

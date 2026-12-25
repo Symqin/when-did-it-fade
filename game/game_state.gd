@@ -3,6 +3,9 @@ extends Node
 ##
 ## Only this script reads and writes the player's files.
 
+## The case could not be written to a file. The player has to know.
+signal save_failed
+
 ## Raise this when the meaning of the saved values changes; older files are then ignored.
 const SAVE_VERSION := 3
 ## The player can keep this many cases. Each has a slot, counted from 1, and a file.
@@ -119,16 +122,21 @@ func save_progress() -> void:
 	var path := _progress_path()
 	var file := FileAccess.open(path + UNFINISHED, FileAccess.WRITE)
 	if file == null:
-		push_warning("Progress not saved: %s" % error_string(FileAccess.get_open_error()))
+		_report_failure(error_string(FileAccess.get_open_error()))
 		return
 	var is_complete := file.store_string(JSON.stringify(snapshot(), "\t"))
 	file.close()
 	if not is_complete:
-		push_warning("Progress not saved: there is no room for it")
+		_report_failure("there is no room for it")
 		return
 	var error := DirAccess.rename_absolute(path + UNFINISHED, path)
 	if error != OK:
-		push_warning("Progress not saved: %s" % error_string(error))
+		_report_failure(error_string(error))
+
+
+func _report_failure(reason: String) -> void:
+	push_warning("Progress not saved: " + reason)
+	save_failed.emit()
 
 
 ## Before a new case takes this slot: a damaged or outdated file gets another name.
@@ -153,14 +161,17 @@ func saved_cases(chapter_count: int) -> Array[SavedCase]:
 	for each_slot in range(1, SLOT_COUNT + 1):
 		var data := _read_progress(each_slot, chapter_count)
 		if not data.is_empty():
-			var saved_at := FileAccess.get_modified_time(_progress_path(each_slot))
+			var path := _progress_path(each_slot)
+			var saved_at := FileAccess.get_modified_time(
+					path if FileAccess.file_exists(path) else path + UNFINISHED)
 			saved.append(SavedCase.from_dict(data, each_slot, saved_at))
 	return saved
 
 
 func delete_progress() -> void:
-	if FileAccess.file_exists(_progress_path()):
-		DirAccess.remove_absolute(_progress_path())
+	for path: String in [_progress_path(), _progress_path() + UNFINISHED]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 
 
 # --- settings ---
@@ -183,9 +194,12 @@ func load_settings() -> void:
 		settings.follow_device()
 
 
-## Empty when there is no usable file.
+## Empty when there is no usable file. When the game ended just before a new file got its name,
+## that one is taken.
 func _read_progress(from_slot: int, chapter_count: int) -> Dictionary:
 	var path := _progress_path(from_slot)
+	if not FileAccess.file_exists(path):
+		path += UNFINISHED
 	if not FileAccess.file_exists(path):
 		return {}
 	var parser := JSON.new()

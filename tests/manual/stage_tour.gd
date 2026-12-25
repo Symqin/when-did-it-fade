@@ -94,7 +94,7 @@ func play_last_scene() -> void:
 func _show_photos() -> void:
 	for old in photos.get_children():
 		old.queue_free()
-	var taken: Array[Photo] = [Photo.of_shadow(chapter), Photo.of_the_last(chapter.room)]
+	var taken: Array[Photo] = [Photo.of_shadow(chapter), StoryLibrary.load_all().find_photo(&"us")]
 	for spot in chapter.spots:
 		taken.append(Photo.of_spot(chapter, spot))
 	for photo in taken:

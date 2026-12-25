@@ -57,8 +57,6 @@ static func from_dict(data: Dictionary) -> Chapter:
 		chapter.board.append(Question.from_dict(item))
 	for item: Dictionary in data["suspects"]:
 		chapter.suspects.append(Suspect.from_dict(item))
-	for asked in chapter._choice_questions():
-		asked.fill_in_notes(chapter.spots)
 	var clock: Dictionary = data.get("clock", {})
 	chapter.clock_spot = StringName(clock.get("spot", ""))
 	chapter.clock_time = clock.get("time", "")
@@ -82,23 +80,26 @@ func questions_after(suspect_id: StringName) -> Array[Question]:
 
 
 ## Ids of all photos this chapter asks for, the shadow included.
-func photo_ids() -> Array[StringName]:
+## is_again: only those that are asked for again after "Freeze time".
+func photo_ids(is_again := false) -> Array[StringName]:
 	var ids: Array[StringName] = []
 	for spot in spots:
-		ids.append(spot.id)
+		if not is_again or spot.id == clock_spot:
+			ids.append(spot.id)
 	ids.append(shadow.id)
 	return ids
 
 
 ## Ids of the spots whose notes the questions ask for. The Archivist has to look at these.
+## A question may also show a note from an earlier room; she has that one already.
 ## is_again: only those that are asked again after "Freeze time".
 func note_ids(is_again := false) -> Array[StringName]:
 	var ids: Array[StringName] = []
-	for asked in _choice_questions():
+	for asked in choice_questions():
 		if is_again and not asked.is_asked_again():
 			continue
 		for id in asked.note_ids():
-			if id not in ids:
+			if id not in ids and find_spot(id) != null:
 				ids.append(id)
 	return ids
 
@@ -116,7 +117,7 @@ func find_spot(spot_id: StringName) -> Spot:
 	return null
 
 
-func _choice_questions() -> Array[ChoiceQuestion]:
+func choice_questions() -> Array[ChoiceQuestion]:
 	var asked: Array[ChoiceQuestion] = []
 	for question in board:
 		if question is ChoiceQuestion:

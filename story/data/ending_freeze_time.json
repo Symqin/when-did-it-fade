@@ -9,7 +9,7 @@
 		{ "who": "photographer", "mood": "excited", "reaction": "hey", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
 		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone is missing. We have to find out what time they were last seen." },
 		{ "who": "photographer", "mood": "happy", "text": "Was it always this pale in here?" },
-		{ "who": "photographer", "mood": "think", "text": "Weren't there four children outside?" },
+		{ "who": "photographer", "mood": "think", "text": "Weren't they louder, outside?" },
 		{ "who": "archivist", "mood": "tired", "text": "I do not remember." },
 		{ "who": "archivist", "mood": "tired", "text": "It is fine. Take your photo." },
 		{ "who": "photographer", "mood": "soft", "text": "One." }
@@ -29,7 +29,7 @@
 			"text": "The case starts over, with a little less colour.",
 			"options": [
 				{ "value": "again", "text": "Investigate again" },
-				{ "value": "back", "text": "Go back to the report" }
+				{ "value": "back", "text": "Back to the report" }
 			]
 		}
 	}

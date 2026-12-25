@@ -97,7 +97,7 @@
 				},
 				{
 					"text": "For the rain to stop",
-					"reply": { "who": "photographer", "mood": "happy", "text": "It isn't raining! She's waving!" }
+					"reply": { "who": "photographer", "mood": "happy", "text": "She doesn't mind the rain! She's waving!" }
 				},
 				{ "text": "For somebody to find her", "is_right": true },
 				{
@@ -109,7 +109,7 @@
 			"second_nudge": "The others hide, until somebody finds them.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
-				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. At seven she remembered that there was a test, and she went home." },
+				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. She got to seven. Then she remembered there was a test, and she went home." },
 				{ "who": "photographer", "mood": "think", "text": "...Did she tell the others?" },
 				{ "who": "archivist", "mood": "tired", "text": "No." },
 				{ "who": "archivist", "mood": "soft", "text": "Three of them gave up and went home. M. stayed hidden until the street lamps came on." },
@@ -132,7 +132,7 @@
 				},
 				{
 					"note": "notes",
-					"reply": { "who": "archivist", "mood": "think", "text": "Somebody wrote the same report again and again. It does not say who." }
+					"reply": { "who": "archivist", "mood": "think", "text": "Whose handwriting is it? I would need something to compare." }
 				}
 			],
 			"nudge": "One of the notes is about me.",

@@ -82,7 +82,7 @@ func _investigate() -> void:
 	var investigation: Investigation = investigation_scene.instantiate()
 	investigation.chapter_index = chapter_index
 	await run(investigation)
-	if not _chapter.photos_done.is_empty():
+	if not _chapter.photos_done.is_empty() and not GameState.is_faded:
 		await ui.say(_chapter.photos_done)
 
 
@@ -128,10 +128,10 @@ func _question(suspect: Suspect) -> void:
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, 1)
 	await stage.show_suspect(suspect.id)
-	await ui.say(suspect.testimony, suspect)
+	await _once(suspect.id + "_testimony", ui.say.bind(suspect.testimony, suspect))
 	if suspect.statements != null:
-		await _ask(suspect.statements)
-	await _ask(suspect.question)
+		await _once(suspect.id + "_statements", _ask.bind(suspect.statements))
+	await _once(suspect.id + "_question", _ask.bind(suspect.question))
 	await ui.say(suspect.cleared, suspect)
 	stage.hide_suspect()
 

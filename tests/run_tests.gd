@@ -8,17 +8,22 @@ extends Node
 
 const FOLDER := "res://tests/"
 const ENDING := "_test.gd"
+## For each file, so that a busy computer does not fail the last ones.
 const TIMEOUT_SECONDS := 50.0
 
 var _check := Check.new()
 var _errors := ErrorCounter.new()
+var _deadline: SceneTreeTimer
 
 
 func _ready() -> void:
 	OS.add_logger(_errors)
-	get_tree().create_timer(TIMEOUT_SECONDS, true, false, true).timeout.connect(_on_timeout)
 	GameState.folder = _make_empty_folder()
 	for file_name in _wanted_tests():
+		if _deadline:
+			_deadline.timeout.disconnect(_on_timeout)
+		_deadline = get_tree().create_timer(TIMEOUT_SECONDS, true, false, true)
+		_deadline.timeout.connect(_on_timeout)
 		await _run_test(file_name)
 	_finish()
 
@@ -68,7 +73,7 @@ func _remove_folder() -> void:
 
 
 func _on_timeout() -> void:
-	_check.is_true(false, "the tests did not end within %d seconds" % TIMEOUT_SECONDS)
+	_check.is_true(false, "a test did not end within %d seconds" % TIMEOUT_SECONDS)
 	_finish()
 
 

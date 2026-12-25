@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+SheetMargins/base_type = &"MarginContainer"
+SheetMargins/constants/margin_left = 60
+SheetMargins/constants/margin_right = 60

@@ -67,6 +67,7 @@
 			},
 			{
 				"id": "file_screen",
+				"tip": "One file is done. The next one is on the screen.",
 				"label": "Screen",
 				"lines": [
 					{ "who": "archivist", "mood": "tired", "text": "Missing. Found. Next. She became very good at this job." },
@@ -75,6 +76,7 @@
 			},
 			{
 				"id": "file_floor",
+				"tip": "The desk is done. Look at the floor.",
 				"label": "Floor tiles",
 				"lines": []
 			}
@@ -161,6 +163,10 @@
 			"question": "\"%s\" Which note shows how she really felt about those days?",
 			"quote": "She loved every single day with me.",
 			"notes": [
+				{
+					"note": "suitcase",
+					"reply": { "who": "archivist", "mood": "think", "text": "Those are dates for one trip. We need a note about her days in this office." }
+				},
 				{ "note": "cal", "is_right": true },
 				{
 					"note": "bin",
@@ -177,6 +183,7 @@
 				{ "who": "photographer", "mood": "think", "text": "You cross out days when you want them to be over." },
 				{ "who": "suspect", "text": "But she found so many people!" },
 				{ "who": "archivist", "mood": "soft", "text": "She did. That part was good. I will write that down, too." },
+				{ "who": "photographer", "mood": "soft", "text": "Then she should keep that part." },
 				{ "who": "suspect", "text": "Could you look inside my cup? I have always wondered what is in there." },
 				{ "who": "photographer", "mood": "tired", "text": "It's empty." },
 				{ "who": "suspect", "text": "I thought so. It echoes." },

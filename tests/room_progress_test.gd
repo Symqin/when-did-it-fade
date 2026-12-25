@@ -7,6 +7,8 @@ func run(check: Check) -> void:
 	for chapter in StoryLibrary.load_all().chapters:
 		_test_both_are_needed(check, chapter)
 		_test_hints(check, chapter)
+		_test_second_round(check, chapter)
+		_test_game_goes_on(check, chapter)
 	GameState.start_new_case()
 
 
@@ -43,3 +45,26 @@ func _test_hints(check: Check, chapter: Chapter) -> void:
 	status = progress.status_for(Actor.PHOTOGRAPHER, "")
 	progress.point_at_buttons(status)
 	check.is_true(status.hints_freeze, "%s: only Freeze time is left" % chapter.id)
+
+
+## After "Freeze time" nobody has to photograph the whole room again.
+func _test_second_round(check: Check, chapter: Chapter) -> void:
+	var progress := RoomProgress.new(chapter)
+	GameState.start_new_case()
+	GameState.is_faded = true
+	check.is_true(progress.missing_photos().size() <= 2, "%s: only a few photos" % chapter.id)
+	check.is_true(chapter.shadow.id in progress.missing_photos(), "%s: the child too" % chapter.id)
+
+
+## Whoever leaves in the middle of the child's game goes on with the next step.
+func _test_game_goes_on(check: Check, chapter: Chapter) -> void:
+	if chapter.game == null:
+		return
+	GameState.start_new_case()
+	var steps := chapter.game.steps
+	for step in steps:
+		var game := ChildGameRound.new(chapter, null, null)
+		check.are_equal(game.next_spot().id, step.id, "%s: the next step" % chapter.id)
+		check.is_true(not game.tip("").is_empty(), "%s: with a tip" % step.id)
+		GameState.finish(StringName("%s/%s" % [chapter.id, step.id]))
+	check.is_true(ChildGameRound.new(chapter, null, null).is_over(), "%s: over" % chapter.id)

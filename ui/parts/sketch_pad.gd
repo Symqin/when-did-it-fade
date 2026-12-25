@@ -29,6 +29,7 @@ var _is_drawing := false
 func _ready() -> void:
 	_paper.gui_input.connect(_on_paper_input)
 	_paper.resized.connect(_fit_drawing)
+	visibility_changed.connect(_lift_pencil)
 	_fit_drawing()
 
 
@@ -68,6 +69,11 @@ func _on_paper_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _is_drawing:
 		_continue_stroke(_to_units(event.position))
 		_paper.accept_event()
+
+
+## Whoever comes back from the settings starts a new line.
+func _lift_pencil() -> void:
+	_is_drawing = false
 
 
 func _add_stroke(points: PackedVector2Array) -> void:

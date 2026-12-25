@@ -14,7 +14,7 @@ var _spots: Array[SpotButton] = []
 func receive(spots: Array[SpotButton]) -> void:
 	_spots = spots
 	for spot in _spots:
-		spot.pressed.connect(pressed.emit.bind(spot.id))
+		spot.chosen.connect(pressed.emit.bind(spot.id))
 
 
 ## Only these can be pressed; those in done_ids look finished.

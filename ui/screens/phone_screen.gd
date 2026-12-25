@@ -24,6 +24,16 @@ func _ready() -> void:
 	_on_visibility_changed()
 
 
+## On an upright phone the longest message needs a second line.
+func apply_layout(layout: ScreenLayout) -> void:
+	var is_narrow := layout.has_narrow_papers()
+	for invitation in _invitations:
+		invitation.autowrap_mode = (
+				TextServer.AUTOWRAP_WORD_SMART if is_narrow else TextServer.AUTOWRAP_OFF)
+		invitation.size_flags_horizontal = (
+				Control.SIZE_FILL if is_narrow else Control.SIZE_SHRINK_BEGIN)
+
+
 func fill(text: PhoneText) -> void:
 	_contact.text = text.contact
 	for invitation in _invitations:

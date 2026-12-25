@@ -50,12 +50,12 @@ static func of_shadow(chapter: Chapter) -> Photo:
 	return photo
 
 
-static func of_the_last(room_id: StringName) -> Photo:
+static func of_the_last(text: LastPhotoText) -> Photo:
 	var photo := Photo.new()
 	photo.id = &"us"
-	photo.label = "Us"
+	photo.label = text.photo_label
 	photo.kind = Kind.LAST
-	photo.room = room_id
+	photo.room = text.room
 	photo.region = Rect2(250, 160, 150, 150 / ASPECT)
 	return photo
 

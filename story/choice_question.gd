@@ -30,6 +30,11 @@ static func about_statements(statements: Array) -> ChoiceQuestion:
 	return asked
 
 
+## Each wrong answer is gone at once, so there is little left to try.
+func patience() -> int:
+	return 0
+
+
 ## Ids of the spots whose notes are among the answers.
 func note_ids() -> Array[StringName]:
 	var ids: Array[StringName] = []

@@ -49,7 +49,10 @@ func is_text_visible(text: String) -> bool:
 func press(button: BaseButton) -> void:
 	if button.toggle_mode:
 		button.button_pressed = not button.button_pressed
-	button.pressed.emit()
+	if button is SpotButton:
+		(button as SpotButton).chosen.emit()
+	else:
+		button.pressed.emit()
 
 
 ## Like a key, but whatever key the action has.

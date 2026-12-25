@@ -11,9 +11,9 @@ var question: String:
 		return question if quote.is_empty() else tr(question) % tr(quote)
 ## A sentence of the suspect that the question repeats at its %s, or empty.
 var quote := ""
-## Shown at the first wrong answer.
+## Shown at the second wrong answer. Where a wrong answer cannot be given twice, at the first.
 var nudge: String
-## Shown from the second one on. Without it the first is said again.
+## Shown at the one after that. Without it the nudge is said again.
 var second_nudge: String
 var after: Array[DialogueLine] = []
 ## Said instead when the case is investigated again after "Freeze time". Without it the
@@ -25,6 +25,11 @@ var cutscene: StringName
 var after_suspect: StringName
 ## Id of the suspect who is being questioned. Empty: a question the detectives ask themselves.
 var suspect_id: StringName
+
+
+## How many wrong answers there are before the nudge is given.
+func patience() -> int:
+	return 1
 
 
 ## The entry "kind" in the story file says which kind of question it is.

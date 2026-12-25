@@ -27,7 +27,7 @@ length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value1:modulate")
+tracks/0/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields/Value1:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -39,7 +39,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value2:modulate")
+tracks/1/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields/Value2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -51,7 +51,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value3:modulate")
+tracks/2/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields/Value3:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -63,7 +63,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value4:modulate")
+tracks/3/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields/Value4:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -75,7 +75,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields/Value5:modulate")
+tracks/4/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields/Value5:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -87,7 +87,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Stamp:modulate")
+tracks/5/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Stamp:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -99,7 +99,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Padding/Scroll/Middle/Page/Sheet/Stamp:offset_transform_scale")
+tracks/6/path = NodePath("Padding/Rows/Scroll/Page/Sheet/Stamp:offset_transform_scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -122,38 +122,37 @@ script = ExtResource("script")
 layout_mode = 2
 theme_type_variation = &"ScreenPadding"
 
-[node name="Scroll" type="ScrollContainer" parent="Padding"]
+[node name="Rows" type="VBoxContainer" parent="Padding"]
 layout_mode = 2
+theme_type_variation = &"ScreenParts"
+
+[node name="Scroll" type="ScrollContainer" parent="Padding/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Middle" type="VBoxContainer" parent="Padding/Scroll"]
+[node name="Page" type="HFlowContainer" parent="Padding/Rows/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 28
-alignment = 1
-
-[node name="Page" type="HFlowContainer" parent="Padding/Scroll/Middle"]
-layout_mode = 2
+size_flags_vertical = 6
 theme_override_constants/h_separation = 44
 theme_override_constants/v_separation = 28
 alignment = 1
 
-[node name="Picture" type="PanelContainer" parent="Padding/Scroll/Middle/Page"]
-custom_minimum_size = Vector2(640, 0)
+[node name="Picture" type="PanelContainer" parent="Padding/Rows/Scroll/Page"]
 layout_mode = 2
 size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_rotation = -0.02
 theme_type_variation = &"PaperPanel"
 
-[node name="SketchPad" parent="Padding/Scroll/Middle/Page/Picture" instance=ExtResource("pad")]
+[node name="SketchPad" parent="Padding/Rows/Scroll/Page/Picture" instance=ExtResource("pad")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(620, 434)
 layout_mode = 2
 mouse_behavior_recursive = 1
 
-[node name="CrossedOut" type="TextureRect" parent="Padding/Scroll/Middle/Page/Picture"]
+[node name="CrossedOut" type="TextureRect" parent="Padding/Rows/Scroll/Page/Picture"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(620, 434)
 layout_mode = 2
@@ -161,97 +160,94 @@ texture = ExtResource("crossed_out")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Sheet" type="PanelContainer" parent="Padding/Scroll/Middle/Page"]
-custom_minimum_size = Vector2(600, 0)
+[node name="Sheet" type="PanelContainer" parent="Padding/Rows/Scroll/Page"]
+custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"PaperPanel"
 
-[node name="Padding" type="MarginContainer" parent="Padding/Scroll/Middle/Page/Sheet"]
+[node name="Padding" type="MarginContainer" parent="Padding/Rows/Scroll/Page/Sheet"]
 layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
+theme_type_variation = &"SheetPadding"
 
-[node name="Lines" type="VBoxContainer" parent="Padding/Scroll/Middle/Page/Sheet/Padding"]
+[node name="Lines" type="VBoxContainer" parent="Padding/Rows/Scroll/Page/Sheet/Padding"]
 layout_mode = 2
 theme_type_variation = &"SheetLines"
 
-[node name="Heading" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines"]
+[node name="Heading" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SheetHeading"
 text = "Report"
 
-[node name="Fields" type="GridContainer" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines"]
+[node name="Fields" type="GridContainer" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 20
 columns = 2
 
-[node name="Field1" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Field1" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme_type_variation = &"ReportField"
 
-[node name="Value1" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Value1" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportValue"
 autowrap_mode = 3
 
-[node name="Field2" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Field2" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme_type_variation = &"ReportField"
 
-[node name="Value2" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Value2" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportValue"
 autowrap_mode = 3
 
-[node name="Field3" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Field3" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme_type_variation = &"ReportField"
 
-[node name="Value3" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Value3" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportValue"
 autowrap_mode = 3
 
-[node name="Field4" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Field4" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme_type_variation = &"ReportField"
 
-[node name="Value4" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Value4" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportValue"
 autowrap_mode = 3
 
-[node name="Field5" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Field5" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 theme_type_variation = &"ReportField"
 
-[node name="Value5" type="Label" parent="Padding/Scroll/Middle/Page/Sheet/Padding/Lines/Fields"]
+[node name="Value5" type="Label" parent="Padding/Rows/Scroll/Page/Sheet/Padding/Lines/Fields"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ReportValue"
 autowrap_mode = 3
 
-[node name="Stamp" type="Label" parent="Padding/Scroll/Middle/Page/Sheet"]
+[node name="Stamp" type="Label" parent="Padding/Rows/Scroll/Page/Sheet"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
@@ -265,11 +261,11 @@ theme_override_styles/normal = SubResource("stamp")
 theme_type_variation = &"SheetHeading"
 text = "Case closed"
 
-[node name="MenuPanel" parent="Padding/Scroll/Middle" instance=ExtResource("menu")]
+[node name="MenuPanel" parent="Padding/Rows" instance=ExtResource("menu")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Prompt" parent="Padding/Scroll/Middle/MenuPanel" index="0"]
+[node name="Prompt" parent="Padding/Rows/MenuPanel" index="0"]
 autowrap_mode = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
