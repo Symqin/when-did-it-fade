@@ -17,6 +17,9 @@ var _screens: Array[OverlayScreen] = []
 var _focus_before: Array[Control] = []
 
 @onready var _wall: WallPaper = $Wall
+@onready var _photo_board: PhotoBoard = %PhotoBoard
+@onready var _choice_board: ChoiceBoard = %ChoiceBoard
+@onready var _order_board: OrderBoard = %OrderBoard
 
 
 func _ready() -> void:
@@ -27,6 +30,14 @@ func _ready() -> void:
 
 func set_wall_color(color: Color) -> void:
 	_wall.color = color
+
+
+func board_for(question: Question) -> QuestionBoard:
+	if question is ChoiceQuestion:
+		return _choice_board
+	if question is OrderQuestion:
+		return _order_board
+	return _photo_board
 
 
 ## Fill the screen before opening it, so that it knows what to focus.

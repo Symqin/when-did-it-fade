@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/screens/ending_screen.tscn" id="ending"]
 [ext_resource type="PackedScene" path="res://ui/panels/bar_buttons.tscn" id="bar_buttons"]
 [ext_resource type="PackedScene" path="res://ui/panels/dialogue_panel.tscn" id="dialogue"]
 [ext_resource type="PackedScene" path="res://ui/panels/investigation_panel.tscn" id="investigation"]
@@ -188,6 +189,7 @@ layout_mode = 2
 [node name="MenuPaper" type="PanelContainer" parent="Screen/Page/WidePage/MenuSlot" index="0" node_paths=PackedStringArray("parts")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 0
 theme_type_variation = &"PaperPanel"
 script = ExtResource("paper_sheet")
 parts = [NodePath("Padding/MainMenu")]
@@ -246,6 +248,11 @@ visible = false
 layout_mode = 2
 
 [node name="CaseFile" parent="Screen/OverlayHost/Margins" instance=ExtResource("case_file")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="EndingScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("ending")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

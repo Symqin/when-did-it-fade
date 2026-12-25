@@ -52,8 +52,11 @@ func roll_pencil_in() -> void:
 	await pencil_arrived
 
 
-func remove_pencil() -> void:
-	_pencil.hide()
+func take(id: StringName) -> void:
+	if id == &"pencil":
+		_pencil.hide()
+	else:
+		_curtain_player.play(&"take_string")
 
 
 ## Strokes are in the units of the drawing (300 x 210).

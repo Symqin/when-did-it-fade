@@ -5,7 +5,7 @@ extends StoryStep
 
 @export_group("Cards")
 @export_range(0.0, 10.0, 0.1, "suffix:s") var empty_card_seconds := 0.7
-@export_range(0.0, 10.0, 0.1, "suffix:s") var last_card_seconds := 4.2
+@export_range(0.0, 10.0, 0.1, "suffix:s") var last_card_seconds := 3.0
 
 @export_group("The woman")
 ## From lifting her hand to the moment the curtain moves.
@@ -20,9 +20,12 @@ extends StoryStep
 @export_range(0.0, 5.0, 0.01, "suffix:s") var let_go_seconds := 0.45
 ## How long she looks at the finished drawing before the last card.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var look_at_drawing_seconds := 3.2
+## How long she holds the string before the last card.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var hold_the_string_seconds := 4.5
 
 var _text: CloseEndingText
 var _woman: Actor
+var _strokes: Array[PackedVector2Array] = []
 
 @onready var _entrance: Marker2D = %Entrance
 @onready var _first_place: Marker2D = %FirstPlace
@@ -30,6 +33,7 @@ var _woman: Actor
 @onready var _at_the_pencil: Marker2D = %AtThePencil
 @onready var _at_the_drawing: Marker2D = %AtTheDrawing
 @onready var _at_the_board: Marker2D = %AtTheBoard
+@onready var _at_the_string: Marker2D = %AtTheString
 @onready var _looking_at_the_wall: Marker2D = %LookingAtTheWall
 
 
@@ -44,6 +48,8 @@ func perform() -> StringName:
 	await _open_curtain()
 	await _pick_up_pencil()
 	await _give_drawing_a_face()
+	await _answer_the_phone()
+	await _take_the_string()
 	await _finish()
 	return DONE
 
@@ -76,7 +82,7 @@ func _pick_up_pencil() -> void:
 	await wait_for_press(_text.pencil)
 	await _walk_to(_at_the_pencil)
 	await _bend_down(bend_to_pencil_seconds)
-	stage.remove_pencil()
+	stage.take(_text.pencil.spot.id)
 	Sound.play(Sound.Effect.PENCIL)
 	_woman.pose = Actor.Pose.NONE
 	await wait(after_pencil_seconds)
@@ -86,23 +92,23 @@ func _give_drawing_a_face() -> void:
 	await wait_for_press(_text.floor_drawing)
 	await _walk_to(_at_the_drawing)
 	await _bend_down(bend_to_drawing_seconds)
-	var strokes := await ui.draw_face()
+	_strokes = await ui.draw_face()
 	ui.hide_panel()
 	stage.show_floor_drawing(false)
 	_woman.hold(true)
 	Sound.play(Sound.Effect.PAPER_PLACE)
 	_woman.pose = Actor.Pose.NONE
 	await wait(pick_up_seconds)
-	await _pin_up(strokes)
+	await _pin_up()
 
 
 ## She carries the drawing to the board; the player's lines are seen when it hangs there.
-func _pin_up(strokes: Array[PackedVector2Array]) -> void:
+func _pin_up() -> void:
 	await _walk_to(_at_the_board)
 	_woman.pose = Actor.Pose.REACH
 	await wait(pin_seconds)
 	set_surroundings(_text.heading, _text.wall_color)
-	stage.pin_drawing(strokes)
+	stage.pin_drawing(_strokes)
 	_woman.hold(false)
 	Sound.play(Sound.Effect.PIN)
 	# The hour was never found, but time runs again.
@@ -111,15 +117,30 @@ func _pin_up(strokes: Array[PackedVector2Array]) -> void:
 	_woman.pose = Actor.Pose.NONE
 
 
-func _finish() -> void:
+func _answer_the_phone() -> void:
 	ui.hide_panel()
 	_turn_to_drawing()
 	await wait(look_at_drawing_seconds)
 	await ui.write_message(_text.phone)
+
+
+## The kite has been outside since the first chapter. Now somebody holds it.
+func _take_the_string() -> void:
+	await wait_for_press(_text.string)
+	ui.hide_panel()
+	await _walk_to(_at_the_string)
+	_woman.pose = Actor.Pose.REACH
+	await wait(reach_seconds)
+	stage.take(_text.string.spot.id)
+	Sound.play(Sound.Effect.CURTAIN)
+	await wait(hold_the_string_seconds)
+
+
+func _finish() -> void:
 	var card := _text.card_none_recorded
 	await ui.title_card(card.title, card.subtitle, last_card_seconds)
 	Sound.set_clock_ticking(false)
-	await ui.choose(_text.menu.text, _text.menu.options)
+	await ui.show_ending(_text.page, _strokes)
 
 
 func _turn_to_drawing() -> void:

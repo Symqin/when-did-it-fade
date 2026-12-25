@@ -24,6 +24,7 @@ func run(check: Check) -> void:
 	await _test_menu_waits(check)
 	await _test_way_back(check)
 	await _test_double_click(check)
+	await _test_last_page(check)
 	await _test_turned_phone(check)
 	_test_safe_area(check)
 	_ui.free()
@@ -43,6 +44,7 @@ func _test_case_file_gives_way(check: Check) -> void:
 		if card.photo.id in question.answer:
 			card.pressed.emit()
 	(board.get_node("%Answer") as Button).pressed.emit()
+	await _right_answer_seen()
 	check.is_true(_is_answered and not board.is_visible_in_tree(), "it can be answered")
 
 
@@ -57,6 +59,7 @@ func _test_choice_board(check: Check) -> void:
 		check.is_true(not _is_answered and (buttons[0] as Button).disabled, "a wrong sentence")
 		check.is_true(question.nudge in (board.get_node("%Reply") as Label).text, "brings a hint")
 		(buttons[question.options.find(question.right_option())] as Button).pressed.emit()
+		await _right_answer_seen()
 		check.is_true(_is_answered, "the right sentence ends it")
 		await get_tree().process_frame
 
@@ -75,6 +78,7 @@ func _test_long_reply(check: Check) -> void:
 	check.is_true(text_width / reply.get_line_count() < reply.size.x, "a long reply breaks its lines")
 	var right := question.options.find(question.right_option())
 	(board.get_node("%Options").get_child(right) as Button).pressed.emit()
+	await _right_answer_seen()
 
 
 func _test_order_board(check: Check) -> void:
@@ -92,6 +96,7 @@ func _test_order_board(check: Check) -> void:
 	check.is_true(answer.disabled, "a second press does not skip them")
 	await get_tree().create_timer(board.reveal_seconds + 0.1).timeout
 	answer.pressed.emit()
+	await _right_answer_seen()
 	check.is_true(_is_answered, "the right order ends it")
 
 
@@ -161,6 +166,18 @@ func _test_double_click(check: Check) -> void:
 	check.are_equal(words.text, lines[2].text, "the next click goes on")
 
 
+func _test_last_page(check: Check) -> void:
+	var page := _story.close_ending.page
+	var screen: EndingScreen = _ui.get_node("%EndingScreen")
+	var answers: Array[StringName] = []
+	var ask := func() -> void: answers.append(await _ui.show_ending(page, [SketchPad.MOUTH]))
+	ask.call()
+	await get_tree().process_frame
+	check.are_equal((screen.get_node("%SketchPad") as SketchPad).strokes.size(), 1, "her drawing")
+	screen.option_chosen.emit(&"title")
+	check.are_equal(answers, [&"title"] as Array[StringName], "the way to the title")
+
+
 ## The paper used to stay as high as it was for the narrow screen, with Next out of sight.
 func _test_turned_phone(check: Check) -> void:
 	var window := get_window()
@@ -216,6 +233,10 @@ func _press_cards(board: OrderBoard, ids: Array[StringName]) -> void:
 		for card: OrderCard in board.get_node("%Cards").get_children():
 			if card.id == id:
 				card.pressed.emit()
+
+
+func _right_answer_seen() -> void:
+	await get_tree().create_timer(QuestionBoard.SEEN_SECONDS + 0.1).timeout
 
 
 func _ask(question: Question, photos: Array[Photo]) -> void:

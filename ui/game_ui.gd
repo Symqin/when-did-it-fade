@@ -36,9 +36,6 @@ var _is_in_case := false
 @onready var _press_prompt: Label = %PressPrompt
 @onready var _action_buttons: MenuPanel = %ActionButtons
 @onready var _overlays: OverlayHost = %OverlayHost
-@onready var _photo_board: PhotoBoard = %PhotoBoard
-@onready var _choice_board: ChoiceBoard = %ChoiceBoard
-@onready var _order_board: OrderBoard = %OrderBoard
 @onready var _phone: PhoneScreen = %PhoneScreen
 @onready var _case_file: CaseFile = %CaseFile
 @onready var _photo_screen: PhotoScreen = %PhotoScreen
@@ -46,6 +43,7 @@ var _is_in_case := false
 @onready var _settings: SettingsScreen = %SettingsScreen
 @onready var _report: ReportForm = %ReportForm
 @onready var _sketch: SketchScreen = %SketchScreen
+@onready var _ending: EndingScreen = %EndingScreen
 
 
 func _ready() -> void:
@@ -169,7 +167,7 @@ func title_card(
 
 ## await: the player tries until the answer is right. photos: see Question.photos_from.
 func ask_board(question: Question, photos: Array[Photo]) -> void:
-	var board := _board_for(question)
+	var board := _overlays.board_for(question)
 	board.fill(question, photos)
 	await _overlays.show_until(board, board.solved)
 
@@ -220,12 +218,10 @@ func draw_face() -> Array[PackedVector2Array]:
 	return _sketch.strokes()
 
 
-func _board_for(question: Question) -> QuestionBoard:
-	if question is ChoiceQuestion:
-		return _choice_board
-	if question is OrderQuestion:
-		return _order_board
-	return _photo_board
+## await: the last page of an ending. Returns the value of the chosen button.
+func show_ending(page: EndingPage, strokes: Array[PackedVector2Array]) -> StringName:
+	_ending.fill(page, strokes)
+	return await _overlays.show_until(_ending, _ending.option_chosen)
 
 
 func _apply_layout() -> void:

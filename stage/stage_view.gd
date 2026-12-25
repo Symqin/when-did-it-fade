@@ -150,6 +150,7 @@ func clear_spots() -> void:
 ## Marks these spots for a moment, unless they are done.
 func hint_spots(ids: Array[StringName]) -> void:
 	_spots.hint(ids)
+	_cast.let_through()
 
 
 ## Shows once, quietly, what can be pressed.
@@ -213,9 +214,10 @@ func roll_pencil_in() -> void:
 		await (_room as PresentRoom).roll_pencil_in()
 
 
-func remove_pencil() -> void:
+## The pencil disappears from the floor; the string of the kite goes into her hand.
+func take(id: StringName) -> void:
 	if _room is PresentRoom:
-		(_room as PresentRoom).remove_pencil()
+		(_room as PresentRoom).take(id)
 
 
 ## Pins the drawing to the board. Strokes are in its own units (300 x 210).
@@ -223,8 +225,6 @@ func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
 	if _room is PresentRoom:
 		(_room as PresentRoom).pin_drawing(strokes)
 
-
-# --- inside ---
 
 func _leave_room() -> void:
 	hide_suspect()

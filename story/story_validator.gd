@@ -75,7 +75,8 @@ func _check_room_scenes(story: StoryLibrary) -> void:
 	var ending := story.close_ending
 	told.get_or_add(story.last_photo.room, []).append(story.last_photo.take_photo.spot.id)
 	told.get_or_add(ending.room, []).append_array(
-			[ending.curtain.spot.id, ending.pencil.spot.id, ending.floor_drawing.spot.id])
+			[ending.curtain.spot.id, ending.pencil.spot.id, ending.floor_drawing.spot.id,
+			ending.string.spot.id])
 	for room in told:
 		var plan := RoomPlan.of(room)
 		for id in plan.spot_areas:
@@ -148,7 +149,7 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 	_check_spot("last_photo", story.last_photo.take_photo.spot)
 	for prompted: PromptedSpot in [
 			story.close_ending.curtain, story.close_ending.pencil,
-			story.close_ending.floor_drawing]:
+			story.close_ending.floor_drawing, story.close_ending.string]:
 		_check_spot("ending_close_the_case", prompted.spot)
 
 

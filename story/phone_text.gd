@@ -10,6 +10,8 @@ var first_try: String
 var message: String
 var send: String
 var sent: String
+## Arrives a moment later.
+var reply: String
 
 
 static func from_dict(data: Dictionary) -> PhoneText:
@@ -21,4 +23,5 @@ static func from_dict(data: Dictionary) -> PhoneText:
 	phone.message = data["message"]
 	phone.send = data["send"]
 	phone.sent = data["sent"]
+	phone.reply = data["reply"]
 	return phone

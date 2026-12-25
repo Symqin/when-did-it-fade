@@ -20,11 +20,22 @@
 		"title": "Case reopened",
 		"subtitle": ""
 	},
-	"menu": {
-		"text": "Ending: Freeze time. The case starts over, with a little less colour.",
-		"options": [
-			{ "value": "again", "text": "Investigate again" },
-			{ "value": "back", "text": "Go back to the report" }
-		]
+	"page": {
+		"heading": "Report",
+		"stamp": "Case reopened",
+		"fields": {
+			"Victim": "Not stated",
+			"Time of death": "Still missing",
+			"Suspects": "Six, again",
+			"The child": "Not asked",
+			"Last seen": "Here, a little paler"
+		},
+		"menu": {
+			"text": "The case starts over, with a little less colour.",
+			"options": [
+				{ "value": "again", "text": "Investigate again" },
+				{ "value": "back", "text": "Go back to the report" }
+			]
+		}
 	}
 }

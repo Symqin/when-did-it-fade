@@ -35,16 +35,33 @@
 		"first_try": "Later",
 		"message": "Windy on Sunday. I still have the kite.",
 		"send": "Send",
-		"sent": "Sent"
+		"sent": "Sent",
+		"reply": "Don't go without me!!"
+	},
+	"string": {
+		"id": "string",
+		"label": "Kite string",
+		"prompt": "The kite is still up there."
 	},
 	"card_none_recorded": {
 		"title": "Time of death: none recorded",
 		"subtitle": ""
 	},
-	"menu": {
-		"text": "Ending: Close the case. Thank you for playing. The report is still in its folder.",
-		"options": [
-			{ "value": "title", "text": "Back to the title", "primary": true }
-		]
+	"page": {
+		"heading": "Report",
+		"stamp": "Case closed",
+		"fields": {
+			"Victim": "Not stated",
+			"Time of death": "None recorded",
+			"Suspects": "Six, not guilty",
+			"The child": "Not guilty",
+			"Last seen": "With a kite"
+		},
+		"menu": {
+			"text": "Thank you for playing.",
+			"options": [
+				{ "value": "title", "text": "Back to the title", "primary": true }
+			]
+		}
 	}
 }

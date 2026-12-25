@@ -84,7 +84,7 @@ func play_last_scene() -> void:
 	await woman.walk_to(396.0)
 	if not stage.actor(Actor.WOMAN):
 		return # Another room was chosen meanwhile.
-	stage.remove_pencil()
+	stage.take(&"pencil")
 	var smile := PackedVector2Array([Vector2(140, 90), Vector2(150, 97), Vector2(162, 88)])
 	stage.pin_drawing([smile])
 	await woman.walk_to(356.0)

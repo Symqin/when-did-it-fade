@@ -12,8 +12,9 @@ var curtain_open: Array[DialogueLine] = []
 var pencil: PromptedSpot
 var floor_drawing: PromptedSpot
 var phone: PhoneText
+var string: PromptedSpot
 var card_none_recorded: CardText
-var menu: StoryMenu
+var page: EndingPage
 
 
 static func from_dict(data: Dictionary) -> CloseEndingText:
@@ -28,6 +29,7 @@ static func from_dict(data: Dictionary) -> CloseEndingText:
 	ending.pencil = PromptedSpot.from_dict(data["pencil"], plan)
 	ending.floor_drawing = PromptedSpot.from_dict(data["floor_drawing"], plan)
 	ending.phone = PhoneText.from_dict(data["phone"])
+	ending.string = PromptedSpot.from_dict(data["string"], plan)
 	ending.card_none_recorded = CardText.from_dict(data["card_none_recorded"])
-	ending.menu = StoryMenu.from_dict(data["menu"])
+	ending.page = EndingPage.from_dict(data["page"])
 	return ending

@@ -3,7 +3,7 @@ extends Node
 ## Needs a window; the pictures go to user://playthrough.
 ##
 ## godot --path . res://tests/playthrough_real.tscn
-## Two halves that can run at the same time: add -- --until=4 to one and -- --from=5 to the other.
+## Two halves at the same time: add -- --until=4 to one and -- --from=5 to the other.
 
 const SPEED := 6.0
 const FOLDER := "user://playthrough"
@@ -85,12 +85,12 @@ func _play_endings() -> void:
 	await _press(LEAVE_EMPTY)
 	await _press(_story.report.decision.options[0].text)
 	await _look_at(_story.freeze_ending.first_room_again[2].text, "first_room_again")
-	await _press(_story.freeze_ending.menu.options[1].text)
+	await _look_at(_story.freeze_ending.page.menu.text, "case_reopened")
+	await _press(_story.freeze_ending.page.menu.options[1].text)
 	await _press(LEAVE_EMPTY)
 	await _press(_story.report.decision.options[1].text)
-	for prompted: PromptedSpot in [
-			_story.close_ending.curtain, _story.close_ending.pencil,
-			_story.close_ending.floor_drawing]:
+	var ending := _story.close_ending
+	for prompted: PromptedSpot in [ending.curtain, ending.pencil, ending.floor_drawing]:
 		await _press_prompted(prompted)
 	await _press(SMALL_SMILE)
 	await _press(PIN)
@@ -100,9 +100,10 @@ func _play_endings() -> void:
 	await _press(_story.close_ending.phone.send)
 	await _pause(0.5)
 	await _pictures.add("message_sent")
-	await _press(_story.close_ending.menu.options[0].text)
-	await _pause(1.0)
-	await _pictures.add("title_again")
+	await _press_prompted(_story.close_ending.string)
+	await _look_at(_story.close_ending.page.menu.text, "case_closed")
+	await _press(_story.close_ending.page.menu.options[0].text)
+	await _look_at(_story.title.prompt, "title_again")
 
 
 func _play_chapter(chapter: Chapter) -> void:

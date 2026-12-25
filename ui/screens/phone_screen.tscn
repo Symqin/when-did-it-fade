@@ -148,7 +148,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="send"]
 resource_name = "send"
-length = 5.5
+length = 8.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -208,6 +208,42 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Middle/Phone/Padding/Rows/Sent/Reply:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Middle/Phone/Padding/Rows/Sent/Typing:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.4, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Middle/Phone/Padding/Rows/Sent/Typing:visible_characters")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2.4, 2.8, 3.2, 3.6, 4.0, 4.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 1, 2, 3]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
@@ -292,6 +328,21 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_type_variation = &"Tip"
 text = "Sent"
+
+[node name="Typing" type="Label" parent="Middle/Phone/Padding/Rows/Sent"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("theirs")
+text = "..."
+
+[node name="Reply" type="Label" parent="Middle/Phone/Padding/Rows/Sent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("theirs")
+text = "..."
 
 [node name="Writing" type="HBoxContainer" parent="Middle/Phone/Padding/Rows"]
 layout_mode = 2

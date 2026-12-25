@@ -5,7 +5,6 @@
 
 [node name="MainMenu" type="VBoxContainer"]
 theme_override_constants/separation = 12
-alignment = 1
 script = ExtResource("1_script")
 entry_scene = ExtResource("2_entry")
 

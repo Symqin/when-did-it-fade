@@ -136,6 +136,7 @@ func ask_board(question: Question, photos: Array[Photo]) -> void:
 
 func write_message(text: PhoneText) -> void:
 	said.append(text.message)
+	said.append(text.reply)
 	await _next_frame()
 
 
@@ -151,6 +152,12 @@ func show_photo(_title: String, photo: Photo, _button_text: String) -> void:
 	if photo == null or photo.kind != Photo.Kind.LAST:
 		problems.append("the last photo is not the last photo")
 	await _next_frame()
+
+
+func show_ending(page: EndingPage, strokes: Array[PackedVector2Array]) -> StringName:
+	if strokes.is_empty() != (page.menu.options.size() > 1):
+		problems.append("the wrong drawing on the page '%s'" % page.stamp)
+	return await choose(page.menu.text, page.menu.options)
 
 
 func ask_report(hours: Array[String], ruled_out: Array[String]) -> StringName:

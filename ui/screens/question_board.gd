@@ -7,8 +7,11 @@ signal solved
 
 const WRONG_REPLY := "No. Look again."
 const REPLY := "%s: %s"
+## The happy faces are seen this long before the board is put away.
+const SEEN_SECONDS := 0.8
 
 var _asked: Question
+var _is_right := false
 var _keeps_reply_place := true
 
 @onready var _title: Label = %Title
@@ -43,6 +46,7 @@ func apply_layout(layout: ScreenLayout) -> void:
 ## photos are those that belong to the question; see Question.photos_from.
 func fill(question: Question, photos: Array[Photo]) -> void:
 	_asked = question
+	_is_right = false
 	_title.text = question.title
 	_question_slip.text = question.question
 	_suspect_paper.visible = not question.suspect_id.is_empty()
@@ -63,6 +67,8 @@ func _lay_out(_photos: Array[Photo]) -> void:
 
 ## A detective answers, and the Archivist adds her hint.
 func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
+	if _is_right:
+		return
 	Sound.play(Sound.Effect.WRONG)
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"think")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"tired")
@@ -76,9 +82,13 @@ func _reject(reply: String, speaker := DialogueLine.ARCHIVIST) -> void:
 
 
 func _accept() -> void:
+	if _is_right:
+		return
+	_is_right = true
 	Sound.play(Sound.Effect.RIGHT)
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"happy")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"soft")
+	await get_tree().create_timer(SEEN_SECONDS).timeout
 	solved.emit()
 
 

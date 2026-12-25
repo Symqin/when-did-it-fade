@@ -5,10 +5,15 @@ extends Node2D
 ## A foot of this character touched the ground.
 signal stepped(actor_id: StringName)
 
+## How much of them is left while a hint is shown, and for how long.
+const PALE := 0.35
+const PALE_SECONDS := 2.2
+
 ## Everybody who can walk through the rooms, by id.
 @export var character_scenes: Dictionary[StringName, PackedScene] = {}
 
 var _time_rate := 1.0
+var _pale: Tween
 ## Everybody who was ever present. Those who left are hidden and not freed, so that an
 ## order from an interrupted scene never reaches a freed object.
 var _actors: Dictionary[StringName, Actor] = {}
@@ -25,6 +30,16 @@ func gather(places: Dictionary[StringName, float]) -> void:
 		_actors[id].enter_at(places[id])
 		# Those named later stand in front.
 		_actors[id].move_to_front()
+
+
+## Turns everybody pale for a moment, so that nobody hides what a hint points at.
+func let_through() -> void:
+	if _pale:
+		_pale.kill()
+	_pale = create_tween()
+	_pale.tween_property(self, "modulate:a", PALE, 0.3)
+	_pale.tween_interval(PALE_SECONDS)
+	_pale.tween_property(self, "modulate:a", 1.0, 0.5)
 
 
 ## Null when that character is not present.

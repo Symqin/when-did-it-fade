@@ -109,8 +109,8 @@ func roll_pencil_in() -> void:
 	events.append("pencil")
 
 
-func remove_pencil() -> void:
-	events.append("pencil gone")
+func take(id: StringName) -> void:
+	events.append("took %s" % id)
 
 
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:

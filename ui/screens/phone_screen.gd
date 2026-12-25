@@ -12,6 +12,7 @@ extends OverlayScreen
 @onready var _message: Label = %Message
 @onready var _sent_message: Label = %SentMessage
 @onready var _sent_mark: Label = %SentMark
+@onready var _reply: Label = %Reply
 @onready var _send: Button = %Send
 @onready var _player: AnimationPlayer = %AnimationPlayer
 
@@ -32,6 +33,7 @@ func fill(text: PhoneText) -> void:
 	_message.text = text.message
 	_sent_message.text = text.message
 	_sent_mark.text = text.sent
+	_reply.text = text.reply
 	_send.text = text.send
 	_send.disabled = true
 	_player.play(&"write")

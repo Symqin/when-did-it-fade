@@ -48,3 +48,8 @@ gizmo_extents = 24.0
 unique_name_in_owner = true
 position = Vector2(356, 386)
 gizmo_extents = 24.0
+
+[node name="AtTheString" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(462, 386)
+gizmo_extents = 24.0

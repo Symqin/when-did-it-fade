@@ -33,6 +33,14 @@ func _ready() -> void:
 	_next.pressed.connect(_on_next_pressed)
 
 
+## The whole paper is as good as Next.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		Sound.play(Sound.Effect.CLICK)
+		_on_next_pressed()
+
+
 ## Wide: portrait, name, words and Next in a row, so that the feet in the picture stay visible.
 ## Stacked: all below each other, the name beside the portrait.
 func apply_layout(layout: ScreenLayout) -> void:
