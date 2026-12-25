@@ -8,7 +8,7 @@
 		{ "who": "photographer", "mood": "soft", "text": "I'm no good at quiet." },
 		{ "who": "archivist", "mood": "soft", "text": "I know." }
 	],
-	"card_filed": { "title": "Time of death: %s", "subtitle": "Case filed" },
+	"card_filed": { "title": "Last seen at: %s", "subtitle": "Case filed" },
 	"alone": [
 		{ "who": "archivist", "mood": "tired", "text": "There. Accepted." },
 		{ "who": "archivist", "mood": "think", "text": "This is where you say something." },
@@ -28,8 +28,8 @@
 		"heading": "Report",
 		"stamp": "Case filed",
 		"fields": {
-			"Victim": "Not stated",
-			"Time of death": "%s",
+			"Missing": "Not stated",
+			"Last seen at": "%s",
 			"Suspects": "Six, dismissed",
 			"The child": "Not mentioned",
 			"Last seen by": "Nobody asked"

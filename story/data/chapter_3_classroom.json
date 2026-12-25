@@ -3,14 +3,15 @@
 	"title": "Chapter 3: Classroom",
 	"room": "room_classroom",
 	"wall_color": "#d8c497",
+	"first_detective": "archivist",
 	"clock": {
 		"spot": "clock2",
 		"time": "10:07"
 	},
 	"intro": [
-		{ "who": "photographer", "mood": "happy", "text": "School! Quick, look like you did the reading." },
-		{ "who": "archivist", "mood": "tired", "text": "The window has not moved." },
-		{ "who": "photographer", "mood": "happy", "text": "Give it time! Maybe one day it will." }
+		{ "who": "archivist", "mood": "think", "text": "The window has not moved." },
+		{ "who": "photographer", "mood": "happy", "text": "Give it time! ...School! Quick, look like you did the reading." },
+		{ "who": "archivist", "mood": "tired", "text": "I did the reading." }
 	],
 	"intro_again": [
 		{ "who": "photographer", "mood": "think", "text": "Seventeenth. I knew that before I looked." },
@@ -21,8 +22,8 @@
 		{
 			"id": "window2",
 			"label": "Window",
-			"photographer": "Hey, there's that kite again! Hello!",
-			"archivist": "The string goes down behind the houses. I cannot see who has it."
+			"photographer": "Hopping on one leg! In the middle of a lesson! Lucky things.",
+			"archivist": "Two of them. There used to be four."
 		},
 		{
 			"id": "rank",
@@ -39,13 +40,13 @@
 		{
 			"id": "desk",
 			"label": "Test paper",
-			"photographer": "Every answer filled in! And in the corner, a tiny kite.",
-			"archivist": "Every answer is right. The mark was taken off for the kite."
+			"photographer": "Every answer filled in! And in the corner, a tiny hopscotch.",
+			"archivist": "Every answer is right. The mark was taken off for the hopscotch."
 		},
 		{
 			"id": "bag",
 			"label": "School bag",
-			"photographer": "Red bag, red kite clip. She has taste!",
+			"photographer": "Red bag, gold star. She has taste!",
 			"archivist": "It is packed. She was ready to leave all day."
 		},
 		{
@@ -57,10 +58,35 @@
 	],
 	"shadow": {
 		"id": "shadow_classroom",
-		"label": "Small shadow",
+		"label": "Small number seventeen",
 		"lines": [
-			{ "who": "photographer", "mood": "think", "text": "She's in the middle seat. She's sitting very straight." },
-			{ "who": "archivist", "mood": "think", "text": "She is trying to take up less room." }
+			{ "who": "photographer", "mood": "think", "text": "Seventeen? Hopscotch doesn't go up to seventeen." },
+			{ "who": "archivist", "mood": "think", "text": "She has put her feet together. She is trying to take up less room." }
+		]
+	},
+	"game": {
+		"tip": "She is playing hopscotch. Press the square she should land on.",
+		"steps": [
+			{
+				"id": "hop_one",
+				"label": "Second square",
+				"lines": [
+					{ "who": "photographer", "mood": "excited", "text": "One foot, two feet! Don't step on the line!" }
+				]
+			},
+			{
+				"id": "hop_two",
+				"label": "Fourth square",
+				"lines": [
+					{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "She's brilliant at this!" },
+					{ "who": "archivist", "mood": "think", "text": "Nobody is giving marks for it." }
+				]
+			},
+			{
+				"id": "hop_three",
+				"label": "Last square",
+				"lines": []
+			}
 		]
 	},
 	"photos_done": [
@@ -70,12 +96,12 @@
 	"board": [
 		{
 			"id": "question_0",
-			"question": "It is the same child as before, and she is hiding things. Which two photos show it: once a kite, and once herself?",
+			"question": "It is the same child as before, and she is making herself small. Which two photos show it: once a game, and once herself?",
 			"answer": ["desk", "shadow_classroom"],
 			"nudge": "One is drawn very small. One only shows when time stands still.",
-			"second_nudge": "The drawing on her desk, and her shadow.",
+			"second_nudge": "The tiny hopscotch on her test, and the child in the last square.",
 			"after": [
-				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny kite, and a tiny her!" },
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "A tiny hopscotch, and a tiny her!" },
 				{ "who": "archivist", "mood": "think", "text": "She made both of them as small as she could. That is worth noting." },
 				{ "who": "photographer", "mood": "think", "text": "It's her, isn't it? The one on the form." },
 				{ "who": "archivist", "mood": "tired", "text": "Somebody is. And she is in every room." },
@@ -88,10 +114,16 @@
 		{
 			"id": "mirror",
 			"name": "The Comparer",
-			"testimony": [
+			"greeting": [
 				{ "who": "suspect", "text": "Stand up straight. Hm. Shorter than the last one. You came alone?" },
 				{ "who": "photographer", "mood": "happy", "text": "Alone? I brought my best friend!" },
 				{ "who": "suspect", "text": "I see one of you. I always count." },
+				{ "who": "archivist", "mood": "tired", "text": "We will look around first." },
+				{ "who": "suspect", "text": "Everybody does. Mostly at themselves." }
+			],
+			"testimony": [
+				{ "who": "suspect", "text": "Finished? You found eleven things. The last detective found twelve." },
+				{ "who": "photographer", "mood": "shock", "text": "There was a last detective?" },
 				{ "who": "archivist", "mood": "tired", "text": "Keep it talking." },
 				{ "who": "suspect", "text": "I only hold the tape. I never wrote a single thing about that child." }
 			],

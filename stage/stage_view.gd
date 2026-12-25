@@ -104,11 +104,9 @@ func set_faded(is_faded: bool) -> void:
 	_look.is_faded = is_faded
 
 
-## Stops everything that moves and drains the colour; people turn into pale shapes.
+## Stops everything that moves. The room glows as it did for the child; people turn pale.
 func set_frozen(is_frozen: bool) -> void:
 	_is_frozen = is_frozen
-	if _room:
-		_room.set_frozen(is_frozen)
 	_look.is_frozen = is_frozen
 
 
@@ -152,10 +150,11 @@ func glimpse_spots() -> void:
 	_spots.glimpse()
 
 
-## The small shadow, seen only while time is frozen. Null hides it.
-func show_shadow(shadow: ShadowSpot) -> void:
+## What the child saw, and she herself; only while time is frozen. Null hides it.
+## Steps of her game that were played already are shown as they ended.
+func show_shadow(shadow: ShadowSpot, steps_done := 0) -> void:
 	if _room:
-		_room.show_shadow(shadow != null)
+		_room.show_shadow(shadow != null, steps_done)
 
 
 # --- suspects ---
@@ -200,24 +199,9 @@ func show_floor_drawing(is_shown := true) -> void:
 	_room.show_floor_drawing(is_shown)
 
 
-## The camera lies on the bed, and nobody is there to carry it.
-func show_camera_left() -> void:
-	_room.show_camera_left()
-
-
-## Draws the curtain aside; daylight grows over the room and the kite appears. Await it.
-func open_curtain() -> void:
-	await _room.open_curtain()
-
-
-## The red pencil rolls out from behind the curtain. Await it.
-func roll_pencil_in() -> void:
-	await _room.roll_pencil_in()
-
-
-## The pencil disappears from the floor; the string of the kite goes into her hand.
-func take(id: StringName) -> void:
-	_room.take(id)
+## Await it: something that only this room can do, such as "open_curtain"; see Room.act.
+func act(id: StringName) -> void:
+	await _room.act(id)
 
 
 ## Pins the drawing to the board. Strokes are in its own units (300 x 210).

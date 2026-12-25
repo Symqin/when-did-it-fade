@@ -9,7 +9,7 @@ Scripts only say how things behave.
 Main                     game/main.tscn          open this one to see the whole game
 ├─ GameUi                ui/game_ui.tscn         heading, dialogue, menus, boards, cards
 ├─ StageView             stage/stage_view.tscn   the picture; GameUi takes it into its page
-│  ├─ a Room             stage/rooms/*.tscn      backdrop, kite or curtain, things to press
+│  ├─ a Room             stage/rooms/*.tscn      backdrop, curtain, things to press
 │  ├─ the Actors         stage/characters/*.tscn photographer, archivist, woman
 │  └─ a SuspectFigure    stage/suspects/*.tscn   careful, mirror, applause, later, clockman, trophy
 └─ Director              game/director.tscn      the order of events
@@ -44,7 +44,8 @@ drawings, sounds and fonts, `tests` the checks.
 | the pencil line around things to press | `stage/rooms/pencil_frame.gdshader`, colours in `spot_theme.tres` |
 | rain, curtains, dust | `window_rain.tscn`, `cloth.gdshader`, `floating_bits.gd` in `stage/props` |
 | the weight when somebody stops walking | the animation `stop` of the character |
-| the kite, the pinned drawing | `stage/props/*.tscn` |
+| the pinned drawing, the friends outside the windows | `stage/props/*.tscn` |
+| what the child sees while time is frozen, and her game | `stage/rooms/*_view.tscn`: `start` and `step_1`, `step_2` ... in GamePlayer; the words are `"game"` in the chapter file |
 | where people stand at the door, on arrival, for the last photo | `game/places/*.tscn` |
 | the corridor: doors, light and shadows after each chapter | `progress` in `stage/rooms/corridor_room.tscn` |
 | where people stand in the corridor | `game/steps/corridor.tscn` |

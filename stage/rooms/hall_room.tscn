@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/closeup_stage_smile.webp" id="closeup_stage_smile"]
 [ext_resource type="Texture2D" path="res://assets/art/props/closeup_secret_smile.webp" id="closeup_secret_smile"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="PackedScene" path="res://stage/rooms/spotlight_view.tscn" id="spotlight_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_backstage.webp" id="closeup_backstage"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -14,28 +16,57 @@ shader_parameter/light = Color(0.93, 0.84, 0.8, 1)
 shader_parameter/shade = Color(0.74, 0.6, 0.66, 1)
 shader_parameter/exposure = 1.06
 
-[node name="HallRoom" instance=ExtResource("base")]
+[node name="HallRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
 light_on_people = SubResource("light_on_people")
+child_view = NodePath("SpotlightView")
 
-[node name="Backdrop" parent="." index="0"]
+[node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="Window" parent="." index="1"]
-visible = false
+[node name="SpotlightView" parent="." index="1" instance=ExtResource("spotlight_view")]
 
-[node name="ChildShadow" parent="." index="2"]
-position = Vector2(266, 161)
-scale = Vector2(0.36, 0.36)
-
-[node name="CardboardKite" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="CardboardSun" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
-offset_left = 196
-offset_top = 148
-offset_right = 254
+offset_left = 188
+offset_top = 147
+offset_right = 262
 offset_bottom = 268
-id = &"cardboard_kite"
+id = &"cardboard_sun"
 
-[node name="Programme" parent="Spots" index="1" instance=ExtResource("spot")]
+[node name="Smile1" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 148
+offset_top = 138
+offset_right = 228
+offset_bottom = 270
+id = &"smile_one"
+
+[node name="Smile2" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 148
+offset_top = 138
+offset_right = 228
+offset_bottom = 270
+id = &"smile_two"
+
+[node name="Smile3" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 148
+offset_top = 138
+offset_right = 228
+offset_bottom = 270
+id = &"smile_three"
+
+[node name="ShadowHall" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 6
+offset_top = 242
+offset_right = 92
+offset_bottom = 380
+id = &"shadow_school_hall"
+closeup = ExtResource("closeup_backstage")
+
+[node name="Programme" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 584
 offset_top = 102
@@ -43,7 +74,7 @@ offset_right = 634
 offset_bottom = 168
 id = &"programme"
 
-[node name="PhotoRow" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="PhotoRow" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 122
 offset_top = 8
@@ -52,7 +83,7 @@ offset_bottom = 44
 id = &"photo_row"
 closeup = ExtResource("closeup_stage_smile")
 
-[node name="Snapshot" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="Snapshot" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 10
 offset_top = 140
@@ -61,7 +92,7 @@ offset_bottom = 192
 id = &"snapshot"
 closeup = ExtResource("closeup_secret_smile")
 
-[node name="CameraBox" parent="Spots" index="4" instance=ExtResource("spot")]
+[node name="CameraBox" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 124
 offset_top = 232
@@ -69,21 +100,13 @@ offset_right = 172
 offset_bottom = 270
 id = &"camera_box"
 
-[node name="ClockHall" parent="Spots" index="5" instance=ExtResource("spot")]
+[node name="ClockHall" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 340
 offset_top = 69
 offset_right = 386
 offset_bottom = 115
 id = &"clock_hall"
-
-[node name="ShadowHall" parent="Spots" index="6" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 271.04
-offset_top = 159.56
-offset_right = 315.68
-offset_bottom = 256.04
-id = &"shadow_school_hall"
 
 [node name="SecondHand" parent="."]
 visible = true

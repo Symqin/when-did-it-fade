@@ -214,10 +214,7 @@ light_on_people = SubResource("light_on_people")
 [node name="Backdrop" parent="." index="0"]
 texture = ExtResource("backdrop")
 
-[node name="Window" parent="." index="1"]
-visible = false
-
-[node name="Doors" type="Node2D" parent="." index="2"]
+[node name="Doors" type="Node2D" parent="." index="1"]
 position = Vector2(0, 97)
 
 [node name="First" type="Sprite2D" parent="Doors" index="0"]

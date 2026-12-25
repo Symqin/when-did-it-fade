@@ -7,6 +7,8 @@ const PHOTOGRAPHER := &"photographer"
 const ARCHIVIST := &"archivist"
 ## The two detectives turn out to be one person; this is that person.
 const DETECTIVE := &"detective"
+## Whoever was looked for in every room.
+const CHILD := &"child"
 ## Whoever is being questioned at the moment.
 const SUSPECT := &"suspect"
 

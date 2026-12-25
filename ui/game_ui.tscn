@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/screens/count_screen.tscn" id="count"]
 [ext_resource type="PackedScene" path="res://ui/screens/ending_screen.tscn" id="ending"]
 [ext_resource type="PackedScene" path="res://ui/panels/bar_buttons.tscn" id="bar_buttons"]
 [ext_resource type="PackedScene" path="res://ui/panels/dialogue_panel.tscn" id="dialogue"]
@@ -160,7 +161,7 @@ size_flags_horizontal = 0
 offset_transform_enabled = true
 offset_transform_rotation = -0.0105
 theme_type_variation = &"HeadingTag"
-text = "Time of Death"
+text = "When Did It Fade"
 
 [node name="BarButtons" parent="Screen/Page/WidePage/ButtonsSlot" index="0" instance=ExtResource("bar_buttons")]
 unique_name_in_owner = true
@@ -243,6 +244,11 @@ visible = false
 layout_mode = 2
 
 [node name="PhoneScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("phone")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CountScreen" parent="Screen/OverlayHost/Margins" instance=ExtResource("count")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

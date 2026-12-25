@@ -62,7 +62,8 @@ func _play_case() -> void:
 	while true:
 		var outcome := await run(Report.new())
 		if outcome == Report.CLOSE_CASE:
-			await run(close_ending.instantiate())
+			if await run(close_ending.instantiate()) == CloseEnding.BACK_TO_REPORT:
+				continue
 			break
 		if outcome == Report.FREEZE_TIME:
 			if await run(freeze_ending.instantiate()) == FreezeEnding.INVESTIGATE_AGAIN:

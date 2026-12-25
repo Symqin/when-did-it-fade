@@ -65,7 +65,7 @@ func enter_room(index: int) -> void:
 func toggle_frozen() -> void:
 	is_frozen = not is_frozen
 	stage.set_frozen(is_frozen)
-	stage.show_shadow(chapter.shadow if is_frozen else null)
+	stage.show_shadow(chapter.shadow if is_frozen else null, 9)
 	var shadow_spots: Array[Spot] = [chapter.shadow.as_spot()]
 	stage.show_spots(shadow_spots if is_frozen else chapter.spots)
 
@@ -78,13 +78,13 @@ func play_last_scene() -> void:
 	await woman.walk_to(366.0)
 	woman.pose = Actor.Pose.REACH
 	await get_tree().create_timer(0.52).timeout
-	await stage.open_curtain()
+	await stage.act(&"open_curtain")
 	woman.pose = Actor.Pose.NONE
-	await stage.roll_pencil_in()
+	await stage.act(&"roll_pencil_in")
 	await woman.walk_to(396.0)
 	if not stage.actor(Actor.WOMAN):
 		return # Another room was chosen meanwhile.
-	stage.take(&"pencil")
+	stage.act(&"take_pencil")
 	var smile := PackedVector2Array([Vector2(140, 90), Vector2(150, 97), Vector2(162, 88)])
 	stage.pin_drawing([smile])
 	await woman.walk_to(356.0)

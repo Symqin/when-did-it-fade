@@ -8,6 +8,8 @@ const LATER := 3
 var tip_first_room: String
 var tip_photographer: String
 var tip_archivist: String
+## The Archivist takes the photos as well.
+var tip_alone: String
 var tip_after_a_look: String
 var tip_shadow_missing: String
 var tip_shadow_missing_later: String
@@ -33,6 +35,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_first_room = tips["first_room"]
 	investigation.tip_photographer = tips["photographer"]
 	investigation.tip_archivist = tips["archivist"]
+	investigation.tip_alone = tips["alone"]
 	investigation.tip_after_a_look = tips["after_a_look"]
 	investigation.tip_shadow_missing = tips["shadow_missing"]
 	investigation.tip_shadow_missing_later = tips["shadow_missing_later"]

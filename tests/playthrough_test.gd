@@ -54,13 +54,13 @@ func _test_all_endings(check: Check) -> void:
 	await _ui.choices_used_up
 
 	check.are_equal(_ui.problems, [] as Array[String], "problems on the way")
-	check.are_equal(_ui.cards.count("Time of death: none recorded"), 2, "cases closed")
+	check.are_equal(_ui.cards.count("Last seen at: none recorded"), 2, "cases closed")
 	check.are_equal(_ui.cards.count("Case reopened"), 2, "times frozen")
-	check.are_equal(_ui.cards.count("Time of death: 3:00"), 1, "hours filed")
-	check.are_equal(_stage.events.count("camera left"), 1, "the Archivist was alone")
+	check.are_equal(_ui.cards.count("Last seen at: 3:00"), 1, "hours filed")
+	check.are_equal(_stage.events.count("leave_camera"), 1, "the Archivist was alone")
 	check.are_equal(_stage.events.count("cutscene opening"), 2, "openings")
 	check.are_equal(_stage.events.count("cutscene snapshot"), 3, "scenes in the school hall")
-	check.are_equal(_stage.events.count("cutscene sunday_on_the_hill"), 2, "Sundays")
+	check.are_equal(_stage.events.count("cutscene your_turn"), 2, "last scenes")
 	check.are_equal(_ui.cards.count("Office"), 3, "visits to the office")
 	check.are_equal(_stage.events.count("corridor 6"), 3, "walks through the last corridor")
 	check.are_equal(_stage.events.count("pinned 1"), 2, "drawings pinned")
@@ -210,40 +210,11 @@ func _tear_down() -> void:
 
 func _on_investigation_shown(_status: InvestigationStatus) -> void:
 	if not _is_exploring and not _status.is_complete() and _ui.choices.size() > 0:
-		_explore(_story.chapters[GameState.chapter_index])
+		_is_exploring = true
+		await FakePlayer.new(_stage, _ui).explore(_story.chapters[GameState.chapter_index])
+		_is_exploring = false
 
 
 func _on_prompt_shown() -> void:
 	await get_tree().process_frame
 	_stage.spot_pressed.emit(_stage.shown_spots[0].id)
-
-
-## Looks at everything with both detectives, and leaves the shadow for the end.
-func _explore(chapter: Chapter) -> void:
-	_is_exploring = true
-	await get_tree().process_frame
-	_ui.detective_selected.emit(Actor.ARCHIVIST)
-	_ui.hint_requested.emit()
-	for spot in chapter.spots:
-		await _press(spot)
-	_ui.freeze_toggled.emit(true)
-	await _press(chapter.shadow.as_spot())
-	_ui.freeze_toggled.emit(false)
-	_ui.detective_selected.emit(Actor.PHOTOGRAPHER)
-	_stage.floor_pressed.emit(500.0)
-	Robot.press_action(&"ui_left")
-	for spot in chapter.spots:
-		await _press(spot)
-	_ui.hint_requested.emit()
-	_ui.freeze_toggled.emit(true)
-	await _press(chapter.shadow.as_spot())
-	_is_exploring = false
-	_ui.investigation_finished.emit()
-
-
-func _press(spot: Spot) -> void:
-	if not _stage.shown_spots.any(func(shown: Spot) -> bool: return shown.id == spot.id):
-		_ui.problems.append("'%s' cannot be pressed" % spot.id)
-	_stage.spot_pressed.emit(spot.id)
-	await _ui.investigation_shown
-	await get_tree().process_frame

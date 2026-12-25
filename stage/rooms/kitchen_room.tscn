@@ -7,6 +7,8 @@
 [ext_resource type="Shader" path="res://stage/props/cloth.gdshader" id="cloth_shader"]
 [ext_resource type="Script" path="res://stage/props/cloth.gd" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/art/props/kitchen_valance.webp" id="kitchen_valance"]
+[ext_resource type="PackedScene" path="res://stage/rooms/lava_view.tscn" id="lava_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_shoes.webp" id="closeup_shoes"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -22,20 +24,57 @@ shader_parameter/sway = 0.0
 shader_parameter/billow = 0.1
 shader_parameter/waves = 1.5
 
-[node name="KitchenRoom" instance=ExtResource("base")]
+[node name="KitchenRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
 light_on_people = SubResource("light_on_people")
+child_view = NodePath("LavaView")
 
-[node name="Backdrop" parent="." index="0"]
+[node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="Window" parent="." index="1"]
-visible = false
+[node name="LavaView" parent="." index="1" instance=ExtResource("lava_view")]
 
-[node name="ChildShadow" parent="." index="2"]
-position = Vector2(154, 188)
-scale = Vector2(0.4, 0.4)
+[node name="ShoesOnCupboard" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 76
+offset_top = 64
+offset_right = 158
+offset_bottom = 100
+id = &"shoes_on_cupboard"
 
-[node name="WetWindow" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="StoveStep" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 290
+offset_top = 178
+offset_right = 378
+offset_bottom = 240
+id = &"jump_to_stove"
+
+[node name="FridgeStep" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 212
+offset_top = 66
+offset_right = 290
+offset_bottom = 128
+id = &"jump_to_fridge"
+
+[node name="ChairStep" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 146
+offset_top = 234
+offset_right = 222
+offset_bottom = 312
+id = &"jump_to_chair"
+
+[node name="ShadowKitchen" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 140
+offset_top = 146
+offset_right = 228
+offset_bottom = 296
+id = &"shadow_kitchen"
+closeup = ExtResource("closeup_shoes")
+
+[node name="WetWindow" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 400
 offset_top = 60
@@ -43,15 +82,7 @@ offset_right = 558
 offset_bottom = 220
 id = &"wet_window"
 
-[node name="KiteOnCupboard" parent="Spots" index="1" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 60
-offset_top = 64
-offset_right = 164
-offset_bottom = 98
-id = &"kite_on_cupboard"
-
-[node name="Chair" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="Chair" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 160
 offset_top = 234
@@ -59,7 +90,7 @@ offset_right = 208
 offset_bottom = 348
 id = &"chair"
 
-[node name="FridgeNote" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="FridgeNote" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 234
 offset_top = 196
@@ -67,21 +98,13 @@ offset_right = 280
 offset_bottom = 238
 id = &"fridge_note"
 
-[node name="ClockKitchen" parent="Spots" index="4" instance=ExtResource("spot")]
+[node name="ClockKitchen" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 316
 offset_top = 186
 offset_right = 354
 offset_bottom = 222
 id = &"clock_kitchen"
-
-[node name="ShadowKitchen" parent="Spots" index="5" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 159.6
-offset_top = 186.4
-offset_right = 209.2
-offset_bottom = 293.6
-id = &"shadow_kitchen"
 
 [node name="SecondHand" parent="."]
 visible = true

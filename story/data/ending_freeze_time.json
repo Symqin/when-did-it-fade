@@ -4,28 +4,23 @@
 		{ "who": "photographer", "mood": "happy", "text": "Or! We could just not. We could go back to the little train." },
 		{ "who": "archivist", "mood": "tired", "text": "...If you like." }
 	],
-	"card_first_room_again": {
-		"title": "Childhood room",
-		"subtitle": "Chapter 1, again"
-	},
+	"card_first_room_again": { "title": "Childhood room", "subtitle": "Chapter 1, again" },
 	"first_room_again": [
 		{ "who": "photographer", "mood": "excited", "reaction": "hey", "text": "Knock knock! Detectives! Oh wow, look at the size of that train!" },
-		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone died. We were asked for the hour." },
+		{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "Someone is missing. We were asked for the hour." },
 		{ "who": "photographer", "mood": "happy", "text": "Was it always this pale in here?" },
-		{ "who": "photographer", "mood": "think", "text": "Wasn't the kite red?" },
+		{ "who": "photographer", "mood": "think", "text": "Weren't there four of them outside?" },
 		{ "who": "archivist", "mood": "tired", "text": "I do not remember." },
-		{ "who": "archivist", "mood": "tired", "text": "It is fine. Take your photo." }
+		{ "who": "archivist", "mood": "tired", "text": "It is fine. Take your photo." },
+		{ "who": "photographer", "mood": "soft", "text": "One." }
 	],
-	"card_case_reopened": {
-		"title": "Case reopened",
-		"subtitle": ""
-	},
+	"card_case_reopened": { "title": "Case reopened", "subtitle": "" },
 	"page": {
 		"heading": "Report",
 		"stamp": "Case reopened",
 		"fields": {
-			"Victim": "Not stated",
-			"Time of death": "Still missing",
+			"Missing": "Still",
+			"Last seen at": "Still empty",
 			"Suspects": "Six, again",
 			"The child": "Not asked",
 			"Last seen by": "The same two, a little paler"

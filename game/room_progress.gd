@@ -2,6 +2,9 @@ class_name RoomProgress
 extends RefCounted
 ## What the player still has to do in one room: photos to take and notes to write.
 
+## The Archivist has the camera, and does everything herself.
+var is_alone := false
+
 var _chapter: Chapter
 
 
@@ -13,6 +16,7 @@ func _init(chapter: Chapter) -> void:
 func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 	var status := InvestigationStatus.new()
 	status.detective = detective
+	status.is_alone = is_alone
 	status.photos_needed = _chapter.photo_ids().size()
 	status.photos_taken = status.photos_needed - missing_photos().size()
 	status.notes_needed = _chapter.note_ids().size()
@@ -34,7 +38,7 @@ func missing_notes() -> Array[StringName]:
 
 ## What this detective can still do in the room itself, without the small shadow.
 func missing_spots(detective: StringName) -> Array[StringName]:
-	if detective == Actor.ARCHIVIST:
+	if detective == Actor.ARCHIVIST and not is_alone:
 		return missing_notes()
 	return missing_photos().filter(func(id: StringName) -> bool: return id != _chapter.shadow.id)
 
@@ -44,7 +48,7 @@ func point_at_buttons(status: InvestigationStatus) -> void:
 	if not missing_spots(status.detective).is_empty():
 		return
 	status.hints_freeze = is_only_shadow_missing()
-	if not status.hints_freeze:
+	if not status.hints_freeze and not is_alone:
 		status.hinted_detective = (Actor.PHOTOGRAPHER if status.detective == Actor.ARCHIVIST
 				else Actor.ARCHIVIST)
 

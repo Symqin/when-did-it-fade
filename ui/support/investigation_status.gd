@@ -3,6 +3,8 @@ extends RefCounted
 ## The detective working at the moment, the number of photos and notes, and a tip.
 
 var detective: StringName
+## Nobody else is there to switch to.
+var is_alone := false
 var photos_taken: int
 var photos_needed: int
 var notes_taken: int

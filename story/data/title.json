@@ -1,7 +1,7 @@
 {
-	"heading": "Time of Death",
+	"heading": "When Did It Fade",
 	"wall_color": "#a3c6ce",
-	"prompt": "Two detectives. One victim nobody will name. Find the hour.",
+	"prompt": "Two detectives. One missing person nobody will name. Find the hour.",
 	"continue": "Continue",
 	"new_case": "New case",
 	"load_case": "Load a case",

@@ -37,6 +37,7 @@ var _is_in_case := false
 @onready var _action_buttons: MenuPanel = %ActionButtons
 @onready var _overlays: OverlayHost = %OverlayHost
 @onready var _phone: PhoneScreen = %PhoneScreen
+@onready var _count: CountScreen = %CountScreen
 @onready var _case_file: CaseFile = %CaseFile
 @onready var _photo_screen: PhotoScreen = %PhotoScreen
 @onready var _case_shelf: CaseShelf = %CaseShelf
@@ -88,7 +89,6 @@ func set_freeze_visible(should_show: bool) -> void:
 	_bar.set_freeze_visible(should_show)
 
 
-## Without sending freeze_toggled.
 func set_freeze_pressed(is_pressed: bool) -> void:
 	_bar.set_freeze_pressed(is_pressed)
 
@@ -101,8 +101,6 @@ func set_case_file_visible(should_show: bool) -> void:
 func set_bar_visible(should_show: bool) -> void:
 	_bar.visible = should_show
 
-
-# --- the panel over the picture and the strip below it ---
 
 ## await: shows the lines one after another. suspect is needed when one of them speaks.
 func say(lines: Array[DialogueLine], suspect: Suspect = null) -> void:
@@ -157,8 +155,6 @@ func hide_panel() -> void:
 	_strip.put_away()
 
 
-# --- over the picture and the whole screen ---
-
 ## await: fades to a dark card, runs while_covered behind it, waits, and fades back.
 func title_card(
 		title: String, subtitle: String, seconds: float,
@@ -211,6 +207,12 @@ func ask_report(hours: Array[String], ruled_out: Array[String]) -> StringName:
 func write_message(text: PhoneText) -> void:
 	_phone.fill(text)
 	await _overlays.show_until(_phone, _phone.closed)
+
+
+## await: the player counts from seven to ten.
+func count_to_ten(text: CountText) -> void:
+	_count.fill(text)
+	await _overlays.show_until(_count, _count.closed)
 
 
 ## await: the player draws a face. Returns the lines in the drawing's units (300 x 210).

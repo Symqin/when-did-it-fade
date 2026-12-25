@@ -48,10 +48,11 @@
 	],
 	"shadow": {
 		"id": "shadow_present_room",
-		"label": "Shadow",
+		"label": "Light under the wardrobe",
 		"lines": [
-			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "Wait. That's where we're standing." },
-			{ "who": "photographer", "mood": "think", "text": "Where are our shadows?" },
+			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "There's a light on. In the wardrobe." },
+			{ "who": "photographer", "mood": "think", "text": "Wardrobes don't have lights." },
+			{ "who": "archivist", "mood": "soft", "text": "No. They do not." },
 			{ "who": "archivist", "mood": "soft", "text": "Keep the photo." }
 		]
 	},
@@ -74,16 +75,19 @@
 		{
 			"id": "question_1",
 			"kind": "order",
-			"question": "Four windows, one kite. Put them in order, from the nearest to the furthest.",
-			"windows": ["win", "kite", "far_kite", "window2"],
-			"answer": ["kite", "window2", "far_kite", "win"],
-			"nudge": "Forget the rooms. Look only at the red.",
+			"question": "Four windows, all in the same place. Put them in order, from the most children to none.",
+			"windows": ["win", "friends", "far_friend", "window2"],
+			"answer": ["friends", "window2", "far_friend", "win"],
+			"nudge": "Forget the rooms. Only count the children.",
 			"after": [
-				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. It gets smaller every year." },
-				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "Kites don't shrink, silly!" },
-				{ "who": "photographer", "mood": "think", "text": "...It didn't go anywhere. She just kept walking." },
-				{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "I never thought of that." },
-				{ "who": "archivist", "mood": "think", "text": "All these reports. I never once thought of that." }
+				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. Four, two, one, none." },
+				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "They didn't shrink, silly! They grew up." },
+				{ "who": "archivist", "mood": "think", "text": "There was an afternoon between the school and the station. Five of them played, and she was it." },
+				{ "who": "archivist", "mood": "think", "text": "She closed her eyes. One, two, three, four, five, six, seven. Then she remembered that there was a test." },
+				{ "who": "photographer", "mood": "think", "text": "...Did she tell them?" },
+				{ "who": "archivist", "mood": "tired", "text": "No." },
+				{ "who": "archivist", "mood": "soft", "text": "Three of them went home. M. stayed where she was until the street lamps came on." },
+				{ "who": "photographer", "mood": "soft", "text": "She must have thought it was the best hiding place in the world." }
 			]
 		},
 		{
@@ -121,10 +125,19 @@
 			"question": "One box above the hour: \"Last seen by\". Somebody was in every room, and once in the corner of a photo. We cut her off. Who is she?",
 			"nudge": "Think of the classroom, and the corner of a cape.",
 			"options": [
-				{ "text": "The Careful", "reply": { "who": "archivist", "mood": "think", "text": "It never left the kitchen." } },
+				{
+					"text": "The Careful",
+					"reply": { "who": "archivist", "mood": "think", "text": "It never left the kitchen." }
+				},
 				{ "text": "The one who takes the notes", "is_right": true },
-				{ "text": "M.", "reply": { "who": "photographer", "mood": "soft", "text": "M. wasn't in the office. I wish she had been." } },
-				{ "text": "The one who takes the photos", "reply": { "who": "photographer", "mood": "think", "text": "I'm the one who cut it off." } }
+				{
+					"text": "M.",
+					"reply": { "who": "photographer", "mood": "soft", "text": "M. wasn't in the office. I wish she had been." }
+				},
+				{
+					"text": "The one who takes the photos",
+					"reply": { "who": "photographer", "mood": "think", "text": "I'm the one who cut it off." }
+				}
 			],
 			"after_again": [
 				{ "who": "photographer", "mood": "tired", "text": "The witness. Again." },

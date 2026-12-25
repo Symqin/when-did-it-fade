@@ -1,7 +1,7 @@
 {
 	"room": "room_present",
 	"before": [
-		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. One very full camera." },
+		{ "who": "photographer", "mood": "think", "text": "So. Nobody did it. No hour. One very full camera." },
 		{ "who": "archivist", "mood": "tired", "text": "And \"Last seen by\" is still empty. A witness cannot fill in her own name." },
 		{ "who": "photographer", "mood": "soft", "text": "Then we need a photo. Of you." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one left. You always went around me." },
@@ -10,7 +10,7 @@
 		{ "who": "photographer", "mood": "soft", "text": "...Not this time. Stand still." }
 	],
 	"before_again": [
-		{ "who": "photographer", "mood": "think", "text": "So. No killer. No hour. Again." },
+		{ "who": "photographer", "mood": "think", "text": "So. Nobody did it. No hour. Again." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
 		{ "who": "photographer", "mood": "soft", "text": "I know what it shows, don't I?" },
 		{ "who": "archivist", "mood": "soft", "text": "Take it anyway." }
@@ -50,12 +50,13 @@
 		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "I know. It worked twice." }
 	],
 	"after_sorry": [
-		{ "who": "photographer", "mood": "soft", "text": "You said sorry for counting them." },
-		{ "who": "archivist", "mood": "soft", "text": "I would count them again. I am sorry about that too." }
+		{ "who": "photographer", "mood": "soft", "text": "You said sorry. In that corridor." },
+		{ "who": "archivist", "mood": "shock", "text": "You had gone." },
+		{ "who": "photographer", "mood": "soft", "text": "I was round the corner. Where would I go?" }
 	],
 	"after_silence": [
-		{ "who": "photographer", "mood": "soft", "text": "You kept walking next to me. Even then." },
-		{ "who": "archivist", "mood": "soft", "text": "I do not know another way to walk." }
+		{ "who": "photographer", "mood": "soft", "text": "You were so quiet in that corridor. I could hear it from round the corner." },
+		{ "who": "archivist", "mood": "soft", "text": "I was listening for you." }
 	],
 	"ending": [
 		{ "who": "photographer", "mood": "tired", "text": "You could have said." },

@@ -45,11 +45,20 @@ func _check_chapter(chapter: Chapter) -> void:
 	for spot in chapter.spots:
 		_check_spot(place, spot)
 		if spot.lines.is_empty():
-			_expect(spot.photographer_line != "" and spot.archivist_line != "",
+			var is_alone := chapter.alone_until != &""
+			_expect((is_alone or spot.photographer_line != "") and spot.archivist_line != "",
 					"%s: a detective has nothing to say about '%s'" % [place, spot.id])
 		else:
 			_check_lines(place, spot.lines)
 	_check_spot(place, chapter.shadow.as_spot())
+	if chapter.game != null:
+		_expect(chapter.game.tip != "", "%s: nobody says how to play" % place)
+		for step in chapter.game.steps:
+			_check_spot(place, step)
+			if not step.lines.is_empty():
+				_check_lines(place, step.lines)
+	_expect((chapter.alone_until == &"") == chapter.return_lines.is_empty(),
+			"%s: whoever comes back says something, and nobody else" % place)
 	_check_lines(place, chapter.intro)
 	_check_lines(place, chapter.shadow.lines)
 	if not chapter.intro_again.is_empty():
@@ -72,12 +81,15 @@ func _check_room_scenes(story: StoryLibrary) -> void:
 	var told: Dictionary[StringName, Array] = {}
 	for chapter in story.chapters:
 		told.get_or_add(chapter.room, []).append_array(chapter.photo_ids())
+		if chapter.game != null:
+			for step in chapter.game.steps:
+				told[chapter.room].append(step.id)
 	var ending := story.close_ending
 	told.get_or_add(story.last_photo.room, []).append(story.last_photo.take_photo.spot.id)
 	told.get_or_add(story.file_ending.room, []).append(story.file_ending.camera.spot.id)
 	told.get_or_add(ending.room, []).append_array(
 			[ending.curtain.spot.id, ending.pencil.spot.id, ending.floor_drawing.spot.id,
-			ending.string.spot.id])
+			ending.wardrobe.spot.id])
 	for room in told:
 		var plan := RoomPlan.of(room)
 		for id in plan.spot_areas:
@@ -152,7 +164,7 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 		"ending_file_an_hour": [
 			story.file_ending.decision, story.file_ending.alone, story.file_ending.camera_found],
 		"ending_close_the_case": [
-			story.close_ending.decision, story.close_ending.curtain_open],
+			story.close_ending.decision, story.close_ending.found, story.close_ending.curtain_open],
 	}
 	for place in scenes:
 		for lines: Array[DialogueLine] in scenes[place]:
@@ -161,7 +173,7 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 	_check_spot("ending_file_an_hour", story.file_ending.camera.spot)
 	for prompted: PromptedSpot in [
 			story.close_ending.curtain, story.close_ending.pencil,
-			story.close_ending.floor_drawing, story.close_ending.string]:
+			story.close_ending.floor_drawing, story.close_ending.wardrobe]:
 		_check_spot("ending_close_the_case", prompted.spot)
 
 

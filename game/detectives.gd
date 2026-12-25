@@ -40,13 +40,21 @@ func cast(places: Dictionary[StringName, float]) -> void:
 	_goals = places.duplicate()
 
 
-func place(id: StringName, x: float) -> void:
-	_goals[id] = x
-	_stage.actor(id).place_at(x)
+## Brings in one more, or lets one go; the others stay where they are.
+func change_cast(comes: StringName, x: float, leaves := &"") -> void:
+	var places: Dictionary[StringName, float] = {}
+	for id in _goals:
+		if id != leaves:
+			places[id] = _stage.actor(id).position.x
+	if comes != &"":
+		places[comes] = x
+	cast(places)
 
 
+## Nobody turns round who is not there.
 func face(id: StringName, direction: int) -> void:
-	_stage.actor(id).facing = direction
+	if _goals.has(id):
+		_stage.actor(id).facing = direction
 
 
 ## Await it to know when the character is there.
@@ -55,10 +63,11 @@ func walk(id: StringName, x: float) -> void:
 	await _stage.actor(id).walk_to(_goals[id])
 
 
-## Await it to know when everybody has arrived.
+## Await it to know when everybody who is there has arrived.
 func walk_all(goals: Dictionary[StringName, float]) -> void:
-	var still_walking: Array[StringName] = goals.keys()
-	for id in goals:
+	var still_walking: Array[StringName] = goals.keys().filter(
+			func(id: StringName) -> bool: return _goals.has(id))
+	for id in still_walking.duplicate():
 		_walk_one_of(id, goals[id], still_walking)
 	while not still_walking.is_empty():
 		await _all_arrived
@@ -90,8 +99,8 @@ func rest() -> void:
 
 
 ## While time is frozen nobody can lift the camera; only the flash is seen.
-func take_photo(is_frozen := false) -> void:
-	if not is_frozen:
+func take_photo(is_frozen := false, taker := Actor.PHOTOGRAPHER) -> void:
+	if not is_frozen and taker == Actor.PHOTOGRAPHER:
 		_stage.actor(Actor.PHOTOGRAPHER).pose = Actor.Pose.AIM
 		await get_tree().create_timer(aim_seconds).timeout
 		_lower_camera()
@@ -116,6 +125,8 @@ func _walk_one_of(id: StringName, x: float, still_walking: Array[StringName]) ->
 
 func _stroll_after(leader: StringName) -> void:
 	var follower := Actor.ARCHIVIST if leader == Actor.PHOTOGRAPHER else Actor.PHOTOGRAPHER
+	if not _goals.has(follower):
+		return
 	var leader_goal := _goals[leader]
 	var distance := absf(leader_goal - _goals[follower])
 	if distance >= too_close and distance <= too_far:

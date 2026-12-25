@@ -72,3 +72,11 @@ func _words_on(button: BaseButton) -> String:
 		return (button as Button).text
 	var labels := button.find_children("*", "Label", true, false)
 	return (labels[0] as Label).text if not labels.is_empty() else ""
+
+
+## Presses the first button for as long as it is there. True when the second one has come.
+func press_through(text: String, next_text: String) -> bool:
+	var button := find_button(text)
+	if button != null:
+		press(button)
+	return find_button(next_text) != null

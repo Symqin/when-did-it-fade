@@ -83,7 +83,7 @@ func _fit_options() -> void:
 	var width := _layout.option_width if _prompt.visible else _layout.bare_option_width
 	if _has_slips:
 		width = _layout.slip_width
-	var fills_the_row := _layout.is_stacked or _has_slips
+	var fills_the_row := _layout.has_narrow_papers() or _has_slips
 	for button: Button in _options.get_children():
 		button.custom_minimum_size.x = width
 		button.size_flags_horizontal = (

@@ -9,8 +9,8 @@ extends Button
 ## two AnimationPlayers.
 ## It is a tool script only to show the id in the editor and to warn when there is none.
 
-## Fingers need this many units of a phone, however small the thing in the picture is.
-const TOUCH_SIZE := 44.0
+## Fingers need this many units of the interface, however small the thing in the picture is.
+const TOUCH_SIZE := 72.0
 const _DONE := &"SpotDone"
 const _FRAME := &"SpotFrame"
 const _FRAME_DONE := &"SpotFrameDone"
@@ -67,8 +67,7 @@ func _distance_to(point: Vector2) -> float:
 
 ## TOUCH_SIZE in the units of the room.
 func _touch_size() -> float:
-	var density := DisplayServer.screen_get_scale(get_window().current_screen)
-	return TOUCH_SIZE * density / get_screen_transform().get_scale().x
+	return TOUCH_SIZE / get_global_transform_with_canvas().get_scale().x
 
 
 func _get_configuration_warnings() -> PackedStringArray:

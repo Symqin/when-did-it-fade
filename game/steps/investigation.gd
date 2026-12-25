@@ -15,6 +15,7 @@ var chapter_index := 0
 
 var _chapter: Chapter
 var _progress: RoomProgress
+var _child_game: ChildGameRound
 var _detective := Actor.PHOTOGRAPHER
 ## Chosen while the other one was still busy; takes over afterwards.
 var _next_detective := Actor.PHOTOGRAPHER
@@ -22,13 +23,12 @@ var _is_frozen := false
 ## True while a detective walks up to something, takes a photo or talks.
 var _is_busy := false
 
-## Where the shadow of the last room falls: the detectives stand in it while time is frozen.
-@onready var _places_in_last_shadow: StandingPlaces = %PlacesInLastShadow
-
 
 func perform() -> StringName:
 	_chapter = story.chapters[chapter_index]
 	_progress = RoomProgress.new(_chapter)
+	_progress.is_alone = stage.actor(Actor.PHOTOGRAPHER) == null
+	_child_game = ChildGameRound.new(_chapter, stage, ui)
 	_detective = _chapter.first_detective
 	_next_detective = _detective
 	stage.spot_pressed.connect(_on_spot_pressed)
@@ -81,6 +81,8 @@ func _on_spot_pressed(spot_id: StringName) -> void:
 	var spot := _chapter.find_spot(spot_id)
 	if spot_id == _chapter.shadow.id:
 		await _visit_shadow()
+	elif _is_frozen:
+		await _child_game.play_next()
 	else:
 		await _visit(spot)
 	_show_things_to_press()
@@ -112,7 +114,7 @@ func _on_hint_requested() -> void:
 	if _is_busy:
 		return
 	_show_status(_hint_tip(), true)
-	stage.hint_spots([_chapter.shadow.id] as Array[StringName] if _is_frozen
+	stage.hint_spots([_child_game.next_spot().id] as Array[StringName] if _is_frozen
 			else _progress.missing_spots(_detective))
 
 
@@ -122,10 +124,10 @@ func _visit(spot: Spot) -> void:
 	var side := -1 if middle > Photo.ROOM_SIZE.x / 2.0 else 1
 	await detectives.lead(_detective, middle + side * (spot.area.size.x / 2.0 + looking_distance))
 	detectives.face(_detective, -side)
-	if _detective == Actor.PHOTOGRAPHER:
-		await detectives.take_photo()
+	if _detective == Actor.PHOTOGRAPHER or _progress.is_alone:
+		await detectives.take_photo(false, _detective)
 		GameState.take_photo(spot.id)
-	else:
+	if _detective == Actor.ARCHIVIST:
 		stage.actor(Actor.ARCHIVIST).pose = Actor.Pose.THINK
 		await wait(look_seconds)
 		GameState.add_note(spot.id)
@@ -136,13 +138,13 @@ func _talk_about(spot: Spot) -> void:
 	if not spot.lines.is_empty():
 		await ui.say(spot.lines)
 	elif _detective == Actor.PHOTOGRAPHER:
-		await _say(_photographer_mood(spot.photographer_line), spot.photographer_line)
+		await _say(_chapter.mood_of(spot.photographer_line), spot.photographer_line)
 	else:
 		await _say(&"think", spot.archivist_line)
 
 
 func _visit_shadow() -> void:
-	if _detective == Actor.ARCHIVIST:
+	if _detective == Actor.ARCHIVIST and not _progress.is_alone:
 		await ui.say(story.investigation.archivist_leaves_shadow)
 		return
 	var is_first_time := not GameState.has_photo(_chapter.shadow.id)
@@ -155,10 +157,6 @@ func _visit_shadow() -> void:
 
 func _set_frozen(is_frozen: bool) -> void:
 	_is_frozen = is_frozen
-	if is_frozen and _chapter == story.last_chapter():
-		var places := _places_in_last_shadow.by_actor()
-		for id in places:
-			detectives.place(id, places[id])
 	stage.set_frozen(is_frozen)
 	ui.set_freeze_pressed(is_frozen)
 	Sound.set_frozen(is_frozen)
@@ -167,8 +165,8 @@ func _set_frozen(is_frozen: bool) -> void:
 
 func _show_things_to_press() -> void:
 	if _is_frozen:
-		stage.show_shadow(_chapter.shadow)
-		stage.show_spots([_chapter.shadow.as_spot()] as Array[Spot], GameState.photos)
+		_child_game.show_child()
+		stage.show_spots([_child_game.next_spot()] as Array[Spot], GameState.photos)
 	else:
 		stage.show_shadow(null)
 		stage.show_spots(_chapter.spots, _progress.done_spots(_detective))
@@ -186,12 +184,6 @@ func _say(mood: StringName, text: String) -> void:
 	await ui.say([DialogueLine.new(_detective, mood, text)] as Array[DialogueLine])
 
 
-## The excitement wears off where the words hesitate.
-func _photographer_mood(text: String) -> StringName:
-	var mood := _chapter.photographer_mood
-	return &"happy" if "..." in text and mood == &"excited" else mood
-
-
 func _can_walk() -> bool:
 	return not _is_busy and not _is_frozen
 
@@ -205,8 +197,12 @@ func _first_tip() -> String:
 
 ## spot: null after the small shadow.
 func _tip_after_a_look(spot: Spot) -> String:
+	if _is_frozen:
+		return _hint_tip()
 	if _progress.is_complete():
 		return story.investigation.tip_complete
+	if _progress.is_alone:
+		return _tip_for_a_change()
 	if _detective == Actor.ARCHIVIST and spot != null and not spot.id in _chapter.note_ids():
 		return (story.investigation.tip_nothing_noted if spot.archivist_line.is_empty()
 				else story.investigation.tip_noted_as_well)
@@ -223,6 +219,8 @@ func _tip_after_a_look(spot: Spot) -> String:
 func _tip_for_a_change() -> String:
 	if _is_frozen or _progress.missing_spots(_detective).is_empty():
 		return _hint_tip()
+	if _progress.is_alone:
+		return story.investigation.tip_alone
 	return (story.investigation.tip_archivist if _detective == Actor.ARCHIVIST
 			else story.investigation.tip_photographer)
 
@@ -230,7 +228,7 @@ func _tip_for_a_change() -> String:
 ## What the marked things are, or where to look when nothing is marked.
 func _hint_tip() -> String:
 	if _is_frozen:
-		return story.investigation.tip_while_frozen(chapter_index)
+		return _child_game.tip(story.investigation.tip_while_frozen(chapter_index))
 	if _progress.is_complete():
 		return story.investigation.tip_complete
 	if _detective == Actor.ARCHIVIST and not _progress.missing_notes().is_empty():

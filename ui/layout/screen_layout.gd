@@ -22,7 +22,7 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export var theme: Theme
 ## Narrow paper: its parts stand below each other and buttons use the whole width.
 @export var is_stacked := false
-## A phone held sideways: the strip is a column beside the picture.
+## A phone held sideways: all papers are in a column beside the picture.
 @export var is_sideways := false
 
 @export_group("Papers")
@@ -58,6 +58,11 @@ const SIDEWAYS_MIN_ASPECT := 1.4
 @export_range(100.0, 600.0) var photo_min_height := 280.0
 ## The views out of a window that are put in order.
 @export_range(100.0, 400.0) var window_height := 230.0
+
+
+## The papers are narrow, so what lies on them stands below each other.
+func has_narrow_papers() -> bool:
+	return is_stacked or is_sideways
 
 
 static func for_size(size: Vector2) -> ScreenLayout:

@@ -11,7 +11,7 @@ entry_scene = ExtResource("2_entry")
 [node name="Prompt" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Two detectives. One victim nobody will name. Find the hour."
+text = "Two detectives. One missing person nobody will name. Find the hour."
 autowrap_mode = 3
 
 [node name="Entries" type="VBoxContainer" parent="."]

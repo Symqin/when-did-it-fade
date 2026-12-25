@@ -10,6 +10,8 @@ const WHICH_NOTE := "\"%s\" Which note shows that this is not true?"
 ## Name of the drawing: careful, mirror, applause, later, clockman or trophy.
 var id: StringName
 var name: String
+## Said as soon as the detectives come in, by somebody who cannot wait to be asked.
+var greeting: Array[DialogueLine]
 var testimony: Array[DialogueLine]
 ## Asks for the sentence that is not true. Null when the suspect makes no statements.
 var statements: ChoiceQuestion
@@ -21,6 +23,7 @@ static func from_dict(data: Dictionary) -> Suspect:
 	var suspect := Suspect.new()
 	suspect.id = StringName(data["id"])
 	suspect.name = data["name"]
+	suspect.greeting = DialogueLine.list_from(data.get("greeting", []))
 	suspect.testimony = DialogueLine.list_from(data["testimony"])
 	suspect.cleared = DialogueLine.list_from(data["cleared"])
 	suspect._read_statements(data)

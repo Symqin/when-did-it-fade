@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_station.webp" id="backdrop"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
 [ext_resource type="PackedScene" path="res://stage/props/window_rain.tscn" id="window_rain"]
+[ext_resource type="PackedScene" path="res://stage/rooms/messages_view.tscn" id="messages_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_far_friend.webp" id="closeup_far_friend"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_waiting.webp" id="closeup_waiting"]
+[ext_resource type="PackedScene" path="res://stage/props/friend_far_away.tscn" id="friend_far_away"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -13,25 +17,72 @@ shader_parameter/light = Color(0.7, 0.79, 0.84, 1)
 shader_parameter/shade = Color(0.52, 0.6, 0.76, 1)
 shader_parameter/exposure = 1.02
 
-[node name="StationRoom" instance=ExtResource("base")]
+[node name="StationRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
 light_on_people = SubResource("light_on_people")
+child_view = NodePath("MessagesView")
 
-[node name="Backdrop" parent="." index="0"]
+[node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="Kite" parent="Window" index="1"]
-modulate = Color(1, 1, 1, 0.8)
-position = Vector2(58, 20)
-scale = Vector2(0.18, 0.18)
-
-[node name="ChildShadow" parent="." index="2"]
-position = Vector2(98, 225)
-scale = Vector2(0.34, 0.34)
-
-[node name="SuspectPlace" parent="." index="3"]
+[node name="SuspectPlace" parent="."]
 position = Vector2(456, 386)
 
-[node name="Suitcase" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="View" type="Control" parent="." index="1"]
+clip_contents = true
+offset_left = 483.0
+offset_top = 57.0
+offset_right = 559.5
+offset_bottom = 221.0
+mouse_filter = 2
+
+[node name="FriendFarAway" parent="View" instance=ExtResource("friend_far_away")]
+position = Vector2(0, 156)
+
+[node name="MessagesView" parent="." index="2" instance=ExtResource("messages_view")]
+
+[node name="FarFriend" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 482
+offset_top = 100
+offset_right = 560
+offset_bottom = 221
+id = &"far_friend"
+closeup = ExtResource("closeup_far_friend")
+
+[node name="Message1" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 108
+offset_top = 204
+offset_right = 194
+offset_bottom = 340
+id = &"message_one"
+
+[node name="Message2" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 108
+offset_top = 204
+offset_right = 194
+offset_bottom = 340
+id = &"message_two"
+
+[node name="Message3" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 108
+offset_top = 204
+offset_right = 194
+offset_bottom = 340
+id = &"message_three"
+
+[node name="ShadowStation" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 108
+offset_top = 204
+offset_right = 194
+offset_bottom = 340
+id = &"shadow_waiting_room"
+closeup = ExtResource("closeup_waiting")
+
+[node name="Suitcase" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 328
 offset_top = 274
@@ -39,7 +90,7 @@ offset_right = 398
 offset_bottom = 352
 id = &"suitcase"
 
-[node name="Bench" parent="Spots" index="1" instance=ExtResource("spot")]
+[node name="Bench" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 96
 offset_top = 230
@@ -47,7 +98,7 @@ offset_right = 324
 offset_bottom = 346
 id = &"bench"
 
-[node name="Tickets" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="Tickets" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 250
 offset_top = 274
@@ -55,7 +106,7 @@ offset_right = 300
 offset_bottom = 304
 id = &"tickets"
 
-[node name="Phone" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="Phone" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 146
 offset_top = 276
@@ -63,29 +114,13 @@ offset_right = 190
 offset_bottom = 306
 id = &"phone"
 
-[node name="FarKite" parent="Spots" index="4" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 518
-offset_top = 58
-offset_right = 558
-offset_bottom = 104
-id = &"far_kite"
-
-[node name="ClockStation" parent="Spots" index="5" instance=ExtResource("spot")]
+[node name="ClockStation" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 318
 offset_top = 56
 offset_right = 364
 offset_bottom = 102
 id = &"clock_station"
-
-[node name="ShadowStation" parent="Spots" index="6" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 102.76
-offset_top = 223.64
-offset_right = 144.92
-offset_bottom = 314.76
-id = &"shadow_waiting_room"
 
 [node name="SecondHand" parent="."]
 visible = true

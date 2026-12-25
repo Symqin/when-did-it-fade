@@ -29,10 +29,15 @@ func perform() -> StringName:
 	# The ending "Freeze time" has already said the greeting of the first room.
 	if photos_taken == 0 and not (GameState.is_faded and chapter_index == 0):
 		await ui.say(_greeting())
+	for suspect in _chapter.suspects:
+		if not suspect.greeting.is_empty():
+			await _once(suspect.id + "_greeting", _be_greeted_by.bind(suspect))
 	await _once("investigation", _investigate)
 	await _think_at_the_board(_chapter.questions_after(&""))
 	for suspect in _chapter.suspects:
 		await _once(suspect.id, _question.bind(suspect))
+		if suspect.id == _chapter.alone_until and stage.actor(Actor.PHOTOGRAPHER) == null:
+			await _bring_photographer_back()
 		await _think_at_the_board(_chapter.questions_after(suspect.id))
 	GameState.finish(_chapter.id)
 	return DONE
@@ -51,6 +56,28 @@ func _once(part: String, play: Callable) -> void:
 		GameState.finish(step)
 
 
+## Some do not wait until they are asked.
+func _be_greeted_by(suspect: Suspect) -> void:
+	ui.hide_panel()
+	await stage.show_suspect(suspect.id)
+	await ui.say(suspect.greeting, suspect)
+	stage.hide_suspect()
+
+
+func _bring_photographer_back() -> void:
+	ui.hide_panel()
+	detectives.change_cast(Actor.PHOTOGRAPHER, _door.by_actor()[Actor.PHOTOGRAPHER])
+	await detectives.walk_all(_places_to_stop().by_actor())
+	detectives.face(Actor.PHOTOGRAPHER, 1)
+	detectives.face(Actor.ARCHIVIST, -1)
+	await ui.say(_chapter.return_lines)
+
+
+func _is_alone() -> bool:
+	return (_chapter.alone_until != &"" and not GameState.is_finished(
+			StringName("%s/%s" % [_chapter.id, _chapter.alone_until])))
+
+
 func _investigate() -> void:
 	var investigation: Investigation = investigation_scene.instantiate()
 	investigation.chapter_index = chapter_index
@@ -67,7 +94,10 @@ func _prepare_room() -> void:
 	ui.set_case_file_visible(true)
 	stage.show_room(_chapter.room)
 	stage.set_faded(GameState.is_faded)
-	detectives.cast(_door.by_actor())
+	var visitors := _door.by_actor()
+	if _is_alone():
+		visitors.erase(Actor.PHOTOGRAPHER)
+	detectives.cast(visitors)
 	Sound.set_chapter_mood(chapter_index)
 
 

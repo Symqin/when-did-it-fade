@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Time of Death"
+config/name="When Did It Fade"
 config/version="0.9.0"
-config/icon="res://assets/art/props/kite.webp"
-config/description="Two detectives. One victim nobody will name. Find the hour."
+config/icon="res://assets/art/props/captain.webp"
+config/description="Two detectives. One missing person nobody will name. Find the hour."
 run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.64, 0.78, 0.81, 1)
@@ -36,7 +36,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=6
+window/handheld/orientation=4
 
 [gui]
 

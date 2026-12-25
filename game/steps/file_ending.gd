@@ -38,6 +38,7 @@ func perform() -> StringName:
 	await detectives.walk(Actor.ARCHIVIST, _at_the_camera.global_position.x)
 	await ui.say(text.camera_found)
 	ui.hide_panel()
+	stage.act(&"put_out_light")
 	await wait(silent_seconds)
 	var answer := await ui.show_ending(text.page.with_hour(hour), [])
 	if answer == BACK_TO_REPORT:
@@ -50,7 +51,7 @@ func perform() -> StringName:
 func _leave_her_alone() -> void:
 	stage.show_room(story.file_ending.room)
 	stage.set_faded(true)
-	stage.show_camera_left()
+	stage.act(&"leave_camera")
 	detectives.cast({ Actor.ARCHIVIST: _entrance.global_position.x })
 	Sound.set_frozen(true)
 

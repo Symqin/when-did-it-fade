@@ -42,6 +42,7 @@ func apply_layout(layout: ScreenLayout) -> void:
 func show_status(status: InvestigationStatus) -> void:
 	for button: DetectiveButton in _detectives.get_children():
 		button.set_working(button.detective == status.detective)
+		button.visible = button.detective == status.detective or not status.is_alone
 		if button.detective == status.hinted_detective:
 			Motion.beckon(button)
 	_photographer.show_task(status.photos_taken, status.photos_needed,

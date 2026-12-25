@@ -59,6 +59,8 @@ func _apply_settings(settings: PlayerSettings) -> void:
 	Sound.set_enabled(settings.is_sound_on)
 	Sound.set_volumes(settings.music_volume, settings.effects_volume, settings.voice_volume)
 	Motion.is_reduced = settings.has_less_motion
+	if OS.has_feature("mobile"):
+		return # A phone always gives the game its whole screen; any other mode brings its bars back.
 	var window := get_window()
 	if settings.is_full_screen != (window.mode == Window.MODE_FULLSCREEN):
 		window.mode = (

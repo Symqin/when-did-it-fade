@@ -22,10 +22,10 @@
 	],
 	"spots": [
 		{
-			"id": "cardboard_kite",
-			"label": "Cardboard kite",
-			"photographer": "It's on a stick! Clever. It can never fly off.",
-			"archivist": "The string is painted on."
+			"id": "cardboard_sun",
+			"label": "Cardboard sun",
+			"photographer": "A sun on a stick! It never has to go down. Clever.",
+			"archivist": "The smile is painted on."
 		},
 		{
 			"id": "programme",
@@ -60,11 +60,38 @@
 	],
 	"shadow": {
 		"id": "shadow_school_hall",
-		"label": "Small shadow",
+		"label": "Laughing tree",
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "text": "She's backstage! What's so funny back there?" },
 			{ "who": "archivist", "mood": "think", "text": "I do not know. It is not in the programme." },
 			{ "who": "photographer", "mood": "soft", "text": "I'd have liked to hear it." }
+		]
+	},
+	"game": {
+		"tip": "The lamp is on. Press her, so that she holds her smile.",
+		"steps": [
+			{
+				"id": "smile_one",
+				"label": "Smiling tree",
+				"lines": [
+					{ "who": "photographer", "mood": "happy", "text": "That's it! Chin up! Now hold it..." }
+				]
+			},
+			{
+				"id": "smile_two",
+				"label": "Smiling tree",
+				"lines": [
+					{ "who": "archivist", "mood": "think", "text": "Longer. They are still clapping." },
+					{ "who": "photographer", "mood": "think", "text": "...My cheeks hurt just looking at her." }
+				]
+			},
+			{
+				"id": "smile_three",
+				"label": "Smiling tree",
+				"lines": [
+					{ "who": "photographer", "mood": "shock", "text": "The lamp's off! Where did she go?" }
+				]
+			}
 		]
 	},
 	"photos_done": [],

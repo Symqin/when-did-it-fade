@@ -157,25 +157,27 @@
 				{ "who": "photographer", "mood": "shock", "text": "And you find the one sad thing and write it down in ink!" },
 				{ "who": "archivist", "mood": "tired", "text": "In pencil." },
 				{ "who": "photographer", "mood": "cry", "text": "Somebody has to like it here!" },
-				{ "who": "archivist", "mood": "cry", "text": "And somebody has to stay awake!" }
+				{ "who": "archivist", "mood": "cry", "text": "And somebody has to stay awake!" },
+				{ "who": "photographer", "mood": "tired", "text": "...I'm going on ahead." }
 			],
+			"is_left_alone": true,
 			"choices": [
 				{
 					"value": "sorry",
-					"text": "Say sorry first",
+					"text": "Say sorry to the empty corridor",
 					"lines": [
-						{ "who": "photographer", "mood": "soft", "text": "I'm sorry I didn't count them." },
-						{ "who": "archivist", "mood": "soft", "text": "I am sorry that I did." }
+						{ "who": "archivist", "mood": "soft", "text": "I am sorry that I count." },
+						{ "who": "archivist", "mood": "tired", "text": "..." },
+						{ "who": "archivist", "mood": "think", "text": "She has left her camera on the floor." }
 					]
 				},
 				{
 					"value": "silence",
 					"text": "Walk on in silence",
 					"lines": [
-						{ "who": "photographer", "mood": "tired", "text": "..." },
 						{ "who": "archivist", "mood": "tired", "text": "..." },
-						{ "who": "photographer", "mood": "soft", "text": "You're still walking next to me." },
-						{ "who": "archivist", "mood": "tired", "text": "There is only one corridor." }
+						{ "who": "archivist", "mood": "think", "text": "One pair of shoes is very loud." },
+						{ "who": "archivist", "mood": "think", "text": "She has left her camera on the floor." }
 					]
 				}
 			]

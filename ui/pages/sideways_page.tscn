@@ -16,7 +16,7 @@ script = ExtResource("1_shape")
 picture_slot = NodePath("Row/PictureFit/PictureSlot")
 heading_slot = NodePath("Row/SideColumn/HeadingSlot")
 buttons_slot = NodePath("Row/SideColumn/ButtonsSlot")
-panel_slot = NodePath("PanelSlot")
+panel_slot = NodePath("Row/SideColumn/StripSlot")
 strip_slot = NodePath("Row/SideColumn/StripSlot")
 menu_slot = NodePath("Row/SideColumn/StripSlot")
 
@@ -67,18 +67,3 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("3_limit")
-
-[node name="PanelSlot" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
-script = ExtResource("3_limit")
-widest = 1400.0

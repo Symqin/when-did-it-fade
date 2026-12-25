@@ -49,15 +49,15 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 
-[node name="VictimField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="MissingField" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 size_flags_vertical = 1
 theme_type_variation = &"ReportField"
 vertical_alignment = 1
-text = "Victim"
+text = "Missing"
 
-[node name="VictimValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
+[node name="MissingValue" type="Label" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/Fields"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -195,7 +195,7 @@ layout_mode = 2
 size_flags_vertical = 1
 theme_type_variation = &"ReportField"
 vertical_alignment = 1
-text = "Time of death"
+text = "Last seen at"
 
 [node name="TimeValue" type="PanelContainer" parent="Scroll/Margins/Rows/Sheet/Padding/Lines/TimeRow"]
 layout_mode = 2

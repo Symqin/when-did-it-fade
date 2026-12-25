@@ -1,14 +1,13 @@
 class_name ShadowSpot
 extends RefCounted
-## The small shadow that can only be seen, and photographed, while time is frozen.
+## The child who can only be seen, and photographed, while time is frozen.
 
 var id: StringName
 var label: String
 ## The clickable area in room units. Like the place, it comes from the scene of the room.
 var area: Rect2
-## Top left corner of the drawing in room units.
-var position: Vector2
-var scale: float
+## What a photo of her shows. Every room needs one.
+var closeup: Texture2D
 var lines: Array[DialogueLine]
 
 
@@ -17,8 +16,7 @@ static func from_dict(data: Dictionary, plan: RoomPlan) -> ShadowSpot:
 	shadow.id = StringName(data["id"])
 	shadow.label = data["label"]
 	shadow.area = plan.area_of(shadow.id)
-	shadow.position = plan.shadow_position
-	shadow.scale = plan.shadow_scale
+	shadow.closeup = plan.closeups.get(shadow.id)
 	shadow.lines = DialogueLine.list_from(data["lines"])
 	return shadow
 

@@ -259,7 +259,7 @@ shows_the_room = true
 has_opening_sound = false
 
 [node name="Middle" type="MarginContainer" parent="."]
-editor_description = "The phone lies low at the right: she, her drawing and the kite stay in sight."
+editor_description = "The phone lies low at the right: she and her drawing stay in sight."
 layout_mode = 2
 
 [node name="Phone" type="PanelContainer" parent="Middle"]
@@ -288,7 +288,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/normal = SubResource("theirs")
-text = "Windy on Sunday!"
+text = "One short on Sunday!"
 
 [node name="LastAnswer" type="Label" parent="Middle/Phone/Padding/Rows"]
 unique_name_in_owner = true
@@ -302,14 +302,14 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/normal = SubResource("theirs")
-text = "Windy on Sunday!"
+text = "One short on Sunday!"
 
 [node name="LastInvitation" type="Label" parent="Middle/Phone/Padding/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/normal = SubResource("theirs")
-text = "Windy on Sunday!"
+text = "One short on Sunday!"
 
 [node name="Sent" type="VBoxContainer" parent="Middle/Phone/Padding/Rows"]
 visible = false
@@ -320,7 +320,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_styles/normal = SubResource("mine")
-text = "Windy on Sunday."
+text = "Am I still it?"
 
 [node name="SentMark" type="Label" parent="Middle/Phone/Padding/Rows/Sent"]
 unique_name_in_owner = true
@@ -377,7 +377,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Windy on Sunday."
+text = "Am I still it?"
 vertical_alignment = 1
 
 [node name="Send" parent="Middle/Phone/Padding/Rows/Writing" instance=ExtResource("button")]

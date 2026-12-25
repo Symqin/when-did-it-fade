@@ -1,12 +1,13 @@
-# Time of Death
+# When Did It Fade
 
-Two detectives. One victim nobody will name. Find the hour.
+Two detectives. One missing person nobody will name. Find the hour.
 
 ![The two detectives in the childhood room](docs/images/childhood_room.jpg)
 
-A cheerful Photographer and a quiet Archivist are asked for one thing: a time of death. Take
-photos, look closer, stop time to find what hides in the movement, and connect the evidence on
-the deduction board. Seven rooms, six suspects, two endings, drawn in coloured pencil.
+A cheerful Photographer and a quiet Archivist are given a form with one empty line: *last seen at*.
+Take photos, look closer, and stop time to play along with the child who is hiding in every room.
+Then connect the evidence on the deduction board. Seven rooms, six suspects, two endings, drawn in
+coloured pencil.
 
 ![Questioning a suspect in the office](docs/images/office.jpg)
 

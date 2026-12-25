@@ -17,6 +17,13 @@ var is_full_screen := false
 var has_less_motion := Motion.is_reduced
 
 
+## For the first time the game is opened: speaks the language of the device, if it can.
+func follow_device() -> void:
+	var device_language := OS.get_locale_language()
+	if LANGUAGES.has(device_language):
+		language = device_language
+
+
 func write_to(file: ConfigFile) -> void:
 	file.set_value("dialogue", "language", language)
 	file.set_value("sound", "is_on", is_sound_on)

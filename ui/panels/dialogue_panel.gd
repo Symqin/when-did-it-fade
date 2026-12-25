@@ -10,10 +10,12 @@ signal step_chosen(step: int)
 const APPEAR_SECONDS := 0.28
 ## Above the words, half on the paper and half on the picture.
 const TAG_POSITION := Vector2(0, -62)
+const TAG_WIDTH := 264.0
 const NAMES: Dictionary[StringName, String] = {
 	DialogueLine.PHOTOGRAPHER: "The Photographer",
 	DialogueLine.ARCHIVIST: "The Archivist",
 	DialogueLine.DETECTIVE: "The Detective",
+	DialogueLine.CHILD: "The Child",
 }
 const DEFAULT_TAG := &"NameTag"
 const TAGS: Dictionary[StringName, StringName] = {
@@ -48,11 +50,13 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Wide: portrait, words and Next in a row, so that the feet in the picture stay visible. The
 ## name stands on the upper edge of the paper, and the words have the whole width.
-## Stacked: all below each other, the name beside the portrait.
+## On narrow paper: all below each other, the name beside the portrait.
 func apply_layout(layout: ScreenLayout) -> void:
-	vertical = layout.is_stacked
-	_name_tag.reparent(_head if layout.is_stacked else _tag_holder, false)
+	var is_narrow := layout.has_narrow_papers()
+	vertical = is_narrow
+	_name_tag.reparent(_head if is_narrow else _tag_holder, false)
 	_name_tag.position = TAG_POSITION
+	_name_tag.custom_minimum_size.x = 0.0 if layout.is_sideways else TAG_WIDTH
 	_portrait_paper.custom_minimum_size = layout.portrait_size
 	_portrait_paper.offset_transform_scale = Vector2.ONE * layout.portrait_zoom
 	_line.custom_minimum_size.y = layout.words_min_height

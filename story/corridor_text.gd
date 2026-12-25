@@ -15,6 +15,8 @@ var lines: Array[DialogueLine] = []
 var lines_again: Array[DialogueLine] = []
 ## Id of the chapter whose corridor choice is remembered here. Empty: nothing is.
 var echo_of: StringName
+## After these lines the Photographer walks on, and the Archivist answers alone.
+var is_left_alone := false
 var options: Array[MenuOption] = []
 
 ## Value of the earlier choice to what is said about it now.
@@ -31,6 +33,7 @@ static func from_dict(data: Dictionary) -> CorridorText:
 	corridor.echo_of = StringName(echo.get("after", ""))
 	for value: StringName in [ASK, CHEER]:
 		corridor._echoes[value] = DialogueLine.list_from(echo.get(value, []))
+	corridor.is_left_alone = data.get("is_left_alone", false)
 	corridor.options = StoryMenu.options_from(data["choices"])
 	for item: Dictionary in data["choices"]:
 		corridor._answers[StringName(item["value"])] = DialogueLine.list_from(item["lines"])

@@ -15,6 +15,7 @@ signal pencil_arrived
 @onready var _pinned_drawing: PinnedDrawing = %PinnedDrawing
 @onready var _pencil: Sprite2D = %Pencil
 @onready var _curtain_player: AnimationPlayer = %CurtainPlayer
+@onready var _wardrobe_player: AnimationPlayer = %WardrobePlayer
 @onready var _pencil_player: AnimationPlayer = %PencilPlayer
 
 
@@ -24,7 +25,6 @@ func _ready() -> void:
 	_floor_drawing.hide()
 	_pinned_drawing.hide()
 	_pencil.hide()
-	_kite.hide()
 
 
 ## Whoever still waits for something in this room goes on when the room disappears.
@@ -39,31 +39,28 @@ func show_floor_drawing(is_shown: bool) -> void:
 		_left_behind.show()
 
 
-## The Archivist is alone, and only the camera is left of the other one.
-func show_camera_left() -> void:
-	_left_behind.show()
-	_umbrella.hide()
-
-
 ## Await it.
-func open_curtain() -> void:
-	_kite.show()
-	_curtain_player.play(&"open")
-	await curtain_opened
-
-
-## Await it.
-func roll_pencil_in() -> void:
-	_pencil.show()
-	_pencil_player.play(&"roll_in")
-	await pencil_arrived
-
-
-func take(id: StringName) -> void:
-	if id == &"pencil":
-		_pencil.hide()
-	else:
-		_curtain_player.play(&"take_string")
+func act(id: StringName) -> void:
+	match id:
+		&"leave_camera":
+			_left_behind.show()
+			_umbrella.hide()
+		&"put_out_light":
+			_wardrobe_player.play(&"put_out_light")
+		&"open_wardrobe":
+			_wardrobe_player.play(&"open")
+			await _wardrobe_player.animation_finished
+		&"open_curtain":
+			_curtain_player.play(&"open")
+			await curtain_opened
+		&"roll_pencil_in":
+			_pencil.show()
+			_pencil_player.play(&"roll_in")
+			await pencil_arrived
+		&"take_pencil":
+			_pencil.hide()
+		_:
+			await super(id)
 
 
 ## Strokes are in the units of the drawing (300 x 210).

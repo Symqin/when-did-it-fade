@@ -1,6 +1,6 @@
 {
 	"room": "room_present",
-	"heading": "Time of Death",
+	"heading": "When Did It Fade",
 	"wall_color": "#f2c98a",
 	"decision": [
 		{ "who": "photographer", "mood": "soft", "text": "And her? What do we write for her?" },
@@ -9,6 +9,20 @@
 		{ "who": "archivist", "mood": "soft", "text": "No. You have to stay. That is the difficult part." },
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
 		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "Will you frown a little?" }
+	],
+	"wardrobe": {
+		"id": "wardrobe",
+		"label": "Wardrobe",
+		"prompt": "The room is dark. There is a line of light under the wardrobe."
+	},
+	"count": {
+		"numbers": ["Eight", "Nine", "Ten"],
+		"ready": "Ready or not, here I come!"
+	},
+	"found": [
+		{ "who": "child", "mood": "soft", "text": "You took ages." },
+		{ "who": "detective", "mood": "soft", "text": "I lost count." },
+		{ "who": "child", "mood": "soft", "text": "It's ten. It's always ten." }
 	],
 	"curtain": {
 		"id": "curtain",
@@ -30,38 +44,31 @@
 	},
 	"phone": {
 		"contact": "M.",
-		"invitation": "Windy on Sunday! Bring the kite?",
+		"invitation": "One short on Sunday! You're still it!!",
 		"last_answer": "later",
 		"first_try": "Later",
-		"message": "Windy on Sunday. I still have the kite.",
-		"message_after_cheering": "Windy on Sunday! Guess who still has the kite.",
+		"message": "Sorry I took so long. Am I still it?",
+		"message_after_cheering": "Ready or not! Am I still it?",
 		"send": "Send",
 		"sent": "Sent",
-		"reply": "Don't go without me!!"
+		"reply": "You're STILL it!!"
 	},
-	"string": {
-		"id": "string",
-		"label": "Kite string",
-		"prompt": "The kite is still up there."
-	},
-	"card_none_recorded": {
-		"title": "Time of death: none recorded",
-		"subtitle": ""
-	},
+	"card_none_recorded": { "title": "Last seen at: none recorded", "subtitle": "" },
 	"page": {
 		"heading": "Report",
 		"stamp": "Case closed",
 		"fields": {
-			"Victim": "Not stated",
-			"Time of death": "None recorded",
+			"Missing": "Found",
+			"Last seen at": "None recorded",
 			"Suspects": "Six, not guilty",
 			"The child": "Not guilty",
-			"Last seen by": "Me, with a kite"
+			"Last seen by": "Me"
 		},
 		"menu": {
 			"text": "Thank you for playing.",
 			"options": [
-				{ "value": "title", "text": "Back to the title", "primary": true }
+				{ "value": "title", "text": "Back to the title", "primary": true },
+				{ "value": "report", "text": "Back to the report" }
 			]
 		}
 	}

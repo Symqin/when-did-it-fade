@@ -25,6 +25,8 @@ func perform() -> StringName:
 		await ui.say(echo)
 	var is_again := GameState.is_faded and not text.lines_again.is_empty()
 	await ui.say(text.lines_again if is_again else text.lines)
+	if text.is_left_alone:
+		await _let_photographer_go()
 	var choice := await ui.choose("", text.options)
 	GameState.corridor_choices[story.chapters[chapter_index].id] = choice
 	GameState.save_progress()
@@ -32,6 +34,13 @@ func perform() -> StringName:
 	ui.hide_panel()
 	await detectives.walk_all(_far_end.by_actor())
 	return DONE
+
+
+func _let_photographer_go() -> void:
+	ui.hide_panel()
+	detectives.face(Actor.ARCHIVIST, 1)
+	await detectives.walk(Actor.PHOTOGRAPHER, _far_end.by_actor()[Actor.PHOTOGRAPHER])
+	detectives.change_cast(&"", 0.0, Actor.PHOTOGRAPHER)
 
 
 func _show_corridor() -> void:

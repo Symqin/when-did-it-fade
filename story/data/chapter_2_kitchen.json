@@ -22,10 +22,10 @@
 	],
 	"spots": [
 		{
-			"id": "kite_on_cupboard",
-			"label": "Kite on the cupboard",
-			"photographer": "There it is! All wrapped up! What are you doing up there, silly?",
-			"archivist": "The string is wound very neatly. Small hands did that."
+			"id": "shoes_on_cupboard",
+			"label": "Red shoes on the cupboard",
+			"photographer": "Running shoes! On top of a cupboard! What are you doing up there, sillies?",
+			"archivist": "The laces are tied very neatly. Small hands did that."
 		},
 		{
 			"id": "wet_window",
@@ -54,23 +54,48 @@
 	],
 	"shadow": {
 		"id": "shadow_kitchen",
-		"label": "Small shadow",
+		"label": "Small climber",
 		"lines": [
-			{ "who": "photographer", "mood": "happy", "text": "She's almost got it! Come on, up you go!" },
-			{ "who": "archivist", "mood": "think", "text": "She is not reaching for it." },
+			{ "who": "photographer", "mood": "happy", "text": "She made it! Now she puts them on, and then out she goes!" },
+			{ "who": "archivist", "mood": "think", "text": "She is not taking them down." },
 			{ "who": "photographer", "mood": "think", "text": "She's not?" }
+		]
+	},
+	"game": {
+		"tip": "The floor is lava. Press the place where she should jump next.",
+		"steps": [
+			{
+				"id": "jump_to_stove",
+				"label": "Stove",
+				"lines": [
+					{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "The floor is LAVA! Nobody told me the floor was lava!" },
+					{ "who": "archivist", "mood": "tired", "text": "The floor is tiled." }
+				]
+			},
+			{
+				"id": "jump_to_fridge",
+				"label": "Top of the fridge",
+				"lines": [
+					{ "who": "photographer", "mood": "excited", "text": "Look at her go! And she's carrying her shoes, so they won't burn!" }
+				]
+			},
+			{
+				"id": "jump_to_chair",
+				"label": "Chair",
+				"lines": []
+			}
 		]
 	},
 	"photos_done": [],
 	"board": [
 		{
 			"id": "question_0",
-			"question": "The string was wound by small hands. Which two photos show whose, and how she got up there?",
+			"question": "The laces were tied by small hands. Which two photos show whose, and how she got up there?",
 			"answer": ["shadow_kitchen", "chair"],
 			"nudge": "She only holds still when everything else does. And she is standing on something.",
-			"second_nudge": "The shadow, and the chair she climbed.",
+			"second_nudge": "The small climber, and the chair she stood on.",
 			"after": [
-				{ "who": "photographer", "mood": "think", "text": "So she got it down, all by herself. And then she put it back?" },
+				{ "who": "photographer", "mood": "think", "text": "So she got them down, all by herself. And then she put them back?" },
 				{ "who": "archivist", "mood": "think", "text": "Yes. By then she had stopped asking." }
 			]
 		}
@@ -87,8 +112,8 @@
 			],
 			"statements": [
 				{
-					"text": "That kite is perfectly safe up there, dear.",
-					"reply": { "who": "archivist", "mood": "tired", "text": "No, that one is true. That kite has never been safer in its life." }
+					"text": "Those shoes are perfectly safe up there, dear.",
+					"reply": { "who": "archivist", "mood": "tired", "text": "No, that one is true. Those shoes have never been safer in their lives." }
 				},
 				{ "text": "She cannot go out yet, dear. It is still raining.", "is_untrue": true },
 				{
@@ -117,10 +142,10 @@
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "It stopped raining at half past five." },
 				{ "who": "suspect", "text": "Did it? I never closed myself to check." },
-				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair, putting it back." },
+				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair, putting them back." },
 				{ "who": "suspect", "text": "She did not cry, you know. She said, \"It is fine. It might rain again.\" I was so proud of her." },
 				{ "who": "photographer", "mood": "think", "text": "That's a very grown-up thing to say." },
-				{ "who": "suspect", "text": "She was nine." },
+				{ "who": "suspect", "text": "She was seven." },
 				{ "who": "suspect", "text": "I gave her one of my own to carry, so that she would never be caught out again." },
 				{ "who": "photographer", "mood": "think", "text": "That was... kind of you." },
 				{ "who": "suspect", "text": "Thank you, dear. Nobody ever says so." },

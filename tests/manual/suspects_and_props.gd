@@ -1,5 +1,5 @@
 extends Control
-## Shows the suspects, the kite as it hangs in every room, and the pinned drawing.
+## Shows the suspects and the pinned drawing.
 ##
 ## Press E to let everybody enter and to pin the drawing, T to talk, F to stop time gently.
 
@@ -10,7 +10,6 @@ var _is_frozen := false
 var _time_rate := 1.0
 
 @onready var _suspects: Node2D = %Suspects
-@onready var _windows: Node2D = %Windows
 @onready var _drawing: PinnedDrawing = %PinnedDrawing
 
 
@@ -23,8 +22,6 @@ func _process(delta: float) -> void:
 	_time_rate = lerpf(wanted, _time_rate, exp(-delta * time_easing))
 	for suspect: SuspectFigure in _suspects.get_children():
 		suspect.set_time_rate(_time_rate)
-	for window in _windows.get_children():
-		(window.get_node("Kite") as Kite).set_time_rate(_time_rate)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" path="res://stage/rooms/spot_button.tscn" id="spot"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_classroom.webp" id="backdrop"]
 [ext_resource type="Shader" path="res://stage/look/room_light.gdshader" id="room_light"]
+[ext_resource type="PackedScene" path="res://stage/rooms/hopscotch_view.tscn" id="hopscotch_view"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_seventeen.webp" id="closeup_seventeen"]
+[ext_resource type="PackedScene" path="res://stage/props/friends_at_school.tscn" id="friends_at_school"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_schoolyard.webp" id="closeup_schoolyard"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
 resource_local_to_scene = true
@@ -12,22 +16,60 @@ shader_parameter/light = Color(0.97, 0.95, 0.88, 1)
 shader_parameter/shade = Color(0.84, 0.79, 0.78, 1)
 shader_parameter/exposure = 1.06
 
-[node name="ClassroomRoom" instance=ExtResource("base")]
+[node name="ClassroomRoom" node_paths=PackedStringArray("child_view") instance=ExtResource("base")]
 light_on_people = SubResource("light_on_people")
+child_view = NodePath("HopscotchView")
 
-[node name="Backdrop" parent="." index="0"]
+[node name="Backdrop" parent="."]
 texture = ExtResource("backdrop")
 
-[node name="Kite" parent="Window" index="1"]
-modulate = Color(1, 1, 1, 0.85)
-position = Vector2(39, 51)
-scale = Vector2(0.34, 0.34)
+[node name="View" type="Control" parent="." index="1"]
+clip_contents = true
+offset_left = 483.0
+offset_top = 57.0
+offset_right = 559.5
+offset_bottom = 221.0
+mouse_filter = 2
 
-[node name="ChildShadow" parent="." index="2"]
-position = Vector2(168, 268)
-scale = Vector2(0.42, 0.42)
+[node name="FriendsAtSchool" parent="View" instance=ExtResource("friends_at_school")]
+position = Vector2(0, 156)
 
-[node name="Rank" parent="Spots" index="0" instance=ExtResource("spot")]
+[node name="HopscotchView" parent="." index="2" instance=ExtResource("hopscotch_view")]
+
+[node name="FirstHop" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 346
+offset_top = 316
+offset_right = 430
+offset_bottom = 372
+id = &"hop_one"
+
+[node name="SecondHop" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 440
+offset_top = 316
+offset_right = 524
+offset_bottom = 372
+id = &"hop_two"
+
+[node name="LastHop" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 498
+offset_top = 322
+offset_right = 584
+offset_bottom = 384
+id = &"hop_three"
+
+[node name="ShadowClassroom" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 500
+offset_top = 226
+offset_right = 584
+offset_bottom = 368
+id = &"shadow_classroom"
+closeup = ExtResource("closeup_seventeen")
+
+[node name="Rank" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 94
 offset_top = 160
@@ -35,7 +77,7 @@ offset_right = 162
 offset_bottom = 190
 id = &"rank"
 
-[node name="Chart" parent="Spots" index="1" instance=ExtResource("spot")]
+[node name="Chart" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 210
 offset_top = 98
@@ -43,7 +85,7 @@ offset_right = 310
 offset_bottom = 182
 id = &"chart"
 
-[node name="Desk" parent="Spots" index="2" instance=ExtResource("spot")]
+[node name="Desk" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 184
 offset_top = 290
@@ -51,7 +93,7 @@ offset_right = 246
 offset_bottom = 318
 id = &"desk"
 
-[node name="Bag" parent="Spots" index="3" instance=ExtResource("spot")]
+[node name="Bag" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 556
 offset_top = 306
@@ -59,7 +101,7 @@ offset_right = 618
 offset_bottom = 382
 id = &"bag"
 
-[node name="Clock2" parent="Spots" index="4" instance=ExtResource("spot")]
+[node name="Clock2" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 184
 offset_top = 10
@@ -67,21 +109,14 @@ offset_right = 230
 offset_bottom = 56
 id = &"clock2"
 
-[node name="ShadowClassroom" parent="Spots" index="5" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 173.88
-offset_top = 266.32
-offset_right = 225.96
-offset_bottom = 378.88
-id = &"shadow_classroom"
-
-[node name="Window2" parent="Spots" index="6" instance=ExtResource("spot")]
+[node name="Window2" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 482
 offset_top = 62
 offset_right = 560
 offset_bottom = 172
 id = &"window2"
+closeup = ExtResource("closeup_schoolyard")
 
 [node name="SecondHand" parent="."]
 visible = true

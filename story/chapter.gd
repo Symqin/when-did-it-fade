@@ -18,6 +18,12 @@ var intro: Array[DialogueLine]
 var intro_again: Array[DialogueLine]
 var spots: Array[Spot] = []
 var shadow: ShadowSpot
+## Null in the room where nobody plays.
+var game: ChildGame
+## The Archivist works alone until this suspect is cleared. Empty when both are there.
+var alone_until: StringName
+## Said when the Photographer comes back.
+var return_lines: Array[DialogueLine] = []
 ## Said when all photos of the room are taken. May be empty.
 var photos_done: Array[DialogueLine]
 var board: Array[Question] = []
@@ -42,6 +48,10 @@ static func from_dict(data: Dictionary) -> Chapter:
 	for item: Dictionary in data["spots"]:
 		chapter.spots.append(Spot.from_dict(item, plan))
 	chapter.shadow = ShadowSpot.from_dict(data["shadow"], plan)
+	if data.has("game"):
+		chapter.game = ChildGame.from_dict(data["game"], plan)
+	chapter.alone_until = StringName(data.get("alone_until", ""))
+	chapter.return_lines = DialogueLine.list_from(data.get("return_lines", []))
 	chapter.photos_done = DialogueLine.list_from(data["photos_done"])
 	for item: Dictionary in data["board"]:
 		chapter.board.append(Question.from_dict(item))
@@ -88,6 +98,12 @@ func note_ids() -> Array[StringName]:
 			if id not in ids:
 				ids.append(id)
 	return ids
+
+
+## The face of the Photographer. Her excitement wears off where the words hesitate.
+func mood_of(line: String) -> StringName:
+	return (&"happy" if "..." in line and photographer_mood == &"excited"
+			else photographer_mood)
 
 
 func find_spot(spot_id: StringName) -> Spot:

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://ui/portraits/photographer_face.tscn" id="2_photographer"]
 [ext_resource type="PackedScene" path="res://ui/portraits/archivist_face.tscn" id="3_archivist"]
 [ext_resource type="PackedScene" path="res://ui/portraits/detective_face.tscn" id="4_detective"]
+[ext_resource type="PackedScene" path="res://ui/portraits/child_face.tscn" id="child"]
 [ext_resource type="PackedScene" path="res://ui/portraits/mirror_face.tscn" id="5_mirror"]
 [ext_resource type="PackedScene" path="res://ui/portraits/clockman_face.tscn" id="6_clockman"]
 [ext_resource type="PackedScene" path="res://ui/portraits/trophy_face.tscn" id="7_trophy"]
@@ -18,6 +19,7 @@ faces = Dictionary[StringName, PackedScene]({
 &"photographer": ExtResource("2_photographer"),
 &"archivist": ExtResource("3_archivist"),
 &"detective": ExtResource("4_detective"),
+&"child": ExtResource("child"),
 &"mirror": ExtResource("5_mirror"),
 &"clockman": ExtResource("6_clockman"),
 &"trophy": ExtResource("7_trophy"),

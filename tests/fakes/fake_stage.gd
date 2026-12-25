@@ -72,7 +72,7 @@ func glimpse_spots() -> void:
 	events.append("hint")
 
 
-func show_shadow(p_shadow: ShadowSpot) -> void:
+func show_shadow(p_shadow: ShadowSpot, _steps_done := 0) -> void:
 	shown_shadow = p_shadow
 
 
@@ -97,24 +97,14 @@ func show_floor_drawing(is_shown := true) -> void:
 	events.append("floor drawing" if is_shown else "drawing taken")
 
 
-func show_camera_left() -> void:
-	events.append("camera left")
+## Takes a moment, as every movement does.
+func act(id: StringName) -> void:
+	events.append(String(id))
+	await (Engine.get_main_loop() as SceneTree).process_frame
 
 
 func play_cutscene(id: StringName) -> void:
 	events.append("cutscene %s" % id)
-
-
-func open_curtain() -> void:
-	events.append("curtain")
-
-
-func roll_pencil_in() -> void:
-	events.append("pencil")
-
-
-func take(id: StringName) -> void:
-	events.append("took %s" % id)
 
 
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:

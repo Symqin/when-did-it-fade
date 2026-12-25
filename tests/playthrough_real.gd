@@ -6,15 +6,13 @@ extends Node
 ## Two halves at the same time: add -- --until=4 to one and -- --from=5 to the other.
 
 const SPEED := 6.0
-const FOLDER := "user://playthrough"
-const FROM := "--from="
-const UNTIL := "--until="
 ## Real seconds to wait for a button or a prompt before giving up.
 const PATIENCE_SECONDS := 20.0
 const POLL_SECONDS := 0.05
 const NEXT := "Next"
 const HINT := "Hint"
 const FREEZE := "Freeze time"
+const UNFREEZE := "Let time run"
 const DONE_HERE := "We are done here"
 const SMALL_SMILE := "Draw a small smile for me"
 const PIN := "Pin it to the wall"
@@ -26,18 +24,14 @@ var _story := StoryLibrary.load_all()
 var _errors := ErrorCounter.new()
 var _robot: Robot
 var _pictures: PictureFolder
-var _folder := FOLDER
-var _first_chapter := 1
-var _last_chapter := _story.chapters.size()
+var _part := StoryPart.from_arguments(_story)
 
 
 func _ready() -> void:
 	OS.add_logger(_errors)
-	_read_arguments()
-	_pictures = PictureFolder.new(_folder)
-	GameState.folder = _folder
-	if _first_chapter > 1:
-		_save_progress_before(_first_chapter)
+	_pictures = PictureFolder.new(_part.folder)
+	GameState.folder = _part.folder
+	_part.save_progress_before(_story)
 	var main := (load("res://game/main.tscn") as PackedScene).instantiate()
 	add_child(main)
 	_robot = Robot.new(main)
@@ -46,31 +40,13 @@ func _ready() -> void:
 	_finish()
 
 
-func _read_arguments() -> void:
-	for argument in OS.get_cmdline_user_args():
-		if argument.begins_with(FROM):
-			_first_chapter = int(argument.trim_prefix(FROM))
-			_folder = FOLDER + "_second_half"
-		elif argument.begins_with(UNTIL):
-			_last_chapter = int(argument.trim_prefix(UNTIL))
-
-
-func _save_progress_before(chapter_number: int) -> void:
-	GameState.start_new_case()
-	GameState.chapter_index = chapter_number - 1
-	for index in chapter_number - 1:
-		for photo_id in _story.chapters[index].photo_ids():
-			GameState.add_photo(photo_id)
-	GameState.save_progress()
-
-
 func _play() -> void:
-	await _press(_story.title.continue_case if _first_chapter > 1 else _story.title.new_case)
-	for index in range(_first_chapter - 1, _last_chapter):
+	await _press(_story.title.continue_case if _part.first_chapter > 1 else _story.title.new_case)
+	for index in range(_part.first_chapter - 1, _part.last_chapter):
 		await _play_chapter(_story.chapters[index])
 		if index < _story.corridors.corridors.size():
 			await _walk_corridor(index)
-	if _last_chapter == _story.chapters.size():
+	if _part.last_chapter == _story.chapters.size():
 		await _play_endings()
 
 
@@ -89,6 +65,12 @@ func _play_endings() -> void:
 	await _press_all([_story.file_ending.page.menu.options[0].text, LEAVE_EMPTY,
 			_story.report.decision.options[1].text])
 	var ending := _story.close_ending
+	await _press_prompted(ending.wardrobe)
+	for number in ending.count.numbers:
+		await _press(number)
+	await _look_at(ending.count.ready, "counted")
+	await _press(ending.count.ready)
+	await _look_at(ending.found[0].text, "found")
 	for prompted: PromptedSpot in [ending.curtain, ending.pencil, ending.floor_drawing]:
 		await _press_prompted(prompted)
 	await _press_all([SMALL_SMILE, PIN])
@@ -97,22 +79,24 @@ func _play_endings() -> void:
 	await _press(_story.close_ending.phone.send)
 	await _pause(0.5)
 	await _pictures.add("message_sent")
-	await _press_prompted(_story.close_ending.string)
 	await _look_at(_story.close_ending.page.menu.text, "case_closed")
 	await _press(_story.close_ending.page.menu.options[0].text)
 	await _look_at(_story.title.prompt, "title_again")
 
 
 func _play_chapter(chapter: Chapter) -> void:
-	if chapter.first_detective == Actor.ARCHIVIST:
+	var is_alone := chapter.alone_until != &""
+	if chapter.first_detective == Actor.ARCHIVIST and not is_alone:
 		await _press("Photographer")
 	for spot in chapter.spots:
 		await _photograph(spot.id)
 	await _wait_until(func() -> bool: return _robot.find_button(HINT) != null, "the investigation")
-	await _write_notes(chapter)
-	await _press(FREEZE)
+	if not is_alone:
+		await _write_notes(chapter)
+	await _wait_until(_robot.press_through.bind(FREEZE, UNFREEZE), "frozen time")
 	await _pause(0.5)
 	await _pictures.add(chapter.id + "_frozen")
+	await _play_child_game(chapter)
 	await _photograph(chapter.shadow.id)
 	await _press(DONE_HERE)
 	for question in chapter.questions_after(&""):
@@ -124,6 +108,20 @@ func _play_chapter(chapter: Chapter) -> void:
 		await _answer(suspect.question)
 		for question in chapter.questions_after(suspect.id):
 			await _answer(question)
+
+
+## Each step has a picture of how it ends.
+func _play_child_game(chapter: Chapter) -> void:
+	if chapter.game == null:
+		return
+	for step in chapter.game.steps:
+		var is_done := func(id: StringName) -> bool: return _robot.find_spot(id) == null
+		await _wait_until(func() -> bool: return _robot.find_spot(step.id) != null, step.id)
+		await _pictures.add(step.id)
+		await _press_spot(step.id, is_done)
+	await _wait_until(
+			func() -> bool: return _robot.find_spot(chapter.shadow.id) != null, "the child")
+	await _pictures.add(chapter.id + "_child")
 
 
 func _walk_corridor(index: int) -> void:
@@ -242,7 +240,7 @@ func _finish() -> void:
 	for message in _errors.messages:
 		print("ERROR  ", message)
 	print("%d pictures in %s, %d errors" % [
-			_pictures.count, ProjectSettings.globalize_path(_folder), _errors.messages.size()])
+			_pictures.count, ProjectSettings.globalize_path(_part.folder), _errors.messages.size()])
 	await Sound.shut_down()
 	# After a long run the audio thread is slower to let go of the music.
 	await _pause(1.5)

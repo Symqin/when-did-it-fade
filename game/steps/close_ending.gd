@@ -1,9 +1,11 @@
 class_name CloseEnding
 extends StoryStep
-## Ending "Close the case": one woman opens the curtain and gives the drawing a face.
+## Ending "Close the case": one woman finishes the count, opens the wardrobe and the curtain,
+## and gives the drawing a face.
 ## The saved case stays at the report, so that the other ending can be seen as well.
 
-const ON_THE_HILL := &"sunday_on_the_hill"
+const YOUR_TURN := &"your_turn"
+const BACK_TO_REPORT := &"report"
 
 @export_group("Cards")
 @export_range(0.0, 10.0, 0.1, "suffix:s") var empty_card_seconds := 0.7
@@ -22,20 +24,19 @@ const ON_THE_HILL := &"sunday_on_the_hill"
 @export_range(0.0, 5.0, 0.01, "suffix:s") var let_go_seconds := 0.45
 ## How long she looks at the finished drawing before the last card.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var look_at_drawing_seconds := 3.2
-## How long she holds the string before the last card.
-@export_range(0.0, 10.0, 0.1, "suffix:s") var hold_the_string_seconds := 4.5
 
 var _text: CloseEndingText
 var _woman: Actor
 var _strokes: Array[PackedVector2Array] = []
 
+@onready var _last_photo_places: StandingPlaces = %LastPhotoPlaces
 @onready var _entrance: Marker2D = %Entrance
 @onready var _first_place: Marker2D = %FirstPlace
+@onready var _at_the_wardrobe: Marker2D = %AtTheWardrobe
 @onready var _at_the_curtain: Marker2D = %AtTheCurtain
 @onready var _at_the_pencil: Marker2D = %AtThePencil
 @onready var _at_the_drawing: Marker2D = %AtTheDrawing
 @onready var _at_the_board: Marker2D = %AtTheBoard
-@onready var _at_the_string: Marker2D = %AtTheString
 @onready var _looking_at_the_wall: Marker2D = %LookingAtTheWall
 
 
@@ -47,19 +48,35 @@ func perform() -> StringName:
 	await ui.title_card("", "", empty_card_seconds, _show_one_woman)
 	_woman = stage.actor(Actor.WOMAN)
 	await _walk_to(_first_place)
+	await _finish_the_count()
 	await _open_curtain()
 	await _pick_up_pencil()
 	await _give_drawing_a_face()
 	await _answer_the_phone()
-	await _take_the_string()
-	await _finish()
-	return DONE
+	return await _finish()
 
 
 func _show_one_woman() -> void:
 	stage.show_room(story.last_chapter().room)
 	stage.show_floor_drawing()
 	detectives.cast({ Actor.WOMAN: _entrance.global_position.x })
+
+
+## She closes her eyes, and the player counts. Nobody helps.
+func _finish_the_count() -> void:
+	await wait_for_press(_text.wardrobe)
+	ui.hide_panel()
+	await _walk_to(_at_the_wardrobe)
+	detectives.face(Actor.WOMAN, 1)
+	Sound.set_frozen(true)
+	await ui.count_to_ten(_text.count)
+	Sound.set_frozen(false)
+	_woman.pose = Actor.Pose.REACH
+	await wait(reach_seconds)
+	Sound.play(Sound.Effect.CURTAIN)
+	await stage.act(&"open_wardrobe")
+	_woman.pose = Actor.Pose.NONE
+	await ui.say(_text.found)
 
 
 func _open_curtain() -> void:
@@ -73,18 +90,18 @@ func _open_curtain() -> void:
 	Sound.restart_music()
 	Sound.enter_room(story.chapters[0].room)
 	_woman.pose = Actor.Pose.PULL
-	await stage.open_curtain()
+	await stage.act(&"open_curtain")
 	_woman.pose = Actor.Pose.NONE
 	await ui.say(_text.curtain_open)
 
 
 func _pick_up_pencil() -> void:
 	ui.hide_panel()
-	await stage.roll_pencil_in()
+	await stage.act(&"roll_pencil_in")
 	await wait_for_press(_text.pencil)
 	await _walk_to(_at_the_pencil)
 	await _bend_down(bend_to_pencil_seconds)
-	stage.take(_text.pencil.spot.id)
+	stage.act(&"take_pencil")
 	Sound.play(Sound.Effect.PENCIL)
 	_woman.pose = Actor.Pose.NONE
 	await wait(after_pencil_seconds)
@@ -127,24 +144,26 @@ func _answer_the_phone() -> void:
 	await ui.write_message(_text.phone if has_asked else _text.phone.with_cheerful_message())
 
 
-## The kite has been outside since the first chapter. Now somebody holds it.
-func _take_the_string() -> void:
-	await wait_for_press(_text.string)
-	ui.hide_panel()
-	await _walk_to(_at_the_string)
-	_woman.pose = Actor.Pose.REACH
-	await wait(reach_seconds)
-	stage.take(_text.string.spot.id)
-	Sound.play(Sound.Effect.CURTAIN)
-	await wait(hold_the_string_seconds)
-
-
-func _finish() -> void:
-	await stage.play_cutscene(ON_THE_HILL)
+func _finish() -> StringName:
+	await stage.play_cutscene(YOUR_TURN)
 	var card := _text.card_none_recorded
-	await ui.title_card(card.title, card.subtitle, last_card_seconds)
+	await ui.title_card(card.title, card.subtitle, last_card_seconds, _show_last_room)
 	Sound.set_clock_ticking(false)
-	await ui.show_ending(_text.page, _strokes)
+	var answer := await ui.show_ending(_text.page, _strokes)
+	if answer == BACK_TO_REPORT:
+		ui.set_case_file_visible(true)
+	return answer
+
+
+## The case is at the report again, whether or not the player stays.
+func _show_last_room() -> void:
+	var chapter := story.last_chapter()
+	set_surroundings(chapter.title, chapter.wall_color)
+	stage.show_room(chapter.room)
+	stage.set_faded(GameState.is_faded)
+	detectives.cast(_last_photo_places.by_actor())
+	detectives.face(Actor.PHOTOGRAPHER, 1)
+	detectives.face(Actor.ARCHIVIST, -1)
 
 
 func _turn_to_drawing() -> void:

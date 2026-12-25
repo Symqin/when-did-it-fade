@@ -39,6 +39,14 @@ These nodes stay for the whole game and help the steps. The first three are in `
 | `SettingsOpener` | the settings during a case, also over a board, and the way back to the title |
 | `GameState` (autoload) | progress of up to three cases and settings, and the files they are kept in |
 
+## The child and her games
+
+While time is frozen a room shows what the child saw (`ChildView`), and she can be played with.
+`"game"` in the chapter file lists the places to press, in order; only the next one can be pressed.
+After the last step she can be photographed. In the chapter with `"alone_until"` the Archivist is
+alone, and takes the photo herself. At the very end `CloseEnding` turns this round: the player
+looks into the wardrobe, counts (`CountScreen`), and finds her.
+
 ## Photos and notes
 
 The Photographer takes photos, the Archivist writes notes. Every look of hers is kept in the case
@@ -65,7 +73,7 @@ are in `CutscenePlace`. A press while "Press to skip" is seen skips it; the firs
 | `opening` | by `Director`, before a new case |
 | `snapshot`, `seven_sundays` | by `ChapterRunner`, after the question that has the entry `"cutscene"` |
 | `developing` | by `LastPhoto`, before the photo is shown |
-| `sunday_on_the_hill` | by `CloseEnding`, after the string is in her hand |
+| `your_turn` | by `CloseEnding`, after the message has been sent |
 
 ## What the detectives remember
 

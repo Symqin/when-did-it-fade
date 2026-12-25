@@ -12,6 +12,8 @@ extends Node
 const SMALLEST_SCALE := 0.625
 ## However dense the screen is, there are at least this many units across.
 const SMALLEST_WIDTH := 544.0
+## Android counts its sizes in points of a screen this dense.
+const ANDROID_BASE_DPI := 160.0
 
 
 func _ready() -> void:
@@ -27,8 +29,16 @@ func _update() -> void:
 	var stretched := pixels / Vector2(window.content_scale_size)
 	var stretch_scale := minf(stretched.x, stretched.y)
 	var device_scale := (
-			SMALLEST_SCALE * DisplayServer.screen_get_scale(window.current_screen))
+			SMALLEST_SCALE * _density(window.current_screen))
 	var wanted_scale := maxf(stretch_scale, minf(device_scale, pixels.x / SMALLEST_WIDTH))
 	var factor := wanted_scale / stretch_scale
 	if not is_equal_approx(factor, window.content_scale_factor):
 		window.content_scale_factor = factor
+
+
+## Pixels per point. On Android Godot's own scale only follows the height of the window,
+## which made everything on a phone half as large as a finger needs.
+func _density(screen: int) -> float:
+	if OS.has_feature("android"):
+		return DisplayServer.screen_get_dpi(screen) / ANDROID_BASE_DPI
+	return DisplayServer.screen_get_scale(screen)

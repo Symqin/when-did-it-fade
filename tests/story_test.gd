@@ -28,10 +28,10 @@ func _test_photos(check: Check, story: StoryLibrary) -> void:
 
 func _test_board_answers(check: Check, story: StoryLibrary) -> void:
 	var question: PhotoQuestion = story.chapters[0].board[2]
-	check.is_true(question.is_solved_by([&"kite", &"drawing"]), "the order does not matter")
-	check.is_true(not question.is_solved_by([&"kite"]), "one of two is not enough")
-	check.is_true(not question.is_solved_by([&"kite", &"bear"]), "one wrong photo is wrong")
-	check.is_true(question.is_half_right([&"kite", &"bear"]), "one of two is half right")
+	check.is_true(question.is_solved_by([&"shadow_childhood_room", &"drawing"]), "the order does not matter")
+	check.is_true(not question.is_solved_by([&"shadow_childhood_room"]), "one of two is not enough")
+	check.is_true(not question.is_solved_by([&"shadow_childhood_room", &"bear"]), "one wrong photo is wrong")
+	check.is_true(question.is_half_right([&"shadow_childhood_room", &"bear"]), "one of two is half right")
 	check.is_true(not question.is_half_right([&"marks", &"bear"]), "two wrong ones are not")
 
 
@@ -53,20 +53,13 @@ func _test_other_questions(check: Check, story: StoryLibrary) -> void:
 	check.are_equal(office.questions_after(&"clockman").size(), 1, "the board comes after the clock")
 
 
-## The puzzle needs a kite in every window, each smaller than the one before.
+## The puzzle needs its own drawing of every window.
 func _test_windows(check: Check, story: StoryLibrary) -> void:
 	var order: OrderQuestion = story.chapters[6].board[1]
 	var windows := order.photos_from(story, [])
 	check.are_equal(windows.size(), 4, "windows to put in order")
-	var last_scale := INF
-	for id in order.answer:
-		for photo in windows:
-			if photo.id == id:
-				var plan := RoomPlan.of(photo.room)
-				check.is_true(plan.has_kite and plan.kite_scale < last_scale * 0.7,
-						"the kite in '%s' is clearly smaller" % id)
-				check.is_true(photo.region.has_point(plan.kite_position), "and it is in the photo")
-				last_scale = plan.kite_scale
+	for photo in windows:
+		check.is_true(photo.closeup != null, "'%s' shows who is outside" % photo.id)
 
 
 func _test_validator_notices(check: Check, story: StoryLibrary) -> void:

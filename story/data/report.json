@@ -3,19 +3,19 @@
 		{
 			"time": "3:00",
 			"why_not": [
-				{ "who": "photographer", "mood": "think", "text": "At three she was laughing. I have the photo. It can't be three." }
+				{ "who": "photographer", "mood": "think", "text": "At three she was hiding, and she couldn't stop giggling. I have the photo. It can't be three." }
 			]
 		},
 		{
 			"time": "5:30",
 			"why_not": [
-				{ "who": "archivist", "mood": "think", "text": "At half past five she put the kite back, very carefully. Nobody is that careful with a thing they have finished with." }
+				{ "who": "archivist", "mood": "think", "text": "At half past five she put her shoes back, very carefully. Nobody is that careful with a thing they have finished with." }
 			]
 		},
 		{
 			"time": "10:07",
 			"why_not": [
-				{ "who": "archivist", "mood": "think", "text": "At 10:07 she was seventeenth. She still drew a kite. No." }
+				{ "who": "archivist", "mood": "think", "text": "At 10:07 she was seventeenth. She still drew a hopscotch in the corner. No." }
 			]
 		},
 		{
@@ -33,21 +33,21 @@
 		{
 			"time": "6:46",
 			"why_not": [
-				{ "who": "archivist", "mood": "think", "text": "At 6:46 she looked out of the window. The dead do not do that." }
+				{ "who": "archivist", "mood": "think", "text": "At 6:46 she turned her chair to the window. People who are gone do not do that." }
 			]
 		}
 	],
 	"left_empty_at_once": [
 		{ "who": "photographer", "mood": "tired", "text": "Empty? We had six hours to choose from." },
 		{ "who": "archivist", "mood": "soft", "text": "She was there at every one of them." },
-		{ "who": "photographer", "mood": "think", "text": "Then she isn't dead. She's only..." },
-		{ "who": "archivist", "mood": "soft", "text": "Hiding. I said that in the first room." }
+		{ "who": "photographer", "mood": "think", "text": "Then she isn't gone. She's only..." },
+		{ "who": "archivist", "mood": "soft", "text": "Hiding. And nobody finished counting." }
 	],
 	"left_empty_after_an_hour": [
 		{ "who": "photographer", "mood": "tired", "text": "You can't file it like that. There's nothing in the box." },
 		{ "who": "archivist", "mood": "soft", "text": "That is what we found." },
-		{ "who": "photographer", "mood": "think", "text": "Six hours, and she was there at every one. She isn't dead at all." },
-		{ "who": "archivist", "mood": "soft", "text": "No. She is only hiding. I said that in the first room." }
+		{ "who": "photographer", "mood": "think", "text": "Six hours, and she was there at every one. She isn't gone at all." },
+		{ "who": "archivist", "mood": "soft", "text": "No. She is only hiding. And nobody finished counting." }
 	],
 	"ruled_out": {
 		"text": "This hour does not fit. What do we do with it?",

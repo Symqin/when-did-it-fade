@@ -179,6 +179,8 @@ func load_settings() -> void:
 	var file := ConfigFile.new()
 	if FileAccess.file_exists(path) and file.load(path) == OK:
 		settings.read_from(file)
+	else:
+		settings.follow_device()
 
 
 ## Empty when there is no usable file.

@@ -1,6 +1,6 @@
 class_name StageLook
 extends AnimationPlayer
-## The colours of the whole picture: normal, frozen (grey, with pale people) or faded.
+## The colours of the whole picture: normal, frozen (glowing, with pale people) or faded.
 ## Each look is an animation; they blend, so a look can change at any moment.
 
 var is_frozen := false:

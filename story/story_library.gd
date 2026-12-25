@@ -85,7 +85,7 @@ func find_windows(spot_ids: Array[StringName]) -> Array[Photo]:
 		for chapter in chapters:
 			var spot := chapter.find_spot(spot_id)
 			if spot != null:
-				windows.append(Photo.of_window(chapter, spot))
+				windows.append(Photo.of_spot(chapter, spot))
 	return windows
 
 

@@ -36,7 +36,7 @@
 		{
 			"id": "tickets",
 			"label": "Two tickets",
-			"photographer": "Two tickets to the seaside! Windy there. Good and windy.",
+			"photographer": "Two tickets to the seaside! Sandcastles! Ice cream!",
 			"archivist": "They were bought by somebody else, and sent to her. They have not been stamped."
 		},
 		{
@@ -46,10 +46,10 @@
 			"archivist": "Seven messages from one person. Then none."
 		},
 		{
-			"id": "far_kite",
-			"label": "Kite, far away",
-			"photographer": "A star! No, a lamp! No... it's the kite! It's so small now.",
-			"archivist": "It is a long way off. It is still on a string."
+			"id": "far_friend",
+			"label": "Somebody outside",
+			"photographer": "There's somebody out there! In yellow! She's waving! Hello!!",
+			"archivist": "One. She is standing where she can be seen from the bench."
 		},
 		{
 			"id": "clock_station",
@@ -60,11 +60,37 @@
 	],
 	"shadow": {
 		"id": "shadow_waiting_room",
-		"label": "Small shadow",
+		"label": "Girl with a phone",
 		"lines": [
 			{ "who": "photographer", "mood": "happy", "reaction": "hello", "text": "There you are! Were you waiting for the train too?" },
 			{ "who": "archivist", "mood": "think", "text": "No. She is not looking at the trains." },
 			{ "who": "photographer", "mood": "think", "text": "She's looking at the empty side." }
+		]
+	},
+	"game": {
+		"tip": "She is writing to M. Press her, and see what she sends.",
+		"steps": [
+			{
+				"id": "message_one",
+				"label": "Girl with a phone",
+				"lines": [
+					{ "who": "photographer", "mood": "excited", "text": "\"I'm in!! Save my place!\" ...No, wait. That isn't what she sent." }
+				]
+			},
+			{
+				"id": "message_two",
+				"label": "Girl with a phone",
+				"lines": [
+					{ "who": "archivist", "mood": "think", "text": "She writes the same thing every time. It never arrives." }
+				]
+			},
+			{
+				"id": "message_three",
+				"label": "Girl with a phone",
+				"lines": [
+					{ "who": "photographer", "mood": "soft", "text": "She used to write it all the way to the end." }
+				]
+			}
 		]
 	},
 	"photos_done": [],
@@ -72,7 +98,7 @@
 		{
 			"id": "question_0",
 			"kind": "order",
-			"question": "M. kept writing: \"Windy on Sunday! Bring the kite?\" The phone lost its dates. Put the answers back in order, from the first to the last.",
+			"question": "M. kept writing: \"One short on Sunday! You're still it!!\" The phone lost its dates. Put the answers back in order, from the first to the last.",
 			"items": [
 				{ "id": "this_month", "text": "Sorry. Later this month?" },
 				{ "id": "later", "text": "later" },
@@ -97,7 +123,7 @@
 			"question": "She sat here every evening, and never took a train. Which two photos show the place she kept free, and who kept it?",
 			"answer": ["bench", "shadow_waiting_room"],
 			"nudge": "Only one side of it is worn. She is looking at the other one.",
-			"second_nudge": "The bench, and the shadow that sits on it.",
+			"second_nudge": "The bench, and the girl who sits on it.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One side for her. One side for M." },
 				{ "who": "photographer", "mood": "soft", "text": "And M.?" },
@@ -152,6 +178,7 @@
 				{ "who": "photographer", "mood": "happy", "text": "She still could! Write back, I mean! Later is a yes. It's only a slow one!" },
 				{ "who": "archivist", "mood": "shock", "text": "Seven of them. Seven. Are you listening to yourself?" },
 				{ "who": "photographer", "mood": "shock", "text": "I was only trying to..." },
+				{ "who": "archivist", "mood": "soft", "text": "I know. You always are." },
 				{ "who": "suspect", "text": "If it helps, I meant every one of them." },
 				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." }
 			]

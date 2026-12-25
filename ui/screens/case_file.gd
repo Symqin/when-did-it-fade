@@ -2,7 +2,7 @@ class_name CaseFile
 extends OverlayScreen
 ## All photos and notes so far, and the hours that were found.
 
-const SUMMARY := "Victim: not stated. Possible hours: %s."
+const SUMMARY := "Missing: not stated. Possible hours: %s."
 const NOTES := "The Archivist's notes\n%s"
 const NO_HOURS := "none yet"
 

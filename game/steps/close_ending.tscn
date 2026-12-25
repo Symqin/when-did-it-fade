@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/steps/close_ending.gd" id="close_ending_gd"]
 [ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present_webp"]
 [ext_resource type="Script" path="res://game/places/room_guide.gd" id="room_guide_gd"]
+[ext_resource type="PackedScene" path="res://game/places/last_photo_places.tscn" id="last_photo_places_tscn"]
 
 [node name="CloseEnding" type="Node"]
 script = ExtResource("close_ending_gd")
@@ -49,7 +50,12 @@ unique_name_in_owner = true
 position = Vector2(356, 386)
 gizmo_extents = 24.0
 
-[node name="AtTheString" type="Marker2D" parent="."]
+[node name="AtTheWardrobe" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(462, 386)
+position = Vector2(286, 386)
 gizmo_extents = 24.0
+
+[node name="LastPhotoPlaces" parent="." instance=ExtResource("last_photo_places_tscn")]
+unique_name_in_owner = true
+visible = false
+editor_description = "For the way back to the report. Edit it in its own scene."
