@@ -14,6 +14,7 @@ const FIELD_ABOVE := &"ReportFieldAbove"
 @export var stamp_scene: PackedScene
 @export var crossed_hour_scene: PackedScene
 
+@onready var _scroll: ScrollContainer = %Scroll
 @onready var _fields: GridContainer = %Fields
 @onready var _time_row: BoxContainer = %TimeRow
 @onready var _time_field: Label = %TimeField
@@ -44,6 +45,8 @@ func fill(hours: Array[String], ruled_out: Array[String]) -> void:
 		_hours.add_child(_create_crossed(hour) if hour in ruled_out else _create_stamp(hour))
 	_hours.move_child(_leave_empty, -1)
 	_instruction.visible = ruled_out.is_empty()
+	# The first focus is on an hour; where the paper is too long, it still begins at its title.
+	_scroll.set_deferred(&"scroll_vertical", 0)
 
 
 func first_focus() -> Control:

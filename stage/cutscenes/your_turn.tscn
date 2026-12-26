@@ -355,7 +355,7 @@ bus = &"Effects"
 [node name="Laugh" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("photographer_laugh_1")
 volume_db = -6.0
-pitch_scale = 1.05
+pitch_scale = 1.0
 bus = &"Voices"
 
 [node name="OtherLaugh" type="AudioStreamPlayer" parent="."]

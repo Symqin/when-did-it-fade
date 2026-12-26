@@ -77,7 +77,8 @@ func _take_photo() -> void:
 	_photographer.pose = Actor.Pose.AIM
 	await _wait(slow_aim_seconds if _is_slow else aim_seconds)
 	Sound.play(Sound.Effect.SHUTTER)
-	_stage.flash()
+	if not Motion.is_reduced:
+		_stage.flash()
 	await _wait(lower_camera_seconds)
 	_photographer.pose = Actor.Pose.NONE
 

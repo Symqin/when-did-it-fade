@@ -11,4 +11,5 @@ page = ExtResource("2_page")
 theme = ExtResource("3_theme")
 words_min_height = 116.0
 is_low = true
+window_height = 175.0
 last_drawing_size = Vector2(560, 392)

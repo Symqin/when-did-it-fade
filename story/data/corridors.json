@@ -4,6 +4,11 @@
 	"wall_color": "#c9a77c",
 	"corridors": [
 		{
+			"lines_again": [
+				{ "who": "photographer", "mood": "think", "text": "One down. Was it always this quiet between the rooms?" },
+				{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "It is not on the form." },
+				{ "who": "photographer", "mood": "soft", "text": "You still love that form." }
+			],
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "One down! How many rooms does this house have?" },
 				{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "It is not on the form." },
@@ -148,6 +153,16 @@
 			]
 		},
 		{
+			"lines_again": [
+				{ "who": "photographer", "mood": "tired", "text": "Can't we stay in one of the nice rooms?" },
+				{ "who": "archivist", "mood": "tired", "text": "We have been in all of them. Nothing changes." },
+				{ "who": "photographer", "mood": "think", "text": "It does. They get paler." },
+				{ "who": "archivist", "mood": "think", "text": "And every time you tell me it was fun." },
+				{ "who": "photographer", "mood": "cry", "text": "Somebody has to see the good things!" },
+				{ "who": "archivist", "mood": "cry", "text": "And somebody has to see the truth!" },
+				{ "who": "photographer", "mood": "tired", "text": "...We said that last time, too." },
+				{ "who": "photographer", "mood": "tired", "text": "I'm going on ahead." }
+			],
 			"lines": [
 				{ "who": "photographer", "mood": "tired", "text": "You didn't have to shout." },
 				{ "who": "archivist", "mood": "tired", "text": "I did not shout." },

@@ -373,7 +373,7 @@ modulate = Color(1, 1, 1, 0)
 
 [node name="Paper" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("paper_place")
-volume_db = -3.0
+volume_db = -15.0
 pitch_scale = 1.0
 bus = &"Effects"
 
@@ -391,7 +391,7 @@ bus = &"Effects"
 
 [node name="OtherSteps" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("footstep_2")
-volume_db = -4.0
+volume_db = -13.0
 pitch_scale = 1.0
 bus = &"Effects"
 

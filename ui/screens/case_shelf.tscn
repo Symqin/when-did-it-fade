@@ -52,10 +52,7 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 12
+theme_type_variation = &"CasePadding"
 
 [node name="Cards" type="BoxContainer" parent="Padding/Parts/Scroll/Pinned"]
 unique_name_in_owner = true

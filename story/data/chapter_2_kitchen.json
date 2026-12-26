@@ -145,7 +145,7 @@
 			"nudge": "Look for the note about the rain.",
 			"second_nudge": "The wet window. The rain has already stopped.",
 			"cleared": [
-				{ "who": "archivist", "mood": "think", "text": "It stopped raining at half past five." },
+				{ "who": "archivist", "mood": "think", "text": "The rain had stopped by half past five." },
 				{ "who": "suspect", "text": "Did it? I was open the whole time, so I never noticed." },
 				{ "who": "archivist", "mood": "soft", "text": "She was already on the chair, putting them back." },
 				{ "who": "suspect", "text": "She did not cry, you know. She said, \"It is fine. It might rain again.\" I was so proud of her." },

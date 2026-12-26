@@ -63,6 +63,7 @@ func _apply_settings(settings: PlayerSettings) -> void:
 	Sound.set_enabled(settings.is_sound_on)
 	Sound.set_volumes(settings.music_volume, settings.effects_volume, settings.voice_volume)
 	Motion.is_reduced = settings.has_less_motion
+	Cutscene.is_calm = settings.has_less_motion
 	if OS.has_feature("mobile") or OS.has_feature("web"):
 		return # A phone gives the game its whole screen, and in a browser the page decides.
 	var window := get_window()

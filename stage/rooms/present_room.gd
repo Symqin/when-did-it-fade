@@ -2,6 +2,7 @@ class_name PresentRoom
 extends Room
 ## The last room: its curtain opens, a pencil rolls in, and a drawing goes from the floor
 ## to the wall. How that looks, and when the story goes on, is in the AnimationPlayers.
+## When the room is taken away before that, nobody goes on.
 
 ## Emitted by the animation "open": the people go on while the light still grows.
 signal curtain_opened
@@ -25,12 +26,6 @@ func _ready() -> void:
 	_floor_drawing.hide()
 	_pinned_drawing.hide()
 	_pencil.hide()
-
-
-## Whoever still waits for something in this room goes on when the room disappears.
-func _exit_tree() -> void:
-	curtain_opened.emit()
-	pencil_arrived.emit()
 
 
 func show_floor_drawing(is_shown: bool) -> void:

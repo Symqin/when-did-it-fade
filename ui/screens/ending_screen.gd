@@ -41,3 +41,5 @@ func fill(page: EndingPage, strokes: Array[PackedVector2Array]) -> void:
 		(_fields.get_child(i) as Label).text = words[i] if i < words.size() else ""
 	_menu.show_menu(page.menu.text, page.menu.options)
 	_player.play(&"appear")
+	if Motion.is_reduced:
+		_player.advance(_player.current_animation_length)

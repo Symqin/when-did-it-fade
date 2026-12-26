@@ -144,14 +144,17 @@ func _answer_the_phone() -> void:
 	await ui.write_message(_text.phone if has_asked else _text.phone.with_cheerful_message())
 
 
+## The warm music of the first room stays until the last page is closed.
 func _finish() -> StringName:
+	Sound.set_clock_ticking(false)
 	await stage.play_cutscene(YOUR_TURN)
 	var card := _text.card_none_recorded
 	await ui.title_card(card.title, card.subtitle, last_card_seconds, _show_last_room)
-	Sound.set_clock_ticking(false)
 	var answer := await ui.show_ending(_text.page, _strokes)
 	if answer == BACK_TO_REPORT:
 		ui.set_case_file_visible(true)
+		Sound.set_chapter_mood(GameState.chapter_index)
+		Sound.enter_room(story.last_chapter().room)
 	return answer
 
 
@@ -160,11 +163,11 @@ func _show_last_room() -> void:
 	var chapter := story.last_chapter()
 	set_surroundings(chapter.title, chapter.wall_color)
 	stage.show_room(chapter.room)
+	Sound.enter_room(story.chapters[0].room)
 	stage.set_faded(GameState.is_faded)
 	detectives.cast(_last_photo_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, -1)
-	Sound.set_chapter_mood(GameState.chapter_index)
 
 
 func _turn_to_drawing() -> void:

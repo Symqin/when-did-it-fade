@@ -12,11 +12,13 @@ const ALL_STEPS := 3
 const SETTLE_SECONDS := 2.0
 ## The light of her time would bleach the paper of a photo; this much of it stays.
 const GLOW_IN_PHOTO := 0.4
-## These are small behind the window, so the camera goes closer. In room units.
-const CLOSER: Dictionary[StringName, Rect2] = {
+## Frames that differ from the one in the room: closer for those who are small behind the
+## window, and wider for the balloon over the girl on the bench. In room units.
+const FRAMES: Dictionary[StringName, Rect2] = {
 	&"far_friend": Rect2(459, 136, 110, 95.65),
 	&"window2": Rect2(460, 135, 110, 95.65),
 	&"win": Rect2(460, 137, 110, 95.65),
+	&"shadow_waiting_room": Rect2(42, 172, 218.4, 190),
 }
 ## Drawn large by hand, because the room shows them only as tiny pictures.
 const DRAWN_BY_HAND: Array[StringName] = [&"photo_row", &"snapshot", &"shadow_present_room"]
@@ -47,7 +49,7 @@ func _ready() -> void:
 func _take(photo: Photo, is_frozen: bool, folder: String) -> void:
 	if photo.id in DRAWN_BY_HAND:
 		return
-	var region: Rect2 = CLOSER.get(photo.id, photo.region)
+	var region: Rect2 = FRAMES.get(photo.id, photo.region)
 	var room: Room = (load(RoomPlan.SCENES[photo.room]) as PackedScene).instantiate()
 	_viewport.add_child(room)
 	(room.get_node("%Spots") as Control).hide()

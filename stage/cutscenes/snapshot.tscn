@@ -369,7 +369,7 @@ _data = {
 &"play": SubResource("play")
 }
 
-[node name="Snapshot" type="Control" groups=["cutscenes"]]
+[node name="Snapshot" type="Control" node_paths=PackedStringArray("flash") groups=["cutscenes"]]
 clip_contents = true
 custom_minimum_size = Vector2(640, 400)
 layout_mode = 3
@@ -378,6 +378,7 @@ offset_right = 640.0
 offset_bottom = 400.0
 mouse_filter = 2
 script = ExtResource("cutscene")
+flash = NodePath("Flash")
 
 [node name="View" type="Node2D" parent="."]
 position = Vector2(320, 215)
@@ -472,12 +473,12 @@ modulate = Color(1, 1, 1, 0)
 [node name="Laugh" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("photographer_laugh_2")
 volume_db = -5.0
-pitch_scale = 1.12
+pitch_scale = 1.0
 bus = &"Voices"
 
 [node name="Shutter" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("camera_shutter")
-volume_db = 0.0
+volume_db = -12.0
 pitch_scale = 1.0
 bus = &"Effects"
 

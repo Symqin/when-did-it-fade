@@ -50,7 +50,7 @@
 		"id": "shadow_office",
 		"label": "Small colleague",
 		"lines": [
-			{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "There is a child under the desk." },
+			{ "who": "archivist", "mood": "shock", "reaction": "gasp", "text": "There is a child by the desk." },
 			{ "who": "archivist", "mood": "think", "text": "She still has her paper hat." },
 			{ "who": "archivist", "mood": "soft", "text": "The Photographer would have liked this one." }
 		]
@@ -88,7 +88,7 @@
 	"return_lines": [
 		{ "who": "photographer", "mood": "excited", "reaction": "laugh", "text": "You jumped." },
 		{ "who": "archivist", "mood": "shock", "text": "I did not." },
-		{ "who": "photographer", "mood": "happy", "text": "You did! Like hopscotch! One, one, two! I saw it from the door!" },
+		{ "who": "photographer", "mood": "happy", "text": "You did! Like hopscotch! One, one, two! I've been at the door the whole time!" },
 		{ "who": "archivist", "mood": "tired", "text": "The floor is uneven." },
 		{ "who": "photographer", "mood": "soft", "text": "...Are there free pens?" },
 		{ "who": "archivist", "mood": "soft", "text": "Four." },

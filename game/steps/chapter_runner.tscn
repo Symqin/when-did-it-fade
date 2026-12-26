@@ -64,10 +64,10 @@ visible = false
 room = "res://assets/art/rooms/room_station.webp"
 
 [node name="Photographer" parent="PlacesByRoom/RoomStation" index="1"]
-position = Vector2(446, 386)
+position = Vector2(538, 386)
 
 [node name="Archivist" parent="PlacesByRoom/RoomStation" index="2"]
-position = Vector2(222, 386)
+position = Vector2(446, 386)
 
 [node name="RoomOffice" parent="PlacesByRoom" instance=ExtResource("first_places_tscn")]
 visible = false

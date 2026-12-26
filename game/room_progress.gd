@@ -77,7 +77,11 @@ func is_complete() -> bool:
 
 
 func is_only_shadow_missing() -> bool:
-	return missing_photos() == [_chapter.shadow.id]
+	return missing_photos() == [shadow_id()]
+
+
+func shadow_id() -> StringName:
+	return _chapter.shadow.id
 
 
 ## Spots with nothing new for this detective.

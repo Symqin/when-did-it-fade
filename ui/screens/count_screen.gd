@@ -24,7 +24,9 @@ func _ready() -> void:
 func fill(text: CountText) -> void:
 	_text = text
 	_said = 0
+	_next.text = ""
 	_player.play(&"count_to_seven")
+	_player.advance(0.0)
 
 
 ## Nobody counts while the settings lie over the wall.

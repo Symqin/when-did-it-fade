@@ -5,6 +5,9 @@ extends OverlayScreen
 signal changed(settings: PlayerSettings)
 signal credits_requested
 
+## Width of the names, in units.
+const FIELD := 270.0
+const SHORT_FIELD := 190.0
 const ON := "On"
 const OFF := "Off"
 
@@ -45,6 +48,9 @@ func _ready() -> void:
 
 func apply_layout(layout: ScreenLayout) -> void:
 	_fields.columns = 4 if layout.is_low else 2
+	# Two pairs in a row leave little room for the sliders.
+	for field in _fields.find_children("*Field", "Label"):
+		(field as Label).custom_minimum_size.x = SHORT_FIELD if layout.is_sideways else FIELD
 
 
 ## can_leave: a case is open, and the player may go back to the title.

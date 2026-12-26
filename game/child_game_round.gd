@@ -34,11 +34,12 @@ func next_spot() -> Spot:
 	return _chapter.shadow.as_spot() if is_over() else _chapter.game.steps[_steps_done]
 
 
-## What can be pressed: the next step, and in some rooms the wrong places as well.
+## What can be pressed: the next step, and in some rooms the later ones as well, which are wrong
+## for now. Where she has already been, nobody looks again.
 func spots() -> Array[Spot]:
 	if is_over() or _chapter.game.wrong.is_empty():
 		return [next_spot()]
-	return _chapter.game.steps
+	return _chapter.game.steps.slice(_steps_done)
 
 
 func tip(tip_when_over: String) -> String:

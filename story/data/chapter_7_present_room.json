@@ -110,7 +110,9 @@
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
 				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. She got to seven. Then she remembered there was a test, and she went home." },
-				{ "who": "photographer", "mood": "think", "text": "...Did she tell the others?" },
+				{ "who": "photographer", "mood": "think", "text": "...How do you know it was seven?" },
+				{ "who": "archivist", "mood": "tired", "text": "..." },
+				{ "who": "photographer", "mood": "think", "text": "Did she tell the others?" },
 				{ "who": "archivist", "mood": "tired", "text": "No." },
 				{ "who": "archivist", "mood": "soft", "text": "Three of them gave up and went home. M. stayed hidden until the street lamps came on." },
 				{ "who": "photographer", "mood": "soft", "text": "She must have thought it was the best hiding place in the world." }
@@ -132,7 +134,7 @@
 				},
 				{
 					"note": "notes",
-					"reply": { "who": "archivist", "mood": "think", "text": "Whose handwriting is it? I would need something to compare." }
+					"reply": { "who": "archivist", "mood": "think", "text": "That only says that the last line is always empty. It does not say who wrote it." }
 				}
 			],
 			"nudge": "One of the notes is about me.",

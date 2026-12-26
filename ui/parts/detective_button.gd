@@ -34,6 +34,12 @@ func set_working(is_working: bool) -> void:
 	_color_text(is_working)
 
 
+## The Archivist counts photos when she is alone with the camera.
+func count_like(other: DetectiveButton) -> void:
+	_tally.empty_mark = other.empty_mark
+	_tally.mark = other.mark
+
+
 ## text says the same to those who cannot see the little pictures.
 func show_task(done: int, needed: int, text: String) -> void:
 	_tally.show_count(done, needed)

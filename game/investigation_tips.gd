@@ -73,4 +73,4 @@ func hint(detective: StringName, is_frozen: bool) -> String:
 ## The child waits for her photo, but the player has sent the one without a camera.
 func is_for_the_other(detective: StringName) -> bool:
 	return (_child_game.is_over() and not _progress.is_alone
-			and detective == Actor.ARCHIVIST)
+			and detective == Actor.ARCHIVIST and not GameState.has_photo(_progress.shadow_id()))

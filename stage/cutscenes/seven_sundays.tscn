@@ -706,13 +706,13 @@ rotation = 0.05
 
 [node name="Message" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("paper_place")
-volume_db = -7.0
+volume_db = -15.0
 pitch_scale = 1.15
 bus = &"Effects"
 
 [node name="Answer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("pencil_stroke")
-volume_db = -9.0
+volume_db = -16.0
 pitch_scale = 1.0
 bus = &"Effects"
 

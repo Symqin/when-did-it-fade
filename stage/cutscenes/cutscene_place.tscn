@@ -41,7 +41,7 @@ _data = {
 &"show": SubResource("show")
 }
 
-[node name="CutscenePlace" type="Control"]
+[node name="CutscenePlace" type="Control" groups=["cutscenes"]]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0

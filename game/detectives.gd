@@ -33,6 +33,8 @@ var keep_clear: Array[Rect2] = []
 var _stage: StageView
 ## Where everybody stands or is walking to.
 var _goals: Dictionary[StringName, float] = {}
+## Goes up whenever somebody is sent somewhere, so that an older stroll is given up.
+var _orders := 0
 
 
 ## Call once, before anything else.
@@ -44,6 +46,7 @@ func begin(stage: StageView) -> void:
 func cast(places: Dictionary[StringName, float]) -> void:
 	_stage.cast(places)
 	_goals = places.duplicate()
+	_orders += 1
 
 
 ## Brings in one more, or lets one go; the others stay where they are.
@@ -71,6 +74,7 @@ func walk(id: StringName, x: float) -> void:
 
 ## Await it to know when everybody who is there has arrived.
 func walk_all(goals: Dictionary[StringName, float]) -> void:
+	_orders += 1
 	var still_walking: Array[StringName] = goals.keys().filter(
 			func(id: StringName) -> bool: return _goals.has(id))
 	for id in still_walking.duplicate():
@@ -82,6 +86,7 @@ func walk_all(goals: Dictionary[StringName, float]) -> void:
 ## One detective goes first and the other strolls after. Await it for the arrival of the first.
 func lead(id: StringName, x: float) -> void:
 	_goals[id] = clampf(x, StageView.MIN_X, StageView.MAX_X)
+	_orders += 1
 	_stroll_after(id)
 	await _stage.actor(id).walk_to(_goals[id])
 
@@ -139,8 +144,9 @@ func _stroll_after(leader: StringName) -> void:
 	if distance >= too_close and distance <= too_far and _hidden_from(_goals[follower]) == 0.0:
 		return
 	var goal := _place_beside(leader_goal, _stage.actor(follower).position.x)
+	var order := _orders
 	await get_tree().create_timer(stroll_delay).timeout
-	if _stage.actor(follower) != null:
+	if order == _orders and _stage.actor(follower) != null:
 		walk(follower, goal)
 
 

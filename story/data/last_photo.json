@@ -45,11 +45,11 @@
 		{ "who": "archivist", "mood": "cry", "reaction": "long_sigh", "text": "You were laughing. I did not want to spoil that." }
 	],
 	"after_asking": [
-		{ "who": "photographer", "mood": "soft", "text": "I kept asking you things. In every corridor." },
+		{ "who": "photographer", "mood": "soft", "text": "I kept asking you things. All the way here." },
 		{ "who": "archivist", "mood": "soft", "text": "I noticed. Nobody had in a while." }
 	],
 	"after_cheering": [
-		{ "who": "photographer", "mood": "soft", "text": "I kept trying to cheer you up. In every corridor." },
+		{ "who": "photographer", "mood": "soft", "text": "I kept trying to cheer you up. All the way here." },
 		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "I know. It worked twice." }
 	],
 	"after_sorry": [

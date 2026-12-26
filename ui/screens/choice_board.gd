@@ -44,6 +44,8 @@ func _choose(option: ChoiceQuestion.Option, button: Button) -> void:
 		_accept()
 		return
 	_reject(option.reply.text, option.reply.speaker)
+	if option.reply.reaction != &"":
+		Sound.react(option.reply.speaker, option.reply.reaction)
 	button.disabled = true
 	for other: Button in _options.get_children():
 		if not other.disabled:

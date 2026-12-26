@@ -91,11 +91,14 @@ func is_open() -> bool:
 ## A screen below the settings can end by itself, like the phone after the message was sent.
 func close(screen: OverlayScreen) -> void:
 	var was_on_top: bool = screen == _screens.back()
-	var focus_before: Control = _focus_before.pop_at(_screens.find(screen))
+	var place := _screens.find(screen)
+	var focus_before: Control = _focus_before.pop_at(place)
 	_screens.erase(screen)
 	screen.hide()
 	_screen_closed.emit()
 	if not was_on_top:
+		# What had the focus above it was on this screen, which is gone now.
+		_focus_before[place] = focus_before
 		return
 	if is_open():
 		_screens.back().show()

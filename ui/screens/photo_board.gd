@@ -38,6 +38,8 @@ func _lay_out(photos: Array[Photo]) -> void:
 
 ## A photo too many takes the place of the one that was chosen first.
 func _choose(id: StringName) -> void:
+	if _is_right:
+		return
 	Sound.play(Sound.Effect.SELECT)
 	if id in _chosen:
 		_chosen.erase(id)

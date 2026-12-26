@@ -73,7 +73,8 @@ func _let_go() -> void:
 	_held.hide()
 
 
-## A small thing can also be pressed a little beside it, unless another one is nearer.
+## A small thing can also be pressed a little beside it, unless another one is nearer. What it
+## lies on, like the bench below the phone, does not count.
 func _has_point(point: Vector2) -> bool:
 	var own_distance := _distance_to(point)
 	if own_distance == 0.0 or Engine.is_editor_hint():
@@ -82,7 +83,7 @@ func _has_point(point: Vector2) -> bool:
 	if not Rect2(-missing, size + 2.0 * missing).has_point(point):
 		return false
 	for other in get_parent().get_children():
-		if other != self and other is SpotButton and other.visible:
+		if other is SpotButton and other.visible and not other.get_rect().encloses(get_rect()):
 			if other._distance_to(point + position - other.position) < own_distance:
 				return false
 	return true

@@ -81,8 +81,10 @@ func calm_down_to(new_mood: StringName) -> void:
 		_blink()
 
 
-## Moves the mouth for this long, or until be_quiet.
+## Moves the mouth for this long, or until be_quiet. While time is frozen it stays closed.
 func speak(seconds: float) -> void:
+	if _time_rate <= 0.0:
+		return
 	_speech_left = seconds
 	_speaking.play(&"speak")
 

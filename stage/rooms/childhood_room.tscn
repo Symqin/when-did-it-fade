@@ -85,14 +85,6 @@ offset_right = 612
 offset_bottom = 374
 id = &"train"
 
-[node name="SillPlace" parent="Spots" instance=ExtResource("spot")]
-layout_mode = 0
-offset_left = 402
-offset_top = 164
-offset_right = 474
-offset_bottom = 236
-id = &"peek_sill"
-
 [node name="WavePlace" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 198
@@ -108,6 +100,14 @@ offset_top = 206
 offset_right = 462
 offset_bottom = 294
 id = &"peek_ship"
+
+[node name="SillPlace" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 402
+offset_top = 164
+offset_right = 474
+offset_bottom = 236
+id = &"peek_sill"
 
 [node name="ShadowChildhoodRoom" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0

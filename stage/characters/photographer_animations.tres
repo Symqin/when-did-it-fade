@@ -4386,7 +4386,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.124, 0.31, 0.496, 0.62),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0, 0.055, -0.0248, 0.0055, 0]
+"values": [0.0, 0.055, -0.0248, 0.0055, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -4398,7 +4398,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.0744, 0.1984, 0.3968, 0.62),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0, -0.02, 0.05, -0.0175, 0]
+"values": [-0.09, -0.11, -0.04, -0.1075, -0.09]
 }
 
 [resource]

@@ -47,8 +47,14 @@ func show_status(status: InvestigationStatus) -> void:
 			Motion.beckon(button)
 	_photographer.show_task(status.photos_taken, status.photos_needed,
 			PHOTOS % [status.photos_taken, status.photos_needed])
-	_archivist.show_task(status.notes_taken, status.notes_needed,
-			NOTES % [status.notes_taken, status.notes_needed])
+	_archivist.count_like(_photographer if status.is_alone else _archivist)
+	if status.is_alone:
+		# She has the camera, and there are more photos to take than notes to write.
+		_archivist.show_task(status.photos_taken, status.photos_needed,
+				PHOTOS % [status.photos_taken, status.photos_needed])
+	else:
+		_archivist.show_task(status.notes_taken, status.notes_needed,
+				NOTES % [status.notes_taken, status.notes_needed])
 	_tip.text = status.tip
 	_finish.visible = status.is_complete()
 	_hint.visible = not status.is_complete()
