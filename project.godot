@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="When Did It Fade"
-config/version="0.9.5"
+config/version="0.9.6"
 config/icon="res://assets/art/icon/icon.webp"
 config/description="Two detectives. One missing person nobody will name. Find the hour."
 run/main_scene="res://game/main.tscn"
