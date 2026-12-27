@@ -30,7 +30,7 @@
 		{
 			"id": "box",
 			"label": "Cardboard box",
-			"photographer": "It's sir! Hello, sir! Why are you in a box?",
+			"photographer": "It's him! Hello, sir! Why are you in a box?",
 			"archivist": "Somebody has opened and closed this box many times."
 		},
 		{
@@ -69,7 +69,7 @@
 			"second_nudge": "The bear in the first room, and the cardboard box in this one.",
 			"after": [
 				{ "who": "photographer", "mood": "think", "text": "Same bear. Same ear. Somebody just... moved it all here." },
-				{ "who": "archivist", "mood": "think", "text": "Nobody moved anything. Look at the window." }
+				{ "who": "archivist", "mood": "think", "text": "Nobody moved it. It was always here. Look at the window." }
 			]
 		},
 		{
@@ -109,13 +109,13 @@
 			"second_nudge": "The others hide, until somebody finds them.",
 			"after": [
 				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
-				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. She got to seven. Then she remembered there was a test, and she went home." },
+				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. She got to seven. Then she remembered there was a test the next day, and she went home." },
 				{ "who": "photographer", "mood": "think", "text": "...How do you know it was seven?" },
 				{ "who": "archivist", "mood": "tired", "text": "..." },
 				{ "who": "photographer", "mood": "think", "text": "Did she tell the others?" },
 				{ "who": "archivist", "mood": "tired", "text": "No." },
 				{ "who": "archivist", "mood": "soft", "text": "Three of them gave up and went home. M. stayed hidden until the street lamps came on." },
-				{ "who": "photographer", "mood": "soft", "text": "She must have thought it was the best hiding place in the world." }
+				{ "who": "photographer", "mood": "soft", "text": "M. must have thought it was the best hiding place in the world." }
 			]
 		},
 		{
@@ -168,7 +168,7 @@
 				},
 				{
 					"text": "The one who takes the photos",
-					"reply": { "who": "photographer", "mood": "think", "text": "Not me! I'm the one who cut the photo." }
+					"reply": { "who": "photographer", "mood": "think", "text": "Not me! I was behind the camera!" }
 				}
 			],
 			"after_again": [

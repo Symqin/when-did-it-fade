@@ -165,7 +165,7 @@
 				{ "who": "suspect", "text": "There she is! The star! Turn to me, sweetheart. A little to the left. Lovely!" },
 				{ "who": "photographer", "mood": "excited", "text": "Like this?" },
 				{ "who": "suspect", "text": "You are still so good at it!" },
-				{ "who": "archivist", "mood": "think", "text": "You have met?" },
+				{ "who": "archivist", "mood": "think", "text": "You two have met?" },
 				{ "who": "photographer", "mood": "happy", "text": "Never! It just looks friendly. For a lamp!" }
 			],
 			"statements": [

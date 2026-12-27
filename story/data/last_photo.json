@@ -1,8 +1,8 @@
 {
 	"room": "room_present",
 	"before": [
-		{ "who": "photographer", "mood": "think", "text": "So nobody did it, we have six hours and no idea which one, and my camera is nearly full." },
-		{ "who": "archivist", "mood": "tired", "text": "And the box \"Last seen by\" is still empty. A witness cannot write down her own name." },
+		{ "who": "photographer", "mood": "think", "text": "So nobody did it, we have six possible hours and no idea which one, and my camera is nearly full." },
+		{ "who": "archivist", "mood": "tired", "text": "And the box \"Last seen by\" is still empty. I cannot put my own name there." },
 		{ "who": "photographer", "mood": "soft", "text": "Then we need a photo. Of you." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left. You always kept me out of them." },
 		{ "who": "photographer", "mood": "tired", "text": "You were the sad bit of every room. I only take the nice bits." },
@@ -10,7 +10,7 @@
 		{ "who": "photographer", "mood": "soft", "text": "...Not this time. Stand still." }
 	],
 	"before_again": [
-		{ "who": "photographer", "mood": "think", "text": "So nobody did it, and we have six hours and no idea which one. Again." },
+		{ "who": "photographer", "mood": "think", "text": "So nobody did it, and we have six possible hours and no idea which one. Again." },
 		{ "who": "archivist", "mood": "tired", "text": "You have one photo left." },
 		{ "who": "photographer", "mood": "soft", "text": "I already know what it will show, don't I?" },
 		{ "who": "archivist", "mood": "soft", "text": "Take it anyway." }

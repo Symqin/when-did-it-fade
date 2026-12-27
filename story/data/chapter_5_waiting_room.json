@@ -98,7 +98,7 @@
 		{
 			"id": "question_0",
 			"kind": "order",
-			"question": "M. kept asking: \"One short on Sunday! You're still it!!\" Put her answers in order, from the first to the last.",
+			"question": "M. kept asking: \"We're one short on Sunday! You're still it!!\" Put her answers in order, from the first to the last.",
 			"items": [
 				{ "id": "this_month", "text": "Sorry. Later this month?" },
 				{ "id": "later", "text": "later" },

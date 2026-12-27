@@ -10,7 +10,7 @@
 		"time": "6:46"
 	},
 	"intro": [
-		{ "who": "archivist", "mood": "tired", "text": "A detective office. It looks for missing people." },
+		{ "who": "archivist", "mood": "tired", "text": "A detective office. They look for missing people here." },
 		{ "who": "archivist", "mood": "think", "text": "If the Photographer were here, she would ask for the free pens." },
 		{ "who": "archivist", "mood": "tired", "text": "..." },
 		{ "who": "archivist", "mood": "soft", "text": "There are four pens." }

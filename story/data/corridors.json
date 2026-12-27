@@ -125,7 +125,7 @@
 				{ "who": "archivist", "mood": "tired", "text": "It was not a compliment." },
 				{ "who": "photographer", "mood": "think", "text": "Oh." },
 				{ "who": "archivist", "mood": "think", "text": "Who gave you that camera?" },
-				{ "who": "photographer", "mood": "happy", "text": "Somebody said, \"Here, you take them.\" So I did! It was a present." },
+				{ "who": "photographer", "mood": "happy", "text": "Somebody said, \"Here, you take the photos.\" So I did! The camera was a present." },
 				{ "who": "archivist", "mood": "think", "text": "And after that, who took photos of you?" },
 				{ "who": "photographer", "mood": "tired", "text": "...Nobody asked." }
 			],

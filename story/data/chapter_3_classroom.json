@@ -96,7 +96,7 @@
 	},
 	"photos_done": [
 		{ "who": "archivist", "mood": "tired", "text": "Let me see the photos. The corner of my cape got into this one." },
-		{ "who": "photographer", "mood": "happy", "text": "Sorry! I'll cut it off. Nobody will know you were here." }
+		{ "who": "photographer", "mood": "happy", "text": "Sorry! I'll cut that bit off the photo. Nobody will know you were here." }
 	],
 	"board": [
 		{
