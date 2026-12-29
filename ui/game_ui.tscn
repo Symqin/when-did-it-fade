@@ -82,7 +82,7 @@ heading = NodePath("WidePage/HeadingSlot/Heading")
 buttons = NodePath("WidePage/ButtonsSlot/BarButtons")
 panel = NodePath("WidePage/PanelSlot/Panel")
 strip = NodePath("WidePage/Column/StripRoom/StripSlot/Strip")
-menu = NodePath("WidePage/MenuSlot/MenuPaper")
+menu = NodePath("WidePage/Column/PictureFit/PictureSlot/MenuSlot/MenuPaper")
 
 [node name="PictureFrame" type="ColorRect" parent="Screen/Page"]
 unique_name_in_owner = true
@@ -189,7 +189,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="MenuPaper" type="PanelContainer" parent="Screen/Page/WidePage/MenuSlot" index="0" node_paths=PackedStringArray("parts")]
+[node name="MenuPaper" type="PanelContainer" parent="Screen/Page/WidePage/Column/PictureFit/PictureSlot/MenuSlot" index="0" node_paths=PackedStringArray("parts")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
@@ -197,11 +197,11 @@ theme_type_variation = &"PaperPanel"
 script = ExtResource("paper_sheet")
 parts = [NodePath("Padding/MainMenu")]
 
-[node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/MenuSlot/MenuPaper"]
+[node name="Padding" type="MarginContainer" parent="Screen/Page/WidePage/Column/PictureFit/PictureSlot/MenuSlot/MenuPaper"]
 layout_mode = 2
 theme_type_variation = &"MenuPadding"
 
-[node name="MainMenu" parent="Screen/Page/WidePage/MenuSlot/MenuPaper/Padding" instance=ExtResource("main_menu")]
+[node name="MainMenu" parent="Screen/Page/WidePage/Column/PictureFit/PictureSlot/MenuSlot/MenuPaper/Padding" instance=ExtResource("main_menu")]
 unique_name_in_owner = true
 layout_mode = 2
 

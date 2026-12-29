@@ -19,7 +19,7 @@ buttons_slot = NodePath("ButtonsSlot")
 panel_slot = NodePath("PanelSlot")
 strip_slot = NodePath("Column/StripRoom/StripSlot")
 strip_room = NodePath("Column/StripRoom")
-menu_slot = NodePath("MenuSlot")
+menu_slot = NodePath("Column/PictureFit/PictureSlot/MenuSlot")
 
 [node name="Column" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -41,6 +41,19 @@ ratio = 1.6
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("2_picture")
+
+[node name="MenuSlot" type="MarginContainer" parent="Column/PictureFit/PictureSlot"]
+editor_description = "It lies on the picture, below the title that is painted in it."
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031
+anchor_top = 0.361
+anchor_right = 0.031
+anchor_bottom = 1.0
+offset_right = 460.0
+offset_bottom = -30.0
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="StripRoom" type="Control" parent="Column"]
 custom_minimum_size = Vector2(0, 104)
@@ -94,14 +107,3 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 3
 script = ExtResource("3_limit")
 widest = 1584.0
-
-[node name="MenuSlot" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = 150.0
-offset_top = 390.0
-offset_right = 610.0
-offset_bottom = -30.0
-grow_vertical = 2
-mouse_filter = 2

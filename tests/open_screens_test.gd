@@ -4,6 +4,9 @@ extends Node
 ## the case file has pages, and the credits are put together from files.
 
 const UI := preload("res://ui/game_ui.tscn")
+const WIDE_PAGE := preload("res://ui/pages/wide_page.tscn")
+## The title is painted in the picture and ends here, as a part of the height.
+const TITLE_END := 0.33
 
 var _ui: GameUi
 var _story: StoryLibrary
@@ -17,6 +20,7 @@ func run(check: Check) -> void:
 	await _test_language_under_a_board(check)
 	await _test_case_file(check)
 	_test_credits(check)
+	await _test_menu_below_the_title(check)
 	TranslationServer.set_locale("en")
 	_ui.free()
 
@@ -78,3 +82,21 @@ func _test_credits(check: Check) -> void:
 		if line.begins_with("| `"):
 			var maker := line.split("|")[3].strip_edges()
 			check.is_true(maker in words.text, "%s of CREDITS.md is on the screen" % maker)
+
+
+## On a screen of 4:3 the picture is lower on the page, and the menu used to lie on the title.
+func _test_menu_below_the_title(check: Check) -> void:
+	var page: PageShape = WIDE_PAGE.instantiate()
+	add_child(page)
+	page.set_strip_room(false, false)
+	for page_size: Vector2 in [Vector2(1920, 1080), Vector2(1638, 1229), Vector2(1280, 960)]:
+		page.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		page.size = page_size
+		for frame in 3:
+			await get_tree().process_frame
+		var painting := page.picture_slot.get_global_rect()
+		var menu := page.menu_slot.get_global_rect()
+		check.is_true(menu.position.y > painting.position.y + painting.size.y * TITLE_END,
+				"the title is free on a page of %s" % page_size)
+		check.is_true(painting.encloses(menu), "the menu lies on the picture of %s" % page_size)
+	page.free()
