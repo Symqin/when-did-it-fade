@@ -15,6 +15,7 @@ func run(check: Check) -> void:
 		check.is_true(player.stream is AudioStreamRandomizer, "steps of %s vary" % id)
 	_test_voices(check)
 	await _test_music(check)
+	await _test_silence(check)
 	await _test_ambience(check)
 
 
@@ -79,6 +80,44 @@ func _test_music(check: Check) -> void:
 			is_equal_approx(melody.volume_db, music.moods[1].volume_db), "the mood is reached")
 	Sound.set_chapter_mood(0)
 	await get_tree().create_timer(0.2).timeout
+
+
+## Real silence at the end of the story, and nothing that ends it by accident.
+func _test_silence(check: Check) -> void:
+	var music: Music = Sound.get_node("Music")
+	var melody: AudioStreamPlayer = music.get_node("Melody")
+	music.hush_seconds = 0.05
+	music.return_seconds = 0.05
+	Sound.resume_music()
+	check.is_true(not melody.stream_paused, "nothing to come back from")
+	Sound.hush_music()
+	await get_tree().create_timer(0.2).timeout
+	check.is_true(melody.stream_paused, "the melody is silent")
+	Sound.set_chapter_mood(0)
+	Sound.set_frozen(false)
+	await get_tree().create_timer(0.2).timeout
+	check.is_true(is_equal_approx(melody.volume_db, music.silent_db), "a mood does not end the silence")
+	Sound.resume_music()
+	await get_tree().create_timer(0.2).timeout
+	_check_music_is_heard(check, "after a silence")
+	Sound.hush_music()
+	melody.stop()
+	melody.finished.emit()
+	check.is_true((music.get_node("Rest") as Timer).is_stopped(), "nothing starts in a silence")
+	Sound.resume_music()
+	await get_tree().create_timer(0.2).timeout
+	_check_music_is_heard(check, "also when the melody had ended")
+	Sound.hush_music()
+	Sound.restart_music()
+	await get_tree().create_timer(0.2).timeout
+	_check_music_is_heard(check, "and when it starts again")
+
+
+func _check_music_is_heard(check: Check, when: String) -> void:
+	var music: Music = Sound.get_node("Music")
+	var melody: AudioStreamPlayer = music.get_node("Melody")
+	check.is_true(melody.playing and not melody.stream_paused, "music " + when)
+	check.is_true(is_equal_approx(melody.volume_db, music.moods[0].volume_db), "loud enough " + when)
 
 
 func _test_ambience(check: Check) -> void:

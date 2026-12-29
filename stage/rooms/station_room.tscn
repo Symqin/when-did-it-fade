@@ -56,6 +56,8 @@ offset_top = 204
 offset_right = 194
 offset_bottom = 340
 id = &"message_one"
+hold_seconds = 1.6
+has_bar = false
 
 [node name="Message2" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
@@ -64,6 +66,8 @@ offset_top = 204
 offset_right = 194
 offset_bottom = 340
 id = &"message_two"
+hold_seconds = 0.8
+has_bar = false
 
 [node name="Message3" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0

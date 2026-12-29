@@ -11,9 +11,15 @@ extends Button
 
 ## It was pressed, and held for as long as it asks for.
 signal chosen
+## Only a spot that has to be held.
+signal hold_started
+## Let go too early.
+signal hold_broken
 
 ## Fingers need this many units of the interface, however small the thing in the picture is.
 const TOUCH_SIZE := 77.0
+## After letting go early the bar runs empty this fast.
+const _DRAIN_SECONDS := 0.3
 const _DONE := &"SpotDone"
 const _FRAME := &"SpotFrame"
 const _FRAME_DONE := &"SpotFrameDone"
@@ -29,11 +35,15 @@ const _FRAME_DONE := &"SpotFrameDone"
 ## What a photo of it shows, when that is more than this part of the room.
 @export var closeup: Texture2D
 
-## Has to be held down this long. Letting go early does nothing.
+## Has to be held down this long. Letting go early only means starting again.
 @export_range(0.0, 5.0, 0.1, "suffix:s") var hold_seconds := 0.0
+## The bar above it, where no finger is. Off where the picture itself shows how far it is.
+@export var has_bar := true
 
 var _is_done := false
+## Null unless it is held right now.
 var _holding: Tween
+var _draining: Tween
 
 @onready var _frame: Panel = %Frame
 @onready var _done_mark: Node2D = %DoneMark
@@ -60,17 +70,32 @@ func _ready() -> void:
 
 
 func _start_holding() -> void:
+	if _draining:
+		_draining.kill()
 	_held.value = 0.0
-	_held.show()
+	_held.visible = has_bar
 	_holding = create_tween()
 	_holding.tween_property(_held, "value", 1.0, hold_seconds)
-	_holding.tween_callback(_held.hide)
-	_holding.tween_callback(chosen.emit)
+	_holding.tween_callback(_finish_holding)
+	hold_started.emit()
 
 
-func _let_go() -> void:
-	_holding.kill()
+func _finish_holding() -> void:
+	_holding = null
 	_held.hide()
+	chosen.emit()
+
+
+## Also comes after it was held long enough; then there is nothing to break off.
+func _let_go() -> void:
+	if _holding == null:
+		return
+	_holding.kill()
+	_holding = null
+	_draining = create_tween()
+	_draining.tween_property(_held, "value", 0.0, _DRAIN_SECONDS * _held.value)
+	_draining.tween_callback(_held.hide)
+	hold_broken.emit()
 
 
 ## A small thing can also be pressed a little beside it, unless another one is nearer. What it
@@ -113,8 +138,7 @@ func offer(label: String, is_done: bool) -> void:
 
 
 func withdraw() -> void:
-	if _holding:
-		_let_go()
+	_let_go()
 	_hint_player.play(&"RESET")
 	hide()
 

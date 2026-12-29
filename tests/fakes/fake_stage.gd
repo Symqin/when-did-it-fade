@@ -46,6 +46,14 @@ func set_frozen(p_is_frozen: bool) -> void:
 	shown_frozen = p_is_frozen
 
 
+func lean_in(_point: Vector2, _closeness: float) -> void:
+	events.append("lean in")
+
+
+func lean_out() -> void:
+	events.append("lean out")
+
+
 func flash() -> void:
 	events.append("flash")
 
@@ -109,6 +117,10 @@ func act(id: StringName) -> void:
 
 func play_cutscene(id: StringName) -> void:
 	events.append("cutscene %s" % id)
+
+
+func leave_cutscene() -> void:
+	pass
 
 
 func pin_drawing(strokes: Array[PackedVector2Array]) -> void:

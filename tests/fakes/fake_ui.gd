@@ -19,7 +19,11 @@ var shelf_answers: Array[int] = []
 var shown_folders: Array[CaseFolder] = []
 var settings_count := 0
 var said: Array[String] = []
+## The photos that slid to the counter.
+var printed: Array[StringName] = []
 var cards: Array[String] = []
+## On the last pages.
+var stamps: Array[String] = []
 var last_status: InvestigationStatus
 var shown_photo_count := 0
 var shown_hours: Array[String] = []
@@ -74,6 +78,10 @@ func say(lines: Array[DialogueLine], suspect: Suspect = null) -> void:
 func show_investigation(status: InvestigationStatus) -> void:
 	last_status = status
 	investigation_shown.emit(status)
+
+
+func show_print(photo: Photo) -> void:
+	printed.append(photo.id)
 
 
 func show_prompt(text: String) -> void:
@@ -131,6 +139,11 @@ func ask_board(question: Question, photos: Array[Photo]) -> void:
 		for option in (question as ChoiceQuestion).options:
 			if not option.is_right:
 				said.append(option.reply.text)
+	elif question is PhotoQuestion:
+		for photo in photos:
+			var reply := (question as PhotoQuestion).reply_to([photo.id])
+			if reply != null:
+				said.append(reply.text)
 	await next_frame()
 
 
@@ -157,6 +170,7 @@ func show_photo(_title: String, photo: Photo, _button_text: String) -> void:
 func show_ending(page: EndingPage, strokes: Array[PackedVector2Array]) -> StringName:
 	if strokes.is_empty() == (page.stamp == "Case closed"):
 		problems.append("the wrong drawing on the page '%s'" % page.stamp)
+	stamps.append(page.stamp)
 	return await choose(page.menu.text, page.menu.options)
 
 

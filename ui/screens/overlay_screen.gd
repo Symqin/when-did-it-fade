@@ -15,6 +15,8 @@ signal case_file_requested
 @export var lies_over_others := false
 ## The story does not wait for this one: it is put away when the next screen opens.
 @export var gives_way := false
+## It fades away over whatever comes next, instead of being gone at once.
+@export var leaves_softly := false
 ## The picture stays visible around it.
 @export var shows_the_room := false
 @export var has_opening_sound := true

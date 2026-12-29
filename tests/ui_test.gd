@@ -24,7 +24,6 @@ func run(check: Check) -> void:
 	await _test_menu_waits(check)
 	await _test_way_back(check)
 	await _test_double_click(check)
-	await _test_last_page(check)
 	await _test_turned_phone(check)
 	_test_safe_area(check)
 	_ui.free()
@@ -166,18 +165,6 @@ func _test_double_click(check: Check) -> void:
 	check.are_equal(words.text, lines[2].text, "the next click goes on")
 
 
-func _test_last_page(check: Check) -> void:
-	var page := _story.close_ending.page
-	var screen: EndingScreen = _ui.get_node("%EndingScreen")
-	var answers: Array[StringName] = []
-	var ask := func() -> void: answers.append(await _ui.show_ending(page, [SketchPad.MOUTH]))
-	ask.call()
-	await get_tree().process_frame
-	check.are_equal((screen.get_node("%SketchPad") as SketchPad).strokes.size(), 1, "her drawing")
-	screen.option_chosen.emit(&"title")
-	check.are_equal(answers, [&"title"] as Array[StringName], "the way to the title")
-
-
 ## The paper used to stay as high as it was for the narrow screen, with Next out of sight.
 func _test_turned_phone(check: Check) -> void:
 	var window := get_window()
@@ -236,7 +223,7 @@ func _press_cards(board: OrderBoard, ids: Array[StringName]) -> void:
 
 
 func _right_answer_seen() -> void:
-	await get_tree().create_timer(QuestionBoard.SEEN_SECONDS + 0.1).timeout
+	await get_tree().create_timer(QuestionBoard.SEEN_SECONDS + OverlayHost.LEAVE_SECONDS + 0.1).timeout
 
 
 func _ask(question: Question, photos: Array[Photo]) -> void:

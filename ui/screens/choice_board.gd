@@ -41,6 +41,7 @@ func _choose(option: ChoiceQuestion.Option, button: Button) -> void:
 		return
 	button.icon = right_mark if option.is_right else wrong_mark
 	if option.is_right:
+		Motion.lift(button)
 		_accept()
 		return
 	_reject(option.reply.text, option.reply.speaker)

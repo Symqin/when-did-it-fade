@@ -60,6 +60,11 @@ func show_status(status: InvestigationStatus) -> void:
 	_hint.visible = not status.is_complete()
 
 
+## Where the photos are counted: at the Archivist while she is alone with the camera.
+func photo_counter() -> Control:
+	return _photographer if _photographer.visible else _archivist
+
+
 func take_focus() -> void:
 	for button: DetectiveButton in _detectives.get_children():
 		if button.button_pressed:

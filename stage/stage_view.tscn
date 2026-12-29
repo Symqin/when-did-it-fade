@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stage/stage_view.gd" id="stage"]
+[ext_resource type="Script" path="res://stage/picture_lens.gd" id="lens"]
 [ext_resource type="Script" path="res://stage/cast.gd" id="cast"]
 [ext_resource type="PackedScene" path="res://stage/cutscenes/cutscene_place.tscn" id="cutscene_place"]
 [ext_resource type="Script" path="res://stage/look/stage_look.gd" id="look_script"]
@@ -241,13 +242,15 @@ anchor_bottom = 1.0
 mouse_filter = 2
 ratio = 1.6
 
-[node name="Frame" type="Control" parent="Shape"]
+[node name="Frame" type="Control" parent="Shape" node_paths=PackedStringArray("picture")]
 unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
 mouse_filter = 2
+script = ExtResource("lens")
+picture = NodePath("Picture")
 
-[node name="Picture" type="Control" parent="Shape/Frame"]
+[node name="Picture" type="Control" parent="Shape/Frame" groups=["still_ground"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(640, 400)
 layout_mode = 3

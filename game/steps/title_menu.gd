@@ -26,6 +26,8 @@ func perform() -> StringName:
 	Sound.set_frozen(false)
 	Sound.set_clock_ticking(false)
 	Sound.set_chapter_mood(0)
+	# The player may have left the case in the middle of a silence.
+	Sound.resume_music()
 	while true:
 		var choice := await _ask()
 		if await _is_settled(choice):

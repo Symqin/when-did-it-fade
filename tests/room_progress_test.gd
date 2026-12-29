@@ -9,6 +9,7 @@ func run(check: Check) -> void:
 		_test_hints(check, chapter)
 		_test_second_round(check, chapter)
 		_test_game_goes_on(check, chapter)
+	_test_office_of_older_saves(check)
 	GameState.start_new_case()
 
 
@@ -68,3 +69,15 @@ func _test_game_goes_on(check: Check, chapter: Chapter) -> void:
 		check.is_true(not game.tip("").is_empty(), "%s: with a tip" % step.id)
 		GameState.finish(StringName("%s/%s" % [chapter.id, step.id]))
 	check.is_true(ChildGameRound.new(chapter, null, null).is_over(), "%s: over" % chapter.id)
+
+
+## Up to 0.9.7 the game in the office was over after the floor. Now she hops three times more.
+func _test_office_of_older_saves(check: Check) -> void:
+	var office := StoryLibrary.load_all().chapters[5]
+	GameState.start_new_case()
+	for id: String in ["file_paper", "file_screen", "file_floor"]:
+		GameState.finish(StringName("office/" + id))
+	var game := ChildGameRound.new(office, null, null)
+	check.are_equal(game.next_spot().id, &"file_hop_one", "stopped at the floor: now she hops")
+	GameState.add_photo(office.shadow.id)
+	check.is_true(ChildGameRound.new(office, null, null).is_over(), "with her photo it stays over")

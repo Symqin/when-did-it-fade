@@ -3,6 +3,8 @@ extends Node
 ## Moves the characters about: alone, together, or one strolling after the other.
 ## Also takes the photos, because that is something the Photographer does.
 
+## The light of the flash: from now on there is a photo.
+signal flashed
 signal _all_arrived
 
 ## The second detective stays this far from the first, in room units.
@@ -118,6 +120,7 @@ func take_photo(is_frozen := false, taker := Actor.PHOTOGRAPHER) -> void:
 	Sound.play(Sound.Effect.SHUTTER)
 	if not Motion.is_reduced:
 		_stage.flash()
+	flashed.emit()
 	await get_tree().create_timer(after_flash_seconds).timeout
 
 

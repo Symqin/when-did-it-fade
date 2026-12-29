@@ -8,3 +8,9 @@ script = ExtResource("last_photo_gd")
 
 [node name="LastPhotoPlaces" parent="." instance=ExtResource("last_photo_places_tscn")]
 unique_name_in_owner = true
+
+[node name="SeenClosely" type="Marker2D" parent="."]
+unique_name_in_owner = true
+editor_description = "The picture comes closer to this place before the photo."
+position = Vector2(310, 270)
+gizmo_extents = 24.0

@@ -49,14 +49,17 @@ drawings, sounds and fonts, `tests` the checks.
 | rain, curtains, dust | `window_rain.tscn`, `cloth.gdshader`, `floating_bits.gd` in `stage/props` |
 | the weight when somebody stops walking | the animation `stop` of the character |
 | the pinned drawing, the friends outside the windows | `stage/props/*.tscn` |
-| what the child sees while time is frozen, and her game | `stage/rooms/*_view.tscn`: `start` and `step_1`, `step_2` ... in GamePlayer; the words are `"game"` in the chapter file |
+| what the child sees while time is frozen, and her game | `stage/rooms/*_view.tscn`: `start` and `step_1`, `step_2` ... in GamePlayer, with their sounds; `miss_1` ... for a wrong press; `hold_` and `let_go_` + spot id in HoldPlayer; the words are `"game"` in the chapter file |
 | where people stand at the door, on arrival, for the last photo | `game/places/*.tscn` |
 | the corridor: doors, light and shadows after each chapter | `progress` in `stage/rooms/corridor_room.tscn` |
 | where people stand in the corridor | `game/steps/corridor.tscn` |
+| how a right answer is picked up and laid back | `Motion.lift`, `PhotoCard.settle`, `SEEN_SECONDS` in `question_board.gd` |
+| the new photo that slides to the counter | `ui/parts/photo_print.tscn`; not on an upright phone, where it would cross the words |
 | how the message on the phone is typed | `ui/screens/phone_screen.tscn` |
 | where people stand while a suspect is questioned | `game/steps/chapter_runner.tscn` |
 | where the woman walks at the end, and the waits | `game/steps/close_ending.tscn` |
 | where the Archivist walks when she is alone | `game/steps/file_ending.tscn` |
+| the two moments when the picture comes closer | markers `ChildFound` in `close_ending.tscn` and `SeenClosely` in `last_photo.tscn`; speed in `Frame` of `stage/stage_view.tscn` (`picture_lens.gd`). Keep it to these two |
 | the scenes without words | `stage/cutscenes/*.tscn`, animation `play` |
 | the girl in them | `stage/characters/girl.tscn`, the woman's scene with other proportions and another jumper; `play` sets her `pose`, `facing` and mood |
 | distances and camera timing of the detectives | `Detectives` in `game/director.tscn` |
@@ -88,7 +91,7 @@ the Animation panel at the bottom, and drag the keys. Press the play button ther
 
 **Move a thing that can be pressed.** Open the room scene, select the spot and drag or stretch
 it. The photo of it follows. Its `id` must be the one in the story file. With `hold_seconds` it has to be
-held down.
+held down; the `hold_...` animation in the child's scene must be exactly as long.
 
 **Change the child or the friends outside.** Then take their photos again with
 `tests/manual/take_closeups.tscn`; the script says how.

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://ui/theme/paper/box_empty.svg" id="box"]
 
 [node name="StatementButton" instance=ExtResource("base")]
-custom_minimum_size = Vector2(0, 104)
+custom_minimum_size = Vector2(0, 84)
 size_flags_horizontal = 3
 theme_type_variation = &"StatementLine"
 text = "She was fine."

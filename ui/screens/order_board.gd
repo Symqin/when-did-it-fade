@@ -14,6 +14,8 @@ const WINDOW_NAMES: Array[String] = ["A", "B", "C", "D", "E", "F"]
 @export var card_scene: PackedScene
 ## A second press that was meant for the answer must not skip the rooms.
 @export_range(0.0, 3.0, 0.1, "suffix:s") var reveal_seconds := 0.8
+## Between one thing that is picked up and the next, when the order is right.
+@export_range(0.0, 0.3, 0.01, "suffix:s") var lift_delay := 0.05
 
 var _question: OrderQuestion
 ## Ids in the order they were pressed.
@@ -85,6 +87,7 @@ func _on_answer_pressed() -> void:
 	elif _question.has_windows():
 		_reveal_rooms()
 	else:
+		_lift_in_order()
 		_accept()
 
 
@@ -101,10 +104,17 @@ func _reject_beginning() -> void:
 			_reject(BEGINNING_RIGHT, DialogueLine.ARCHIVIST, right)
 
 
+## One after another, as they were put.
+func _lift_in_order() -> void:
+	for card: OrderCard in _cards.get_children():
+		Motion.lift(card, _chosen.find(card.id) * lift_delay)
+
+
 func _reveal_rooms() -> void:
 	_is_solved = true
 	Sound.play(Sound.Effect.RIGHT)
 	_clear_reply()
+	_lift_in_order()
 	for card: OrderCard in _cards.get_children():
 		card.reveal_room()
 	_answer.text = GO_ON_TEXT

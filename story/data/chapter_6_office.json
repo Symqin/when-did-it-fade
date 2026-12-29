@@ -79,6 +79,24 @@
 				"tip": "The desk is done. Look at the floor.",
 				"label": "Floor tiles",
 				"lines": []
+			},
+			{
+				"id": "file_hop_one",
+				"tip": "Nobody is looking. Press the first square.",
+				"label": "First square",
+				"lines": []
+			},
+			{
+				"id": "file_hop_two",
+				"tip": "One foot. Press the next square.",
+				"label": "Second square",
+				"lines": []
+			},
+			{
+				"id": "file_hop_both",
+				"tip": "Now two feet. Press the two squares side by side.",
+				"label": "Two squares",
+				"lines": []
 			}
 		]
 	},
@@ -97,10 +115,10 @@
 	"board": [
 		{
 			"id": "question_0",
-			"question": "She threw something away, and hung something else in its place. Which two photos show that?",
-			"answer": ["bin", "target"],
-			"nudge": "One is in the bin. The other hangs on the wall.",
-			"second_nudge": "The waste bin, and the monthly target.",
+			"question": "Something else used to hang behind the monthly target. Which photo shows where it is now?",
+			"answer": ["bin"],
+			"nudge": "It was taken down, but nobody tore it up.",
+			"second_nudge": "The waste bin. Look at what is sticking out of it.",
 			"after": [
 				{ "who": "photographer", "mood": "think", "text": "\"Me when I grow up.\" She has a magnifying glass! ...Who crossed out her face?" },
 				{ "who": "archivist", "mood": "soft", "text": "Look at the folds. She was very careful with it." },
@@ -118,7 +136,9 @@
 				{ "who": "suspect", "text": "Sit. Or stand. It makes no difference." },
 				{ "who": "archivist", "mood": "think", "text": "You are very calm, for a suspect." },
 				{ "who": "suspect", "text": "I only say what is true." },
-				{ "who": "archivist", "mood": "soft", "text": "My partner would have laughed at that." }
+				{ "who": "archivist", "mood": "soft", "text": "My partner would have laughed at that." },
+				{ "who": "suspect", "text": "Partner? The mirror always said there was only one of you." },
+				{ "who": "archivist", "mood": "tired", "text": "The mirror was wrong." }
 			],
 			"statements": [
 				{
@@ -139,6 +159,9 @@
 			"wrong_photo": "win",
 			"nudge": "He is wrong about where she was looking.",
 			"second_nudge": "The window. Her chair is turned towards it.",
+			"replies": {
+				"cal": { "who": "archivist", "mood": "think", "text": "That shows her days. It does not show where she looked." }
+			},
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "Look at her chair." },
 				{ "who": "suspect", "text": "It is facing the window." },
@@ -147,7 +170,8 @@
 				{ "who": "archivist", "mood": "soft", "text": "The whole time." },
 				{ "who": "suspect", "text": "Then I never made her stop. I was only bad weather." },
 				{ "who": "archivist", "mood": "soft", "text": "I will write that down. \"Weather.\"" },
-				{ "who": "archivist", "mood": "tired", "text": "My partner would laugh now." }
+				{ "who": "suspect", "text": "Was that a joke?" },
+				{ "who": "archivist", "mood": "soft", "text": "Yes. I am filling in for somebody." }
 			]
 		},
 		{
@@ -158,10 +182,24 @@
 				{ "who": "photographer", "mood": "tired", "text": "I bet it says that to everybody." },
 				{ "who": "suspect", "text": "I do! And I mean it for almost a minute!" },
 				{ "who": "archivist", "mood": "think", "text": "Tell us about her." },
-				{ "who": "suspect", "text": "I gave her a badge with her name on it! She loved every single day with me." }
+				{ "who": "suspect", "text": "I gave her a badge with her name on it!" }
 			],
-			"question": "\"%s\" Which note shows how she really felt about those days?",
-			"quote": "She loved every single day with me.",
+			"statements": [
+				{
+					"text": "I am not like the others. I never once told her to wait.",
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. By the time she met you, she did not need to be told." }
+				},
+				{ "text": "She loved every single day with me.", "is_untrue": true },
+				{
+					"text": "I never stood in front of her window. Look how small I am.",
+					"reply": { "who": "photographer", "mood": "happy", "text": "That's true! You're tiny." }
+				},
+				{
+					"text": "She found real people, with my badge on.",
+					"reply": { "who": "archivist", "mood": "soft", "text": "That is true. I read the files. They all went home." }
+				}
+			],
+			"statement_nudge": "It never counted her days. Somebody did.",
 			"notes": [
 				{
 					"note": "suitcase",

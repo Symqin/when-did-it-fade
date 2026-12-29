@@ -122,7 +122,9 @@ effect_players = {
 7: NodePath("Effects/Wrong"),
 8: NodePath("Effects/Curtain"),
 9: NodePath("Effects/Pencil"),
-10: NodePath("Effects/Pin")
+10: NodePath("Effects/Pin"),
+11: NodePath("Effects/Chalk"),
+12: NodePath("Effects/FirmChalk")
 }
 footstep_players = {
 &"applause": NodePath("Footsteps/Steps"),
@@ -187,7 +189,7 @@ bus = &"Effects"
 
 [node name="Right" type="AudioStreamPlayer" parent="Effects"]
 stream = ExtResource("answer_right")
-volume_db = -20.0
+volume_db = -13.0
 max_polyphony = 3
 bus = &"Effects"
 
@@ -212,6 +214,20 @@ bus = &"Effects"
 [node name="Pin" type="AudioStreamPlayer" parent="Effects"]
 stream = ExtResource("pin")
 volume_db = -11.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Chalk" type="AudioStreamPlayer" parent="Effects"]
+editor_description = "The numbers from one to seven at the end, as she wrote them long ago."
+stream = SubResource("Pencil")
+volume_db = -11.0
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="FirmChalk" type="AudioStreamPlayer" parent="Effects"]
+editor_description = "Eight, nine and ten, which the player writes."
+stream = SubResource("Pencil")
+volume_db = -6.0
 max_polyphony = 3
 bus = &"Effects"
 

@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_7.webp" id="chalk_7"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_3.webp" id="chalk_3"]
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_1.ogg" id="footstep_soft_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_2.ogg" id="footstep_soft_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_soft_3.ogg" id="footstep_soft_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_1.ogg" id="footstep_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_2.ogg" id="footstep_2"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -27,6 +32,19 @@ blend_mode = 1
 [sub_resource type="Curve" id="twinkle"]
 _data = [Vector2(0, 0), 0.0, 4.0, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="AudioStreamRandomizer" id="take_off"]
+random_pitch = 1.08
+streams_count = 3
+stream_0/stream = ExtResource("footstep_soft_1")
+stream_1/stream = ExtResource("footstep_soft_2")
+stream_2/stream = ExtResource("footstep_soft_3")
+
+[sub_resource type="AudioStreamRandomizer" id="landing"]
+random_pitch = 1.08
+streams_count = 2
+stream_0/stream = ExtResource("footstep_1")
+stream_1/stream = ExtResource("footstep_2")
 
 [sub_resource type="Animation" id="appear"]
 resource_name = "appear"
@@ -272,6 +290,40 @@ tracks/5/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
 }
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TakeOff")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.17, 1.03),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Landing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.59, 1.45),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="step_2"]
 resource_name = "step_2"
@@ -347,6 +399,40 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TakeOff")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.17, 1.03),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Landing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.59, 1.45),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
 }
 
 [sub_resource type="Animation" id="step_3"]
@@ -460,6 +546,37 @@ tracks/8/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.327), Color(1, 1, 1, 0.334), Color(1, 1, 1, 0.357), Color(1, 1, 1, 0.395), Color(1, 1, 1, 0.449), Color(1, 1, 1, 0.517), Color(1, 1, 1, 0.601), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7)]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("TakeOff")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.17, 1.08),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Landing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.59),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="drawing"]
 _data = {
@@ -471,12 +588,122 @@ _data = {
 &"idle": SubResource("idle")
 }
 
+[sub_resource type="Animation" id="miss_1"]
+resource_name = "miss_1"
+length = 1.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.0839, 0.1179, 0.1518, 0.1857, 0.2196, 0.2536, 0.2875, 0.3214, 0.3554, 0.3893, 0.4232, 0.4571, 0.4911, 0.525, 0.5589, 0.5929, 0.6268, 0.6607, 0.6946, 0.7286, 0.7625, 0.7964, 0.8304, 0.8643, 0.8982, 0.9321, 0.9661, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.0285, 0.0704, 0.0947, 0.0843, 0.0386, -0.0274, -0.09, -0.1262, -0.1227, -0.0804, -0.0142, 0.0536, 0.1009, 0.114, 0.0915, 0.044, -0.0106, -0.0541, -0.0745, -0.0689, -0.0439, -0.0119, 0.0147, 0.0278, 0.0265, 0.016, 0.0047, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Shadow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.0839, 0.1179, 0.1518, 0.1857, 0.2196, 0.2536, 0.2875, 0.3214, 0.3554, 0.3893, 0.4232, 0.4571, 0.4911, 0.525, 0.5589, 0.5929, 0.6268, 0.6607, 0.6946, 0.7286, 0.7625, 0.7964, 0.8304, 0.8643, 0.8982, 0.9321, 0.9661, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, -0.0285, -0.0704, -0.0947, -0.0843, -0.0386, 0.0274, 0.09, 0.1262, 0.1227, 0.0804, 0.0142, -0.0536, -0.1009, -0.114, -0.0915, -0.044, 0.0106, 0.0541, 0.0745, 0.0689, 0.0439, 0.0119, -0.0147, -0.0278, -0.0265, -0.016, -0.0047, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Child:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.28, 0.45, 0.86, 0.94, 1.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.95), Vector2(0.98, 1.03), Vector2(1, 1), Vector2(1, 1), Vector2(1.03, 0.97), Vector2(1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TakeOff")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.12),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="miss_2"]
+resource_name = "miss_2"
+length = 1.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.0839, 0.1179, 0.1518, 0.1857, 0.2196, 0.2536, 0.2875, 0.3214, 0.3554, 0.3893, 0.4232, 0.4571, 0.4911, 0.525, 0.5589, 0.5929, 0.6268, 0.6607, 0.6946, 0.7286, 0.7625, 0.7964, 0.8304, 0.8643, 0.8982, 0.9321, 0.9661, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.0285, 0.0704, 0.0947, 0.0843, 0.0386, -0.0274, -0.09, -0.1262, -0.1227, -0.0804, -0.0142, 0.0536, 0.1009, 0.114, 0.0915, 0.044, -0.0106, -0.0541, -0.0745, -0.0689, -0.0439, -0.0119, 0.0147, 0.0278, 0.0265, 0.016, 0.0047, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Shadow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.0839, 0.1179, 0.1518, 0.1857, 0.2196, 0.2536, 0.2875, 0.3214, 0.3554, 0.3893, 0.4232, 0.4571, 0.4911, 0.525, 0.5589, 0.5929, 0.6268, 0.6607, 0.6946, 0.7286, 0.7625, 0.7964, 0.8304, 0.8643, 0.8982, 0.9321, 0.9661, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, -0.0285, -0.0704, -0.0947, -0.0843, -0.0386, 0.0274, 0.09, 0.1262, 0.1227, 0.0804, 0.0142, -0.0536, -0.1009, -0.114, -0.0915, -0.044, 0.0106, 0.0541, 0.0745, 0.0689, 0.0439, 0.0119, -0.0147, -0.0278, -0.0265, -0.016, -0.0047, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Child:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.28, 0.45, 0.86, 0.94, 1.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.04, 0.95), Vector2(0.98, 1.03), Vector2(1, 1), Vector2(1, 1), Vector2(1.03, 0.97), Vector2(1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TakeOff")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.12),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="playing"]
 _data = {
 &"start": SubResource("start"),
 &"step_1": SubResource("step_1"),
 &"step_2": SubResource("step_2"),
-&"step_3": SubResource("step_3")
+&"step_3": SubResource("step_3"),
+&"miss_1": SubResource("miss_1"),
+&"miss_2": SubResource("miss_2")
 }
 
 [node name="HopscotchView" type="Node2D"]
@@ -580,3 +807,15 @@ libraries/ = SubResource("playing")
 [node name="IdlePlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("living")
 autoplay = &"idle"
+
+[node name="TakeOff" type="AudioStreamPlayer" parent="."]
+stream = SubResource("take_off")
+volume_db = -2.5
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Landing" type="AudioStreamPlayer" parent="."]
+stream = SubResource("landing")
+volume_db = -14.5
+max_polyphony = 3
+bus = &"Effects"

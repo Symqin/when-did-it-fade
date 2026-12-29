@@ -21,6 +21,12 @@ func _ready() -> void:
 	_answer.pressed.connect(_check_answer)
 
 
+## The string follows the pins while the photos are lifted, as long as the board is seen.
+func _process(_delta: float) -> void:
+	if _is_right and is_visible_in_tree():
+		_tie_string()
+
+
 func first_focus() -> Control:
 	var cards := _grid.cards()
 	return cards[0] if not cards.is_empty() else null
@@ -70,6 +76,16 @@ func _tie_string() -> void:
 
 func _check_answer() -> void:
 	if _question.is_solved_by(_chosen):
+		for card in _grid.cards():
+			if card.button_pressed:
+				card.settle()
 		_accept()
+		return
+	if _question.is_half_right(_chosen):
+		_reject(HALF_RIGHT_REPLY)
+		return
+	var reply := _question.reply_to(_chosen)
+	if reply == null:
+		_reject(WRONG_REPLY)
 	else:
-		_reject(HALF_RIGHT_REPLY if _question.is_half_right(_chosen) else WRONG_REPLY)
+		_reject(reply.text, reply.speaker)

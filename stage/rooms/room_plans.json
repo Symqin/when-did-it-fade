@@ -305,6 +305,24 @@
 				134.0,
 				74.0
 			],
+			"file_hop_both": [
+				408.0,
+				306.0,
+				68.0,
+				80.0
+			],
+			"file_hop_one": [
+				320.0,
+				316.0,
+				56.0,
+				58.0
+			],
+			"file_hop_two": [
+				352.0,
+				312.0,
+				56.0,
+				58.0
+			],
 			"file_paper": [
 				54.0,
 				210.0,
@@ -340,6 +358,7 @@
 	"room_present": {
 		"backdrop": "res://assets/art/rooms/room_present.webp",
 		"closeups": {
+			"marks4": "res://assets/art/props/closeup_height_marks.webp",
 			"shadow_present_room": "res://assets/art/props/closeup_wardrobe.webp"
 		},
 		"spots": {

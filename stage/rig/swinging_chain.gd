@@ -64,6 +64,7 @@ var _last_side := 1.0
 var _is_settled := false
 
 @onready var _holder: Node2D = get_parent()
+@onready var _ground := StillGround.under(self)
 
 
 func _ready() -> void:
@@ -100,7 +101,7 @@ func _process(delta: float) -> void:
 	if time <= 0.0 or not is_visible_in_tree():
 		return
 	_clock += time
-	var frame := _holder.global_transform
+	var frame := StillGround.frame_of(_holder, _ground)
 	var size := frame.y.length()
 	var side := signf(frame.determinant())
 	var place := (frame * _rest_places[0]) / size

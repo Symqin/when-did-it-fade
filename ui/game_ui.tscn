@@ -23,6 +23,7 @@
 [ext_resource type="Theme" path="res://ui/theme/paper_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://ui/game_ui.gd" id="script"]
 [ext_resource type="Script" path="res://ui/page.gd" id="page"]
+[ext_resource type="PackedScene" path="res://ui/parts/photo_print.tscn" id="photo_print"]
 [ext_resource type="Script" path="res://ui/parts/paper_sheet.gd" id="paper_sheet"]
 [ext_resource type="Script" path="res://ui/pages/width_limit.gd" id="limit"]
 [ext_resource type="PackedScene" path="res://ui/pages/wide_page.tscn" id="wide_page"]
@@ -203,6 +204,13 @@ theme_type_variation = &"MenuPadding"
 [node name="MainMenu" parent="Screen/Page/WidePage/MenuSlot/MenuPaper/Padding" instance=ExtResource("main_menu")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="PhotoPrint" parent="Screen" node_paths=PackedStringArray("picture", "investigation") instance=ExtResource("photo_print")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+picture = NodePath("../Page/PictureFrame/Picture")
+investigation = NodePath("../Page/WidePage/Column/StripRoom/StripSlot/Strip/Padding/InvestigationPanel")
 
 [node name="OverlayHost" type="Control" parent="Screen" node_paths=PackedStringArray("page")]
 unique_name_in_owner = true

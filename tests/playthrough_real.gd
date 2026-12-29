@@ -65,22 +65,22 @@ func _play_endings() -> void:
 			_story.report.decision.options[1].text])
 	var ending := _story.close_ending
 	await _press_prompted(ending.wardrobe)
-	for number in ending.count.numbers:
-		await _press(number)
+	await _press_all(ending.count.numbers)
 	await _look_at(ending.count.ready, "counted")
 	await _press(ending.count.ready)
+	await _press_prompted(ending.hiding_place)
 	await _look_at(ending.found[0].text, "found")
 	for prompted: PromptedSpot in [ending.curtain, ending.pencil, ending.floor_drawing]:
 		await _press_prompted(prompted)
 	await _press_all([SMALL_SMILE, PIN])
 	await _pictures.add("pinned")
-	await _wait_until(_robot.is_text_visible.bind(_story.close_ending.phone.contact), "the phone")
-	await _press(_story.close_ending.phone.send)
-	await _pause(0.5)
-	await _pictures.add("message_sent")
+	await _press(ending.phone.send)
+	await _look_at(ending.phone.sent, "message_sent")
+	await _look_at(ending.page.last_line.text, "last_line_empty")
+	await _press(ending.page.last_line.options[0].text)
 	await _look_at(_story.close_ending.page.menu.text, "case_closed")
 	await _press(_story.close_ending.page.menu.options[0].text)
-	await _look_at(_story.title.prompt, "title_again")
+	await _look_at(_story.title.new_case, "title_again") # A low screen hides the sentence.
 
 
 func _play_chapter(chapter: Chapter) -> void:

@@ -6,6 +6,9 @@ extends RefCounted
 static var is_reduced := DisplayServer.accessibility_should_reduce_animation() == 1
 
 
+const LIFT_SECONDS := 0.42
+
+
 ## The time an animation takes: none at all when motion is reduced.
 static func seconds(duration: float) -> float:
 	return 0.0 if is_reduced else duration
@@ -34,6 +37,30 @@ static func beckon(control: Control) -> void:
 	tween.set_trans(Tween.TRANS_SINE).set_loops(3)
 	tween.tween_property(control, "self_modulate", LIT, 0.4)
 	tween.tween_property(control, "self_modulate", Color.WHITE, 0.4)
+
+
+## A paper is picked up a little and laid back; it lies again after LIFT_SECONDS.
+## Without motion it is lit meanwhile.
+static func lift(control: Control, delay := 0.0) -> void:
+	const HEIGHT := 9.0
+	const GROWTH := 14.0 # units, so that a wide row does not grow more than a photo
+	const WARM := Color(1.0, 0.9, 0.7)
+	var tween := control.create_tween()
+	if is_reduced:
+		tween.tween_property(control, "self_modulate", WARM, 0.0)
+		tween.tween_property(control, "self_modulate", Color.WHITE, 0.0).set_delay(2.0 * LIFT_SECONDS)
+		return
+	var larger := Vector2.ONE * (1.0 + GROWTH / maxf(control.size.x, GROWTH))
+	tween.set_trans(Tween.TRANS_SINE).tween_interval(delay)
+	# A button that gives way under the finger switches this off when it is let go.
+	tween.tween_callback(control.set_offset_transform_enabled.bind(true))
+	tween.tween_property(
+			control, "offset_transform_position:y", -HEIGHT, 0.45 * LIFT_SECONDS).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(control, "offset_transform_scale", larger, 0.45 * LIFT_SECONDS)
+	tween.tween_property(
+			control, "offset_transform_position:y", 0.0, 0.55 * LIFT_SECONDS).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(
+			control, "offset_transform_scale", Vector2.ONE, 0.55 * LIFT_SECONDS).set_ease(Tween.EASE_IN)
 
 
 ## A new fade takes the place of one that is still running on the same control.

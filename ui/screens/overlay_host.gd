@@ -8,6 +8,7 @@ signal case_file_requested
 signal _screen_closed
 
 const APPEAR_SECONDS := 0.28
+const LEAVE_SECONDS := 0.3
 
 ## Cannot be reached with the keyboard while a screen lies over it.
 @export var page: Control
@@ -16,6 +17,8 @@ const APPEAR_SECONDS := 0.28
 var _screens: Array[OverlayScreen] = []
 ## What had the focus before each of them.
 var _focus_before: Array[Control] = []
+## Still seen while it fades, but nothing on it can be used any more.
+var _leaving: OverlayScreen
 
 @onready var _wall: WallPaper = $Wall
 @onready var _shield: Control = $Shield
@@ -51,6 +54,7 @@ func board_for(question: Question) -> QuestionBoard:
 func open(screen: OverlayScreen) -> void:
 	if not screen.lies_over_others:
 		_put_everything_away()
+	_finish_leaving()
 	_focus_before.append(get_viewport().gui_get_focus_owner())
 	page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	if screen.has_opening_sound:
@@ -94,7 +98,9 @@ func close(screen: OverlayScreen) -> void:
 	var place := _screens.find(screen)
 	var focus_before: Control = _focus_before.pop_at(place)
 	_screens.erase(screen)
-	screen.hide()
+	var fades := screen.leaves_softly and was_on_top and not is_open()
+	if not fades:
+		screen.hide()
 	_screen_closed.emit()
 	if not was_on_top:
 		# What had the focus above it was on this screen, which is gone now.
@@ -104,9 +110,33 @@ func close(screen: OverlayScreen) -> void:
 		_screens.back().show()
 		_wall.visible = not _screens.back().shows_the_room
 	else:
-		hide()
+		if fades:
+			_let_fade(screen)
+		else:
+			hide()
 		page.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	KeyboardFocus.give_back(focus_before)
+
+
+func _let_fade(screen: OverlayScreen) -> void:
+	_leaving = screen
+	_set_usable(false)
+	Motion.fade_out(self, LEAVE_SECONDS)
+
+
+## The next screen does not wait for the end of the fade.
+func _finish_leaving() -> void:
+	if _leaving:
+		_leaving.hide()
+		_leaving = null
+		_set_usable(true)
+
+
+func _set_usable(is_usable: bool) -> void:
+	mouse_behavior_recursive = (
+			Control.MOUSE_BEHAVIOR_INHERITED if is_usable else Control.MOUSE_BEHAVIOR_DISABLED)
+	focus_behavior_recursive = (
+			Control.FOCUS_BEHAVIOR_INHERITED if is_usable else Control.FOCUS_BEHAVIOR_DISABLED)
 
 
 func _put_everything_away() -> void:

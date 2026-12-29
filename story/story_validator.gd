@@ -65,6 +65,10 @@ func _check_chapter(chapter: Chapter) -> void:
 	_check_lines(place, chapter.shadow.lines)
 	if not chapter.intro_again.is_empty():
 		_check_lines(place, chapter.intro_again)
+	for photo_count in chapter.meanwhile:
+		_expect(not chapter.suspects.is_empty() and photo_count < photo_ids.size(),
+				"%s: nobody can interrupt after %d photos" % [place, photo_count])
+		_check_lines(place, chapter.meanwhile_after(photo_count), true)
 	_expect(not chapter.note_ids().is_empty(), "%s: no question needs the Archivist" % place)
 	if not chapter.photos_done.is_empty():
 		_check_lines(place, chapter.photos_done)
@@ -148,6 +152,13 @@ func _check_corridors(story: StoryLibrary) -> void:
 		if not corridor.echo_of.is_empty():
 			_check_lines("corridors", corridor.echo_to(CorridorText.ASK))
 			_check_lines("corridors", corridor.echo_to(CorridorText.CHEER))
+		if not corridor.echo_alone_of.is_empty():
+			_expect(corridor.is_left_alone, "corridors: she is not alone")
+			_check_lines("corridors", corridor.echo_alone_to(CorridorText.ASK))
+			_check_lines("corridors", corridor.echo_alone_to(CorridorText.CHEER))
+		if corridor.has_echo_again():
+			_check_lines("corridors", corridor.echo_again_to(CorridorText.ASK))
+			_check_lines("corridors", corridor.echo_again_to(CorridorText.CHEER))
 		for option in corridor.options:
 			_expect(option.value in CorridorText.ALL_VALUES,
 					"corridors: nobody remembers the choice '%s'" % option.value)
@@ -170,6 +181,8 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 		"ending_close_the_case": [
 			story.close_ending.decision, story.close_ending.found, story.close_ending.curtain_open],
 	}
+	for choice: StringName in [CorridorText.ASK, CorridorText.CHEER]:
+		scenes["ending_close_the_case"].append(story.close_ending.lines_about_door(choice))
 	for place in scenes:
 		for lines: Array[DialogueLine] in scenes[place]:
 			_check_lines(place, lines)
@@ -177,7 +190,8 @@ func _check_shared_scenes(story: StoryLibrary) -> void:
 	_check_spot("ending_file_an_hour", story.file_ending.camera.spot)
 	for prompted: PromptedSpot in [
 			story.close_ending.curtain, story.close_ending.pencil,
-			story.close_ending.floor_drawing, story.close_ending.wardrobe]:
+			story.close_ending.floor_drawing, story.close_ending.wardrobe,
+			story.close_ending.hiding_place]:
 		_check_spot("ending_close_the_case", prompted.spot)
 
 

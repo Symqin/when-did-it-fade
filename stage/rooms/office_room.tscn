@@ -48,6 +48,30 @@ offset_right = 472
 offset_bottom = 384
 id = &"file_floor"
 
+[node name="HopOne" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 320
+offset_top = 316
+offset_right = 376
+offset_bottom = 374
+id = &"file_hop_one"
+
+[node name="HopTwo" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 352
+offset_top = 312
+offset_right = 408
+offset_bottom = 370
+id = &"file_hop_two"
+
+[node name="HopBoth" parent="Spots" instance=ExtResource("spot")]
+layout_mode = 0
+offset_left = 408
+offset_top = 306
+offset_right = 476
+offset_bottom = 386
+id = &"file_hop_both"
+
 [node name="ShadowOffice" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0
 offset_left = 388

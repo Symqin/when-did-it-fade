@@ -50,6 +50,7 @@ func _read_question(data: Dictionary) -> void:
 		var asked := PhotoQuestion.new()
 		asked.answer = [StringName(data["wrong_photo"])]
 		asked.also_fits = Question._ids_from(data.get("also_fits", []))
+		asked._read_replies(data)
 		question = asked
 	question.title = TITLE % name
 	question.suspect_id = id

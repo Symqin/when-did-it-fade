@@ -10,6 +10,8 @@ func run(check: Check) -> void:
 	_test_nothing_saved(check)
 	_test_round_trip(check)
 	_test_photo_is_safe_at_once(check)
+	_test_next_round(check)
+	_test_older_files(check)
 	_test_broken_files(check)
 	_test_unreadable_file_is_kept(check)
 	_test_whole_new_file_is_used(check)
@@ -51,6 +53,46 @@ func _test_round_trip(check: Check) -> void:
 	check.is_true(GameState.has_note(&"bear"), "finished steps")
 	check.are_equal(GameState.notes(), [&"bear"] as Array[StringName], "notes")
 	check.is_true(not GameState.load_progress(2), "a chapter that does not exist is refused")
+
+
+## What was chosen before "Freeze time" is known in the next round, and only there.
+func _test_next_round(check: Check) -> void:
+	GameState.start_new_case()
+	GameState.corridor_choices[&"office"] = CorridorText.ASK
+	var at_the_report := GameState.snapshot()
+	GameState.start_next_round()
+	check.is_true(GameState.is_faded and GameState.corridor_choices.is_empty(), "a new round")
+	GameState.save_progress()
+	GameState.start_new_case()
+	check.is_true(GameState.previous_choices.is_empty(), "a new case remembers nothing")
+	GameState.slot = 2
+	GameState.save_progress()
+	GameState.load_progress(CHAPTER_COUNT)
+	check.is_true(GameState.previous_choices.is_empty(), "nor does the case in another slot")
+	GameState.delete_progress()
+	GameState.slot = 1
+	GameState.load_progress(CHAPTER_COUNT)
+	check.are_equal(GameState.previous_choices.get(&"office"), CorridorText.ASK, "last time")
+	GameState.corridor_choices[&"office"] = CorridorText.CHEER
+	GameState.start_next_round()
+	check.are_equal(GameState.previous_choices.get(&"office"), CorridorText.CHEER, "the last round")
+	GameState.restore(at_the_report)
+	check.is_true(GameState.previous_choices.is_empty(), "nothing after the way back to the report")
+	check.are_equal(GameState.corridor_choices.get(&"office"), CorridorText.ASK, "but the choice")
+
+
+## Version 0.9.7 did not write what was chosen in the round before.
+func _test_older_files(check: Check) -> void:
+	for is_faded: bool in [false, true]:
+		_write(GameState.PROGRESS_FILES[0], JSON.stringify({
+			"version": 3, "chapter_index": 1, "photos": ["bear"], "is_faded": is_faded,
+			"corridor_choices": {"childhood_room": "cheer"}, "finished": ["childhood_room"]}))
+		GameState.previous_choices[&"office"] = CorridorText.ASK
+		check.is_true(GameState.load_progress(CHAPTER_COUNT), "an older file loads")
+		check.are_equal(GameState.is_faded, is_faded, "its colours")
+		check.are_equal(GameState.corridor_choices.get(&"childhood_room"), CorridorText.CHEER,
+				"its choices")
+		check.is_true(GameState.previous_choices.is_empty(), "it knows no round before")
 
 
 func _test_broken_files(check: Check) -> void:

@@ -53,6 +53,9 @@
 			{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "There's a light on. In the wardrobe." },
 			{ "who": "photographer", "mood": "think", "text": "Wardrobes don't have lights." },
 			{ "who": "archivist", "mood": "soft", "text": "No. They do not." },
+			{ "who": "photographer", "mood": "think", "text": "There's a seven on the door. In chalk." },
+			{ "who": "archivist", "mood": "think", "text": "There was a six in the office." },
+			{ "who": "photographer", "mood": "soft", "text": "...And a five at the station." },
 			{ "who": "archivist", "mood": "soft", "text": "Keep the photo." }
 		]
 	},
@@ -62,14 +65,14 @@
 	"board": [
 		{
 			"id": "question_0",
-			"question": "The same toy bear is in two rooms. Which two photos show it?",
-			"photos": ["bed", "bear", "marks4", "train", "box", "drawing"],
-			"answer": ["bear", "box"],
-			"nudge": "One is from the first room. In the other, the bear is packed away.",
-			"second_nudge": "The bear in the first room, and the cardboard box in this one.",
+			"question": "Somebody writes the number seven in their own way. Which two photos show the same seven?",
+			"photos": ["cal", "rank", "wallb", "chart", "marks4", "programme"],
+			"answer": ["rank", "marks4"],
+			"nudge": "Look for a seven with a small tail.",
+			"second_nudge": "The class ranking, and the height marks in this room.",
 			"after": [
-				{ "who": "photographer", "mood": "think", "text": "Same bear. Same ear. Somebody just... moved it all here." },
-				{ "who": "archivist", "mood": "think", "text": "Nobody moved it. It was always here. Look at the window." }
+				{ "who": "photographer", "mood": "think", "text": "Same tail. So the girl from the classroom wrote on this wall." },
+				{ "who": "archivist", "mood": "think", "text": "She never moved away. It was always this room. Look at the window." }
 			]
 		},
 		{
@@ -83,6 +86,23 @@
 			"after": [
 				{ "who": "archivist", "mood": "tired", "text": "Childhood. School. The station. The office. Four, two, one, none." },
 				{ "who": "photographer", "mood": "happy", "reaction": "laugh", "text": "They didn't disappear, silly! They grew up." }
+			]
+		},
+		{
+			"id": "question_it",
+			"question": "In hide and seek, somebody is always \"it\". M. never forgot who it was. Which photo shows that child?",
+			"photos": ["friends", "shadow_childhood_room", "window2", "drawing", "far_friend", "shadow_waiting_room"],
+			"answer": ["drawing"],
+			"nudge": "Whoever is \"it\" must not peek. Look for hands in front of a face.",
+			"second_nudge": "The crayon drawing. The biggest one is covering her eyes.",
+			"replies": {
+				"shadow_childhood_room": { "who": "photographer", "mood": "happy", "text": "She's hiding there! So she isn't it." },
+				"far_friend": { "who": "archivist", "mood": "think", "text": "That is M. She says somebody else is it." }
+			},
+			"after": [
+				{ "who": "photographer", "mood": "shock", "text": "The big one! She's got a ponytail!" },
+				{ "who": "archivist", "mood": "think", "text": "And she is all in blue. The other four are hiding." },
+				{ "who": "photographer", "mood": "think", "text": "So we're looking for the one who was supposed to do the looking." }
 			]
 		},
 		{
@@ -108,10 +128,13 @@
 			"nudge": "\"It\" is the one who counts. What do the others do?",
 			"second_nudge": "The others hide, until somebody finds them.",
 			"after": [
-				{ "who": "archivist", "mood": "think", "text": "One afternoon, when all five still played, she was the seeker." },
-				{ "who": "archivist", "mood": "think", "text": "She closed her eyes and counted. She got to seven. Then she remembered there was a test the next day, and she went home." },
-				{ "who": "photographer", "mood": "think", "text": "...How do you know it was seven?" },
-				{ "who": "archivist", "mood": "tired", "text": "..." },
+				{ "who": "archivist", "mood": "think", "text": "One afternoon, all five were playing. She covered her eyes, like in the drawing." },
+				{ "who": "photographer", "mood": "excited", "text": "Ooh, I know how that goes! Eyes shut, no peeking!" },
+				{ "who": "photographer", "mood": "happy", "text": "One! Two! Three! Four! Five! Six! Seven!" },
+				{ "who": "photographer", "mood": "think", "text": "..." },
+				{ "who": "archivist", "mood": "soft", "text": "Go on." },
+				{ "who": "photographer", "mood": "think", "text": "...That's as far as it goes." },
+				{ "who": "archivist", "mood": "tired", "text": "There was a test the next day. She went home." },
 				{ "who": "photographer", "mood": "think", "text": "Did she tell the others?" },
 				{ "who": "archivist", "mood": "tired", "text": "No." },
 				{ "who": "archivist", "mood": "soft", "text": "Three of them gave up and went home. M. stayed hidden until the street lamps came on." },
@@ -146,9 +169,7 @@
 				{ "who": "photographer", "mood": "shock", "text": "That's your knot." },
 				{ "who": "archivist", "mood": "soft", "text": "And the reports on the floor are in my handwriting. Read the last page." },
 				{ "who": "photographer", "mood": "think", "text": "...This one's mine. That's my seven. It's got the little tail." },
-				{ "who": "archivist", "mood": "soft", "text": "The last line is still empty." },
-				{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "So nobody else sent us the form. We sent it to ourselves." },
-				{ "who": "archivist", "mood": "soft", "text": "We keep looking for her. Somebody has to." }
+				{ "who": "archivist", "mood": "soft", "text": "The last line is still empty." }
 			]
 		},
 		{

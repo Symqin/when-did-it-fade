@@ -54,6 +54,12 @@ unique_name_in_owner = true
 position = Vector2(286, 386)
 gizmo_extents = 24.0
 
+[node name="ChildFound" type="Marker2D" parent="."]
+unique_name_in_owner = true
+editor_description = "The picture comes closer to this place when the wardrobe is open."
+position = Vector2(318, 250)
+gizmo_extents = 24.0
+
 [node name="LastPhotoPlaces" parent="." instance=ExtResource("last_photo_places_tscn")]
 unique_name_in_owner = true
 visible = false

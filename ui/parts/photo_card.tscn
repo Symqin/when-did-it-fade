@@ -74,6 +74,7 @@ offset_left = -19.0
 offset_top = -22.0
 offset_right = 23.0
 offset_bottom = 23.0
+offset_transform_enabled = true
 grow_horizontal = 2
 mouse_filter = 2
 texture = ExtResource("3_pin")

@@ -11,6 +11,7 @@
 theme_type_variation = &"CorkPanel"
 script = ExtResource("1_script")
 opening_sound = 5
+leaves_softly = true
 
 [node name="Padding" type="MarginContainer" parent="."]
 layout_mode = 2

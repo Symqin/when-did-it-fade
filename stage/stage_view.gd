@@ -15,16 +15,10 @@ signal room_shown(room: StringName) ## empty for the title
 ## Characters stay between these.
 const MIN_X := WalkCourse.MIN_X
 const MAX_X := WalkCourse.MAX_X
-
 const PRESENT_ROOM := &"room_present"
 
-## Everybody who can be questioned has a scene with their id as its name.
-const _SUSPECT := "res://stage/suspects/%s.tscn"
-
-## The part of the room that is seen; the drawn edge around it stays hidden.
-const _VISIBLE_PART := Rect2(4, 4, 632, 395)
-## Easing never quite arrives; when the rate is this close, it does.
-const _CLOSE_ENOUGH := 0.004
+const _SUSPECT := "res://stage/suspects/%s.tscn" ## With the id of who is questioned.
+const _CLOSE_ENOUGH := 0.004 ## Easing never quite arrives; this close, it does.
 
 ## How fast time slows down and picks up again; higher is faster.
 @export_range(1.0, 20.0, 0.5) var time_easing := 7.0
@@ -32,8 +26,7 @@ const _CLOSE_ENOUGH := 0.004
 ## 1 is normal speed. Used by the animation viewer.
 var time_scale := 1.0
 
-## What time_scale has eased to; 0 while time is frozen.
-var _time_rate := 1.0
+var _time_rate := 1.0 ## What time_scale has eased to; 0 while time is frozen.
 var _is_frozen := false
 var _suspect: SuspectFigure
 ## Null while the title is shown.
@@ -41,7 +34,7 @@ var _room: Room
 ## Loaded, but not shown yet. Without this it would be forgotten at once.
 var _next_room: PackedScene
 
-@onready var _frame: Control = %Frame
+@onready var _frame: PictureLens = %Frame
 @onready var _picture: Control = %Picture
 @onready var _title: TextureRect = %Title
 @onready var _room_place: Control = %RoomPlace
@@ -55,8 +48,6 @@ var _next_room: PackedScene
 
 
 func _ready() -> void:
-	_frame.resized.connect(_fit_picture)
-	_fit_picture()
 	_cast.stepped.connect(footstep.emit)
 	_spots.pressed.connect(spot_pressed.emit)
 
@@ -75,8 +66,7 @@ func _gui_input(event: InputEvent) -> void:
 	if not click or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 		return
 	var place := get_global_transform() * click.position
-	var is_in_frame := _frame.get_global_rect().has_point(place)
-	if is_in_frame and _room and not _is_frozen:
+	if _room and not _is_frozen and _frame.get_global_rect().has_point(place):
 		accept_event()
 		floor_pressed.emit((_picture.get_global_transform().affine_inverse() * place).x)
 
@@ -124,6 +114,15 @@ func set_frozen(is_frozen: bool) -> void:
 	_look.is_frozen = is_frozen
 
 
+## Slowly closer to a place in the room; see PictureLens. Kept for the two moments that count.
+func lean_in(point: Vector2, closeness: float) -> void:
+	_frame.lean_in(point, closeness)
+
+
+func lean_out() -> void:
+	_frame.lean_out()
+
+
 ## White flash of the camera.
 func flash() -> void:
 	_flash_player.stop()
@@ -151,6 +150,7 @@ func show_spots(spots: Array[Spot], done_ids: Array[StringName] = []) -> void:
 
 func clear_spots() -> void:
 	_spots.withdraw()
+	_look.end_hint()
 
 
 ## Marks these spots for a moment, unless they are done.
@@ -165,8 +165,7 @@ func glimpse_spots() -> void:
 	_look.let_through()
 
 
-## What the child saw, and she herself; only while time is frozen. Null hides it.
-## Steps of her game that were played already are shown as they ended.
+## What the child saw, and she herself, after so many steps of her game. Null hides it.
 func show_shadow(shadow: ShadowSpot, steps_done := 0) -> void:
 	if _room:
 		_room.show_shadow(shadow != null, steps_done)
@@ -190,6 +189,7 @@ func hide_suspect() -> void:
 		var leaving := _suspect
 		_suspect = null
 		leaving.leave()
+		await leaving.tree_exited # Await hide_suspect to see all of it.
 
 
 func set_suspect_talking(is_talking: bool) -> void:
@@ -200,6 +200,11 @@ func set_suspect_talking(is_talking: bool) -> void:
 ## Await it: a short scene without words in front of everything. The ids are in CutscenePlace.
 func play_cutscene(id: StringName) -> void:
 	await _cutscenes.play(id)
+
+
+## Takes the last picture of a cutscene away that stays at the end; a new room does so by itself.
+func leave_cutscene() -> void:
+	_cutscenes.clear()
 
 
 # --- the corridor and the last room; other rooms ignore these ---
@@ -225,6 +230,7 @@ func pin_drawing(strokes: Array[PackedVector2Array]) -> void:
 
 
 func _leave_room() -> void:
+	_frame.reset()
 	_cutscenes.clear()
 	hide_suspect()
 	set_frozen(false)
@@ -241,8 +247,3 @@ func _pass_time_rate_on() -> void:
 	if _suspect:
 		_suspect.set_time_rate(_time_rate)
 	_cast.set_time_rate(_time_rate)
-
-
-func _fit_picture() -> void:
-	_picture.scale = _frame.size / _VISIBLE_PART.size
-	_picture.position = -_VISIBLE_PART.position * _picture.scale

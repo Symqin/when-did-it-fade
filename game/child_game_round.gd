@@ -53,6 +53,7 @@ func press(spot_id: StringName) -> void:
 		return
 	var replies := _chapter.game.wrong
 	_stage.clear_spots()
+	await _stage.act(StringName("miss_%d" % (_steps_done + 1)))
 	await _ui.say([replies[_wrong_presses % replies.size()]] as Array[DialogueLine])
 	_wrong_presses += 1
 

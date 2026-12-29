@@ -19,6 +19,7 @@ var _last_x := 0.0
 var _height := 0.0
 
 @onready var _foot: Node2D = get_parent()
+@onready var _ground := StillGround.under(self)
 
 
 func set_time_rate(rate: float) -> void:
@@ -29,7 +30,8 @@ func _process(delta: float) -> void:
 	var time := minf(delta, LONGEST_FRAME) * _time_rate
 	if time <= 0.0:
 		return
-	var x := _foot.global_position.x / _foot.global_transform.y.length()
+	var frame := StillGround.frame_of(_foot, _ground)
+	var x := frame.origin.x / frame.y.length()
 	var speed := absf(x - _last_x) / time
 	_last_x = x
 	var wanted := highest_step * tanh(speed / full_speed)

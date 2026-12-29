@@ -188,6 +188,9 @@
 			"also_fits": ["shadow_school_hall"],
 			"nudge": "Look for a photo that was taken where the lamp did not shine.",
 			"second_nudge": "The photo of her laughing backstage.",
+			"replies": {
+				"photo_row": { "who": "archivist", "mood": "think", "text": "The lamp was on in all nine." }
+			},
 			"cleared": [
 				{ "who": "archivist", "mood": "think", "text": "This photo was taken in the dark. Behind you." },
 				{ "who": "suspect", "text": "Behind me? But there is nothing behind me." },

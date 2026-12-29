@@ -4,11 +4,14 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/instant_photo.webp" id="instant_photo"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wall_shadow_photographer.webp" id="wall_shadow_photographer"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wall_shadow_archivist.webp" id="wall_shadow_archivist"]
+[ext_resource type="Texture2D" path="res://assets/art/rooms/room_present.webp" id="room_present"]
+[ext_resource type="Texture2D" path="res://assets/art/portraits/detective_snapshot.webp" id="detective_snapshot"]
+[ext_resource type="Shader" path="res://stage/cutscenes/shadow_figure.gdshader" id="shadow_figure"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/paper_open.ogg" id="paper_open"]
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 6.2
+length = 8.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -16,10 +19,10 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.45, 5.7, 6.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -40,10 +43,10 @@ tracks/2/path = NodePath("Photo/Window/Photographer:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(1, 2.9),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(1, 2.9, 5.1, 5.75),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -52,10 +55,10 @@ tracks/3/path = NodePath("Photo/Window/Photographer:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
-"times": PackedFloat32Array(1.4, 5.6),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(1.4, 3.4, 4, 4.55, 5.2),
+"transitions": PackedFloat32Array(1, -2, -2, -2, 1),
 "update": 0,
-"values": [Vector2(-124, -10), Vector2(-100, -10)]
+"values": [Vector2(-124, -10), Vector2(-108.3, -5.7), Vector2(-58.06, 8.06), Vector2(-4.68, 22.68), Vector2(33, 33)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -64,10 +67,10 @@ tracks/4/path = NodePath("Photo/Window/Archivist:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = false
 tracks/4/keys = {
-"times": PackedFloat32Array(1, 2.9),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(1, 2.9, 5.1, 5.75),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -76,22 +79,22 @@ tracks/5/path = NodePath("Photo/Window/Archivist:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = false
 tracks/5/keys = {
-"times": PackedFloat32Array(1.4, 5.6),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(1.4, 3.4, 4, 4.55, 5.2),
+"transitions": PackedFloat32Array(1, -2, -2, -2, 1),
 "update": 0,
-"values": [Vector2(126, -10), Vector2(104, -10)]
+"values": [Vector2(126, -10), Vector2(113, -5.7), Vector2(71.4, 8.06), Vector2(27.2, 22.68), Vector2(-4, 33)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/path = NodePath("Photo:rotation")
-tracks/6/interp = 2
+tracks/6/interp = 1
 tracks/6/loop_wrap = false
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 1, 1.6, 2.2, 2.9, 6.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.6, 2.2, 2.9, 3.4, 3.7, 4, 4.28, 4.55, 4.85, 5.3, 8.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, -2, -2, -2, -2, -2, -2, -2, 1),
 "update": 0,
-"values": [-0.05, 0.04, -0.03, 0.018, -0.006, 0.008]
+"values": [-0.05, 0.04, -0.03, 0.018, -0.006, -0.004, 0.045, -0.04, 0.034, -0.026, 0.014, -0.008, -0.018]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -100,10 +103,10 @@ tracks/7/path = NodePath("Photo:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = false
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 6.2),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(0, 3.4, 7.6, 8.4),
+"transitions": PackedFloat32Array(1, -2, 1, 1),
 "update": 0,
-"values": [Vector2(0.56, 0.56), Vector2(0.62, 0.62)]
+"values": [Vector2(0.56, 0.56), Vector2(0.6, 0.6), Vector2(0.76, 0.76), Vector2(0.765, 0.765)]
 }
 tracks/8/type = "method"
 tracks/8/imported = false
@@ -126,10 +129,10 @@ tracks/9/path = NodePath("Cover:modulate")
 tracks/9/interp = 1
 tracks/9/loop_wrap = false
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.9, 5.2, 5.7),
-"transitions": PackedFloat32Array(1, -2, 1, -2, 1),
+"times": PackedFloat32Array(0, 0.45, 0.9),
+"transitions": PackedFloat32Array(1, -2, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -138,10 +141,10 @@ tracks/10/path = NodePath("Dark:visible")
 tracks/10/interp = 1
 tracks/10/loop_wrap = false
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.45, 5.7),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true, false]
+"values": [false, true]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -150,11 +153,91 @@ tracks/11/path = NodePath("Photo:visible")
 tracks/11/interp = 1
 tracks/11/loop_wrap = false
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.45, 5.7),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true, false]
+"values": [false, true]
 }
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Photo/Window/Photographer:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(3.4, 5.2),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(0.86, 0.86), Vector2(1.22, 1.22)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Photo/Window/Archivist:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(3.4, 5.2),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(-0.86, 0.86), Vector2(-1.22, 1.22)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Photo/Window/Room/Detective:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(4.6, 5.15),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Photo/Window/Room/Backdrop:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(6.2, 7.3),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Photo/Window/Room/Detective:material:shader_parameter/developed")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(6.2, 7.6),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Photo:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 3.4, 7.6, 8.4),
+"transitions": PackedFloat32Array(1, -2, 1, 1),
+"update": 0,
+"values": [Vector2(320, 205), Vector2(320, 205), Vector2(320, 246), Vector2(320, 247)]
+}
+
+[sub_resource type="ShaderMaterial" id="developing"]
+shader = ExtResource("shadow_figure")
+shader_parameter/developed = 0.0
+
+[sub_resource type="ShaderMaterial" id="shadow"]
+shader = ExtResource("shadow_figure")
+shader_parameter/solid_from = 0.75
 
 [sub_resource type="AnimationLibrary" id="library"]
 _data = {
@@ -170,6 +253,7 @@ offset_right = 640.0
 offset_bottom = 400.0
 mouse_filter = 2
 script = ExtResource("cutscene")
+stays_at_the_end = true
 
 [node name="Dark" type="ColorRect" parent="."]
 layout_mode = 0
@@ -199,16 +283,37 @@ color = Color(0.93, 0.86, 0.72, 1)
 polygon = PackedVector2Array(-219, -267, 219, -267, 219, 151, -219, 151)
 modulate = Color(1, 1, 1, 0)
 
+[node name="Room" type="Node2D" parent="Photo/Window"]
+editor_description = "The part of the room that PhotoView shows for the last photo, in room units."
+position = Vector2(-1041.6, -779.8)
+scale = Vector2(3.205, 3.205)
+
+[node name="Backdrop" type="Sprite2D" parent="Photo/Window/Room"]
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("room_present")
+centered = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Detective" type="Sprite2D" parent="Photo/Window/Room"]
+position = Vector2(278, 160)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("detective_snapshot")
+centered = false
+material = SubResource("developing")
+modulate = Color(1, 1, 1, 0)
+
 [node name="Photographer" type="Sprite2D" parent="Photo/Window"]
 position = Vector2(-112, -10)
 scale = Vector2(0.86, 0.86)
 texture = ExtResource("wall_shadow_photographer")
+material = SubResource("shadow")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Archivist" type="Sprite2D" parent="Photo/Window"]
 position = Vector2(112, -10)
-scale = Vector2(0.86, 0.86)
+scale = Vector2(-0.86, 0.86)
 texture = ExtResource("wall_shadow_archivist")
+material = SubResource("shadow")
 modulate = Color(1, 1, 1, 0)
 
 [node name="Paper" type="AudioStreamPlayer" parent="."]

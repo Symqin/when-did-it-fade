@@ -20,6 +20,11 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="held_paper"]
 bg_color = Color(1, 0.99, 0.95, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.176, 0.2, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -27,6 +32,11 @@ corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="held"]
 bg_color = Color(0.788, 0.204, 0.141, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.176, 0.2, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3

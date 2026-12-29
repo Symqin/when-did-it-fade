@@ -14,7 +14,7 @@
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 13.5
+length = 10.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -22,7 +22,7 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
@@ -34,141 +34,154 @@ tracks/1/path = NodePath("View:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 9.6),
-"transitions": PackedFloat32Array(-2, 1),
+"times": PackedFloat32Array(0, 5.4, 6.6),
+"transitions": PackedFloat32Array(-2, -2, 1),
 "update": 0,
-"values": [Vector2(1.5, 1.5), Vector2(2.2, 2.2)]
+"values": [Vector2(1.9, 1.9), Vector2(2.12, 2.12), Vector2(2.2, 2.2)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("View/Wall/Feet:modulate")
+tracks/2/path = NodePath("View/Wall:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(1, 1.6, 3.7, 4.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("View/Wall/Feet:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = false
-tracks/3/keys = {
-"times": PackedFloat32Array(1, 1.8, 3.5, 4.3),
-"transitions": PackedFloat32Array(0.5, 1, 2, 1),
-"update": 0,
-"values": [Vector2(-14, 0), Vector2(0, 0), Vector2(0, 0), Vector2(16, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("View/Wall:modulate")
-tracks/4/interp = 1
-tracks/4/loop_wrap = false
-tracks/4/keys = {
-"times": PackedFloat32Array(4.2, 5.8),
+"times": PackedFloat32Array(2.9, 4.1),
 "transitions": PackedFloat32Array(-2, 1),
 "update": 0,
 "values": [Color(0.5, 0.44, 0.6, 1), Color(0.3, 0.27, 0.38, 1)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Form:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(1.7, 2.6, 2.95, 4.1, 5.2, 6.8),
+"transitions": PackedFloat32Array(-2, 1, -2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(320, 313), Vector2(326, 358), Vector2(326, 358), Vector2(320, 203), Vector2(320, 203), Vector2(320, 122)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Form:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(1.7, 2.6, 2.95, 4.1, 5.2, 6.8),
+"transitions": PackedFloat32Array(-2, 1, -2, 1, -2, 1),
+"update": 0,
+"values": [Vector2(0.16, 0), Vector2(0.34, 0.075), Vector2(0.34, 0.075), Vector2(0.395, 0.395), Vector2(0.4, 0.4), Vector2(0.6, 0.6)]
+}
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Form:position")
+tracks/5/path = NodePath("Form:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = false
 tracks/5/keys = {
-"times": PackedFloat32Array(2, 3.3, 4.2, 5.9, 6.9, 9.7),
+"times": PackedFloat32Array(1.7, 2.6, 2.95, 4.1, 5.2, 6.8),
 "transitions": PackedFloat32Array(-2, 1, -2, 1, -2, 1),
 "update": 0,
-"values": [Vector2(320, 338), Vector2(326, 366), Vector2(326, 366), Vector2(320, 206), Vector2(320, 206), Vector2(320, 122)]
+"values": [0.03, -0.05, -0.05, 0.012, 0.012, -0.01]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Form:scale")
+tracks/6/path = NodePath("Visitors:modulate")
 tracks/6/interp = 1
 tracks/6/loop_wrap = false
 tracks/6/keys = {
-"times": PackedFloat32Array(2, 3.3, 4.2, 5.9, 6.9, 9.7),
-"transitions": PackedFloat32Array(-2, 1, -2, 1, -2, 1),
-"update": 0,
-"values": [Vector2(0.3, 0), Vector2(0.34, 0.075), Vector2(0.34, 0.075), Vector2(0.42, 0.42), Vector2(0.42, 0.42), Vector2(0.6, 0.6)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Form:rotation")
-tracks/7/interp = 1
-tracks/7/loop_wrap = false
-tracks/7/keys = {
-"times": PackedFloat32Array(2, 3.3, 4.2, 5.9, 6.9, 9.7),
-"transitions": PackedFloat32Array(-2, 1, -2, 1, -2, 1),
-"update": 0,
-"values": [0.03, -0.05, -0.05, 0.015, 0.015, -0.01]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Visitors:modulate")
-tracks/8/interp = 1
-tracks/8/loop_wrap = false
-tracks/8/keys = {
-"times": PackedFloat32Array(9.9, 11.4),
+"times": PackedFloat32Array(6.8, 7.9),
 "transitions": PackedFloat32Array(-2, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.8)]
 }
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Visitors/Photographer:position")
-tracks/9/interp = 1
-tracks/9/loop_wrap = false
-tracks/9/keys = {
-"times": PackedFloat32Array(9.9, 11.7),
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visitors/Photographer:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(6.8, 8.2),
 "transitions": PackedFloat32Array(0.45, 1),
 "update": 0,
 "values": [Vector2(170, 274), Vector2(218, 262)]
 }
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Visitors/Archivist:position")
-tracks/10/interp = 1
-tracks/10/loop_wrap = false
-tracks/10/keys = {
-"times": PackedFloat32Array(10.2, 12),
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visitors/Archivist:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(7, 8.4),
 "transitions": PackedFloat32Array(0.45, 1),
 "update": 0,
 "values": [Vector2(486, 274), Vector2(410, 262)]
 }
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("Dark:modulate")
-tracks/11/interp = 1
-tracks/11/loop_wrap = false
-tracks/11/keys = {
-"times": PackedFloat32Array(12.4, 13.4),
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Dark:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(8.9, 9.85),
 "transitions": PackedFloat32Array(-2, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Paper")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/11/type = "method"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Lift")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(3.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
 tracks/12/type = "method"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Paper")
+tracks/12/path = NodePath("Steps")
 tracks/12/interp = 1
 tracks/12/loop_wrap = false
 tracks/12/keys = {
-"times": PackedFloat32Array(2.15),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.85, 2.75, 6.9, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
 "args": [],
 "method": &"play"
 }]
@@ -176,77 +189,70 @@ tracks/12/keys = {
 tracks/13/type = "method"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Lift")
+tracks/13/path = NodePath("OtherSteps")
 tracks/13/interp = 1
 tracks/13/loop_wrap = false
 tracks/13/keys = {
-"times": PackedFloat32Array(4.4),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(1.15, 3, 7.2, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
 "args": [],
 "method": &"play"
 }]
 }
-tracks/14/type = "method"
+tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Steps")
+tracks/14/path = NodePath("Cover:modulate")
 tracks/14/interp = 1
 tracks/14/loop_wrap = false
 tracks/14/keys = {
-"times": PackedFloat32Array(10, 10.6, 11.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"values": [{
-"args": [],
-"method": &"play"
-}, {
-"args": [],
-"method": &"play"
-}, {
-"args": [],
-"method": &"play"
-}]
-}
-tracks/15/type = "method"
-tracks/15/imported = false
-tracks/15/enabled = true
-tracks/15/path = NodePath("OtherSteps")
-tracks/15/interp = 1
-tracks/15/loop_wrap = false
-tracks/15/keys = {
-"times": PackedFloat32Array(10.3, 10.9, 11.5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"values": [{
-"args": [],
-"method": &"play"
-}, {
-"args": [],
-"method": &"play"
-}, {
-"args": [],
-"method": &"play"
-}]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("Cover:modulate")
-tracks/16/interp = 1
-tracks/16/loop_wrap = false
-tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2),
+"times": PackedFloat32Array(0, 0.4, 0.85),
 "transitions": PackedFloat32Array(1, -2, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("View:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Form:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("View:visible")
+tracks/17/path = NodePath("Visitors:visible")
 tracks/17/interp = 1
 tracks/17/loop_wrap = false
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -254,11 +260,11 @@ tracks/17/keys = {
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("Form:visible")
+tracks/18/path = NodePath("Dark:visible")
 tracks/18/interp = 1
 tracks/18/loop_wrap = false
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -266,26 +272,62 @@ tracks/18/keys = {
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("Visitors:visible")
+tracks/19/path = NodePath("View/Threshold/Left:position")
 tracks/19/interp = 1
 tracks/19/loop_wrap = false
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
+"times": PackedFloat32Array(0.75, 1, 2.85, 3.12),
+"transitions": PackedFloat32Array(0.5, 1, 1.8, 1),
+"update": 0,
+"values": [Vector2(-13, 0), Vector2(0, 0), Vector2(0, 0), Vector2(38, 0)]
 }
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("Dark:visible")
+tracks/20/path = NodePath("View/Threshold/Right:position")
 tracks/20/interp = 1
 tracks/20/loop_wrap = false
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
+"times": PackedFloat32Array(1.02, 1.32, 2.65, 2.85),
+"transitions": PackedFloat32Array(0.5, 1, 1.8, 1),
+"update": 0,
+"values": [Vector2(-37, 0), Vector2(0, 0), Vector2(0, 0), Vector2(14, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("View/Threshold/Left:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.72, 0.8, 3.06, 3.13),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("View/Threshold/Right:modulate")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
+"times": PackedFloat32Array(1, 1.06, 2.8, 2.87),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("View/Threshold:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
+"times": PackedFloat32Array(3.1, 4.1, 5.2, 5.9),
+"transitions": PackedFloat32Array(-2, 1, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.5, 0.45, 0.55, 1), Color(0.5, 0.45, 0.55, 1), Color(0.5, 0.45, 0.55, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
@@ -305,8 +347,8 @@ script = ExtResource("cutscene")
 stays_at_the_end = true
 
 [node name="View" type="Node2D" parent="."]
-position = Vector2(320, 250)
-scale = Vector2(1.5, 1.5)
+position = Vector2(320, 186)
+scale = Vector2(1.9, 1.9)
 
 [node name="Wall" type="Node2D" parent="View"]
 position = Vector2(-320, -230)
@@ -324,14 +366,45 @@ scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("corridor_door_unnamed")
 centered = false
 
-[node name="LightUnderDoor" type="Polygon2D" parent="View/Wall"]
-color = Color(1, 0.86, 0.5, 1)
-polygon = PackedVector2Array(281, 289, 357, 289, 357, 292, 281, 292)
+[node name="Threshold" type="Node2D" parent="View"]
+editor_description = "The light under the door, and the feet of whoever stands behind it."
+position = Vector2(-320, -230)
 
-[node name="Feet" type="Polygon2D" parent="View/Wall"]
-color = Color(0.12, 0.08, 0.14, 1)
-polygon = PackedVector2Array(306, 289, 328, 289, 328, 292, 306, 292)
+[node name="Light" type="Polygon2D" parent="View/Threshold"]
+color = Color(0.93, 0.74, 0.42, 1)
+polygon = PackedVector2Array(287, 284.5, 353, 284.5, 353, 292.5, 287, 292.5)
+antialiased = true
+
+[node name="OnTheFloor" type="Polygon2D" parent="View/Threshold"]
+polygon = PackedVector2Array(287, 292.5, 353, 292.5, 372, 322, 268, 322)
+antialiased = true
+vertex_colors = PackedColorArray(0.93, 0.74, 0.42, 0.5, 0.93, 0.74, 0.42, 0.5, 0.93, 0.74, 0.42, 0, 0.93, 0.74, 0.42, 0)
+
+[node name="Left" type="Node2D" parent="View/Threshold"]
 modulate = Color(1, 1, 1, 0)
+
+[node name="Foot" type="Polygon2D" parent="View/Threshold/Left"]
+color = Color(0.17, 0.11, 0.16, 1)
+polygon = PackedVector2Array(302, 284.5, 314, 284.5, 315.5, 290, 315, 292.5, 301, 292.5, 300.5, 290)
+antialiased = true
+
+[node name="OnTheFloor" type="Polygon2D" parent="View/Threshold/Left"]
+polygon = PackedVector2Array(301, 292.5, 315, 292.5, 312, 320, 292, 320)
+antialiased = true
+vertex_colors = PackedColorArray(0.17, 0.11, 0.16, 0.75, 0.17, 0.11, 0.16, 0.75, 0.17, 0.11, 0.16, 0, 0.17, 0.11, 0.16, 0)
+
+[node name="Right" type="Node2D" parent="View/Threshold"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Foot" type="Polygon2D" parent="View/Threshold/Right"]
+color = Color(0.17, 0.11, 0.16, 1)
+polygon = PackedVector2Array(326, 284.5, 338, 284.5, 339.5, 290, 339, 292.5, 325, 292.5, 324.5, 290)
+antialiased = true
+
+[node name="OnTheFloor" type="Polygon2D" parent="View/Threshold/Right"]
+polygon = PackedVector2Array(325, 292.5, 339, 292.5, 348, 320, 328, 320)
+antialiased = true
+vertex_colors = PackedColorArray(0.17, 0.11, 0.16, 0.75, 0.17, 0.11, 0.16, 0.75, 0.17, 0.11, 0.16, 0, 0.17, 0.11, 0.16, 0)
 
 [node name="Form" type="Node2D" parent="."]
 position = Vector2(320, 338)

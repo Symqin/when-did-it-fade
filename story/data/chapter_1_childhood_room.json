@@ -34,7 +34,7 @@
 		{
 			"id": "friends",
 			"label": "Children outside",
-			"photographer": "Look! Skipping rope! ...Do you think they'd let me have a go?",
+			"photographer": "Look! Skipping rope! The girl in yellow has the other end. ...Do you think they'd let me have a go?",
 			"archivist": "Only four children are playing. One place is still free, for a fifth."
 		},
 		{
@@ -141,7 +141,9 @@
 			"after": [
 				{ "who": "photographer", "mood": "excited", "text": "Hide and seek! She's still playing! That's not missing, that's winning!" },
 				{ "who": "archivist", "mood": "tired", "text": "Then somebody should be looking for her." },
-				{ "who": "photographer", "mood": "happy", "text": "Then we should hurry!" }
+				{ "who": "photographer", "mood": "excited", "text": "Then we should hurry! Five, six, seven... ready or not, here we come!" },
+				{ "who": "archivist", "mood": "think", "text": "You are supposed to count to ten." },
+				{ "who": "photographer", "mood": "happy", "text": "Am I?" }
 			]
 		}
 	],

@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/child_in_wardrobe.webp" id="child_in_wardrobe"]
 [ext_resource type="PackedScene" path="res://stage/rooms/wardrobe_view.tscn" id="wardrobe_view"]
 [ext_resource type="Texture2D" path="res://assets/art/props/closeup_wardrobe.webp" id="closeup_wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/art/props/closeup_height_marks.webp" id="closeup_height_marks"]
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
 
 [sub_resource type="ShaderMaterial" id="light_on_people"]
@@ -681,6 +682,7 @@ offset_top = 130
 offset_right = 628
 offset_bottom = 280
 id = &"marks4"
+closeup = ExtResource("closeup_height_marks")
 
 [node name="Notes" parent="Spots" instance=ExtResource("spot")]
 layout_mode = 0

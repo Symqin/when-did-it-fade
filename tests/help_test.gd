@@ -19,6 +19,7 @@ func run(check: Check) -> void:
 	await get_tree().process_frame
 	await _test_one_line_back(check)
 	_test_second_hint(check)
+	await _test_photo_answers_back(check)
 	_test_beginning_of_an_order(check)
 	await _test_case_file_on_a_board(check)
 	_ui.free()
@@ -43,7 +44,14 @@ func _test_echoes(check: Check) -> void:
 			check.is_true(_story.chapters.any(func(chapter: Chapter) -> bool:
 					return chapter.id == corridor.echo_of), "an echo of a corridor that exists")
 	check.are_equal(echoes, 3, "corridors that remember an earlier choice")
-	check.is_true(_story.corridors.corridors[0].echo_to(&"").is_empty(), "no choice, no echo")
+	var first := _story.corridors.corridors[0]
+	check.is_true(first.echo_to(&"").is_empty(), "no choice, no echo")
+	check.is_true(first.has_echo_again() and first.echo_again_to(&"").is_empty(),
+			"nor in a round without one before it")
+	var left_alone := _story.corridors.corridors.filter(
+			func(corridor: CorridorText) -> bool: return corridor.echo_alone_of != &"")
+	check.are_equal(left_alone.size(), 1, "corridors where the Archivist remembers alone")
+	check.are_equal(left_alone[0].echo_alone_of, _story.chapters[2].id, "the number or the biscuits")
 
 
 func _test_one_line_back(check: Check) -> void:
@@ -74,6 +82,28 @@ func _test_second_hint(check: Check) -> void:
 	(board.get_node("%Answer") as Button).pressed.emit()
 	check.is_true(question.second_nudge != question.nudge and question.second_nudge in reply.text,
 			"the third one brings a clearer hint")
+
+
+## Some wrong photos have a reply of their own; the others only get the usual no.
+func _test_photo_answers_back(check: Check) -> void:
+	var hall := _story.chapters[3]
+	var question: PhotoQuestion = hall.suspects[0].question
+	var board: PhotoBoard = _ui.get_node("%PhotoBoard")
+	var reply: Label = board.get_node("%Reply")
+	var solved: Array[int] = [0]
+	board.solved.connect(func() -> void: solved[0] += 1, CONNECT_ONE_SHOT)
+	_ui.ask_board(question, _story.find_photos(hall.photo_ids()))
+	for id: StringName in [&"photo_row", &"programme", question.answer[0]]:
+		for card: PhotoCard in board.find_children("*", "PhotoCard", true, false):
+			if card.photo.id == id:
+				card.pressed.emit()
+		(board.get_node("%Answer") as Button).pressed.emit()
+		if id == &"photo_row":
+			check.is_true(tr(question.replies[id].text) in reply.text, "the photo answers back")
+		elif id == &"programme":
+			check.is_true(tr(QuestionBoard.WRONG_REPLY) in reply.text, "a photo without a reply")
+	await get_tree().create_timer(QuestionBoard.SEEN_SECONDS + 0.1).timeout
+	check.are_equal(solved[0], 1, "then the right photo")
 
 
 func _test_beginning_of_an_order(check: Check) -> void:

@@ -1,8 +1,8 @@
 class_name CountScreen
 extends OverlayScreen
 ## Eyes closed, face to the wall. The chalk numbers of all rooms come back, stop at seven, and
-## wait. How they appear is in the AnimationPlayer: "count_to_seven", then "count_8" to
-## "count_10".
+## wait. How they appear and sound is in the AnimationPlayer: "count_to_seven", then "count_8"
+## to "count_10". The button is hidden there while a number is written.
 
 const _FIRST := 8
 
@@ -24,9 +24,19 @@ func _ready() -> void:
 func fill(text: CountText) -> void:
 	_text = text
 	_said = 0
-	_next.text = ""
+	_next.disabled = true
+	_name_next()
 	_player.play(&"count_to_seven")
 	_player.advance(0.0)
+
+
+## Called by the animations.
+func write_with_chalk() -> void:
+	Sound.play(Sound.Effect.CHALK)
+
+
+func write_firmly() -> void:
+	Sound.play(Sound.Effect.FIRM_CHALK)
 
 
 ## Nobody counts while the settings lie over the wall.
@@ -41,9 +51,14 @@ func _on_next_pressed() -> void:
 		return
 	_player.play(StringName("count_%d" % (_FIRST + _said)))
 	_said += 1
+	_player.advance(0.0)
+	_name_next()
+
+
+func _name_next() -> void:
+	_next.text = _text.ready if _said == _text.numbers.size() else _text.numbers[_said]
 
 
 func _on_animation_finished(_animation: StringName) -> void:
-	_next.text = _text.ready if _said == _text.numbers.size() else _text.numbers[_said]
 	_next.disabled = false
 	KeyboardFocus.give(_next)

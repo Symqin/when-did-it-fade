@@ -39,3 +39,12 @@ func _show_ring() -> void:
 	if control:
 		control.release_focus()
 		control.grab_focus()
+
+
+## To the next (1) or the previous (-1) control, in a circle. False when nothing had the focus.
+static func move(viewport: Viewport, direction: int) -> bool:
+	var control := viewport.gui_get_focus_owner()
+	if control == null:
+		return false
+	give(control.find_next_valid_focus() if direction > 0 else control.find_prev_valid_focus())
+	return true

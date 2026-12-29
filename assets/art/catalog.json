@@ -205,6 +205,7 @@
 	"closeup_captain": { "file": "res://assets/art/props/closeup_captain.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
 	"closeup_far_friend": { "file": "res://assets/art/props/closeup_far_friend.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
 	"closeup_friends": { "file": "res://assets/art/props/closeup_friends.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
+	"closeup_height_marks": { "file": "res://assets/art/props/closeup_height_marks.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
 	"closeup_pavement": { "file": "res://assets/art/props/closeup_pavement.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
 	"closeup_schoolyard": { "file": "res://assets/art/props/closeup_schoolyard.webp", "x": 0, "y": 0, "w": 700, "h": 609 },
 	"closeup_secret_smile": { "file": "res://assets/art/props/closeup_secret_smile.webp", "x": 0, "y": 0, "w": 717, "h": 624 },

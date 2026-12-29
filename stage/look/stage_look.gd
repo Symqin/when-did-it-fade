@@ -60,5 +60,15 @@ func let_through() -> void:
 	_hint.finished.connect(_hide_idle_layers)
 
 
+## The hint has done its work: whoever acts now is not seen through.
+func end_hint() -> void:
+	if not _is_hinting():
+		return
+	_hint.kill()
+	_hint = create_tween()
+	_hint.tween_property(_veil_layers[1], _FOR_A_HINT, 0.0, 0.25)
+	_hint.finished.connect(_hide_idle_layers)
+
+
 func _is_hinting() -> bool:
 	return _hint != null and _hint.is_running()

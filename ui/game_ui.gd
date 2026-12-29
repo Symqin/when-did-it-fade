@@ -118,14 +118,20 @@ func show_investigation(status: InvestigationStatus) -> void:
 	_show(_strip, _investigation)
 	_investigation.show_status(status)
 	_bar.hint_freeze(status.hints_freeze)
-	if is_new:
+	if is_new or is_screen_open() or get_viewport().gui_get_focus_owner() == null:
 		_investigation.take_focus()
+
+
+## A photo that was just taken is seen for a moment and slides to the counter. Nobody waits.
+func show_print(photo: Photo) -> void:
+	(%PhotoPrint as PhotoPrint).show_photo(photo)
 
 
 ## A sentence that asks to press something in the picture, so it does not lie over it.
 func show_prompt(text: String) -> void:
 	_show(_strip, _press_prompt)
 	_press_prompt.text = text
+	_page.focus_picture()
 
 
 ## await: a sentence (may be empty) with buttons. Returns the value of the chosen one.
@@ -141,8 +147,7 @@ func choose(text: String, options: Array[MenuOption]) -> StringName:
 
 
 ## await: the main menu beside the painted title. note: where the latest case was left.
-func choose_in_main_menu(
-		prompt: String, note: String, options: Array[MenuOption]) -> StringName:
+func choose_in_main_menu(prompt: String, note: String, options: Array[MenuOption]) -> StringName:
 	_page.set_strip_room(false)
 	_show(_menu_paper, _main_menu)
 	_main_menu.show_menu(prompt, note, options)
@@ -156,9 +161,7 @@ func hide_panel() -> void:
 
 
 ## await: fades to a dark card, runs while_covered behind it, waits, and fades back.
-func title_card(
-		title: String, subtitle: String, seconds: float,
-		while_covered := Callable()) -> void:
+func title_card(title: String, subtitle: String, seconds: float, while_covered := Callable()) -> void:
 	await _title_card.present(title, subtitle, seconds, while_covered)
 
 
@@ -170,15 +173,13 @@ func ask_board(question: Question, photos: Array[Photo]) -> void:
 
 
 ## await: all photos, hours and notes so far. Returns when closed.
-func show_case_file(
-		photos: Array[Photo], hours: Array[String], notes: Array[CaseNote]) -> void:
+func show_case_file(photos: Array[Photo], hours: Array[String], notes: Array[CaseNote]) -> void:
 	_case_file.fill(photos, hours, notes)
 	await _overlays.show_until(_case_file, _case_file.closed)
 
 
 ## await: the player picks one of the saved cases. Returns its slot, or 0 to go back.
-func ask_saved_case(
-		question: String, folders: Array[CaseFolder], is_for_new_case: bool) -> int:
+func ask_saved_case(question: String, folders: Array[CaseFolder], is_for_new_case: bool) -> int:
 	_case_shelf.fill(question, folders, is_for_new_case)
 	return await _overlays.show_until(_case_shelf, _case_shelf.slot_chosen)
 

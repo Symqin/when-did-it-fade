@@ -68,7 +68,7 @@
 		]
 	},
 	"game": {
-		"tip": "She is writing to M. Press her, and see what she sends.",
+		"tip": "She is writing to M. Press and hold her until she sends it.",
 		"steps": [
 			{
 				"id": "message_one",
@@ -79,6 +79,7 @@
 			},
 			{
 				"id": "message_two",
+				"tip": "This one is quicker to write. Press and hold her again.",
 				"label": "Girl with a phone",
 				"lines": [
 					{ "who": "archivist", "mood": "think", "text": "Every time, she writes that she wants to come. Then she deletes it." }
@@ -86,6 +87,7 @@
 			},
 			{
 				"id": "message_three",
+				"tip": "This one takes no time at all. Press her once.",
 				"label": "Girl with a phone",
 				"lines": [
 					{ "who": "photographer", "mood": "soft", "text": "She used to write long answers. Now it's only one word." }
@@ -120,12 +122,18 @@
 		{
 			"id": "question_1",
 			"cutscene": "seven_sundays",
-			"question": "She kept a seat free for M. Which two photos show the seat, and who kept it?",
-			"answer": ["bench", "shadow_waiting_room"],
-			"nudge": "One is something to sit on. The other only appears when you press Freeze time.",
-			"second_nudge": "The bench, and the girl with a phone.",
+			"question": "She only wrote \"later\". But which photo shows that she got ready to go, again and again?",
+			"photos": ["tickets", "phone", "suitcase", "far_friend", "clock_station", "shadow_waiting_room"],
+			"answer": ["suitcase"],
+			"nudge": "Look for dates. Somebody kept changing them.",
+			"second_nudge": "The suitcase. Read its label.",
+			"replies": {
+				"tickets": { "who": "archivist", "mood": "think", "text": "Her friend sent those. They do not show what she did." },
+				"phone": { "who": "photographer", "mood": "think", "text": "That's what M. wrote. What did SHE do?" }
+			},
 			"after": [
-				{ "who": "archivist", "mood": "think", "text": "One side for her. One side for M." },
+				{ "who": "photographer", "mood": "think", "text": "Seven dates. Seven messages. She packed every time?" },
+				{ "who": "archivist", "mood": "think", "text": "Yes. And then she sat down on her side of the bench." },
 				{ "who": "photographer", "mood": "soft", "text": "And M.?" },
 				{ "who": "archivist", "mood": "soft", "text": "I think M. went without her. Every Sunday." }
 			]
@@ -182,7 +190,9 @@
 				{ "who": "suspect", "text": "If it helps, I meant it every time I said \"later\"." },
 				{ "who": "archivist", "mood": "soft", "text": "I know. So did she." },
 				{ "who": "photographer", "mood": "happy", "text": "But she can still write back! \"Later\" means yes. It's just a slow yes!" },
-				{ "who": "archivist", "mood": "shock", "text": "Seven times, and she never went. Are you listening to yourself?" }
+				{ "who": "archivist", "mood": "shock", "text": "Seven times! M. asked seven times, and you never went!" },
+				{ "who": "photographer", "mood": "think", "text": "...I never went?" },
+				{ "who": "archivist", "mood": "tired", "text": "She. I meant she." }
 			]
 		}
 	]

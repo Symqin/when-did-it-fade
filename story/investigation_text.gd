@@ -13,6 +13,8 @@ var tip_archivist: String
 ## The Archivist takes the photos as well.
 var tip_alone: String
 var tip_after_a_look: String
+## Early in the first room.
+var tip_first_freeze: String
 var tip_shadow_missing: String
 var tip_shadow_missing_later: String
 var tip_frozen: String
@@ -41,6 +43,7 @@ static func from_dict(data: Dictionary) -> InvestigationText:
 	investigation.tip_archivist = tips["archivist"]
 	investigation.tip_alone = tips["alone"]
 	investigation.tip_after_a_look = tips["after_a_look"]
+	investigation.tip_first_freeze = tips["first_freeze"]
 	investigation.tip_shadow_missing = tips["shadow_missing"]
 	investigation.tip_shadow_missing_later = tips["shadow_missing_later"]
 	investigation.tip_frozen = tips["frozen"]

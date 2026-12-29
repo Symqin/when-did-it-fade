@@ -6,7 +6,7 @@ extends Node
 
 enum Effect {
 	SHUTTER, CLICK, SELECT, PAGE, PAPER_OPEN, PAPER_PLACE,
-	RIGHT, WRONG, CURTAIN, PENCIL, PIN,
+	RIGHT, WRONG, CURTAIN, PENCIL, PIN, CHALK, FIRM_CHALK,
 }
 
 const MASTER_BUS_INDEX := 0
@@ -58,6 +58,16 @@ func set_chapter_mood(chapter_index: int) -> void:
 ## Starts with the first melody again, also when the music just takes a rest.
 func restart_music() -> void:
 	_music.restart()
+
+
+## Real silence. It lasts until resume_music() or restart_music(), so whoever asks for it must
+## call one of them; the title does as well, for players who leave in between.
+func hush_music() -> void:
+	_music.hush()
+
+
+func resume_music() -> void:
+	_music.resume()
 
 
 ## The rain, birds or fans of this room; silence for a room without any.

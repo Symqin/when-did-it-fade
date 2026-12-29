@@ -30,6 +30,7 @@ func perform() -> StringName:
 	await detectives.walk_all(_first_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, -1)
 	await ui.say(text.first_room_again)
+	ui.hide_panel()
 	var second_card := text.card_case_reopened
 	await ui.title_card(second_card.title, second_card.subtitle, reopened_card_seconds)
 	# Saved is still the case at the report, until the player investigates again.
@@ -44,8 +45,7 @@ func perform() -> StringName:
 
 
 func _return_to_first_room() -> void:
-	GameState.start_new_case()
-	GameState.is_faded = true
+	GameState.start_next_round()
 	set_surroundings(story.chapters[0].title, story.freeze_ending.wall_color)
 	stage.show_room(story.chapters[0].room)
 	stage.set_faded(true)

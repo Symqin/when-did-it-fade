@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/bubble_later.webp" id="bubble_later"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_5.webp" id="chalk_5"]
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_select.ogg" id="ui_select"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -208,10 +209,10 @@ tracks/0/path = NodePath("Wish:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.35, 0.45),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.2, 1.25, 1.37, 1.42, 1.54, 1.59, 1.71, 1.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.0, 0.0), Vector2(0.05, 0.05), Vector2(0.35, 0.35), Vector2(0.33, 0.33)]
+"values": [Vector2(0.33, 0.33), Vector2(0.33, 0.33), Vector2(0.2475, 0.2475), Vector2(0.2475, 0.2475), Vector2(0.165, 0.165), Vector2(0.165, 0.165), Vector2(0.0825, 0.0825), Vector2(0.0825, 0.0825), Vector2(0.02, 0.02)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -220,10 +221,10 @@ tracks/1/path = NodePath("Wish:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 1.5, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.71, 1.76),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -285,6 +286,29 @@ tracks/6/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Delete")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(1.2, 1.37, 1.54, 1.71),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="step_2"]
 resource_name = "step_2"
@@ -296,10 +320,10 @@ tracks/0/path = NodePath("Wish:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.35, 0.45),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.47, 1.52, 1.59, 1.64, 1.71, 1.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.0, 0.0), Vector2(0.05, 0.05), Vector2(0.35, 0.35), Vector2(0.33, 0.33)]
+"values": [Vector2(0.33, 0.33), Vector2(0.33, 0.33), Vector2(0.2475, 0.2475), Vector2(0.2475, 0.2475), Vector2(0.165, 0.165), Vector2(0.165, 0.165), Vector2(0.0825, 0.0825), Vector2(0.0825, 0.0825), Vector2(0.02, 0.02)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -308,10 +332,10 @@ tracks/1/path = NodePath("Wish:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 1.5, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.71, 1.76),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -373,6 +397,29 @@ tracks/6/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Delete")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(1.35, 1.47, 1.59, 1.71),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="step_3"]
 resource_name = "step_3"
@@ -384,10 +431,10 @@ tracks/0/path = NodePath("Wish:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.35, 0.45),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.35, 0.45, 0.75, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0.05, 0.05), Vector2(0.24, 0.24), Vector2(0.22, 0.22)]
+"values": [Vector2(0, 0), Vector2(0.05, 0.05), Vector2(0.24, 0.24), Vector2(0.22, 0.22), Vector2(0.22, 0.22), Vector2(0.02, 0.02)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -396,7 +443,7 @@ tracks/1/path = NodePath("Wish:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.7, 0.9),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.78, 0.85),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0)]
@@ -473,6 +520,20 @@ tracks/7/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Delete")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="drawing"]
 _data = {
@@ -484,6 +545,178 @@ _data = {
 &"idle": SubResource("idle")
 }
 
+[sub_resource type="Animation" id="hold_message_one"]
+resource_name = "hold_message_one"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wish:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.14, 0.2, 0.28, 0.34, 0.42, 0.48, 0.56, 0.62, 0.7, 0.76, 0.84, 0.9, 0.98, 1.04, 1.12, 1.18, 1.26, 1.32, 1.4, 1.46, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.04, 0.04), Vector2(0.0664, 0.0664), Vector2(0.0664, 0.0664), Vector2(0.0927, 0.0927), Vector2(0.0927, 0.0927), Vector2(0.1191, 0.1191), Vector2(0.1191, 0.1191), Vector2(0.1455, 0.1455), Vector2(0.1455, 0.1455), Vector2(0.1718, 0.1718), Vector2(0.1718, 0.1718), Vector2(0.1982, 0.1982), Vector2(0.1982, 0.1982), Vector2(0.2245, 0.2245), Vector2(0.2245, 0.2245), Vector2(0.2509, 0.2509), Vector2(0.2509, 0.2509), Vector2(0.2773, 0.2773), Vector2(0.2773, 0.2773), Vector2(0.3036, 0.3036), Vector2(0.3036, 0.3036), Vector2(0.33, 0.33), Vector2(0.33, 0.33)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wish:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="hold_message_two"]
+resource_name = "hold_message_two"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wish:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.123, 0.183, 0.247, 0.307, 0.37, 0.43, 0.493, 0.553, 0.617, 0.677, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.04, 0.04), Vector2(0.0883, 0.0883), Vector2(0.0883, 0.0883), Vector2(0.1367, 0.1367), Vector2(0.1367, 0.1367), Vector2(0.185, 0.185), Vector2(0.185, 0.185), Vector2(0.2333, 0.2333), Vector2(0.2333, 0.2333), Vector2(0.2817, 0.2817), Vector2(0.2817, 0.2817), Vector2(0.33, 0.33), Vector2(0.33, 0.33)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wish:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sunday:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="let_go_message_one"]
+resource_name = "let_go_message_one"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wish:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.02, 0.02), Vector2(0.02, 0.02)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wish:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Delete")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.04),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="let_go_message_two"]
+resource_name = "let_go_message_two"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wish:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.02, 0.02), Vector2(0.02, 0.02)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wish:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sunday:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Delete")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.04),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="holding"]
+_data = {
+&"hold_message_one": SubResource("hold_message_one"),
+&"hold_message_two": SubResource("hold_message_two"),
+&"let_go_message_one": SubResource("let_go_message_one"),
+&"let_go_message_two": SubResource("let_go_message_two")
+}
+
 [sub_resource type="AnimationLibrary" id="playing"]
 _data = {
 &"start": SubResource("start"),
@@ -492,9 +725,10 @@ _data = {
 &"step_3": SubResource("step_3")
 }
 
-[node name="MessagesView" type="Node2D"]
+[node name="MessagesView" type="Node2D" node_paths=PackedStringArray("hold_player")]
 editor_description = "She writes one thing and sends another, and it is shorter every time."
 script = ExtResource("child_view")
+hold_player = NodePath("HoldPlayer")
 
 [node name="BenchFree" type="Sprite2D" parent="."]
 position = Vector2(148.75, 278.75)
@@ -565,7 +799,7 @@ centered = false
 offset = Vector2(-40, -124)
 
 [node name="Number" type="Sprite2D" parent="."]
-position = Vector2(362, 308)
+position = Vector2(228, 362)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("chalk_5")
 centered = false
@@ -601,3 +835,12 @@ libraries/ = SubResource("playing")
 [node name="IdlePlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("living")
 autoplay = &"idle"
+
+[node name="HoldPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("holding")
+
+[node name="Delete" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ui_select")
+volume_db = -22.0
+max_polyphony = 3
+bus = &"Effects"

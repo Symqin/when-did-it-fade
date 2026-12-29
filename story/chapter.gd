@@ -24,6 +24,9 @@ var game: ChildGame
 var alone_until: StringName
 ## Said when the Photographer comes back.
 var return_lines: Array[DialogueLine] = []
+## Said by the first suspect while the detectives still look around: the number of photos so
+## far, and the lines. Most rooms have none.
+var meanwhile: Dictionary[int, Array] = {}
 ## Said when all photos of the room are taken. May be empty.
 var photos_done: Array[DialogueLine]
 var board: Array[Question] = []
@@ -52,6 +55,8 @@ static func from_dict(data: Dictionary) -> Chapter:
 		chapter.game = ChildGame.from_dict(data["game"], plan)
 	chapter.alone_until = StringName(data.get("alone_until", ""))
 	chapter.return_lines = DialogueLine.list_from(data.get("return_lines", []))
+	for item: Dictionary in data.get("meanwhile", []):
+		chapter.meanwhile[int(item["after_photos"])] = DialogueLine.list_from(item["lines"])
 	chapter.photos_done = DialogueLine.list_from(data["photos_done"])
 	for item: Dictionary in data["board"]:
 		chapter.board.append(Question.from_dict(item))
@@ -77,6 +82,13 @@ func number_title() -> String:
 func questions_after(suspect_id: StringName) -> Array[Question]:
 	return board.filter(
 			func(question: Question) -> bool: return question.after_suspect == suspect_id)
+
+
+## Empty when nobody interrupts at this number of photos.
+func meanwhile_after(photo_count: int) -> Array[DialogueLine]:
+	var lines: Array[DialogueLine] = []
+	lines.assign(meanwhile.get(photo_count, []))
+	return lines
 
 
 ## Ids of all photos this chapter asks for, the shadow included.

@@ -53,11 +53,11 @@ func _leave_her_alone() -> void:
 	stage.set_faded(true)
 	stage.act(&"leave_camera")
 	detectives.cast({ Actor.ARCHIVIST: _entrance.global_position.x })
-	Sound.set_frozen(true)
+	Sound.hush_music()
 
 
 func _bring_her_back() -> void:
-	Sound.set_frozen(false)
+	Sound.resume_music()
 	stage.show_room(story.file_ending.room)
 	stage.set_faded(GameState.is_faded)
 	detectives.cast(_last_photo_places.by_actor())

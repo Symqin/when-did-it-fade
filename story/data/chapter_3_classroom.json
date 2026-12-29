@@ -23,7 +23,7 @@
 			"id": "window2",
 			"label": "Window",
 			"photographer": "Hopping on one leg! In the middle of a lesson! Lucky things.",
-			"archivist": "Only two children are playing now. There used to be four."
+			"archivist": "Only two children are playing now. One is the girl in yellow. There used to be four."
 		},
 		{
 			"id": "rank",
@@ -94,6 +94,24 @@
 			}
 		]
 	},
+	"meanwhile": [
+		{
+			"after_photos": 2,
+			"lines": [
+				{ "who": "suspect", "text": "Two things. The last one had three by now. I am only mentioning it." },
+				{ "who": "photographer", "mood": "happy", "text": "This isn't a race!" },
+				{ "who": "suspect", "text": "People in second place always say that." }
+			]
+		},
+		{
+			"after_photos": 5,
+			"lines": [
+				{ "who": "suspect", "text": "Five. The last one had six by now, and never stopped to laugh." },
+				{ "who": "photographer", "mood": "think", "text": "...Not even once?" },
+				{ "who": "suspect", "text": "I would have counted it." }
+			]
+		}
+	],
 	"photos_done": [
 		{ "who": "archivist", "mood": "tired", "text": "Let me see the photos. The corner of my cape got into this one." },
 		{ "who": "photographer", "mood": "happy", "text": "Sorry! I'll cut that bit off the photo. Nobody will know you were here." }
@@ -128,11 +146,26 @@
 			],
 			"testimony": [
 				{ "who": "suspect", "text": "Finished? You found seven things. The last detective found eight." },
-				{ "who": "photographer", "mood": "shock", "text": "There was a detective before us?" },
+				{ "who": "photographer", "mood": "shock", "text": "The last one was a detective, too?" },
 				{ "who": "archivist", "mood": "tired", "text": "Never mind that. Let it talk." },
 				{ "who": "suspect", "text": "I only measure. I never wrote a single thing about that child." }
 			],
-			"question": "Somebody wrote her place on the board. Which note shows who did it?",
+			"statements": [
+				{
+					"text": "One metre is one metre. I am the same for everybody.",
+					"reply": { "who": "archivist", "mood": "think", "text": "That is true. I measured it." }
+				},
+				{
+					"text": "At five she liked me. She stood on her toes.",
+					"reply": { "who": "photographer", "mood": "happy", "text": "That's true! Everybody does the toe thing." }
+				},
+				{ "text": "It was a teacher who wrote her place on that board.", "is_untrue": true },
+				{
+					"text": "I never told her she was too small.",
+					"reply": { "who": "archivist", "mood": "tired", "text": "That is true. It never had to." }
+				}
+			],
+			"statement_nudge": "Think of the writing on the board. Then read them again.",
 			"notes": [
 				{
 					"note": "chart",
@@ -155,8 +188,12 @@
 				{ "who": "suspect", "text": "I only measured. She was the one who compared." },
 				{ "who": "photographer", "mood": "think", "text": "Is that why the marks in the first room stop at seven?" },
 				{ "who": "suspect", "text": "At seven she began to ask how tall the others were. After that, being measured was no fun." },
-				{ "who": "archivist", "mood": "tired", "text": "Not guilty. Write that down." },
-				{ "who": "photographer", "mood": "happy", "text": "It has nice posture, though!" }
+				{ "who": "photographer", "mood": "excited", "text": "Then measure me!" },
+				{ "who": "suspect", "text": "Compared to whom? There is only one of you." },
+				{ "who": "photographer", "mood": "happy", "text": "Nobody! Just me!" },
+				{ "who": "suspect", "text": "...I have never done that. You are... this tall." },
+				{ "who": "photographer", "mood": "excited", "text": "Did you hear that? I'm THIS tall!" },
+				{ "who": "archivist", "mood": "soft", "text": "I heard. Not guilty. Write that down." }
 			]
 		}
 	]

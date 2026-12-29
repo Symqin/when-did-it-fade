@@ -44,6 +44,10 @@ func hand_over_spots(new_parent: Control) -> Array[SpotButton]:
 	_spots.reparent(new_parent, false)
 	var spots: Array[SpotButton] = []
 	spots.assign(_spots.get_children())
+	for spot in spots:
+		if spot.hold_seconds > 0.0:
+			spot.hold_started.connect(child_view.start_hold.bind(spot.id))
+			spot.hold_broken.connect(child_view.break_hold.bind(spot.id))
 	return spots
 
 

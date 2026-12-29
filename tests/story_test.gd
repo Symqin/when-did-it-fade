@@ -11,6 +11,7 @@ func run(check: Check) -> void:
 	_test_other_questions(check, story)
 	_test_windows(check, story)
 	_test_validator_notices(check, story)
+	_test_validator_notices_replies(check)
 	_test_validator_compares_with_rooms(check)
 	_test_translations(check)
 
@@ -42,15 +43,30 @@ func _test_other_questions(check: Check, story: StoryLibrary) -> void:
 	var note := (careful.question as ChoiceQuestion).right_option()
 	check.are_equal(note.text, story.find_notes([&"wet_window"])[0].words(), "an answer is a note")
 	check.are_equal(story.chapters[1].note_ids().size(), 3, "notes the kitchen asks for")
+	var comparer := story.chapters[2].suspects[0]
+	check.is_true(comparer.statements.right_option().text in comparer.question.question,
+			"the Comparer's untrue sentence is quoted when the note is asked for")
+	check.are_equal((comparer.question as ChoiceQuestion).right_option().note_id, &"rank",
+			"the ranking shows who wrote it")
 	var applause: PhotoQuestion = story.chapters[3].suspects[0].question
 	check.is_true(applause.is_solved_by([&"shadow_school_hall"]) and applause.is_solved_by([&"snapshot"]),
 			"two photos fit equally well")
+	check.are_equal(applause.reply_to([&"photo_row"]).speaker, &"archivist", "a wrong photo is answered")
+	check.is_true(applause.reply_to([&"programme"]) == null, "or not")
 	var order: OrderQuestion = story.chapters[4].board[0]
 	check.are_equal(order.words_of(order.answer[4]), "later", "the last message")
 	check.is_true(not order.has_windows(), "messages are words")
 	var office := story.chapters[5]
 	check.are_equal(office.questions_after(&"").size(), 0, "the office begins with a suspect")
 	check.are_equal(office.questions_after(&"clockman").size(), 1, "the board comes after the clock")
+	var success := office.suspects[1]
+	check.is_true(success.statements.right_option().text in success.question.question,
+			"the note is asked for with the sentence that was found out")
+	var last_board: Array[StringName] = []
+	for question in story.chapters[6].board:
+		last_board.append(question.id)
+	check.are_equal(last_board.find(&"question_it"), 2, "who was it comes after the windows")
+	check.are_equal(last_board.find(&"question_waiting"), 3, "and before what M. waited for")
 
 
 ## The puzzle needs its own drawing of every window.
@@ -70,6 +86,15 @@ func _test_validator_notices(check: Check, story: StoryLibrary) -> void:
 	story.chapters[5].board[0].after_suspect = &"nobody"
 	story.corridors.corridors.pop_back()
 	check.are_equal(StoryValidator.find_problems(story).size(), 6, "planted mistakes found")
+
+
+## A reply to a right photo, or to one that is not on the board, would never be heard.
+func _test_validator_notices_replies(check: Check) -> void:
+	for id: StringName in [&"snapshot", &"shadow_school_hall", &"bear"]:
+		var story := StoryLibrary.load_all()
+		var question: PhotoQuestion = story.chapters[3].suspects[0].question
+		question.replies[id] = question.replies[&"photo_row"]
+		_expect_one_problem(check, story, "the reply to '%s' is never said" % id)
 
 
 func _test_validator_compares_with_rooms(check: Check) -> void:

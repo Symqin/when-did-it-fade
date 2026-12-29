@@ -9,6 +9,16 @@
 				{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "It is not on the form." },
 				{ "who": "photographer", "mood": "soft", "text": "You still love that form." }
 			],
+			"echo_again": {
+				"ask": [
+					{ "who": "archivist", "mood": "soft", "text": "You are going to ask about the bear." },
+					{ "who": "photographer", "mood": "think", "text": "...I didn't ask yet." }
+				],
+				"cheer": [
+					{ "who": "archivist", "mood": "soft", "text": "Anything you like. He cannot hear you." },
+					{ "who": "photographer", "mood": "shock", "text": "Hey! I haven't even told it yet!" }
+				]
+			},
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "One down! How many rooms does this house have?" },
 				{ "who": "archivist", "mood": "think", "reaction": "grumble", "text": "It is not on the form." },
@@ -38,6 +48,11 @@
 			]
 		},
 		{
+			"lines_again": [
+				{ "who": "photographer", "mood": "think", "text": "You already have the umbrella. Nobody gave it to you this time." },
+				{ "who": "archivist", "mood": "tired", "text": "I never put it down." },
+				{ "who": "photographer", "mood": "soft", "text": "It used to be yellower." }
+			],
 			"lines": [
 				{ "who": "photographer", "mood": "happy", "text": "So. Nice umbrella." },
 				{ "who": "archivist", "mood": "tired", "reaction": "sigh", "text": "It is an umbrella." },
@@ -79,7 +94,16 @@
 					{ "who": "archivist", "mood": "soft", "text": "Your joke about the bear. I understood it in the kitchen." }
 				]
 			},
+			"lines_again": [
+				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
+				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
+				{ "who": "photographer", "mood": "happy", "text": "It matters if there were only seventeen!" }
+			],
 			"lines": [
+				{ "who": "photographer", "mood": "think", "text": "That mirror said the last detective found eight things. We found seven. What did we miss?" },
+				{ "who": "archivist", "mood": "tired", "text": "You cut it off the photo." },
+				{ "who": "photographer", "mood": "happy", "text": "That was only your cape!" },
+				{ "who": "archivist", "mood": "think", "text": "Yes." },
 				{ "who": "photographer", "mood": "happy", "text": "Seventeenth out of how many, do you think?" },
 				{ "who": "archivist", "mood": "tired", "text": "It does not matter." },
 				{ "who": "photographer", "mood": "happy", "text": "It matters if there were only seventeen!" }
@@ -111,7 +135,7 @@
 			"echo": {
 				"after": "kitchen",
 				"ask": [
-					{ "who": "photographer", "mood": "think", "text": "You still have that umbrella." },
+					{ "who": "photographer", "mood": "think", "text": "You never said who gave you that umbrella." },
 					{ "who": "archivist", "mood": "tired", "text": "I tried to leave it behind. I could not." }
 				],
 				"cheer": [
@@ -119,6 +143,13 @@
 					{ "who": "archivist", "mood": "soft", "text": "You are the first to say that it matches anything." }
 				]
 			},
+			"lines_again": [
+				{ "who": "photographer", "mood": "think", "text": "Nobody clapped this time." },
+				{ "who": "archivist", "mood": "think", "text": "You smiled anyway." },
+				{ "who": "photographer", "mood": "happy", "text": "Somebody has to!" },
+				{ "who": "archivist", "mood": "think", "text": "And after that, who took photos of you?" },
+				{ "who": "photographer", "mood": "tired", "text": "...You asked me that last time, too." }
+			],
 			"lines": [
 				{ "who": "archivist", "mood": "tired", "text": "You were very good at smiling in there." },
 				{ "who": "photographer", "mood": "happy", "reaction": "thanks", "text": "Thank you! I..." },
@@ -158,23 +189,34 @@
 				{ "who": "archivist", "mood": "tired", "text": "We have been in all of them. Nothing changes." },
 				{ "who": "photographer", "mood": "think", "text": "It does. They get paler." },
 				{ "who": "archivist", "mood": "think", "text": "And every time you tell me it was fun." },
-				{ "who": "photographer", "mood": "cry", "text": "Somebody has to see the good things!" },
-				{ "who": "archivist", "mood": "cry", "text": "And somebody has to see the truth!" },
-				{ "who": "photographer", "mood": "tired", "text": "...We said that last time, too." },
-				{ "who": "photographer", "mood": "tired", "text": "I'm going on ahead." }
+				{ "who": "photographer", "mood": "tired", "text": "And you never tell me why they get paler." },
+				{ "who": "archivist", "mood": "cry", "text": "Would you stay, if I did?" },
+				{ "who": "photographer", "mood": "tired", "text": "...I'm going on ahead." }
 			],
 			"lines": [
 				{ "who": "photographer", "mood": "tired", "text": "You didn't have to shout." },
 				{ "who": "archivist", "mood": "tired", "text": "I did not shout." },
 				{ "who": "photographer", "mood": "tired", "text": "You did it quietly. It's worse." },
+				{ "who": "photographer", "mood": "think", "text": "And you said \"you\"." },
+				{ "who": "archivist", "mood": "tired", "text": "That was a mistake." },
+				{ "who": "photographer", "mood": "think", "text": "You don't make mistakes. You check everything twice." },
 				{ "who": "archivist", "mood": "think", "text": "In every room you show me one nice thing, so that I will not look at the rest." },
 				{ "who": "photographer", "mood": "shock", "text": "And you find one sad thing and write it down in ink!" },
 				{ "who": "archivist", "mood": "tired", "text": "In pencil." },
-				{ "who": "photographer", "mood": "cry", "text": "Somebody has to see the good things!" },
-				{ "who": "archivist", "mood": "cry", "text": "And somebody has to see the truth!" },
-				{ "who": "photographer", "mood": "tired", "text": "...I'm going on ahead." }
+				{ "who": "photographer", "mood": "cry", "text": "What is it that you're not telling me?" },
+				{ "who": "archivist", "mood": "cry", "text": "Do you want me to say it?" },
+				{ "who": "photographer", "mood": "tired", "text": "...No. I'm going on ahead." }
 			],
 			"is_left_alone": true,
+			"echo_alone": {
+				"after": "classroom",
+				"ask": [
+					{ "who": "archivist", "mood": "tired", "text": "She asked for my number, too. I did not tell her that either." }
+				],
+				"cheer": [
+					{ "who": "archivist", "mood": "tired", "text": "Two rooms ago, she was laughing about broken biscuits." }
+				]
+			},
 			"choices": [
 				{
 					"value": "sorry",
@@ -203,6 +245,16 @@
 				{ "who": "photographer", "mood": "think", "text": "I think the door was a brighter colour." },
 				{ "who": "archivist", "mood": "tired", "text": "It was." }
 			],
+			"echo_again": {
+				"ask": [
+					{ "who": "archivist", "mood": "soft", "text": "You want to know what is behind it." },
+					{ "who": "photographer", "mood": "think", "text": "How did you know?" }
+				],
+				"cheer": [
+					{ "who": "archivist", "mood": "soft", "text": "Together. You do not have to ask." },
+					{ "who": "photographer", "mood": "think", "text": "...Was I going to?" }
+				]
+			},
 			"echo": {
 				"after": "school_hall",
 				"ask": [

@@ -7,8 +7,8 @@ signal solved
 
 const WRONG_REPLY := "No. Look again."
 const REPLY := "%s: %s"
-## The happy faces are seen this long before the board is put away.
-const SEEN_SECONDS := 0.8
+## The happy faces are seen this long before the board fades away.
+const SEEN_SECONDS := 0.95
 
 var _asked: Question
 var _is_right := false
@@ -119,6 +119,7 @@ func _clear_reply() -> void:
 	_show_reply("")
 
 
+## What was right has been picked up by then and is laid back: the pin goes in.
 func _accept() -> void:
 	if _is_right:
 		return
@@ -126,7 +127,9 @@ func _accept() -> void:
 	Sound.play(Sound.Effect.RIGHT)
 	_photographer_face.show_face(DialogueLine.PHOTOGRAPHER, &"happy")
 	_archivist_face.show_face(DialogueLine.ARCHIVIST, &"soft")
-	await get_tree().create_timer(SEEN_SECONDS).timeout
+	await get_tree().create_timer(Motion.LIFT_SECONDS).timeout
+	Sound.play(Sound.Effect.PIN)
+	await get_tree().create_timer(SEEN_SECONDS - Motion.LIFT_SECONDS).timeout
 	solved.emit()
 
 

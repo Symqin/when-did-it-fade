@@ -42,11 +42,16 @@ func _test_all_endings(check: Check) -> void:
 	] as Array[StringName])
 	_ui.choices.append_array(_choices_in_corridors(1))
 	_ui.choices.append(FreezeEnding.INVESTIGATE_AGAIN)
+	_ui.choices.append_array(_choices_in_corridors(0))
+	# By now every folder is full.
+	_ui.choices.append_array([FreezeEnding.INVESTIGATE_AGAIN, &"start_over"] as Array[StringName])
+	_ui.shelf_answers = [2]
 	_ui.choices.append_array(_choices_in_corridors(1))
 	_ui.choices.append_array([Report.CLOSE_CASE, &"title"] as Array[StringName])
 	_ui.report_answers = [
 		&"3:00", &"5:30", &"10:07", &"7:15", &"11:52", &"6:46", Report.BLANK,
 		&"3:00", Report.BLANK,
+		Report.FREEZE_TIME,
 		Report.FREEZE_TIME,
 		Report.BLANK,
 	]
@@ -54,15 +59,23 @@ func _test_all_endings(check: Check) -> void:
 	await _ui.choices_used_up
 
 	check.are_equal(_ui.problems, [] as Array[String], "problems on the way")
-	check.are_equal(_ui.cards.count("Last seen at: none recorded"), 2, "cases closed")
-	check.are_equal(_ui.cards.count("Case reopened"), 2, "times frozen")
+	check.are_equal(_ui.stamps.count("Case closed"), 2, "cases closed")
+	check.are_equal(_stage.events.count("open_wardrobe"), 2, "the wardrobe was opened")
+	check.are_equal(_ui.cards.count("Case reopened"), 3, "times frozen")
 	check.are_equal(_ui.cards.count("Last seen at: 3:00"), 1, "hours filed")
 	check.are_equal(_stage.events.count("leave_camera"), 1, "the Archivist was alone")
 	check.are_equal(_stage.events.count("cutscene opening"), 2, "openings")
 	check.are_equal(_stage.events.count("cutscene snapshot"), 2, "not a third time after Freeze time")
 	check.are_equal(_stage.events.count("cutscene your_turn"), 2, "last scenes")
-	check.are_equal(_ui.cards.count("Office"), 3, "visits to the office")
-	check.are_equal(_stage.events.count("corridor 6"), 3, "walks through the last corridor")
+	check.are_equal(_stage.events.count("lean in"), 6, "four last photos, and the child found twice")
+	check.are_equal(_stage.events.count("lean out"), 6, "and back each time")
+	check.is_true(_ui.printed.size() > 20, "new photos are seen")
+	check.are_equal(_ui.cards.count("Office"), 4, "visits to the office")
+	check.are_equal(_stage.events.count("corridor 6"), 4, "walks through the last corridor")
+	for choice in [CorridorText.CHEER, CorridorText.ASK]:
+		var remembered := _story.corridors.corridors[0].echo_again_to(choice)
+		check.are_equal(_ui.said.count(remembered.back().text), 1,
+				"only the round after '%s' remembers it" % choice)
 	check.are_equal(_stage.events.count("pinned 1"), 2, "drawings pinned")
 	check.are_equal(_stage.shown_room, &"title", "ends at the title")
 	check.is_true(not _stage.shown_faded, "colours are back at the title")
@@ -120,13 +133,16 @@ func _test_continue_at_report(check: Check) -> void:
 
 
 ## Continues a case saved at the report, and gives these answers there.
-func _play_from_the_report(answer: StringName, choices: Array[StringName]) -> void:
+func _play_from_the_report(answer: StringName, choices: Array[StringName],
+		without: Array[StringName] = []) -> void:
 	GameState.start_new_case()
 	GameState.chapter_index = _story.chapters.size() - 1
 	GameState.photos = _story.all_photo_ids()
 	GameState.finish(StringName("%s/investigation" % _story.last_chapter().id))
 	for question in _story.last_chapter().questions_after(&""):
 		GameState.finish(StringName("%s/%s" % [_story.last_chapter().id, question.id]))
+	for step in without:
+		GameState.finished.erase(step)
 	GameState.finish(LastPhoto.FINISHED)
 	_set_up()
 	_ui.choices = [TitleMenu.CONTINUE_CASE]

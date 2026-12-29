@@ -7,13 +7,19 @@ extends StoryStep
 const YOUR_TURN := &"your_turn"
 const BACK_TO_REPORT := &"report"
 
+## How close the picture comes when the wardrobe is open; 1 is not at all.
+@export_range(1.0, 2.0, 0.05) var found_closeness := 1.35
+
 @export_group("Cards")
 @export_range(0.0, 10.0, 0.1, "suffix:s") var empty_card_seconds := 0.7
-@export_range(0.0, 10.0, 0.1, "suffix:s") var last_card_seconds := 3.0
 
 @export_group("The woman")
 ## From lifting her hand to the moment the curtain moves.
 @export_range(0.0, 5.0, 0.01, "suffix:s") var reach_seconds := 0.52
+## How long nobody says a word in front of the open wardrobe.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var found_seconds := 1.5
+## How long she looks back at the empty wardrobe, in the daylight.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var look_back_seconds := 1.4
 @export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_pencil_seconds := 0.75
 @export_range(0.0, 5.0, 0.01, "suffix:s") var after_pencil_seconds := 0.5
 @export_range(0.0, 5.0, 0.01, "suffix:s") var bend_to_drawing_seconds := 0.7
@@ -33,6 +39,7 @@ var _strokes: Array[PackedVector2Array] = []
 @onready var _entrance: Marker2D = %Entrance
 @onready var _first_place: Marker2D = %FirstPlace
 @onready var _at_the_wardrobe: Marker2D = %AtTheWardrobe
+@onready var _child_found: Marker2D = %ChildFound
 @onready var _at_the_curtain: Marker2D = %AtTheCurtain
 @onready var _at_the_pencil: Marker2D = %AtThePencil
 @onready var _at_the_drawing: Marker2D = %AtTheDrawing
@@ -48,7 +55,9 @@ func perform() -> StringName:
 	await ui.title_card("", "", empty_card_seconds, _show_one_woman)
 	_woman = stage.actor(Actor.WOMAN)
 	await _walk_to(_first_place)
+	await _remember_last_door()
 	await _finish_the_count()
+	await _open_wardrobe()
 	await _open_curtain()
 	await _pick_up_pencil()
 	await _give_drawing_a_face()
@@ -62,30 +71,48 @@ func _show_one_woman() -> void:
 	detectives.cast({ Actor.WOMAN: _entrance.global_position.x })
 
 
-## She closes her eyes, and the player counts. Nobody helps.
+## What she says depends on the choice at the door of this room.
+func _remember_last_door() -> void:
+	var last_corridor := story.chapters[-2].id
+	var lines := _text.lines_about_door(GameState.corridor_choices.get(last_corridor, &""))
+	if not lines.is_empty():
+		await ui.say(lines)
+
+
+## She closes her eyes, and the player counts. Nobody helps, and nothing else is heard.
 func _finish_the_count() -> void:
 	await wait_for_press(_text.wardrobe)
 	ui.hide_panel()
+	Sound.hush_music()
 	await _walk_to(_at_the_wardrobe)
 	detectives.face(Actor.WOMAN, 1)
-	Sound.set_frozen(true)
 	await ui.count_to_ten(_text.count)
-	Sound.set_frozen(false)
+
+
+## It is still silent, and the player opens it.
+func _open_wardrobe() -> void:
+	await wait_for_press(_text.hiding_place)
+	ui.hide_panel()
 	_woman.pose = Actor.Pose.REACH
 	await wait(reach_seconds)
 	Sound.play(Sound.Effect.CURTAIN)
 	await stage.act(&"open_wardrobe")
+	stage.lean_in(_child_found.global_position, found_closeness)
 	_woman.pose = Actor.Pose.NONE
+	await wait(found_seconds)
 	await ui.say(_text.found)
 
 
 func _open_curtain() -> void:
+	stage.lean_out()
 	await wait_for_press(_text.curtain)
+	ui.hide_panel()
 	await _walk_to(_at_the_curtain)
 	_woman.pose = Actor.Pose.REACH
 	await wait(reach_seconds)
 	Sound.play(Sound.Effect.CURTAIN)
-	# With the daylight the music and the birds of the first room come back.
+	# With the daylight the colours, the music and the birds of the first room come back.
+	stage.set_faded(false)
 	Sound.set_chapter_mood(0)
 	Sound.restart_music()
 	Sound.enter_room(story.chapters[0].room)
@@ -93,10 +120,12 @@ func _open_curtain() -> void:
 	await stage.act(&"open_curtain")
 	_woman.pose = Actor.Pose.NONE
 	await ui.say(_text.curtain_open)
+	ui.hide_panel()
+	detectives.face(Actor.WOMAN, -1)
+	await wait(look_back_seconds)
 
 
 func _pick_up_pencil() -> void:
-	ui.hide_panel()
 	await stage.act(&"roll_pencil_in")
 	await wait_for_press(_text.pencil)
 	await _walk_to(_at_the_pencil)
@@ -148,23 +177,21 @@ func _answer_the_phone() -> void:
 func _finish() -> StringName:
 	Sound.set_clock_ticking(false)
 	await stage.play_cutscene(YOUR_TURN)
-	var card := _text.card_none_recorded
-	await ui.title_card(card.title, card.subtitle, last_card_seconds, _show_last_room)
+	# The street has turned dark, and the page comes out of that: the grey room is not seen again.
 	var answer := await ui.show_ending(_text.page, _strokes)
 	if answer == BACK_TO_REPORT:
+		_show_last_room()
 		ui.set_case_file_visible(true)
 		Sound.set_chapter_mood(GameState.chapter_index)
-		Sound.enter_room(story.last_chapter().room)
+		stage.set_faded(GameState.is_faded)
 	return answer
 
 
-## The case is at the report again, whether or not the player stays.
+## The case is at the report again.
 func _show_last_room() -> void:
 	var chapter := story.last_chapter()
 	set_surroundings(chapter.title, chapter.wall_color)
 	stage.show_room(chapter.room)
-	Sound.enter_room(story.chapters[0].room)
-	stage.set_faded(GameState.is_faded)
 	detectives.cast(_last_photo_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, 1)
 	detectives.face(Actor.ARCHIVIST, -1)

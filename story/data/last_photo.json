@@ -31,10 +31,15 @@
 		{ "who": "archivist", "mood": "soft", "text": "It is a good camera." },
 		{ "who": "photographer", "mood": "think", "text": "So which one of us is that?" },
 		{ "who": "archivist", "mood": "soft", "text": "I hoped you would not ask." },
+		{ "who": "photographer", "mood": "think", "text": "Then who sent us the form?" },
+		{ "who": "archivist", "mood": "soft", "text": "..." },
+		{ "who": "photographer", "mood": "shock", "reaction": "gasp", "text": "...Did I at least write it neatly?" },
+		{ "who": "archivist", "mood": "soft", "text": "No." },
 		{ "who": "photographer", "mood": "tired", "text": "How long have you known?" },
 		{ "who": "archivist", "mood": "tired", "reaction": "long_sigh", "text": "Since the first room." },
 		{ "who": "photographer", "mood": "tired", "text": "You could have told me." },
-		{ "who": "archivist", "mood": "cry", "reaction": "long_sigh", "text": "You were laughing. I did not want to spoil that." }
+		{ "who": "archivist", "mood": "cry", "reaction": "long_sigh", "text": "You were laughing. I did not want to spoil that." },
+		{ "who": "photographer", "mood": "soft", "text": "And when you asked if I wanted to hear it, I said no." }
 	],
 	"after_again": [
 		{ "who": "photographer", "mood": "soft", "text": "There she is. Your umbrella. My camera." },

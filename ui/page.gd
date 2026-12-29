@@ -39,6 +39,14 @@ func change_shape(scene: PackedScene) -> void:
 	KeyboardFocus.give(focus_owner)
 
 
+## To whatever can be pressed in the picture, when that is all there is to do.
+func focus_picture() -> void:
+	for button: BaseButton in _picture.find_children("*", "BaseButton", true, false):
+		if button.is_visible_in_tree():
+			KeyboardFocus.give(button)
+			return
+
+
 func set_strip_room(is_needed: bool) -> void:
 	_has_strip_room = is_needed
 	shape.set_strip_room(is_needed)

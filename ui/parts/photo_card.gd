@@ -54,9 +54,23 @@ func extra_name_height() -> float:
 	return (_caption.get_line_count() - 1) * _caption.get_line_height()
 
 
-## Where a string is tied, in the coordinates of the canvas.
+## Where a string is tied, in the coordinates of the canvas; also while the card is lifted.
 func pin_position() -> Vector2:
-	return get_global_transform() * Vector2(size.x / 2.0, 0.0)
+	var lifted := offset_transform_position + _pin.offset_transform_position
+	return get_global_transform() * (Vector2(size.x / 2.0, 0.0) + lifted)
+
+
+## The right one is picked up, and its pin goes in again as it is laid back.
+func settle() -> void:
+	const PIN_HEIGHT := 16.0
+	Motion.lift(self)
+	if Motion.is_reduced:
+		return
+	var tween := _pin.create_tween().set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(
+			_pin, "offset_transform_position:y", -PIN_HEIGHT, 0.5 * Motion.LIFT_SECONDS).set_ease(Tween.EASE_OUT)
+	tween.tween_property(
+			_pin, "offset_transform_position:y", 0.0, 0.5 * Motion.LIFT_SECONDS).set_ease(Tween.EASE_IN)
 
 
 func _show_choice(is_chosen: bool) -> void:

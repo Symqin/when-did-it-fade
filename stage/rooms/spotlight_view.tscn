@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/child_laugh.webp" id="child_laugh"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chalk_4.webp" id="chalk_4"]
 [ext_resource type="Texture2D" path="res://stage/rig/contact_shadow.tres" id="contact_shadow"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.ogg" id="ui_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/curtain.ogg" id="curtain"]
 
 [sub_resource type="Gradient" id="glow"]
 colors = PackedColorArray(1, 0.86, 0.5, 0.55, 1, 0.8, 0.42, 0)
@@ -233,6 +235,20 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lamp")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.18),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="step_2"]
 resource_name = "step_2"
@@ -273,6 +289,26 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lamp")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.18, 0.63, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="step_3"]
 resource_name = "step_3"
@@ -296,10 +332,10 @@ tracks/1/path = NodePath("Child:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.9, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.9, 0.975, 1.05, 1.125, 1.2, 1.275, 1.35, 1.425, 1.5, 1.575, 1.65, 1.725, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(188, 266), Vector2(188, 266), Vector2(96, 266)]
+"values": [Vector2(188, 266), Vector2(188, 266), Vector2(180.333, 259), Vector2(172.667, 266), Vector2(165, 259), Vector2(157.333, 266), Vector2(149.667, 259), Vector2(142, 266), Vector2(134.333, 259), Vector2(126.667, 266), Vector2(119, 259), Vector2(111.333, 266), Vector2(103.667, 259), Vector2(96, 266)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -337,6 +373,34 @@ tracks/4/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Lamp")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Curtain")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.36),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="drawing"]
 _data = {
@@ -348,6 +412,223 @@ _data = {
 &"idle": SubResource("idle")
 }
 
+[sub_resource type="Animation" id="hold_smile_one"]
+resource_name = "hold_smile_one"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0005, 0.0004, -0.0015, -0.0017, 0.0019, 0.0037, -0.0012, -0.0056, -0.0008, 0.007, 0.0039, -0.0069, -0.0076, 0.0052, 0.0111, -0.0016, -0.0134, -0.0036, 0.0138, 0.0095]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Tree:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.27, 0.27), Vector2(0.268, 0.273), Vector2(0.2665, 0.2755)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beam:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.86, 0.5, 0.34), Color(1, 0.86, 0.5, 0.49)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Forest:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.8, 0.79, 0.83, 1)]
+}
+
+[sub_resource type="Animation" id="hold_smile_two"]
+resource_name = "hold_smile_two"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.0005, 0.0004, -0.0015, -0.0017, 0.0019, 0.0037, -0.0012, -0.0056, -0.0008, 0.007, 0.0039, -0.0069, -0.0076, 0.0052, 0.0111, -0.0016, -0.0134, -0.0036, 0.0138, 0.0095, -0.0117, -0.0153, 0.007, 0.0197, 0, -0.0215, -0.0084, 0.0202, 0.017, -0.0152, -0.0243, 0.0069, 0.0288, 0.0037, -0.0294, -0.0154, 0.0254, 0.0261, -0.0168, -0.0342]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Tree:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.27, 0.27), Vector2(0.268, 0.273), Vector2(0.265, 0.278)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beam:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.86, 0.5, 0.34), Color(1, 0.86, 0.5, 0.64)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Forest:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.6, 0.58, 0.66, 1)]
+}
+
+[sub_resource type="Animation" id="let_go"]
+resource_name = "let_go"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.46, 0.72, 0.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.07, -0.035, 0.014, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Tree:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.44, 0.66, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.27, 0.27), Vector2(0.28, 0.249), Vector2(0.266, 0.277), Vector2(0.272, 0.267), Vector2(0.27, 0.27)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beam:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.86, 0.5, 0.34), Color(1, 0.86, 0.5, 0.1), Color(1, 0.86, 0.5, 0.32), Color(1, 0.86, 0.5, 0.16), Color(1, 0.86, 0.5, 0.34)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Forest:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="held"]
+resource_name = "held"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Child:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Child/Tree:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.27, 0.27), Vector2(0.274, 0.264), Vector2(0.27, 0.27)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Beam:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.86, 0.5, 0.34), Color(1, 0.86, 0.5, 0.34)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Forest:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="holding"]
+_data = {
+&"held": SubResource("held"),
+&"hold_smile_one": SubResource("hold_smile_one"),
+&"hold_smile_two": SubResource("hold_smile_two"),
+&"let_go_smile_one": SubResource("let_go"),
+&"let_go_smile_two": SubResource("let_go")
+}
+
 [sub_resource type="AnimationLibrary" id="playing"]
 _data = {
 &"start": SubResource("start"),
@@ -356,9 +637,10 @@ _data = {
 &"step_3": SubResource("step_3")
 }
 
-[node name="SpotlightView" type="Node2D"]
+[node name="SpotlightView" type="Node2D" node_paths=PackedStringArray("hold_player")]
 editor_description = "She holds her smile as long as the lamp is on. Behind the stage she laughs."
 script = ExtResource("child_view")
+hold_player = NodePath("HoldPlayer")
 
 [node name="Glow" type="Sprite2D" parent="."]
 material = SubResource("light")
@@ -447,3 +729,19 @@ libraries/ = SubResource("playing")
 [node name="IdlePlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("living")
 autoplay = &"idle"
+
+[node name="HoldPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("holding")
+
+[node name="Lamp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ui_click")
+volume_db = -17.0
+pitch_scale = 0.7
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Curtain" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("curtain")
+volume_db = -18.0
+max_polyphony = 3
+bus = &"Effects"

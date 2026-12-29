@@ -2,6 +2,9 @@ class_name InvestigationTips
 extends RefCounted
 ## Chooses the tip below the picture: what this detective can do now, or where to look next.
 
+## After this many photos the first room tells about Freeze time.
+const PHOTOS_BEFORE_FREEZE := 2
+
 var _text: InvestigationText
 var _chapter_index: int
 var _progress: RoomProgress
@@ -37,6 +40,8 @@ func after_a_look(detective: StringName, is_frozen: bool, spot: Spot) -> String:
 		return _text.tip_notes_missing
 	if _progress.is_only_shadow_missing() and _progress.missing_notes().is_empty():
 		return _text.tip_without_shadow(_chapter_index)
+	if detective == Actor.PHOTOGRAPHER and _is_time_for_freeze():
+		return _text.tip_first_freeze
 	if detective == Actor.PHOTOGRAPHER:
 		return _text.tip_after_a_look
 	return (_text.tip_needs_photographer if _progress.missing_notes().is_empty()
@@ -68,6 +73,17 @@ func hint(detective: StringName, is_frozen: bool) -> String:
 		return _text.tip_notes_missing
 	return (_text.tip_photographer if detective == Actor.PHOTOGRAPHER
 			else _text.tip_needs_photographer)
+
+
+## The button that stops time is new, so it is pointed at together with this tip.
+func is_about_freeze(tip: String) -> bool:
+	return tip == _text.tip_first_freeze
+
+
+func _is_time_for_freeze() -> bool:
+	return (_chapter_index == 0 and not GameState.is_faded
+			and not GameState.has_photo(_progress.shadow_id())
+			and _progress.photo_count() == PHOTOS_BEFORE_FREEZE)
 
 
 ## The child waits for her photo, but the player has sent the one without a camera.

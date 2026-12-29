@@ -7,6 +7,9 @@ extends StoryStep
 ## How long the card with the name of the room is seen.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var card_seconds := 1.3
 
+## Name of the step in which the Photographer comes back.
+const PHOTOGRAPHER_BACK := "photographer_back"
+
 ## Which chapter to play. Set it before the step runs.
 var chapter_index := 0
 
@@ -37,7 +40,7 @@ func perform() -> StringName:
 	for suspect in _chapter.suspects:
 		await _once(suspect.id, _question.bind(suspect))
 		if suspect.id == _chapter.alone_until and stage.actor(Actor.PHOTOGRAPHER) == null:
-			await _bring_photographer_back()
+			await _once(PHOTOGRAPHER_BACK, _bring_photographer_back)
 		await _think_at_the_board(_chapter.questions_after(suspect.id))
 	GameState.finish(_chapter.id)
 	return DONE
@@ -59,6 +62,7 @@ func _once(part: String, play: Callable) -> void:
 ## Some do not wait until they are asked.
 func _be_greeted_by(suspect: Suspect) -> void:
 	ui.hide_panel()
+	await _make_room_for_suspect()
 	await stage.show_suspect(suspect.id)
 	await ui.say(suspect.greeting, suspect)
 	stage.hide_suspect()
@@ -73,9 +77,16 @@ func _bring_photographer_back() -> void:
 	await ui.say(_chapter.return_lines)
 
 
+## Cases saved before that step had a name know it by what came after it.
 func _is_alone() -> bool:
-	return (_chapter.alone_until != &"" and not GameState.is_finished(
-			StringName("%s/%s" % [_chapter.id, _chapter.alone_until])))
+	var parts: Array[String] = [PHOTOGRAPHER_BACK]
+	for question in _chapter.questions_after(_chapter.alone_until):
+		parts.append(question.id)
+	for suspect in _chapter.suspects:
+		if suspect.id != _chapter.alone_until:
+			parts.append_array([suspect.id, suspect.id + "_testimony"])
+	return _chapter.alone_until != &"" and not parts.any(func(part: String) -> bool:
+			return GameState.is_finished(StringName("%s/%s" % [_chapter.id, part])))
 
 
 func _investigate() -> void:
@@ -105,13 +116,20 @@ func _prepare_room() -> void:
 func _think_at_the_board(questions: Array[Question]) -> void:
 	for question in questions:
 		var step := StringName("%s/%s" % [_chapter.id, question.id])
-		if GameState.is_finished(step) or (GameState.is_faded and not question.is_asked_again()):
+		if (GameState.is_finished(step) or _is_overtaken(question)
+				or (GameState.is_faded and not question.is_asked_again())):
 			continue
 		await _ask_and_discuss(question)
 		GameState.finish(step)
 		if question.cutscene != &"":
 			ui.hide_panel()
 			await stage.play_cutscene(question.cutscene)
+
+
+## A question that was added to the game later has no place behind answers that came after it.
+func _is_overtaken(question: Question) -> bool:
+	return _chapter.board.slice(_chapter.board.find(question) + 1).any(func(later: Question) -> bool:
+			return GameState.is_finished(StringName("%s/%s" % [_chapter.id, later.id])))
 
 
 func _ask_and_discuss(question: Question) -> void:
@@ -124,16 +142,25 @@ func _question(suspect: Suspect) -> void:
 	if GameState.is_faded:
 		return
 	ui.hide_panel()
-	await detectives.walk_all(_questioning_places.by_actor())
-	detectives.face(Actor.PHOTOGRAPHER, 1)
-	detectives.face(Actor.ARCHIVIST, 1)
+	await _make_room_for_suspect()
 	await stage.show_suspect(suspect.id)
 	await _once(suspect.id + "_testimony", ui.say.bind(suspect.testimony, suspect))
-	if suspect.statements != null:
+	# A case of 0.9.7 may have the answer already, without the statements before it.
+	if suspect.statements != null and not GameState.is_finished(
+			StringName("%s/%s_question" % [_chapter.id, suspect.id])):
 		await _once(suspect.id + "_statements", _ask.bind(suspect.statements))
 	await _once(suspect.id + "_question", _ask.bind(suspect.question))
 	await ui.say(suspect.cleared, suspect)
-	stage.hide_suspect()
+	# The goodbye is part of the joke, so nothing covers it.
+	ui.hide_panel()
+	await stage.hide_suspect()
+
+
+## The detectives step aside, so that the one who comes in is not behind them.
+func _make_room_for_suspect() -> void:
+	await detectives.walk_all(_questioning_places.by_actor())
+	detectives.face(Actor.PHOTOGRAPHER, 1)
+	detectives.face(Actor.ARCHIVIST, 1)
 
 
 func _ask(question: Question) -> void:

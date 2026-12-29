@@ -8,6 +8,7 @@ extends StoryStep
 ## The chapter that is over. Set it before the step runs.
 var chapter_index := 0
 
+## A few steps before the talk: they are on their way already when the corridor is seen.
 @onready var _door: StandingPlaces = %Door
 @onready var _talking_places: StandingPlaces = %TalkingPlaces
 @onready var _far_end: StandingPlaces = %FarEnd
@@ -15,25 +16,32 @@ var chapter_index := 0
 
 func perform() -> StringName:
 	var text := story.corridors.corridors[chapter_index]
+	var chapter_id := story.chapters[chapter_index].id
 	ui.hide_panel()
 	await ui.title_card(
 			story.chapters[chapter_index].clock_time, "", dark_seconds, _show_corridor)
 	await detectives.walk_all(_talking_places.by_actor())
 	detectives.face(Actor.PHOTOGRAPHER, -1)
-	var echo := text.echo_to(GameState.corridor_choices.get(text.echo_of, &""))
-	if not echo.is_empty():
-		await ui.say(echo)
+	await _say_if_any(text.echo_to(GameState.corridor_choices.get(text.echo_of, &"")))
 	var is_again := GameState.is_faded and not text.lines_again.is_empty()
 	await ui.say(text.lines_again if is_again else text.lines)
+	await _say_if_any(text.echo_again_to(GameState.previous_choices.get(chapter_id, &"")))
 	if text.is_left_alone:
 		await _let_photographer_go()
+		await _say_if_any(
+				text.echo_alone_to(GameState.corridor_choices.get(text.echo_alone_of, &"")))
 	var choice := await ui.choose("", text.options)
-	GameState.corridor_choices[story.chapters[chapter_index].id] = choice
+	GameState.corridor_choices[chapter_id] = choice
 	GameState.save_progress()
 	await ui.say(text.answer_to(choice))
 	ui.hide_panel()
 	await detectives.walk_all(_far_end.by_actor())
 	return DONE
+
+
+func _say_if_any(lines: Array[DialogueLine]) -> void:
+	if not lines.is_empty():
+		await ui.say(lines)
 
 
 func _let_photographer_go() -> void:

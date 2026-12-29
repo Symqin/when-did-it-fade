@@ -12,6 +12,14 @@
 		{ "who": "photographer", "mood": "happy", "text": "Will you frown less?" },
 		{ "who": "archivist", "mood": "soft", "reaction": "small_laugh", "text": "Will you frown a little?" }
 	],
+	"last_door": {
+		"ask": [
+			{ "who": "detective", "mood": "soft", "text": "Nothing dangerous in there." }
+		],
+		"cheer": [
+			{ "who": "detective", "mood": "soft", "text": "It's a narrow door. I'll fit." }
+		]
+	},
 	"wardrobe": {
 		"id": "wardrobe",
 		"label": "Wardrobe",
@@ -20,6 +28,11 @@
 	"count": {
 		"numbers": ["Eight", "Nine", "Ten"],
 		"ready": "Ready or not, here I come!"
+	},
+	"hiding_place": {
+		"id": "wardrobe",
+		"label": "Wardrobe",
+		"prompt": "Press her hiding place."
 	},
 	"found": [
 		{ "who": "child", "mood": "soft", "text": "You took ages." },
@@ -55,7 +68,6 @@
 		"sent": "Sent",
 		"reply": "You took ages. You're STILL it!!"
 	},
-	"card_none_recorded": { "title": "Last seen at: none recorded", "subtitle": "" },
 	"page": {
 		"heading": "Report",
 		"stamp": "Case closed",
@@ -65,6 +77,12 @@
 			"Suspects": "Six, not guilty",
 			"The child": "Not guilty",
 			"Last seen by": "Me"
+		},
+		"last_line": {
+			"text": "The last line is still empty.",
+			"options": [
+				{ "value": "fill_in", "text": "Fill it in", "primary": true }
+			]
 		},
 		"menu": {
 			"text": "Thank you for playing.",

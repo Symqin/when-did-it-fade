@@ -12,7 +12,9 @@
 	"alone": [
 		{ "who": "archivist", "mood": "tired", "text": "There. The report is accepted." },
 		{ "who": "archivist", "mood": "think", "text": "This is where you say something." },
-		{ "who": "archivist", "mood": "tired", "text": "..." }
+		{ "who": "archivist", "mood": "think", "text": "...What do you call a bear with no ears?" },
+		{ "who": "archivist", "mood": "tired", "text": "..." },
+		{ "who": "archivist", "mood": "soft", "text": "Anything you like. He cannot hear you." }
 	],
 	"camera": {
 		"id": "camera_left",

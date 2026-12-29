@@ -27,6 +27,8 @@ var chapter_index := 0
 var photos: Array[StringName] = []
 ## Id of a chapter to what the player did in the corridor after it.
 var corridor_choices: Dictionary[StringName, StringName] = {}
+## The same for the round before "Freeze time". Empty in a new case and in older files.
+var previous_choices: Dictionary[StringName, StringName] = {}
 ## Names of everything that does not have to be played again after a break: questions,
 ## suspects, chapters, and what the Archivist has looked at.
 var finished: Array[StringName] = []
@@ -45,8 +47,17 @@ func start_new_case() -> void:
 	chapter_index = 0
 	photos.clear()
 	corridor_choices.clear()
+	previous_choices.clear()
 	finished.clear()
 	is_faded = false
+
+
+## The same case once more after "Freeze time": paler, and what was chosen is not forgotten.
+func start_next_round() -> void:
+	var choices := corridor_choices.duplicate()
+	start_new_case()
+	previous_choices = choices
+	is_faded = true
 
 
 func has_photo(photo_id: StringName) -> bool:
@@ -99,6 +110,7 @@ func snapshot() -> Dictionary:
 		"chapter_index": chapter_index,
 		"photos": photos.duplicate(),
 		"corridor_choices": corridor_choices.duplicate(),
+		"previous_choices": previous_choices.duplicate(),
 		"finished": finished.duplicate(),
 		"is_faded": is_faded,
 	}
@@ -112,9 +124,15 @@ func restore(data: Dictionary) -> void:
 		add_photo(StringName(str(photo_id)))
 	for step: Variant in data["finished"]:
 		finished.append(StringName(str(step)))
-	var choices: Dictionary = data["corridor_choices"]
-	for chapter_id: Variant in choices:
-		corridor_choices[StringName(str(chapter_id))] = StringName(str(choices[chapter_id]))
+	_read_choices(data["corridor_choices"], corridor_choices)
+	_read_choices(data.get("previous_choices"), previous_choices)
+
+
+## Version 0.9.7 and older saved no previous choices.
+func _read_choices(saved: Variant, choices: Dictionary[StringName, StringName]) -> void:
+	if saved is Dictionary:
+		for chapter_id: Variant in saved:
+			choices[StringName(str(chapter_id))] = StringName(str(saved[chapter_id]))
 
 
 ## The old file stays until the new one is complete, so that a crash cannot spoil both.

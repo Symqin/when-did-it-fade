@@ -18,7 +18,7 @@ func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 	status.detective = detective
 	status.is_alone = is_alone
 	status.photos_needed = wanted_photos().size()
-	status.photos_taken = status.photos_needed - missing_photos().size()
+	status.photos_taken = photo_count()
 	status.notes_needed = wanted_notes().size()
 	status.notes_taken = status.notes_needed - missing_notes().size()
 	status.tip = tip
@@ -28,6 +28,11 @@ func status_for(detective: StringName, tip: String) -> InvestigationStatus:
 ## After "Freeze time" the clock and the child are enough: the rest was photographed before.
 func wanted_photos() -> Array[StringName]:
 	return _chapter.photo_ids(GameState.is_faded)
+
+
+## How many of them have been taken.
+func photo_count() -> int:
+	return wanted_photos().size() - missing_photos().size()
 
 
 func missing_photos() -> Array[StringName]:
