@@ -61,11 +61,15 @@ func _test_print(check: Check) -> void:
 	paper.apply_layout(wide)
 	_ui.show_print(_photos_of(_story.chapters[0])[0])
 	check.is_true(paper.visible, "a new photo is seen")
+	var first_place := paper.position
 	for control: Control in [paper] + paper.find_children("*", "Control", true, false):
 		if control.get_mouse_filter_with_override() == Control.MOUSE_FILTER_STOP:
 			check.is_true(false, control.name + " of the print is in the way")
 	await get_tree().create_timer(1.3).timeout
 	check.is_true(not paper.visible, "for a moment")
+	_ui.show_print(_photos_of(_story.chapters[0])[1])
+	check.are_equal(paper.position, first_place, "the next one lies in the same place")
+	await get_tree().create_timer(1.3).timeout
 	paper.apply_layout(load(ScreenLayout.TALL))
 	_ui.show_print(_photos_of(_story.chapters[0])[0])
 	check.is_true(not paper.visible, "not where it would lie over the words")

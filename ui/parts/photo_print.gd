@@ -40,10 +40,9 @@ func show_photo(photo: Photo) -> void:
 	var full := Vector2.ONE * paper.size.y * share_of_picture / size.y
 	var room_left := paper.grow(-margin)
 	room_left.size -= size * full
-	# Its scale and position are those of its middle; see the pivot in the scene.
 	var corner := counter.get_center() - size * full / 2.0
 	corner = corner.clamp(room_left.position, room_left.end)
-	global_position = corner + size * (full - Vector2.ONE) / 2.0
+	position = _place_of(corner + size * full / 2.0)
 	scale = full
 	_moving = create_tween()
 	if Motion.is_reduced:
@@ -53,8 +52,14 @@ func show_photo(photo: Photo) -> void:
 	else:
 		# The words take the place of the counter at once, so it stops above them.
 		var ground := paper.grow_individual(0.0, 0.0, 0.0, -size.y * full.y * last_size / 2.0)
-		_slide(full, counter.get_center().clamp(ground.position, ground.end) - size / 2.0)
+		_slide(full, _place_of(counter.get_center().clamp(ground.position, ground.end)))
 	_moving.tween_callback(hide)
+
+
+## Where it has to be for its middle to lie there. It grows around its middle, so unlike
+## global_position this is right at any size.
+func _place_of(middle: Vector2) -> Vector2:
+	return get_parent_control().get_global_transform().affine_inverse() * middle - size / 2.0
 
 
 func _slide(full: Vector2, goal: Vector2) -> void:
@@ -65,7 +70,7 @@ func _slide(full: Vector2, goal: Vector2) -> void:
 	_moving.tween_property(self, "modulate:a", 1.0, appear_seconds)
 	_moving.parallel().tween_property(self, "scale", full, appear_seconds).set_ease(Tween.EASE_OUT)
 	_moving.tween_interval(seen_seconds)
-	_moving.tween_property(self, "global_position", goal, slide_seconds)
+	_moving.tween_property(self, "position", goal, slide_seconds)
 	_moving.parallel().tween_property(self, "scale", full * last_size, slide_seconds)
 	_moving.parallel().tween_property(
 			self, "modulate:a", 0.0, slide_seconds / 2.0).set_delay(slide_seconds / 2.0)
